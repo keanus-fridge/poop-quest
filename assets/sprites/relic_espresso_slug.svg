@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="espressoCrema" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="25%" stop-color="#d97706" />
+      <stop offset="70%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#271003" />
+    </radialGradient>
+    <linearGradient id="steampunkBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="35%" stop-color="#ca8a04" />
+      <stop offset="80%" stop-color="#854d0e" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+    <filter id="steamGlow">
+      <feGaussianBlur stdDeviation="1.8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Coffee Aroma Steam Aura -->
+  <circle cx="34" cy="34" r="24" fill="#d97706" opacity="0.16" filter="url(#steamGlow)" />
+  <!-- Steam Chimney Exhaust Clouds -->
+  <path d="M42 16 Q38 10 44 4 Q50 8 46 16 Z" fill="#fff" opacity="0.6" filter="url(#steamGlow)" />
+  <path d="M48 20 Q54 14 58 8 Q56 16 52 22 Z" fill="#fff" opacity="0.45" filter="url(#steamGlow)" />
+  <!-- Exhaust Chimney Pipe -->
+  <rect x="42" y="14" width="4" height="10" rx="1" fill="url(#steampunkBrass)" stroke="#271003" stroke-width="0.8" />
+  <ellipse cx="44" cy="14" rx="2.5" ry="1.2" fill="#271003" />
+  <!-- Slug Soft Molten Body -->
+  <path d="M6 54 C10 48, 18 52, 28 50 C38 49, 52 50, 58 54 C54 58, 12 59, 6 54 Z" fill="#84cc16" stroke="#365314" stroke-width="1.2" />
+  <!-- Slug Head & Eye Stalks -->
+  <path d="M10 52 C8 46, 12 40, 16 42 C18 43, 20 48, 16 52 Z" fill="#84cc16" stroke="#365314" stroke-width="1.2" />
+  <!-- Eye Stalks -->
+  <path d="M12 42 L8 34" stroke="#4d7c0f" stroke-width="1.6" stroke-linecap="round" />
+  <circle cx="8" cy="33" r="2.2" fill="#fef08a" stroke="#365314" stroke-width="0.8" />
+  <circle cx="7.5" cy="32.5" r="1" fill="#000" />
+  <path d="M16 41 L16 32" stroke="#4d7c0f" stroke-width="1.6" stroke-linecap="round" />
+  <circle cx="16" cy="31" r="2.2" fill="#fef08a" stroke="#365314" stroke-width="0.8" />
+  <circle cx="15.5" cy="30.5" r="1" fill="#000" />
+  <!-- Espresso Boiler Shell (Gastropod Spiral) -->
+  <circle cx="36" cy="36" r="16" fill="url(#espressoCrema)" stroke="url(#steampunkBrass)" stroke-width="2" />
+  <!-- Boiler Brass Ribs / Straps -->
+  <circle cx="36" cy="36" r="11" fill="none" stroke="url(#steampunkBrass)" stroke-width="1.5" />
+  <circle cx="36" cy="36" r="6" fill="#3f1a04" stroke="url(#steampunkBrass)" stroke-width="1.2" />
+  <circle cx="36" cy="36" r="2" fill="#fef08a" />
+  <!-- Pressure Gauge Dial on Shell -->
+  <circle cx="28" cy="27" r="4.5" fill="#fff" stroke="url(#steampunkBrass)" stroke-width="1" />
+  <line x1="28" y1="27" x2="30.5" y2="24.5" stroke="#dc2626" stroke-width="1" stroke-linecap="round" />
+  <circle cx="28" cy="27" r="0.8" fill="#000" />
+  <!-- Copper Steam Pipe Loop -->
+  <path d="M26 38 C22 41, 23 48, 29 48" stroke="url(#steampunkBrass)" stroke-width="1.5" fill="none" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="lintCosmic" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fdf4ff" />
+      <stop offset="35%" stop-color="#c084fc" />
+      <stop offset="70%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </radialGradient>
+    <radialGradient id="cloverGreen" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#86efac" />
+      <stop offset="50%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#14532d" />
+    </radialGradient>
+    <filter id="lintGlow">
+      <feGaussianBlur stdDeviation="2.8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Cosmic Luck Aura -->
+  <circle cx="32" cy="30" r="25" fill="#a855f7" opacity="0.22" filter="url(#lintGlow)" />
+  <!-- Swirling Lint Dust Filaments -->
+  <circle cx="32" cy="30" r="22" stroke="#e0e7ff" stroke-width="0.8" stroke-dasharray="4,6" fill="none" opacity="0.6" />
+  <circle cx="32" cy="30" r="18" stroke="#f472b6" stroke-width="0.8" stroke-dasharray="3,5" fill="none" opacity="0.4" />
+  <!-- Clover Stem -->
+  <path d="M32 32 Q32 48 37 58 Q34 59 31 52 Q30 42 31 32 Z" fill="#15803d" stroke="#052e16" stroke-width="0.8" />
+  <!-- 4 Fluffy Lint Clover Leaves -->
+  <!-- Top Leaf -->
+  <path d="M32 30 C26 23, 22 10, 32 10 C42 10, 38 23, 32 30 Z" fill="url(#cloverGreen)" stroke="#052e16" stroke-width="1.2" />
+  <circle cx="32" cy="16" r="6" fill="url(#lintCosmic)" opacity="0.75" />
+  <!-- Bottom Leaf -->
+  <path d="M32 30 C26 37, 22 50, 32 50 C42 50, 38 37, 32 30 Z" fill="url(#cloverGreen)" stroke="#052e16" stroke-width="1.2" />
+  <circle cx="32" cy="44" r="6" fill="url(#lintCosmic)" opacity="0.75" />
+  <!-- Left Leaf -->
+  <path d="M32 30 C25 24, 12 20, 12 30 C12 40, 25 36, 32 30 Z" fill="url(#cloverGreen)" stroke="#052e16" stroke-width="1.2" />
+  <circle cx="18" cy="30" r="6" fill="url(#lintCosmic)" opacity="0.75" />
+  <!-- Right Leaf -->
+  <path d="M32 30 C39 24, 52 20, 52 30 C52 40, 39 36, 32 30 Z" fill="url(#cloverGreen)" stroke="#052e16" stroke-width="1.2" />
+  <circle cx="46" cy="30" r="6" fill="url(#lintCosmic)" opacity="0.75" />
+  <!-- Center Cosmic Core -->
+  <circle cx="32" cy="30" r="3.5" fill="#fef08a" stroke="#d97706" stroke-width="1" filter="url(#lintGlow)" />
+  <!-- Stardust Sparks -->
+  <polygon points="14,14 15.5,12 18,11.5 15.5,11 14,9 12.5,11 10,11.5 12.5,12" fill="#fff" filter="url(#lintGlow)" />
+  <polygon points="52,14 53,12 55,11.5 53,11 52,9 51,11 49,11.5 51,12" fill="#ffd700" />
+  <polygon points="48,46 49,44 51,43.5 49,43 48,41 47,43 45,43.5 47,44" fill="#67e8f9" />
+</svg>

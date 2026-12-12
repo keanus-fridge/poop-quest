@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="pawVelvet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <radialGradient id="pinkBean" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fbcfe8" />
+      <stop offset="50%" stop-color="#f472b6" />
+      <stop offset="100%" stop-color="#9d174d" />
+    </radialGradient>
+    <linearGradient id="pawGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#854d0e" />
+    </linearGradient>
+    <filter id="pawAura">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Defensive Blue/Gold Shield Aura -->
+  <circle cx="32" cy="34" r="24" fill="#3b82f6" opacity="0.18" filter="url(#pawAura)" />
+  <!-- Arm Wrist Guard / Vambrace -->
+  <path d="M22 62 L24 45 L40 45 L42 62 Z" fill="url(#pawVelvet)" stroke="url(#pawGold)" stroke-width="1.5" />
+  <rect x="23" y="44" width="18" height="4" rx="2" fill="url(#pawGold)" stroke="#713f12" stroke-width="0.8" />
+  <!-- Cat Palm Body -->
+  <path d="M18 42 C16 35, 17 26, 21 24 C23 23, 26 27, 28 25 C30 23, 31 16, 33 16 C35 16, 36 23, 38 25 C40 27, 43 23, 45 24 C49 26, 50 35, 48 42 C46 47, 20 47, 18 42 Z" fill="url(#pawVelvet)" stroke="url(#pawGold)" stroke-width="1.8" />
+  <!-- Toe Claws (Retracted Silver Sheen) -->
+  <path d="M20 23 Q19 16 22 17" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <path d="M27 18 Q27 10 30 11" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <path d="M37 18 Q37 10 34 11" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <path d="M44 23 Q45 16 42 17" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <!-- Toe Beans (Paw Pads) -->
+  <ellipse cx="22" cy="27" rx="3.4" ry="4" transform="rotate(-15 22 27)" fill="url(#pinkBean)" stroke="#831843" stroke-width="0.8" />
+  <ellipse cx="29" cy="22" rx="3.4" ry="4.2" transform="rotate(-5 29 22)" fill="url(#pinkBean)" stroke="#831843" stroke-width="0.8" />
+  <ellipse cx="36" cy="22" rx="3.4" ry="4.2" transform="rotate(5 36 22)" fill="url(#pinkBean)" stroke="#831843" stroke-width="0.8" />
+  <ellipse cx="43" cy="27" rx="3.4" ry="4" transform="rotate(15 43 27)" fill="url(#pinkBean)" stroke="#831843" stroke-width="0.8" />
+  <!-- Main Palm Heart Bean -->
+  <path d="M25 33 C23 35, 24 41, 32 43 C40 41, 41 35, 39 33 C37 31, 34 33, 32 32 C30 33, 27 31, 25 33 Z" fill="url(#pinkBean)" stroke="#831843" stroke-width="1" />
+  <!-- Soft Cushion Highlight -->
+  <circle cx="31" cy="36" r="1.5" fill="#fff" opacity="0.6" />
+</svg>

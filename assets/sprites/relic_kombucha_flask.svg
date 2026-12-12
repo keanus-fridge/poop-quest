@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="flaskGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.8" />
+      <stop offset="40%" stop-color="#10b981" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#064e3b" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="brassCap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#92621a" />
+      <stop offset="50%" stop-color="#ffd56b" />
+      <stop offset="100%" stop-color="#92621a" />
+    </linearGradient>
+    <radialGradient id="microbeMother" cx="50%" cy="65%" r="35%">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#34d399" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#047857" stop-opacity="0.1" />
+    </radialGradient>
+    <filter id="flaskGlow">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Bio-luminescent Backlight -->
+  <circle cx="32" cy="38" r="22" fill="#10b981" opacity="0.22" filter="url(#flaskGlow)" />
+  <!-- Cork / Brass Neck -->
+  <rect x="26" y="6" width="12" height="6" rx="1.5" fill="url(#brassCap)" stroke="#382506" stroke-width="1" />
+  <rect x="28" y="12" width="8" height="8" fill="#a7f3d0" opacity="0.35" stroke="#34d399" stroke-width="0.8" />
+  <!-- Flask Body (Erlenmeyer Victorian shape) -->
+  <path d="M28 20 L13 48 C11 52 14 58 19 58 L45 58 C50 58 53 52 51 48 L36 20 Z" fill="url(#flaskGlass)" stroke="url(#brassCap)" stroke-width="1.8" />
+  <!-- Liquid Swirl with SCOBY "Mother" -->
+  <path d="M15 50 C22 46, 26 53, 34 49 C42 45, 46 51, 49 50 L46 56 C44 57, 20 57, 17 56 Z" fill="url(#microbeMother)" />
+  <!-- Living Microbe Bubbles -->
+  <circle cx="25" cy="42" r="2.2" fill="#fff" opacity="0.85" filter="url(#flaskGlow)" />
+  <circle cx="38" cy="36" r="1.8" fill="#a7f3d0" opacity="0.9" />
+  <circle cx="32" cy="48" r="2.8" fill="#d1fae5" opacity="0.7" />
+  <circle cx="21" cy="32" r="1.2" fill="#6ee7b7" />
+  <circle cx="43" cy="44" r="1.4" fill="#fff" />
+  <!-- Glass Reflection Arc -->
+  <path d="M18 46 L28 24" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
+</svg>

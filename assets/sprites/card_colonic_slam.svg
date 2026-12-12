@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="meteorImpact" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fed7aa" />
+      <stop offset="30%" stop-color="#ea580c" />
+      <stop offset="70%" stop-color="#7c2d12" />
+      <stop offset="100%" stop-color="#2d1305" />
+    </radialGradient>
+    <filter id="slamShock">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Background Shockwave Rings -->
+  <ellipse cx="32" cy="46" rx="26" ry="10" fill="none" stroke="#f97316" stroke-width="2" opacity="0.6" filter="url(#slamShock)" />
+  <ellipse cx="32" cy="46" rx="18" ry="6.5" fill="none" stroke="#fde047" stroke-width="2.5" filter="url(#slamShock)" />
+  <!-- Fractured Ground Crater Lines -->
+  <path d="M32 46 L14 42 M32 46 L20 54 M32 46 L32 60 M32 46 L44 54 M32 46 L50 42" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" />
+  <!-- Falling Colonic Meteorite (Dense Core) -->
+  <path d="M32 8 C22 14, 18 26, 22 36 C25 42, 39 42, 42 36 C46 26, 42 14, 32 8 Z" fill="url(#meteorImpact)" stroke="#451a03" stroke-width="2" />
+  <!-- Burning Surface Craters -->
+  <ellipse cx="28" cy="22" rx="3.5" ry="4.5" fill="#451a03" opacity="0.8" />
+  <ellipse cx="36" cy="30" rx="3" ry="3.5" fill="#451a03" opacity="0.8" />
+  <ellipse cx="28" cy="34" rx="2.5" ry="2" fill="#451a03" opacity="0.8" />
+  <!-- Kinetic Speed Trails -->
+  <path d="M22 6 L22 18 M32 2 L32 10 M42 6 L42 18" stroke="#fdba74" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+  <!-- Impact Explosion Debris -->
+  <polygon points="16,36 12,32 18,30" fill="#f97316" />
+  <polygon points="48,36 52,32 46,30" fill="#f97316" />
+  <polygon points="32,48 30,52 34,52" fill="#fed7aa" />
+  <circle cx="12" cy="44" r="2" fill="#ea580c" />
+  <circle cx="52" cy="44" r="2" fill="#ea580c" />
+</svg>
