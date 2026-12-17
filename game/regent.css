@@ -1,0 +1,82 @@
+/* Royal Throne. The centre of the floor stays open while a hit resolves. */
+#s-fight.boss-fight .f-arena {
+ border-color:#c99564;box-shadow:0 0 25px #73242659,inset 0 0 32px #160c17a8;
+}
+#s-fight.boss-fight #enemy-sprite-wrap {position:relative;left:4.7vw}
+#s-fight.boss-fight #hero-lineup:has(.battle-ally) #hero-sprite-wrap {left:11%}
+#s-fight.boss-fight #hero-lineup:has(.battle-ally) #hero-fight-sprite {max-width:40%}
+#s-fight.boss-fight #battle-party .battle-ally {width:min(24%,77cqh)}
+#s-fight.boss-fight #battle-party .battle-ally + .battle-ally {left:18.9%}
+#s-fight.boss-fight #battle-party .battle-ally:only-child {left:13%}
+#s-fight.boss-fight #enemy-sprite-wrap #enemy-fight-sprite.enemy-mega-cat {image-rendering:auto;scale:1.04}
+#s-fight.boss-fight.boss-enraged #enemy-sprite-wrap #enemy-fight-sprite.enemy-mega-fury {
+ scale:1.04;filter:drop-shadow(0 5px 3px #0e0409) drop-shadow(0 0 9px #ffb96947);
+}
+#s-fight.boss-fight.boss-enraged .f-arena {box-shadow:inset 0 25px 80px #910a203d,0 0 18px #ee5d1d54}
+#s-fight.boss-fight.boss-enraged .f-arena #enemy-box {filter:none}
+#s-fight.boss-enraged .f-arena #enemy-box:has(.enemy-cast-thronefall) {z-index:6}
+#s-fight.boss-enraged #enemy-sprite-wrap:has(.enemy-cast-thronefall) {z-index:5}
+#s-fight.boss-fight #enemy-box .hp-bar-wrap {position:relative}
+#s-fight.boss-fight:not(.boss-enraged) #enemy-box .hp-bar-wrap::after {
+ position:absolute;content:'';inset:0 auto 0 var(--break-at);width:3px;background:#ffe27a;
+ box-shadow:0 0 0 1px #440d13,0 0 10px 2px gold;z-index:3;
+}
+#s-fight.boss-fight .f-hud #battle-biome {display:flex;align-items:center;gap:7px;letter-spacing:.03em;color:#ffe0a3}
+#s-fight.boss-fight #battle-biome::before,#royal-taps button i,.regent-fx {
+ background:url('../assets/sprites/royal-pipes.webp') var(--tap,66.66667%) 100% / 400% 400% no-repeat;
+}
+#s-fight.boss-fight #battle-biome::before {content:'';width:2.08em;aspect-ratio:1;flex:none}
+#s-fight.boss-enraged #battle-biome::before {--tap:100%}
+#s-fight.boss-enraged.rig-hot #battle-biome::before {--tap:0%}
+#s-fight.boss-enraged.rig-cold #battle-biome::before {--tap:33.33333%}
+#s-fight.boss-enraged.rig-hot .f-hud #battle-biome {color:#ffb27b}
+#s-fight.boss-enraged.rig-cold .f-hud #battle-biome {color:#81f1ff}
+#s-fight.boss-enraged.rig-loaded .f-arena #enemy-box .fbox-top {border-color:#ff9968;box-shadow:0 0 18px #fd513888}
+#s-fight.boss-enraged.rig-loaded .f-arena #en-intent {background:#861e1c;color:#fff4af}
+#s-fight.boss-enraged.rig-cold .f-arena #en-intent {background:#092638;border-color:#94f6fe;color:#acfaff}
+#s-fight #royal-taps {
+ position:absolute;left:53%;bottom:16%;translate:-50% 0;z-index:8;
+ display:grid;gap:4px;grid-template-columns:1fr 1.1fr;
+ padding:5px;width:clamp(298px,24.5vw,442px);background:#100c16ed;
+ border:1px solid #e7b577;box-shadow:inset 0 0 0 2px #321d16,0 5px 14px #130a1b99;border-radius:10px;
+}
+#s-fight #royal-taps[hidden] {display:none}
+#royal-taps>div {grid-column:1/-1;color:#ffe4ae;text-transform:uppercase;text-align:center;letter-spacing:.13em;font:700 clamp(10px,.72vw,15px)/1.2 Consolas,monospace}
+#royal-taps>div span {color:#ace8cd}
+#s-fight #royal-taps button {
+ --ink:#ffb584;--tap:0%;--back:#6d241a;
+ border:1px solid color-mix(in srgb,var(--ink) 57%,transparent);border-radius:6px;cursor:pointer;
+ display:flex;gap:.26vw;align-items:center;justify-content:center;text-align:left;
+ background:linear-gradient(135deg,var(--back),#141118 112%);padding:4px 3px;
+}
+#s-fight #royal-taps button[data-valve=cold] {--ink:#87efff;--tap:33.33333%;--back:#0c4a6b}
+#s-fight #royal-taps button:is(:hover,:focus-visible) {outline:2px solid var(--ink);outline-offset:1px;filter:brightness(1.23)}
+#royal-taps button i {display:block;width:clamp(31px,2.77vw,50px);aspect-ratio:1;flex:none}
+#royal-taps b {display:block;color:var(--ink);font:700 clamp(14px,1vw,21px)/1.1 Georgia,serif}
+#royal-taps kbd {padding:0 4px;margin-left:4px;display:inline-block;font:700 .78em/1.1 Consolas,monospace;border:1px solid currentColor;border-radius:4px}
+#royal-taps small {display:block;margin-top:3px;font:550 clamp(10.5px,.78vw,15px)/1.17 Inter,sans-serif;letter-spacing:0;color:#fffbef;white-space:nowrap}
+.regent-fx {display:block;position:fixed;pointer-events:none;z-index:110;filter:drop-shadow(0 0 8px #fbaa6180)}
+.regent-rocket {background-position:0 0}
+.regent-splash {background-position:0 33.33333%;filter:drop-shadow(0 0 9px #46e9fff0)}
+.regent-steam {background-position:0 66.66667%}
+@keyframes rig-cycle {from{background-position-x:0}to{background-position-x:100%}}
+@keyframes rig-slam {0%,23%{background-position:0 100%}24%,52%{background-position:33.33333% 100%}53%,65%{background-position:66.66667% 100%}66%,100%{background-position:100% 100%}}
+@keyframes rig-arrive {from{translate:-50% 10px;opacity:0}}
+@media(prefers-reduced-motion:no-preference) {
+ html:not(.user-reduced-motion) .regent-fx {animation:rig-cycle .47s steps(4,jump-none) both}
+ html:not(.user-reduced-motion) .regent-rocket {animation:rig-cycle .24s steps(4,jump-none) infinite}
+ html:not(.user-reduced-motion) #royal-taps {animation:rig-arrive .18s ease-out both}
+ html:not(.user-reduced-motion) #s-fight.boss-enraged #enemy-sprite-wrap #enemy-fight-sprite.enemy-mega-fury.enemy-cast-thronefall {animation:rig-slam 1.25s step-end both!important}
+ html:not(.user-reduced-motion) #s-fight.boss-enraged #enemy-sprite-wrap:has(.enemy-cast-thronefall) {animation:none!important;transform:none!important}
+}
+@media (max-width:1180px){
+ #s-fight #royal-taps {left:53.4%;width:274px}
+ #royal-taps button i {width:27px}
+ #royal-taps small {font-size:10px}
+}
+#s-fight #hand-area .dc-cast-strip.returned {
+ --cast-color:#9cfff2!important;--cast-at:66.6667% 66.6667%!important;
+ background:radial-gradient(ellipse at 48% 78%,#11434d,#09131d 68%);
+}
+#s-fight #hand-area .dc-cast-strip.returned i {filter:drop-shadow(0 3px 12px #63fff457)}
+#s-fight #hand-area .dc-cast-strip.returned strong {color:#b4ffed}

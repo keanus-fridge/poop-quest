@@ -1,0 +1,193 @@
+/* The Drowned Belfry */
+#s-fight #enemy-sprite-wrap #enemy-fight-sprite.enemy-sump-leviathan {scale:1.12}
+#s-fight #enemy-sprite-wrap #enemy-fight-sprite.enemy-cistern-warden {scale:1.15}
+#s-fight #enemy-sprite-wrap #enemy-fight-sprite.enemy-mireglass-oracle {scale:1.13}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.user-reduced-motion) #guest-list button:is(:hover,:focus-visible,[aria-pressed=true]) i:not(.card-art) {animation:enemy-sheet-idle 1.65s steps(var(--poses,6),jump-none) infinite}
+}
+/* First screen. The continue card always describes its own journey. */
+#s-title .title-content {padding-block:2.4vh}
+#s-title #tide-modes {
+ display:grid;grid-template-columns: .8fr 1.4fr;gap:7px;margin:2.4vh 0 1.4vh;
+ text-align:left;font:clamp(12px,.9vw,16px)/1.34 'Segoe UI',sans-serif;
+}
+#tide-modes button {
+ --ink:#96edd7;--glass:#0b4441;
+ display:flex;gap:.45em;justify-content:center;align-items:center;
+ color:#f1dfc7;background:#07141edc;border:1px solid #deb78566;border-radius:6px;min-height:44px;
+ font:700 clamp(14px,1.08vw,21px)/1.22 Georgia,serif;letter-spacing:0;padding:6px;cursor:pointer
+}
+#tide-modes button[data-mode="panic"] {--ink:#ffb493;--glass:#652824}
+#tide-modes button[aria-pressed=true] {
+ color:var(--ink);border-color:var(--ink);
+ background:linear-gradient(125deg,var(--glass),#08161ff2);box-shadow:inset 0 0 0 2px #091c21
+}
+#tide-modes button[aria-pressed=true]::before {content:'◆';color:var(--ink);font:68% Georgia}
+#tide-modes button:is(:hover,:focus-visible) {outline:1px solid var(--ink);outline-offset:1px}
+#tide-modes p {color:#bce3d9;margin:0;min-height:2.7em;text-shadow:0 2px 3px #010811,0 0 7px #031016}
+#tide-modes[data-mode=panic] p {color:#ffcdaf}
+#tide-modes p {grid-column:1/-1}
+#s-title #continue-run:not([hidden]) {margin:1vh 0 .4vh}
+#s-title:has(#continue-run:not([hidden])) .t-sub {display:none}
+#s-title .title-content:has(#continue-run:not([hidden])) #tide-modes {margin-top:1.6vh}
+#s-title .title-content:has(#continue-run:not([hidden])) #tide-modes::before {
+ grid-column:1/-1;content:"New journey difficulty";font:700 .88em 'Segoe UI',sans-serif;
+ color:#ecddc3;letter-spacing:.14em;text-transform:uppercase;
+}
+@media (max-height:795px){
+ #s-title[style],#s-title.active {scrollbar-width:thin}
+ #s-title .t-eye {margin-bottom:1vh}
+ #s-title .title-content {padding-block:1.5vh}
+ #s-title .t-main {font-size:clamp(48px,min(7.5vw,10.4vh),82px)}
+ #s-title .t-sub {margin-top:.65em}
+ #s-title .title-volume {margin-top:10px}
+ #s-title .title-content:has(#continue-run:not([hidden])) #tide-modes {margin-top:1vh}
+ #s-title #tide-modes {margin-block:1.5vh .7vh;gap:5px}
+}
+#ascension-fight-badge.pressure {
+ font:700 clamp(12px,.92vw,18px)/1.22 'Segoe UI',sans-serif;letter-spacing:0;color:#ffddab;
+ background:#462316;border-color:#ac6b45;border-radius:6px;padding:.32em .6em;white-space:nowrap
+}
+#ascension-fight-badge[data-heat=safe] {background:#123a39;color:#b8fbe6;border-color:#5cb3a2}
+#ascension-fight-badge[data-heat=hot],#ascension-fight-badge[data-heat=warn] {background:#5d1d23;color:#ffceb0;border-color:#ff8a70}
+#map-status .map-pressure {color:#ffa57d}
+#s-fight.belfry .f-arena {--panorama:url('../assets/belfry.webp');--haze:linear-gradient(#130f29a6,transparent 30%,#06142e12 70%,#041529db)}
+#s-fight.belfry .f-arena .hall-frame::after {background:var(--haze),linear-gradient(90deg,#03071cd4,#100e2866 32%,transparent 42% 58%,#100e2866 68%,#03071cd4),var(--panorama) center / auto 100% no-repeat}
+#belfry-bell:not([hidden]) {
+ position:absolute;z-index:6;left:50%;top:71%;translate:-50% -50%;cursor:pointer;
+ display:grid;gap:2px;justify-items:center;place-content:center;
+ color:#ffe6a3;border:1px solid #e8b866;border-radius:6px;white-space:nowrap;
+ padding:.35em .72em;background:#100f1ff0;box-shadow:0 3px 10px #02041a88;
+ font:700 clamp(12px,1vw,22px)/1.12 Georgia,serif;
+}
+#belfry-bell kbd {font:700 .82em Consolas,monospace;color:#2d1f0f;padding:0 4px;background:#ffe699;border-radius:3px;margin-right:.17em}
+#belfry-bell small {color:#ffb197;font:600 max(.81em,11px)/1.24 'Segoe UI',sans-serif}
+#belfry-bell[data-risk=guard] small {color:#9dfbe0}
+#belfry-bell:is(:hover,:focus-visible) {outline:2px solid #ffdf97;outline-offset:2px;background:#2c1c26}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.user-reduced-motion) #s-fight.belfry .bell-rung .hall-frame::after {animation:bell-resonance 1.2s ease-out both}
+}
+@keyframes bell-resonance {
+ 0%,32%,70%,100% {filter:brightness(1)}
+ 8% {filter:brightness(1.63) saturate(.68)}
+ 45% {filter:brightness(1.28) saturate(.82)}
+ 80% {filter:brightness(1.1)}
+}
+.tidal-shot {position:fixed;pointer-events:none;z-index:55;aspect-ratio:1;
+ background:no-repeat 0 0 / 600% 400%;
+ filter:drop-shadow(0 1px 5px #06172499);
+}
+
+/* The bridge, spray and vertical lip align to the same horizontal plane. */
+#s-corridor.biome-large-intestine:not(.ninth-stall,.steam-baths) #corr-viewport {
+ --floor:12%;background:#070c1e!important
+}
+#s-corridor.biome-large-intestine:not(.ninth-stall,.steam-baths) .vault-depth {
+ --panorama:url('../assets/bell-walk.webp');display:block;
+ inset:0 -8%;translate:calc(var(--drift,0%) * .52) 0;
+}
+#s-corridor.biome-large-intestine .vault-depth::after {
+ background:linear-gradient(#03071b23,#0816390f 63%,#08112591),
+ linear-gradient(90deg,#050719ed,transparent 28% 72%,#050719ed),var(--panorama) center / auto 100% no-repeat
+}
+#s-corridor.biome-large-intestine .ledge-art {height:13%;opacity:.94}
+#s-fight .bell-spray {
+ position:absolute;z-index:1;left:50%;top:0;translate:-50% 0;
+ width:auto;height:100%;mix-blend-mode:screen;pointer-events:none
+}
+html.user-reduced-motion .bell-spray {display:none}
+@media (prefers-reduced-motion:reduce){.bell-spray {display:none}}
+
+/* Time the horn dip, eye flash and open jaw to the spell release. */
+@media(prefers-reduced-motion:no-preference){
+ html:not(.user-reduced-motion) #s-fight.belfry #enemy-sprite-wrap #enemy-fight-sprite.enemy-frame-attack {
+  animation:tidal-cast .71s steps(1,end) both!important
+ }
+ html:not(.user-reduced-motion) #s-fight.belfry #enemy-sprite-wrap.anim-atk-enemy {
+  animation:tidal-drive .69s cubic-bezier(.36,.04,.16,1) both!important
+ }
+ html:not(.user-reduced-motion) #s-fight.belfry #enemy-sprite-wrap #enemy-fight-sprite:not(.enemy-frame-walk,.enemy-frame-attack,.enemy-frame-hit,.enemy-frame-telegraph) {
+  animation:enemy-sheet-idle 1.53s steps(6,jump-none) infinite!important
+ }
+}
+@keyframes tidal-cast {
+ 0% {background-position:0 66.66667%} 15% {background-position:20% 66.66667%}
+ 29% {background-position:40% 66.66667%} 43% {background-position:60% 66.66667%}
+ 68% {background-position:80% 66.66667%} 85%,100% {background-position:100% 66.66667%}
+}
+@keyframes tidal-drive {
+ 0%,100% {transform:translate(0,0)} 30% {transform:translate(8px,2px)}
+ 48% {transform:translate(-28px,0)} 75% {transform:translate(-15px,0)}
+}
+
+/* The Hall. Keep the whole 2:3 painting and anchor each party to the dais. */
+#s-fame {
+ background:radial-gradient(ellipse at 68% 30%,#12404666,transparent 58%),
+ linear-gradient(90deg,#050c18e8,#060e1af5),url('../assets/belfry.webp') center / cover;
+ align-items:center;justify-content:center;overflow:auto;
+}
+#s-fame .fame-wrap {
+ --art:min(60vh,38vw);
+ width:min(94vw,151vh,1540px);display:grid;grid-template-columns:var(--art) minmax(0,1fr);
+ background:linear-gradient(134deg,#11273b,#0d202f 68%,#08131f);
+ border:1px solid #ae925d;border-radius:16px;box-shadow:0 24px 80px #040811c4,0 0 0 5px #1a2c39;
+ overflow:hidden;text-align:left;
+}
+.fame-stage {position:relative;aspect-ratio:2/3;background:url('../assets/laurels.webp') center / contain no-repeat;border-right:1px solid #b2945f}
+#fame-party {position:absolute;inset:auto 0 24.5%;gap:0;isolation:isolate}
+#fame-party>span {width:31%;filter:drop-shadow(0 5px 3px #442006ab)}
+#fame-party>span::after {content:"";position:absolute;inset:87% 14% 0;z-index:-1;background:radial-gradient(ellipse,#462103b8,transparent 70%)}
+#fame-party>.lineup-lead {width:37%;margin:0 -1% -2%;z-index:1}
+#fame-party .companion-frame-layer {image-rendering:auto!important}
+.fame-plate {
+ position:absolute;inset:auto 0 0;height:15.5%;text-align:center;display:grid;align-content:center;gap:.45em;
+ background:linear-gradient(transparent,#081323e8 27%,#061629);padding-top:2%;
+}
+.fame-plate b {color:#ffe7a9;font:700 clamp(19px,2.7vh,32px)/1.12 Cinzel,Georgia,serif;text-shadow:0 2px 6px #000}
+.fame-plate span,.fame-eye {font:600 clamp(12px,1.48vh,17px)/1.3 system-ui;letter-spacing:.18em;text-transform:uppercase;color:#92e3da}
+.fame-book {
+ background:linear-gradient(180deg,#0d2130f5 12%,#0d2130c9 60%,#0a1c2cc9),url('../assets/belfry.webp') center bottom / cover;
+ display:flex;flex-direction:column;min-width:0;height:calc(var(--art)*1.5);gap:clamp(10px,1.8vh,22px);
+ padding:min(4.6vh,3vw) min(4.4vh,3.2vw) min(3.2vh,2vw);font:500 clamp(13px,1.65vh,18px)/1.32 system-ui;
+}
+.fame-eye,.fame-book footer {display:flex;align-items:center;justify-content:space-between}
+#fame-count {font-variant-numeric:tabular-nums;color:#cbd9df}
+#fame-title {font:800 min(3.08vw,4.7vh,52px)/1.08 Cinzel,Georgia,serif;margin:0;color:#ffdf92;text-shadow:0 3px 15px #e299362e}
+.fame-detail {padding-block:1.55vh;border-block:1px solid #bdaa7457}
+#fame-legend {color:#f3dfb2;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+#fame-path {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;list-style:none;padding:0;margin:1.15vh 0 0;
+}
+#fame-path li {display:flex;align-items:center;gap:8px;min-width:0}
+#fame-path .chronicle-art {flex-basis:clamp(42px,6.6vh,74px);width:auto;height:auto}
+#fame-path b {font:700 clamp(14px,1.8vh,20px)/1.2 system-ui;color:#fff4db}
+#fame-path small {display:block;font:500 clamp(12px,1.42vh,16px)/1.28 system-ui;color:#a6d9cd}
+#fame-path .fame-note {grid-column:1/-1;color:#c0d8df;line-height:1.5;max-width:45ch}
+#fame-notice {color:#ffcca2;margin:0}
+#fame-notice:empty {display:none}
+#fame-list {overflow-y:auto;scrollbar-color:#887851 #081423;min-height:0;flex:1;padding:3px 8px 3px 3px;scroll-padding:3px}
+#s-fame .fame-entry {
+ width:100%;padding:clamp(9px,1.6vh,20px) clamp(10px,1.9vh,22px);margin-bottom:8px;
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,2vh,23px);
+ align-items:center;border:1px solid #354c5f;border-radius:8px;background:#071621df;
+ text-align:left;font:inherit;letter-spacing:normal;color:#e5edf0;cursor:pointer;text-transform:none;
+}
+#s-fame .fame-entry[aria-pressed=true] {
+ background:linear-gradient(106deg,#4c3f27,#19373b 65%,#0b2c37);border-color:#eec772;box-shadow:inset 4px 0 #eec772;
+}
+#s-fame .fame-entry:hover {border-color:#b4d7d0}
+#s-fame .fame-entry:focus-visible {outline:2px solid #97ffeb;outline-offset:1px}
+.fame-num,.fame-score {font:700 clamp(19px,2.8vh,32px)/1 Cinzel,Georgia,serif;color:#ffdf98;font-variant-numeric:tabular-nums}
+.fame-num {font-weight:500;color:#add2cf}
+.fname {font:700 clamp(14px,2vh,22px)/1.16 Cinzel,Georgia,serif;color:#fff4db;overflow-wrap:anywhere}
+.fmeta {color:#c3dfdb;display:block;margin-top:.32rem;font-size:clamp(12px,1.54vh,17px);overflow-wrap:anywhere}
+.fame-book footer {font-size:clamp(12px,1.54vh,16px);color:#abccc8;white-space:pre}
+.fame-book .btn-ghost {font-size:inherit;color:#ffe0a6;border-color:#967346;padding:.78em 1.4em}
+@media (prefers-reduced-motion:reduce) {#fame-party .lineup-lead {animation:none!important}}
+@media (max-aspect-ratio:3/2), (max-height:740px) {
+ .fame-book {gap:9px;padding:2.5vh 2vw}
+ .fame-detail {padding-block:1.2vh}
+ #fame-path {gap:4px 6px}
+ #fame-path .chronicle-art {flex-basis:42px}
+ #fame-list .fmeta {font-size:12px}
+}

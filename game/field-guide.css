@@ -1,0 +1,133 @@
+/* The bestiary opens from the title or the atlas. */
+#game-popover:popover-open:has(#field-guide) {
+ position:fixed;inset:0;translate:none;transform:none;margin:auto;overflow:auto;animation:none;
+ width:min(94vw,150vh,1650px);max-width:96vw;height:max-content;max-height:96vh;
+ border:1px solid #e1bb77;border-radius:12px;padding:clamp(15px,2.4vh,36px);
+ color:#f8eaca;background:radial-gradient(ellipse at 42% -5%,#184350aa,transparent 58%),linear-gradient(130deg,#081524,#121520 65%,#131224);
+ box-shadow:0 12px 69px #000b,inset 0 0 0 4px #0a101d,inset 0 0 0 5px #ba935055;
+}
+#game-popover:has(#field-guide)::backdrop{background:#020a11c9;backdrop-filter:blur(5px)}
+#game-popover:has(#field-guide) :is(.pop-title,.pop-body,.pop-actions) {margin:0;padding:0;max-height:none;overflow:visible;border:none}
+#game-popover:has(#field-guide) .pop-title {
+ font:700 clamp(25px,3.8vh,53px)/1.18 Georgia,serif;color:#ffdd99;letter-spacing:0;text-align:left;text-transform:none;
+ margin:0 0 1.65vh .2vw;text-shadow:0 2px 6px #0007
+}
+#game-popover:has(#field-guide) #pop-ok {
+ position:absolute;right:2.55vh;top:2.55vh;margin:0;
+ background:#102530;color:#ffe4ae;border:1px solid #b2986d80;border-radius:6px;box-shadow:none;
+ font:600 clamp(12px,1.7vh,22px)/1.24 'Segoe UI',sans-serif;letter-spacing:.02em;text-transform:none;padding:.46em 1.5em;
+}
+#game-popover:has(#field-guide) #pop-ok:hover {background:#16465a;border-color:#ffc166}
+#field-guide {
+ --body:clamp(13px,min(1.19vw,1.93vh),21px);
+ display:grid;grid-template-columns:24% 1fr;gap:1.55vw;text-align:left;font:500 var(--body)/1.36 'Segoe UI',sans-serif;
+ color:#f4ebde;letter-spacing:0;text-transform:none;
+}
+#field-guide .fg-index {display:grid;grid-template-rows:auto 1fr auto;gap:.45em;text-align:center;align-self:start;height:min(70vh,49.5vw,810px)}
+#field-guide .fg-index>div {font:700 1.14em/1.2 Georgia,serif;color:#ade1d9}
+#field-guide .fg-index>small {font-size:.92em;color:#bbccc7}
+#field-guide nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,1fr);gap:clamp(4px,.75vh,10px)}
+#field-guide button {
+ font:600 1em/1.25 'Segoe UI',sans-serif;color:#fce5b2;background:#10293a;
+ border:1px solid #41636d;border-radius:6px;box-shadow:none;cursor:pointer;letter-spacing:0;
+ margin:0;padding:0;text-transform:none;
+}
+#field-guide .fg-portrait {position:relative;background:radial-gradient(ellipse,#36616973,#0b1725)}
+#field-guide .fg-portrait i{
+ position:absolute;display:block;top:0;left:50%;translate:-50% 0;height:100%;aspect-ratio:1;
+ background-repeat:no-repeat;filter:drop-shadow(0 3px 4px #06141c9e);
+}
+#field-guide .fg-portrait small {
+ position:absolute;left:1px;bottom:1px;font:700 clamp(10px,.8em,16px)/1.2 Consolas,monospace;
+ background:#060f1fc9;color:#b9c9d2;padding:1px .27em;border-radius:3px
+}
+#field-guide .fg-locked {border-color:#324450}
+#field-guide .fg-locked i {filter:brightness(.08) drop-shadow(0 0 2px #75aebf70);opacity:.83}
+#field-guide .fg-portrait[aria-pressed=true] {
+ border-color:#ffd485;box-shadow:inset 0 0 0 1px #e2ba744f,0 0 9px #e38e4135;
+ background:radial-gradient(ellipse,#725431,#221c23);
+}
+#field-guide .fg-portrait[aria-pressed=true] small {color:#ffd27b}
+#field-guide button:hover,#field-guide button:focus-visible {border-color:#8effea;background-color:#184751}
+#field-guide button:focus-visible {outline:1px solid #9af9d8;outline-offset:2px}
+#field-guide .fg-leaf {min-width:0;align-self:stretch}
+#field-guide .fg-stage {
+ height:min(37vh,26vw,435px);position:relative;overflow:hidden;border:1px solid #cfab69a8;
+ border-radius:8px;
+ background:linear-gradient(90deg,#050d1cfd,#070e23cb 29%,#0510202b 61%,#030f19aa 120%),var(--hall) center / cover;
+}
+#field-guide .fg-label {
+ position:absolute;z-index:1;left:4%;right:50%;inset-block:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ color:#f3e8cd;text-shadow:0 2px 7px #020815,0 0 13px #020815;
+}
+#field-guide .fg-label small {font-size:.92em;font-weight:700;letter-spacing:.06em;color:#83ebdb;text-transform:uppercase}
+#field-guide h3 {font:700 clamp(26px,min(3vw,4.6vh),65px)/1.04 Georgia,serif;margin:.17em 0 .22em;letter-spacing:0;color:#ffe3a2}
+#field-guide .fg-play {margin-top:1.08em;padding:.5em .95em;background:#092231ed;border-color:#b4986e}
+#field-guide kbd {font:700 .88em/1.25 Consolas,monospace;color:#9be7dc;border:1px solid #73bdac66;padding:.1em .36em;border-radius:4px}
+#field-guide .fg-sprite {
+ position:absolute;right:9%;bottom:4%;height:92%;aspect-ratio:1;background-repeat:no-repeat;pointer-events:none;
+ filter:drop-shadow(0 8px 7px #06061698) drop-shadow(0 0 12px #fff2a637);
+}
+#field-guide .fg-sprite[hidden] {display:none!important}
+#field-guide .fg-hidden .fg-sprite {filter:brightness(.05) drop-shadow(0 0 7px #7ceaff93)}
+#field-guide .fg-details {display:grid;gap:.62em;margin-top:.85em}
+#field-guide p {font:inherit;margin:0;color:#d9e2e8;line-height:1.38}
+#field-guide .fg-cycle {color:#abeee7;font-size:.95em;line-height:1.35;font-weight:600;letter-spacing:.045em}
+#field-guide .fg-note {border-top:1px solid #97c4c438;padding-top:.59em}
+#field-guide .fg-note b,#field-guide .fg-tip b {font:700 1.15em/1.25 Georgia,serif;color:#ffdf9a}
+#field-guide .fg-note p,#field-guide .fg-tip p {margin-top:.25em}
+#field-guide .fg-tip {display:flex;align-items:center;gap:.83em;background:linear-gradient(112deg,#18383894,#1025349c);border:1px solid #6faca444;border-radius:6px;padding:.62em .96em}
+#field-guide .fg-tip .card-art,#field-guide .fg-tip i.bath-icon {flex:none;width:3.85em;height:3.85em;aspect-ratio:1}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.user-reduced-motion) #field-guide .fg-tip .art-dojo {animation:dojo-animate .95s steps(4,jump-none) infinite alternate}
+}
+
+#field-guide .fg-volley {position:absolute;left:63%;top:44%;width:9%;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 3px 4px #031722)}
+#field-guide .fg-volley .art-dojo {width:100%;height:100%;animation:dojo-animate .39s .4s steps(4,jump-none) 1 both}
+
+/* A combat readout on the same page as the encounter art. */
+#s-fight .f-hud button#battle-biome {
+ display:inline-flex;align-items:center;justify-content:center;gap:.45em;flex:none;cursor:pointer;
+ border:1px solid #dcb87552;border-radius:6px;box-shadow:none;padding:.15em .55em;background:#1a2531ba;
+ min-height:0;white-space:nowrap;letter-spacing:0;
+}
+#s-fight .f-hud button#battle-biome::after {
+ content:"G";color:#acf6e8;font:700 .94em/1.05 Consolas,monospace;padding:.09em .23em;
+ border:1px solid #8aebda76;border-radius:4px;
+}
+#s-fight .f-hud button#battle-biome:hover,#s-fight .f-hud button#battle-biome:focus-visible {
+ border-color:#efc984;background:#223a48;outline-offset:1px
+}
+#field-guide.fg-scout {
+ grid-template-columns:27% 1fr;gap:1.55vw;
+ --body:clamp(13px,min(1.19vw,1.88vh),21px)
+}
+#field-guide.fg-scout .fg-stage {height:min(38vh,25vw,435px)}
+#field-guide .fg-forecast {
+ display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:.87em;
+ font:500 .97em/1.35 'Segoe UI',sans-serif;
+}
+#field-guide .fg-strike {
+ padding:1.05em 1.12em;color:#e3e5e3;
+ background:linear-gradient(112deg,#18333ff0,#10232fec);
+ border:1px solid #98d6d04a;border-radius:8px;
+}
+#field-guide .fg-strike:nth-child(2) {background:linear-gradient(116deg,#3b2937b0,#222133ab);border-color:#ffbf9057}
+#field-guide .fg-strike small {font-weight:700;font-size:.92em;letter-spacing:.065em;text-transform:uppercase;color:#92e7db}
+#field-guide .fg-strike:nth-child(2) small {color:#ffd49f}
+#field-guide .fg-strike h4 {
+ font:700 1.35em/1.14 Georgia,serif;letter-spacing:0;text-transform:none;color:#fff4d8;
+ margin:.33em 0;overflow-wrap:anywhere
+}
+#field-guide .fg-meter {display:flex;gap:.25em;margin:.55em 0}
+#field-guide .fg-meter i {
+ display:block;height:.5em;flex:1;background:linear-gradient(to right,#73e4cb var(--cover),#ff967a var(--cover));border-radius:2px
+}
+#field-guide .fg-result {color:#90f3d9;font:700 1.42em/1.32 Georgia,serif}
+#field-guide .fg-result.exposed,#field-guide .fg-risk {color:#ffb299}
+#field-guide .fg-forecast p {font:500 1em/1.4 'Segoe UI',sans-serif;color:#c0d8e6;padding:0 .28em}
+@media (max-height:800px), (max-width:1180px) {
+ #field-guide .fg-strike {padding:.69em .83em}
+ #field-guide .fg-forecast {gap:.6em}
+ #s-fight .f-hud button#battle-biome {padding:.08em .4em}
+}

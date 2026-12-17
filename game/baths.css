@@ -1,0 +1,125 @@
+/* Steam Court • painted light over the original PC atlas */
+.bath-icon,.bath-actor {
+ display:inline-block;flex:none;aspect-ratio:1;pointer-events:none;
+ background:no-repeat 0 0 / 400% 400% var(--sheet);image-rendering:auto;
+}
+.bath-icon {background:var(--column) 0 / 300% 200% no-repeat url('../assets/sprites/bath-treasures.webp');filter:drop-shadow(0 3px 4px #0008)}
+.bath-actor {animation:steam-idle 2.85s steps(1,end) infinite;filter:drop-shadow(0 5px 4px #080718bd)}
+@keyframes steam-idle {
+ 0%,45%,94%{background-position:0 0}
+ 34%,89%{background-position:33.333333% 0}
+ 55%{background-position:66.666667% 0}
+ 72%{background-position:100% 0}
+}
+#s-map #map-nodes {position:relative;overflow:visible}
+#s-map #map-nodes #mnode-n11 {
+ position:absolute!important;z-index:3;top:50%;right:calc(50% - min(47vw,1010px));translate:0 -50%!important;
+ width:min(17vw,314px);height:auto;transform:none!important;min-height:min(20vh,218px);
+ padding:clamp(10px,1.7vh,22px) 2px;gap:6px;justify-content:center;align-items:center;
+ border:1px solid #e4ba7899;box-shadow:0 9px 22px #041019b8,inset 0 0 0 4px #140b19b5,inset 0 0 0 5px #ffe0af4a;
+ background:linear-gradient(to bottom,#110b1ae8,#1c09203d 42%,#0d0819e8 80%),url('../assets/steam-court.webp') center 53% / cover;
+ color:#fce7bc;border-radius:11px;transition:border-color .15s,filter .15s;
+}
+#s-map #map-nodes #mnode-n11.available:is(:focus-visible,:hover) {border-color:#ffe8b7;filter:brightness(1.13);transform:none}
+#s-map #map-nodes #mnode-n11.cleared {opacity:1;filter:none;background:linear-gradient(#130f22ca,#100e1cee 72%),url('../assets/steam-court.webp') center / cover}
+#mnode-n11 .bath-kicker {font:700 clamp(11px,.78vw,16px)/1.2 Consolas,monospace;text-transform:uppercase;letter-spacing:.105em;text-shadow:0 2px 2px black}
+#mnode-n11 small {font:500 clamp(12px,.91vw,17px)/1.24 Inter,sans-serif;letter-spacing:0;color:#ffefcf;text-transform:none;padding-inline:9px}
+#mnode-n11 strong {font:700 clamp(17px,1.36vw,26px)/1.18 Georgia,serif;text-transform:none}
+#mnode-n11 .bath-icon {width:34%}
+.bath-party {display:flex;align-items:flex-end;justify-content:center;width:100%;margin-bottom:4px;pointer-events:none}
+.bath-party .bath-actor {width:40%}
+.bath-party .bath-actor:first-child {scale:-1 1}
+.bath-party .bath-actor:nth-child(2) {position:relative;z-index:1;margin:0 -16%;width:48%;animation-delay:-.76s}
+.bath-party .bath-actor:last-child {animation-delay:-1.6s}
+#s-map #mnode-n11 .node-lbl {max-width:96%;padding:5px 7px;font:700 clamp(13px,1.05vw,21px)/1.2 Georgia,serif}
+#game-popover:popover-open:has(#steam-board) {
+ position:fixed;inset:0;translate:none;transform:none;margin:auto;overflow:auto;
+ width:min(90vw,132vh,1380px);max-width:96vw;height:max-content;max-height:96vh;
+ border:1px solid #f8d592;border-radius:14px;padding:clamp(15px,2.4vh,36px) clamp(18px,2.1vw,48px);
+ box-shadow:0 16px 76px #000b,inset 0 0 0 5px #0e061699,inset 0 0 0 6px #ebbf774a;
+ background:linear-gradient(to bottom,#150f21df 1%,#24111faa 16%,#45182710 38%,#130c1ae8 95%),
+ url('../assets/steam-court.webp') center / cover;
+ text-align:center;animation:none;
+}
+#game-popover:has(#steam-board)::backdrop {background:#080617be;backdrop-filter:blur(5px)}
+#game-popover:has(#steam-board) .pop-title {
+ font:700 clamp(32px,5.1vh,70px)/1.14 Georgia,serif;color:#fff0c3;letter-spacing:.01em;
+ text-transform:none;text-shadow:0 3px 8px #170512;margin:0;padding:0;border:none
+}
+#game-popover:has(#steam-board) .pop-body {max-height:unset;overflow:visible;padding:0;margin:0}
+#game-popover:has(#steam-board) .pop-actions {margin:2vh 0 0;justify-content:center;padding:0;border:none}
+#game-popover:has(#steam-board) #pop-ok {font:600 clamp(13px,1.65vh,20px)/1.3 Inter,sans-serif;border:1px solid #e5bf7c9c;color:#ffe9bb;background:#1a1222;text-transform:none;letter-spacing:0;padding:.58em 2.34em}
+#steam-board p {margin:.65vh auto 3vh;color:#fff5e3;text-align:center;text-shadow:0 2px 3px #000;font:500 clamp(14px,1.78vh,24px)/1.35 Inter,sans-serif}
+.bath-selection {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.04vw}
+#steam-board .court-rival {
+ display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;isolation:isolate;
+ color:#fff1d1;background:linear-gradient(180deg,#0b102344,#140d20a1 29%,#130f21fa 54%);
+ border:1px solid #ffdc9482;border-radius:11px;cursor:pointer;min-width:0;text-align:center;
+ padding:1.2vh min(1.36vw,2.25vh) 2vh;box-shadow:0 8px 18px #18071b80;
+ transition:background .16s,border-color .16s;
+}
+#steam-board .court-rival:is(:hover,:focus-visible) {
+ border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint),0 0 17px #e6a75977;outline:0;
+ background:linear-gradient(180deg,#150c210f,#140d208a 30%,#211530ff 57%);
+}
+.court-rival .bath-key {position:absolute;left:1em;top:.95em;color:var(--tint);border-radius:4px;border:1px solid var(--tint);background:#100d1cda;padding:.18em .43em;font:700 clamp(14px,1.77vh,23px)/1.18 Consolas,monospace}
+.court-rival .bath-actor {width:min(97%,28vh);margin-block:0 .7vh;transition:scale .22s}
+.court-rival:nth-child(2) .bath-actor {animation-delay:-.83s}
+.court-rival:nth-child(3) .bath-actor {animation-delay:-1.6s}
+.court-rival:is(:hover,:focus-visible) .bath-actor {scale:1.065;animation:enemy-four-attack .83s steps(4,jump-none) 1}
+.court-rival>strong {color:#ffe8b3;font:700 clamp(20px,3vh,39px)/1.22 Georgia,serif;text-shadow:0 2px 4px #0c0811}
+.court-rival em {font:italic clamp(14px,1.78vh,24px)/1.25 Georgia,serif;color:#ebd9ce;display:grid;align-items:center;min-height:5.25vh}
+.bath-order {display:grid;width:100%;border-block:1px solid #e4c38942;gap:4px;padding-block:1.2vh;font:700 clamp(15px,1.94vh,27px)/1.2 Inter,sans-serif}
+.bath-order small,#bath-plan small {font:700 clamp(12px,1.54vh,20px)/1.16 Consolas,monospace;color:var(--tint);text-transform:uppercase;letter-spacing:.065em}
+.bath-item,.bath-prize {display:flex;align-items:center;justify-content:flex-start;gap:1em;text-align:left;width:100%;margin-top:1.5vh}
+.bath-item .bath-icon {width:min(6.6vh,23%)}
+.bath-item span {color:#efe2db;font:500 clamp(13px,1.64vh,22px)/1.27 Inter,sans-serif}
+.bath-item b {display:block;color:var(--tint);font:700 clamp(16px,2vh,28px)/1.3 Georgia,serif;margin-bottom:2px}
+#s-corridor.steam-baths.biome-small-intestine #corr-viewport {
+ --floor:10%;background:linear-gradient(180deg,#210b2155,transparent 36%,#2d10203d 72%,#15131f44),url('../assets/steam-court.webp') calc(50% - var(--drift,0%)) 50% / cover no-repeat!important;
+}
+#s-corridor.steam-baths #corr-viewport::after {height:13%;background:linear-gradient(transparent,#14091f99)!important}
+#s-corridor.steam-baths #corr-viewport::before {background:none}
+#s-corridor.steam-baths :is(.corr-parallax,.corr-region-landmark,.corr-floor-tile,.corr-torch,.corr-wall-lantern,.corr-cleaning-prop) {display:none!important}
+#s-corridor.steam-baths #corr-world #cent-e1 {height:auto;width:clamp(137px,15.2vw,27vh);aspect-ratio:1;image-rendering:auto;filter:drop-shadow(0 6px 6px #130a1a99)}
+#s-fight.steam-baths {background:linear-gradient(#110b1bc4,#0d0915fc),url('../assets/steam-court.webp') center/cover}
+#s-fight.steam-baths .f-arena {background:linear-gradient(180deg,#140a1e80,#0000 45%,#120c1b15 70%,#100917b5),url('../assets/steam-court.webp') center 78% / cover!important}
+#s-fight.steam-baths #enemy-sprite-wrap #enemy-fight-sprite {image-rendering:auto;scale:1.12;filter:drop-shadow(0 6px 4px #18071fb0)}
+#s-fight.steam-baths :is(#hero-box,#enemy-box) .fbox-stats {text-shadow:0 1px 3px black,0 1px 5px black}
+#bath-plan {
+ position:absolute;z-index:6;left:50%;translate:-50% 0;bottom:15%;width:max-content;max-width:29%;
+ display:grid;gap:3px;text-align:center;pointer-events:none;
+ border-radius:7px;box-shadow:0 3px 9px #0d081b77;border:1px solid var(--tint);color:#fff3d4;
+ background:linear-gradient(105deg,#150e21f5,#201b31fa);padding:.5em 1.15em;
+}
+#bath-plan[hidden]{display:none}
+#bath-plan.ready {--tint:#92ffe6!important;color:#ecfff8;background:#06302ef5}
+#bath-plan.breather {--tint:#fff0bf!important}
+#bath-plan strong {font:600 clamp(13px,1.07vw,23px)/1.14 Inter,sans-serif}
+#bath-medal {position:relative;display:flex;align-items:center;cursor:help;z-index:10}
+#bath-medal .bath-icon {height:clamp(23px,3.8vh,48px)}
+#bath-medal span {position:absolute;top:105%;right:0;width:max-content;max-width:35vw;background:#181426;color:#ffedc5;border:1px solid #ecc27f88;padding:.65em;border-radius:6px;font:500 clamp(13px,1vw,20px)/1.3 Inter,sans-serif;display:none}
+#bath-medal:is(:focus-visible,:hover) span {display:block}
+#s-fight .vfx-projectile:is(.bath-admiral,.bath-mousse,.bath-lint) {
+ background-image:url('../assets/sprites/bath-treasures.webp');background-size:300% 200%;background-position:var(--column) 100%;
+ filter:drop-shadow(0 4px 3px #17091da1) drop-shadow(0 0 8px var(--light));mix-blend-mode:normal
+}
+.vfx-projectile.bath-admiral {--column:0%;--light:#63dfff}
+.vfx-projectile.bath-mousse {--column:50%;--light:#ffaff0}
+.vfx-projectile.bath-lint {--column:100%;--light:#bf71ff}
+.vfx-projectile:is(.bath-admiral,.bath-mousse,.bath-lint)::before,.vfx-projectile:is(.bath-admiral,.bath-mousse,.bath-lint)::after{display:none!important}
+.bath-prize {margin:0;width:auto;border:1px solid #ffdd986e;padding:5px 12px;border-radius:8px;background:#1d1326ea;gap:10px;font:500 clamp(13px,1vw,21px)/1.2 Inter,sans-serif}
+.bath-prize strong{font:700 1.3em/1.1 Georgia,serif;color:#ffdc95}
+.bath-prize .bath-icon{width:3em}
+#victory-overlay.bath-victory {background:linear-gradient(#170f22ac,#110b1af5),url('../assets/steam-court.webp') center / cover}
+@media (prefers-reduced-motion:reduce){.bath-actor,.court-rival:is(:hover,:focus-visible) .bath-actor {animation:none!important;scale:1;transition:none}}
+html.user-reduced-motion .bath-actor {animation:none!important;transition:none}
+
+
+/* A narrow aqua edge and the keycap mark legal steps even in a full ten-card hand. */
+#s-fight #hand-area .card.bath-fit:not(.dc-buffer) {border-color:#83ffdf;box-shadow:inset 0 3px 0 #91ffe0,inset 0 10px 24px #10d4b021,0 0 7px #40dec034}
+#s-fight #hand-area .card.bath-fit .card-hotkey {color:#05201d;background:#a4ffe9;border-color:#a4ffe9;text-shadow:none}
+#s-fight #hand-area .card.bath-fit:is(:focus-visible,:hover) {border-color:#f6fff8;box-shadow:inset 0 4px 0 #85ffdf,0 0 17px #76ffe89e}
+#s-fight.steam-baths #bath-plan:not(.ready,.breather) small {color:#96ffe5}
+#s-fight #victory-overlay .victory-scroll {scrollbar-gutter:stable both-edges}
+#game-popover .fusion-recipe .card-art {width:42px;flex-shrink:0}

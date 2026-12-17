@@ -1,0 +1,122 @@
+/* School of the Last Roll */
+#s-fight.moon-dojo .f-arena {
+ border-color:#c28274;
+}
+#s-fight.moon-dojo .f-arena .fbox-top {background:#0d0e24de;border-color:#eaa99866}
+#s-fight.has-teacher .fight-intro {display:none!important}
+#s-fight.has-teacher .f-hud #battle-biome {
+ display:inline-flex;align-items:center;gap:.45em;max-width:23vw;text-align:left;
+ font:700 clamp(12px,.98vw,20px)/1.14 Georgia,serif;letter-spacing:0;text-transform:none;color:#ffdca5;
+}
+#s-fight.has-teacher .f-hud #battle-biome.lesson-won {color:#b4ffda}
+#s-fight.has-teacher .f-hud #battle-biome .card-art {width:clamp(23px,3.8vh,46px)}
+#s-fight.has-teacher .f-hud #dc-cue {font-size:clamp(12px,.98vw,19px)}
+#s-fight.has-teacher .f-arena #enemy-box .hp-bar-wrap {position:relative}
+#s-fight.has-teacher:not(.lesson-fired) .f-arena #enemy-box .hp-bar-wrap::after {
+ position:absolute;content:'';inset:0 auto 0 50%;background:#ffdeaa;box-shadow:0 0 4px #1a0615;width:2px;z-index:3;
+}
+#s-fight.has-teacher .f-arena #en-intent.signature {
+ background:#532040ef;border-color:#ec8eab;color:#ffe0dd;box-shadow:0 0 14px #eb678852;
+}
+#s-fight.has-teacher .f-arena #en-intent {font-size:clamp(12px,.92vw,19px)}
+#s-fight.has-teacher .f-arena #en-name {text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.moon-actor,.dojo-shot {
+ display:block;position:fixed;z-index:81;pointer-events:none;
+ background-repeat:no-repeat;background-size:400% 400%;image-rendering:auto;will-change:translate;
+}
+.moon-actor {
+ background-image:url('../assets/sprites/moon-paw.webp');background-position:0 0;
+ filter:drop-shadow(0 5px 3px #090519b3) drop-shadow(0 0 7px #f735482d);
+}
+.moon-actor.moon-ally {transform:scaleX(-1);filter:drop-shadow(0 3px 4px #050619ac) drop-shadow(0 0 6px #9bf3ff99)}
+#s-fight #enemy-fight-sprite.dojo-away {visibility:hidden!important}
+.dojo-shot,.card-art.art-dojo {background-image:url('../assets/sprites/dojo-arts.webp');background-size:400% 400%}
+.dojo-shot {filter:drop-shadow(0 1px 5px #130d2aa8) drop-shadow(0 0 8px #9cfaff62)}
+.dojo-shot.from-party {transform:scaleX(-1)}
+#victory-overlay .reward-card.lesson-card {
+ border-color:#eab874;background:radial-gradient(ellipse at 50% -12%,#97496677,transparent 78%),#201624;
+ box-shadow:inset 0 0 0 3px #19111e,inset 0 0 0 4px #bb8b4b55;
+}
+#victory-overlay .reward-card.lesson-card strong {color:#ffe2a0}
+#victory-overlay .reward-card.lesson-card.picked {border-color:#9cffe0;background-color:#0f362f}
+#victory-overlay .reward-wrap .lesson-title {color:#ffdc98}
+#victory-overlay .reward-wrap .lesson-title span {color:#9df2d4}
+#victory-overlay .lesson-card .card-art {width:clamp(42px,8.4vh,93px);filter:drop-shadow(0 3px 6px #0e001c88)}
+@keyframes dojo-animate {from{background-position-x:0}to{background-position-x:100%}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.user-reduced-motion) #victory-overlay .lesson-card .card-art,
+ html:not(.user-reduced-motion) #s-fight #hand-area .card:is(:hover,:focus-visible) .card-art.art-dojo,
+ html:not(.user-reduced-motion) #battle-biome.lesson-won .art-dojo {animation:dojo-animate .72s steps(4,jump-none) infinite alternate}
+}
+
+#pip-score {
+ position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:6;
+ border:1px solid #dcb467cc;border-radius:6px;pointer-events:none;color:#ffdea3;
+ padding:.35em .6em .22em;box-shadow:0 6px 20px #0e051db0,inset 0 0 0 2px #1a0e20;
+ text-align:center;background:linear-gradient(#2f1537f2,#090e1df2);
+ font:700 clamp(12px,1vw,21px)/1.3 Georgia,serif;
+}
+#pip-score small {display:block;text-transform:uppercase;letter-spacing:.13em;font-size:.81em}
+#pip-score span {display:flex;gap:.24em;justify-content:center}
+#pip-score .card-art {width:clamp(25px,4.7vh,54px);filter:drop-shadow(0 0 4px #f4d94c68)}
+#pip-score .card-art.muted {filter:grayscale(1);opacity:.28;transform:scale(.7)}
+#pip-score[data-notes="0"] {border-color:#95edc5;color:#95edc5}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.user-reduced-motion) #pip-score .art-dojo {transition:opacity .24s,transform .28s}
+ html:not(.user-reduced-motion) #pip-score .art-dojo:not(.muted) {animation:dojo-animate .8s steps(4,jump-none) infinite alternate}
+ #pip-score .art-dojo:nth-child(2){animation-delay:-.21s!important}
+ #pip-score .art-dojo:nth-child(3){animation-delay:-.42s!important}
+}
+
+/* First descent • shortcuts stay out of the walking lane. */
+#s-corridor.has-guests #corr-omens {max-width:70vw}
+#s-corridor.has-guests .corr-omen {min-width:0}
+#guest-list {
+ position:absolute;z-index:20;right:2%;top:2.5%;width:clamp(244px,23vw,430px);
+ border:1px solid #d6af6b95;border-radius:8px;
+ padding:.45em;background:linear-gradient(112deg,#142c34f5,#06101df5);
+ font:700 clamp(13px,1.08vw,21px)/1.2 Georgia,serif;color:#ffdea4;
+ box-shadow:0 6px 20px #0006;transition:opacity .3s;
+}
+#s-corridor.dc-unseen #guest-list {opacity:0;pointer-events:none}
+#guest-list header {text-align:center;letter-spacing:.04em;margin:.2em 0 .45em}
+#guest-list button {
+ display:flex;align-items:center;gap:.45em;color:#fbebd9;cursor:pointer;width:100%;margin:0;
+ background:#08152073;border:1px solid transparent;box-shadow:none;border-radius:4px;
+ text-transform:none;font:inherit;letter-spacing:0;padding:.22em .4em;text-align:left;
+}
+#guest-list button + button {margin-top:.22em}
+#guest-list button:hover,#guest-list button:focus-visible {border-color:#b1ffed;background-color:#17444a}
+#guest-list button[aria-pressed=true] {border-color:#efc575;background:linear-gradient(105deg,#78502988,#37283399);color:#ffe2a0}
+#guest-list button:focus-visible {outline:2px solid #95f2cd;outline-offset:1px}
+#guest-list button i {width:clamp(33px,5.6vh,78px);aspect-ratio:1;background-repeat:no-repeat;filter:drop-shadow(0 3px 2px #030e14)}
+#guest-list kbd {font:700 .95em Consolas,monospace;color:#ffe4a8}
+#guest-list small {display:block;margin-top:.18em;color:#a9dfd5;font:600 max(11px,.77em)/1.2 'Segoe UI',sans-serif}
+#guest-list .card-art {width:2.1em;margin-left:auto}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.user-reduced-motion) #guest-list button:is(:hover,:focus-visible) .art-dojo {animation:dojo-animate .8s steps(4,jump-none) infinite alternate}
+}
+
+/* The third pose releases each volley. Its muzzle flash meets the first projectile. */
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.user-reduced-motion) #s-fight.guest-stage #enemy-fight-sprite.enemy-sheet-four.enemy-frame-attack[class*="enemy-cast-school-"] {
+   animation:guest-salvo .72s steps(1,end) 1 both!important;
+ }
+}
+@keyframes guest-salvo {
+ 0% {background-position:0 66.6667%}
+ 15% {background-position:33.3333% 66.6667%}
+ 33% {background-position:66.6667% 66.6667%}
+ 69%,100% {background-position:100% 66.6667%}
+}
+
+#s-corridor #corr-world .corr-entity.corr-entity-door {
+ height:auto;width:clamp(156px,18vw,31vh);aspect-ratio:1;z-index:3;image-rendering:auto!important;
+ filter:drop-shadow(0 6px 6px #0309219c) drop-shadow(0 0 11px #43dec65c)!important;
+}
+#s-corridor.corr-exit-near #corr-world .corr-entity.corr-entity-door,
+#s-corridor #corr-world .corr-entity.corr-entity-door.gate-open {
+ filter:drop-shadow(0 0 10px #ffffbf8c) drop-shadow(0 0 29px #6effebb0)!important;
+}
+#s-corridor #corr-world .corr-entity.looted {pointer-events:none}
+#s-corridor .corr-omen.door img {image-rendering:auto}

@@ -1,0 +1,74 @@
+/* Desktop reward stage. Mastery gets the full stage first, then independent drafts. */
+#s-fight #victory-overlay {padding:2vh 2vw 3.6vh;gap:0;justify-content:center;transition:opacity .28s ease}
+#s-fight #victory-overlay:not(.active) {visibility:hidden}
+#s-fight #victory-overlay.bath-victory {background:linear-gradient(to bottom,#0f091dbd,#0c10217d 37%,#0a0a18cd 65%,#0b0c1aef),url('../assets/steam-court.webp') center/cover}
+#s-fight.ninth-stall #victory-overlay {background:linear-gradient(#10092498,#090b1aa8 40%,#080b19ec),url('../assets/bg_ninth_stall.webp') center/cover}
+#s-fight #victory-overlay.boss-victory {background:linear-gradient(#170d1699,#120913cb),url('../assets/dc-vault.webp') center/cover}
+#s-fight #victory-overlay .victory-scroll {justify-content:safe center;flex:0 1 auto;padding:1vh 0 2vh;gap:1.6vh;overscroll-behavior:contain}
+#victory-overlay .victory-headline {gap:1.7vw;margin:0;flex:none;min-height:auto;align-items:center}
+#victory-overlay .victory-lineup {gap:0;align-items:end;filter:drop-shadow(0 5px 7px #060710)}
+#victory-overlay .victory-lineup>span {width:min(9vw,13.2vh);margin-inline:-.76vw}
+#victory-overlay .victory-title {display:grid;gap:.45vh;font:700 clamp(46px,8vh,104px)/1 Georgia,serif;letter-spacing:-.03em;color:#ffe5a7;text-align:left;text-shadow:0 3px 4px #090713,0 1px 18px #ffa95758;margin:0;text-transform:none}
+#victory-overlay .victory-title small {font:700 clamp(12px,1.66vh,23px)/1.1 Consolas,monospace;text-transform:uppercase;letter-spacing:.13em;color:#b1faed;text-shadow:0 2px 6px #000}
+#victory-overlay #victory-loot {width:min(68vw,116vh,1230px);flex:none;display:grid;grid-template-columns:1fr;gap:1.52vh 1.35vw;margin:0;padding:0;align-items:stretch}
+#victory-overlay #victory-loot:has(.boon-reward-wrap:not([hidden])) {width:min(95vw,173vh,2048px);grid-template-columns:repeat(2,minmax(0,1fr))}
+#victory-overlay .prize-strip {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;row-gap:5px;column-gap:min(1.38vw,26px);grid-column:1/-1;color:#ffebc5;border-block:1px solid #ffdfa052;padding:.57vh 1vw;background:linear-gradient(90deg,transparent,#100d1de6 14% 86%,transparent)}
+#victory-overlay .loot-item {flex-direction:row;gap:7px;flex-shrink:0}
+#victory-overlay .loot-icon {display:flex;filter:drop-shadow(0 3px 3px #010817);margin:0}
+#victory-overlay .loot-icon img {width:clamp(28px,4.7vh,69px);height:auto}
+#victory-overlay .loot-label {color:#ffebc5;letter-spacing:0;font:700 clamp(14px,1.91vh,26px)/1.1 Consolas,monospace;text-shadow:0 2px 3px #000;text-transform:none}
+#victory-overlay .bath-prize {padding:0 1.6vw 0 0;background:none;color:#f7ede6;font-size:clamp(13px,1.68vh,22px);border:0;border-right:1px solid #dda56070;border-radius:0}
+#victory-overlay .bath-prize .bath-icon {width:3.64em}
+#victory-overlay .bath-prize strong {color:#ffe49e}
+#victory-overlay #level-up-panel {grid-column:1/-1;width:100%;margin:auto;border-radius:9px;padding:1.6vh;background:linear-gradient(110deg,#3b2724f7,#0b1220fc 56%)}
+#victory-overlay #level-up-panel:has(.level-up-complete) {padding:0;border:none;box-shadow:none;background:none}
+#victory-overlay .level-up-complete {padding:.52vh .75vw;font:600 clamp(13px,1.74vh,21px)/1.24 Inter,sans-serif;text-shadow:0 2px 3px black;color:#a6fbd1}
+#victory-overlay :is(.level-up-status,.level-up-head-copy small,.level-up-choice small) {font:500 clamp(13px,1.68vh,23px)/1.23 Inter,sans-serif;letter-spacing:0;color:#e3ddcf}
+#victory-overlay :is(.level-up-head-copy,.level-up-choice) strong {font:700 clamp(18px,2.34vh,31px)/1.14 Georgia,serif;letter-spacing:0}
+#victory-overlay .level-up-choice {align-content:center;gap:.38em;padding:1.4vh .92vw;min-height:clamp(105px,15vh,185px)}
+#victory-overlay .level-up-party-choice::after {font-size:clamp(10px,1.27vh,17px)}
+#victory-overlay .level-up-choice>span {font-size:clamp(22px,3.8vh,50px)}
+#victory-overlay :is(.reward-wrap,.boon-reward-wrap)[hidden] {display:none!important}
+#victory-overlay :is(.reward-wrap,.boon-reward-wrap) {width:100%;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;gap:1.22vh;border:1px solid #eabb7282;border-radius:12px;padding:1.7vh 1.06vw;background:linear-gradient(135deg,#201a22f2,#090f1cf7);box-shadow:0 9px 22px #0004}
+#victory-overlay .boon-reward-wrap {border-color:#d9b6ff8c;background:linear-gradient(135deg,#1d1b32f2,#100e24fa)}
+#victory-overlay :is(.reward-title,.boon-reward-title) {color:#ffdc94;font:700 clamp(22px,3.2vh,39px)/1.19 Georgia,serif;text-transform:none;letter-spacing:0;text-shadow:0 2px 3px #000}
+#victory-overlay .boon-reward-title {color:#e2c6ff}
+#victory-overlay :is(.reward-subtitle,.boon-reward-subtitle) {display:none}
+#victory-overlay :is(.reward-grid,.boon-reward-grid) {display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65vw;flex:1}
+#victory-overlay .reward-card {
+ position:relative;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;
+ gap:1vh;min-height:clamp(185px,24.5vh,326px);height:auto;padding:2vh .64vw 1.4vh;min-width:0;
+ background:radial-gradient(ellipse at 50% 20%,#85583766,transparent 58%),linear-gradient(150deg,#262334,#0f131e);
+ border-color:#c49b5880;border-radius:8px;cursor:pointer;box-shadow:0 5px 9px #08080da8;
+}
+#victory-overlay .reward-card.card-block {background:radial-gradient(ellipse at 50% 20%,#437caa67,transparent 60%),#101c30}
+#victory-overlay .reward-card:is(.reward-charm,.card-skill) {border-color:#75eacd88;background:radial-gradient(ellipse at 50% 20%,#3688676b,transparent 60%),#0c1d21}
+#victory-overlay .reward-boon {background:radial-gradient(ellipse at 50% 22%,color-mix(in srgb,var(--boon-accent) 30%,transparent),transparent 65%),#151529;border-color:color-mix(in srgb,var(--boon-accent) 54%,transparent)}
+#victory-overlay .reward-card::before {content:attr(data-key);position:absolute;left:8px;top:8px;display:grid;place-items:center;min-width:1.55em;height:1.55em;border-radius:5px;border:1px solid #ffeaab69;color:#ffeab9;background:#080e1a;font:700 clamp(12px,1.66vh,21px)/1 Consolas,monospace}
+#victory-overlay .reward-cost {left:auto;top:8px;right:8px;width:1.56em;height:1.56em;background:#ffcd62;font:700 clamp(13px,1.85vh,24px)/1 Consolas,monospace}
+#victory-overlay .reward-em,#victory-overlay .charm-mark {display:grid;place-items:center;width:min(6.6vw,9vh);height:min(6.6vw,9vh);font-size:1rem;margin:0;border:0;background:none;box-shadow:none;filter:drop-shadow(0 3px 3px #0006)}
+#victory-overlay :is(.reward-em,.charm-mark) :is(.card-art,.run-charm-icon){width:100%;height:auto;aspect-ratio:1;max-width:none;object-fit:contain}
+#victory-overlay .reward-charm .reward-em {display:none}
+#victory-overlay .reward-charm::after {content:'Charm';position:absolute;right:7px;top:9px;color:#a8ffdb;font:700 clamp(11px,1.4vh,18px)/1.3 Consolas,monospace;text-transform:uppercase}
+#victory-overlay .reward-card strong {color:#ffe9bc;letter-spacing:0;font:700 clamp(16px,min(1.38vw,2.24vh),29px)/1.19 Georgia,serif}
+#victory-overlay .reward-card small {font:500 clamp(13px,min(1.06vw,1.78vh),23px)/1.28 Inter,sans-serif;color:#eee8df;letter-spacing:0;text-wrap:pretty}
+#victory-overlay .reward-card.picked {opacity:1;filter:none;border-color:#95ffdf;box-shadow:0 0 0 1px #98ffd0,inset 0 0 18px #58ddbb2e}
+#victory-overlay .reward-card.picked::before {content:'✓';color:#082129;background:#a2ffe5}
+#victory-overlay .reward-card.locked {cursor:default}
+#victory-overlay .reward-card.locked:not(.picked) {opacity:.49;filter:saturate(.53)}
+#victory-overlay .reward-card:is(:hover,:focus-visible):not(.locked),#victory-overlay .level-up-choice:is(:hover,:focus-visible) {outline:1px solid #ffe39a;outline-offset:1px;border-color:#ffeeaf;box-shadow:0 1px 13px #dca35a65}
+#victory-overlay :is(.reward-msg,.boon-reward-msg) {min-height:0;color:#cbd6db;font:500 clamp(13px,1.64vh,21px)/1.25 Inter,sans-serif;letter-spacing:0;text-align:center;margin:0}
+#victory-overlay :is(.reward-wrap,.boon-reward-wrap):has(.picked) :is(.reward-msg,.boon-reward-msg) {color:#a7ffde}
+#victory-overlay #reward-pass {font:600 clamp(13px,1.65vh,20px)/1.1 Inter,sans-serif;letter-spacing:.02em;min-height:0;padding:.57em 1.35em;border-radius:5px;text-transform:none}
+#victory-overlay #victory-continue {margin:0!important;flex:none;padding:.73em 2.15em;font:700 clamp(16px,2vh,27px)/1.14 Georgia,serif;text-transform:none;letter-spacing:0;border-radius:6px;min-height:0}
+#victory-overlay .boon-resonance-hint {font-size:clamp(11px,1.35vh,18px);white-space:normal}
+#s-fight .run-boon-chip .run-charm-icon,#s-map .map-kit-boon .run-charm-icon {width:1.56em;height:1.56em;object-fit:contain}
+#s-map .map-kit-boon img {vertical-align:middle}
+#s-map .map-kit-charm img,#s-fight .run-charm-chip img {filter:none}
+#s-fight .victory-particle {pointer-events:none}
+
+
+#victory-overlay .level-up-choice>span {display:block;width:clamp(36px,5.2vh,74px);height:auto;aspect-ratio:1}
+#victory-overlay .level-up-choice>span :is(.card-art,.run-charm-icon){display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#victory-overlay .level-up-choice {min-height:0}
+#victory-overlay .level-up-seal {font-size:0;background:transparent url('../assets/sprites/loot/seal.webp') center / contain no-repeat;border:none}
