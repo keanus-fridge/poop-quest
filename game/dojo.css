@@ -44,7 +44,7 @@
 #victory-overlay .lesson-card .card-art {width:clamp(42px,8.4vh,93px);filter:drop-shadow(0 3px 6px #0e001c88)}
 @keyframes dojo-animate {from{background-position-x:0}to{background-position-x:100%}}
 @media(prefers-reduced-motion:no-preference){
- html:not(.user-reduced-motion) #victory-overlay .lesson-card .card-art,
+ html:not(.user-reduced-motion) #victory-overlay .lesson-card .card-art.art-dojo,
  html:not(.user-reduced-motion) #s-fight #hand-area .card:is(:hover,:focus-visible) .card-art.art-dojo,
  html:not(.user-reduced-motion) #battle-biome.lesson-won .art-dojo {animation:dojo-animate .72s steps(4,jump-none) infinite alternate}
 }

@@ -6,8 +6,7 @@ const Regent = {
     jets:4,
     threshold(){return (S.difficulty==='panic'||(S.ascensionLevel||0)>=5)?.65:.5},
     returnDamage:12,
-    attack(phase) {
-        const foe=S.enemy;
+    attack(phase,foe=S.enemy) {
         if(!foe.jammed || !G.enemyStrike(phase))return phase;
         return {type:'jam',cls:'int-def',stopped:phase,rebound:!!foe.rebound,
             lbl:foe.rebound?'Royal Rebound · '+this.returnDamage+' back':'Flooded · No hit'};
@@ -152,10 +151,11 @@ const Regent = {
     },
     // Added once per actual strike after scaling and before armor. Drain and
     // Poison ticks are independent. Multi-hit summons can consume several jets.
-    empower(raw) {
-        const e=S.enemy;
+    empower(raw,ctx) {
+        const e=ctx?.S.enemy||S.enemy;
         if(!e.isBoss||!e.heat||e.hp<=0||raw<=0)return raw;
         e.heat--;
+        if(ctx?.preview)return raw+this.bonus;
         this.surge('enemy','steam',.58);
         Director.tone(261+(this.jets-e.heat)*80,850,.18,.07);
         if(S._cardImpact)S._cardImpact.jets=(S._cardImpact.jets||0)+1;

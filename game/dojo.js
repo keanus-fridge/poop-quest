@@ -1,7 +1,9 @@
-// The four enemy arts enter the existing reward draft. Each encounter owns
+// The six enemy arts enter the existing reward draft. Each encounter owns
 // its challenge, so a corridor reload starts a fresh attempt.
 const Dojo={
     cards:{
+        punch_pass:{name:'Punch Pass',sp:'punch_pass',cost:1,type:'attack',val:2,em:'PUNCH',school:4,portrait:'inspector',desc:'2 + 2/STR per hit. Hit once per card played this turn, up to 3.'},
+        rain_check:{name:'Rain Check',sp:'rain_check',cost:1,type:'block',val:7,em:'RAIN',school:5,portrait:'duchess',desc:'7 + 2/AGI Block. Anchor it. Parry for +1 Energy next turn.'},
         moon_paw:{name:'Moonpaw',sp:'moon_paw',cost:1,type:'attack',val:2,em:'MOON',school:0,desc:'(2 + 2/STR) ×2 · Play a Block first for +3 per hit'},
         pocket_toot:{name:'Pocket Toot',sp:'pocket_toot',cost:1,type:'attack',val:5,em:'PUFF',school:1,scalesWith:'int',desc:'5 + 2/INT · Spend up to 3 Stress for +3 each'},
         mirror_mitt:{name:'Mirror Mitt',sp:'mirror_mitt',cost:1,type:'block',val:6,em:'MIRROR',school:2,desc:'6 + 2/AGI Block · Deal 3 per incoming hit'},
@@ -121,6 +123,8 @@ const Dojo={
     // Total base pressure is at most the old twelve, with different tells.
     // These are replacements for one interrupt, never extra enemy turns.
     teachers:{
+        'Inspector Rinse':    ['punch_pass','No Return',4,3,{projectile:'paper'}],
+        'Duchess Downpour':   ['rain_check','Monsoon',10,1,{strip:4,projectile:'wave'}],
         'Pip the Piper':     ['pocket_toot','Forte Fart',      4,3,{dizzy:1}],
         'Cat Ninja':         ['moon_paw',  'Moonfall',        6,2],
         'Gut Goblin':        ['pocket_toot','Silent But Royal',9,1,{dizzy:1}],
@@ -144,6 +148,7 @@ const Dojo={
         const pip=this.soloActive();
         scene.classList.toggle('belfry',!!S._corridorEnemy?.tidal);
         Tide.enter();
+        Revue.preload();
         scene.classList.toggle('guest-stage',!!S._corridorEnemy?.painted);
         scene.classList.toggle('moon-dojo',S.enemy.name==='Cat Ninja'||pip);
         scene.classList.toggle('pip-stage',pip);
@@ -243,7 +248,7 @@ const Dojo={
         const actor={node,sprite:ally?null:sprite};
         this.actor=actor;
         actor.sprite?.classList.add('dojo-away');
-        const duration=intro?1040:ally?874:1170;
+        const duration=intro?1040:ally?1169:1170;
         const land=intro ? .62 : .59;
         const poses=intro?[4,5,6,7,8,9,10,11,12,12,13,14,14,15]:[0,1,2,3,4,5,6,7,8,9,10,11,11,12,13,14,15];
         const times=intro?[0,.08,.17,.27,.39,.45,.54,land,.68,.72,.79,.84,.93,1]
@@ -281,7 +286,7 @@ const Dojo={
             // A walk cycle over two steps. The start of a cast can
             // interrupt the entrance without displacing its target.
             const sprite=document.getElementById('enemy-fight-sprite');
-            const drift=e.name==='Bloat Spirit'||e.name==='Sludge Slug'||e.name==='Mireglass Oracle';
+            const drift=e.name==='Bloat Spirit'||e.name==='Sludge Slug'||e.name==='Mireglass Oracle'||e.name==='Duchess Downpour';
             const distance=Math.min(sprite.getBoundingClientRect().width*.69,innerWidth*.106);
             const march=sprite.animate([
                 {translate:distance+'px 0',opacity:.25},

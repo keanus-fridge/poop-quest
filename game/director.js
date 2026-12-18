@@ -84,7 +84,7 @@ const Director = {
         this.tone(S._corridorIsBoss ? 88 : 165,51,.7,.14,0,'triangle');
         const tell = document.getElementById('corr-status');
         const line = tell.textContent, warned=ent.name;
-        tell.textContent = S._corridorIsBoss ? 'The pipes are playing a fanfare.' : S.mapCurrent==='n11' ? 'Three knocks on a porcelain door. Someone pulls the plug.' : S.mapCurrent==='n10' ? 'Even the dripping stops.' : ent.name===Dojo.pip.name?'Somebody in the pipes is tuning a tuba.':'Claws on tile. Something ahead has heard you.';
+        tell.textContent = S._corridorIsBoss ? 'The pipes are playing a fanfare.' : Legacy.line(S.mapCurrent) ? S._corridorEnemy.intro : S.mapCurrent==='n11' ? 'Three knocks on a porcelain door. Someone pulls the plug.' : S.mapCurrent==='n10' ? 'Even the dripping stops.' : ent.name===Dojo.pip.name?'Somebody in the pipes is tuning a tuba.':'Claws on tile. Something ahead has heard you.';
         if(ent.name===Dojo.pip.name){
             [196,246,294].forEach((hz,i)=>this.tone(hz*.9,hz,.21,.08,i*.13,'triangle'));
         }
@@ -219,27 +219,23 @@ Object.assign(Director, {
         meter.classList.add('dc-shift');
         this.bristolTimer=setTimeout(()=>meter.classList.remove('dc-shift'),2200);
     },
-    windup(inst,card,caster){
+    windup(inst,card,plan){
         document.getElementById('fight-intro').classList.remove('active');
         Dojo.stopActor();
         const el=document.getElementById('hero-fight-sprite');
         const foe=document.getElementById('enemy-fight-sprite');
-        const isAttack=G.cardTarget(card)!=='self';
-        const enemyTarget=isAttack;
-        const melee=enemyTarget && !caster && ['ATK','BLADE','DUAL','LASH','RAGE','SLAM'].includes(card.em);
-        const heavy=card.cost>=2;
-        const support=card.type==='block';
-        this.cue(card.name+'   →   '+(enemyTarget?S.enemy.name:support?'Guard':'Cast'));
+        const {contact,recovery,caster,attack:isAttack,melee,heavy}=plan;
+        this.cue(card.name+'   ·   '+(caster?caster.name:isAttack?Revue.weapon()[1]:card.type==='block'?'Guard':'Cast'));
         const wrap=el.parentElement;
         this.stepAnim?.cancel();
         this.frameAnim?.cancel();
         this.tone(240,420,.14,.08);
-        if(this.reduced())return 65;
-        const contact=card.school===0?Dojo.step(true):card.school!=null?450:caster?350:melee?(heavy?320:240):enemyTarget?(heavy?410:330):185;
+        if(this.reduced())return contact;
+        Revue.flight(inst,plan);
+        if(card.school===0)Dojo.step(true);
         if(!caster){
             const row=isAttack?'66.66667%':'100%';
-            const reach=melee ? Math.max(0,foe.getBoundingClientRect().left-el.getBoundingClientRect().right+el.offsetWidth*.32) : isAttack ? 20 : 0;
-            const recovery=melee?255:154;
+            const reach=melee ? Math.max(0,(foe.getBoundingClientRect().left-el.getBoundingClientRect().right)*.6) : isAttack ? 35 : 0;
             const at=contact/(contact+recovery);
             const stop=(contact+(heavy?68:34))/(contact+recovery);
             // Lock the legs for the contact pose. The last two poses carry the recovery.
@@ -255,34 +251,7 @@ Object.assign(Director, {
                 {offset:stop,translate:reach+'px 0px',easing:'cubic-bezier(.25,.68,.18,1)'},
                 {translate:'0px 0px'}
             ],{duration:contact+recovery});
-            if(card.school!=null){
-                if(card.school>0)Dojo.shot(card.school,1,true,contact);
-            } else if(enemyTarget && !melee) {
-                const tag={BURST:'fire',EYE:'arcane',BOOM:'fire',BOLT:'arcane',SLUDGE:'poison',SLIP:'ice',HEAT:'fire',BURN:'fire',ICE:'ice',BREW:'brew',TOX:'poison',SLOW:'ice',AIM:'arcane',ECHO:'arcane',MIASMA:'poison',RELAY:'arcane',PLUNGER:'plunger',SOAP:'soap'};
-                const shots=card.em==='SOAP' ? 3 : 1;
-                G.spawnProjectile('hero-box','enemy-box',tag[card.em]||'slash',shots,contact);
-                if (card.sp==='vibe_scan') {
-                    const glass=document.createElement('span');
-                    glass.className='dc-rune dc-lens';
-                    glass.setAttribute('aria-hidden','true');
-                    glass.innerHTML=cardArtwork(inst.cid);
-                    foe.parentElement.append(glass);
-                    glass.animate([
-                        {opacity:0,translate:'-24% -5%',scale:.48},
-                        {offset:.3,opacity:1,translate:'0 -8%',scale:1.04},
-                        {offset:.72,opacity:1,translate:'0 -8%',scale:1},
-                        {opacity:0,translate:'0 -30%',scale:1.1}
-                    ],{delay:contact-130,duration:540,fill:'both'}).onfinish=()=>glass.remove();
-                }
-            } else if (melee) {
-                SFX.play('swoosh',.32);
-            } else {
-                const rune=document.createElement('span');
-                rune.className='dc-rune';
-                rune.innerHTML=cardArtwork(inst.cid);
-                wrap.append(rune);
-                rune.animate([{opacity:0,translate:'0 13px',scale:.36},{offset:.55,opacity:1,scale:1.04},{opacity:0,scale:1.3,translate:'0 -21px'}],{duration:400}).onfinish=()=>rune.remove();
-            }
+            if(melee)Director.tone(336,94,.22,.11,contact/1000-.18,'triangle');
         }
         return contact;
     },
@@ -341,6 +310,8 @@ Object.assign(Director, {
         n7:['Shop', 'Gut Shop', 'Heal from 20 ATP   ·   Polish a card for 35   ·   Fuse two for 45', 'Last stop before the royal inspection.'],
         n8:['Safe stop', 'The Cache', '+2 HP   ·   −2 Stress   ·   +25 ATP', 'The king keeps an emergency roll behind the loose tile.'],
         n9:['Final battle', 'Mega Cat', 'At Feline Fury, open one valve with H or C', 'His Majesty has been sitting there for six hundred years.'],
+        n12:['One train per run','Midnight Local','Beat Inspector Rinse to go straight to the last Gut Shop.','Tickets, please. Yes, even for the little one.'],
+        n13:['One train per run','Royal Express','Beat Duchess Downpour for a direct line to the Ninth Stall.','Eight arms. Eight faucets. Eight hundred miles of wet upholstery.'],
         n11:['Optional duel', 'The Steam Court', 'Choose one of three rivals. Win a keepsake for this run.', 'Hot water. Cold revenge. No refunds.'],
         n10:['Optional elite', 'The Hush', 'Interrupt Final Eclipse with a fusion. Win a second life for the throne.', 'The ninth stall is occupied. No one remembers building it.']
     },
@@ -484,6 +455,8 @@ Object.assign(Director,{
     cardBrief(inst,c) {
         const v=c.val, bond=c.bondMastered, ink=c.inkDraws||0;
         const short={
+            punch_pass:`(${v} + 2/STR) ×${Math.min(3,S.cardsPlayedThisTurn+1)} · One hit per card, max 3`,
+            rain_check:`${v} + 2/AGI Block · Anchor · Parry banks 1 Energy`,
             moon_paw:S.playedGuard?`(${v+3} + 2/STR) ×2 · Guard bonus active`:`(${v} + 2/STR) ×2 · Block first for +3 per hit`,
             pocket_toot:`${v} + 2/INT · Spend up to 3 Stress for +3 each`,
             mirror_mitt:`${v} + 2/AGI Block · Deal 3 per incoming hit`,
@@ -520,12 +493,14 @@ Object.assign(Director,{
     hideCard(el) {
         if(el && this.inspectOwner!==el)return;
         this.inspectOwner=null;
+        Folio.clear();
         clearTimeout(this.inspectTimer);
         document.getElementById('card-inspect')?.remove();
     },
-    inspectCard(el,inst,c,{cost,riposteHint,counters,targetText,revived,tagged},delay) {
+    inspectCard(el,inst,c,{cost,riposteHint,counters,targetText,revived,tagged,projected},delay) {
         this.hideCard();
         this.inspectOwner=el;
+        Folio.preview(projected);
         this.inspectTimer=setTimeout(()=>{
             if(!el.isConnected||!el.getClientRects().length||S.screen!=='fight'||S._turnEnding||S._ultimateAnimating||
                this.busy()||!S.enemy?.hp||!S.hero.hp||document.querySelector('#victory-overlay.active,#game-popover:popover-open'))return;
@@ -537,9 +512,11 @@ Object.assign(Director,{
             const status=[revived?'Revived':tagged?'Tag In':cost>c.cost?'Taunt +'+(cost-c.cost):'',
                 counters?'Advances reflection':'',cost>S.energy?'Need '+(cost-S.energy)+' more Energy':'',
                 m?`Mastery ${m.uses}/${m.next}`:'',riposteHint.trim()].filter(Boolean);
-            panel.innerHTML=`<header>${cardArtwork(inst.cid)}<div><small>${c.type} · ${targetText} · ${cost} Energy</small><strong>${base.name}</strong></div></header>
-                <p>${base.desc}</p>${bonuses.length?'<div>'+bonuses.join(' · ')+'</div>':''}
-                ${status.length?'<footer>'+status.join(' · ')+'</footer>':''}`;
+            panel.innerHTML=`<section class="folio-inset">${Folio.art(inst.cid)}</section><section class="folio-copy"><header><div><small>${c.type} · ${targetText} · ${cost} Energy</small><strong>${base.name}</strong></div></header>
+                <p>${['attack','block'].includes(c.type)?'Base · ':''}${base.desc}</p>${bonuses.length?'<div>'+bonuses.join(' · ')+'</div>':''}
+                ${projected?'<b>'+Folio.verdict(projected)+'</b>':''}
+                ${Folio.explain(projected)?'<div>'+Folio.explain(projected)+'</div>':''}
+                ${status.length?'<footer>'+status.join(' · ')+'</footer>':''}</section>`;
             document.body.append(panel);
             const pos=el.getBoundingClientRect();
             const x=Math.min(innerWidth-panel.offsetWidth-9,Math.max(9,pos.left+(pos.width-panel.offsetWidth)/2));

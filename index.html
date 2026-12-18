@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <meta name="application-name" content="Poop Quest · First Edition">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Poop Quest | Sacred Flush · Director’s Cut</title>
@@ -13095,10 +13096,10 @@
             100% { opacity: 0; transform: scale(1.45); }
         }
     </style>
-    <link rel="stylesheet" href="game/chapter.css">
-    <script src="game/journey.js"></script>
-    <script src="game/stagecraft.js"></script>
-    <script src="game/duel.js"></script>
+    <link rel="stylesheet" href="game/chapter.css?v=first-edition">
+    <script src="game/journey.js?v=first-edition"></script>
+    <script src="game/stagecraft.js?v=first-edition"></script>
+    <script src="game/duel.js?v=first-edition"></script>
 <style>
 #pq-homecoming{box-sizing:border-box;width:min(760px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #816f3f;border-radius:20px;background:#141617;color:#fbf0d7;box-shadow:0 24px 100px #000b;font-family:Georgia,serif;text-align:center}
 #pq-homecoming::backdrop{background:#08090bf2}
@@ -13123,27 +13124,34 @@
 @media (max-height:450px){.pqh-frame{height:clamp(125px,42vh,180px)}.pqh-caption{padding-block:12px}.pqh-caption p{margin-bottom:10px}}
 @media (prefers-reduced-motion:reduce){.pqh-seal{animation:none}.pqh-ripple{display:none}}
 </style>
-    <link rel="stylesheet" href="chronicle.css">
-    <script src="chronicle.js"></script>
-    <link rel="stylesheet" href="game/director.css">
-    <script src="game/director.js"></script>
-    <link rel="stylesheet" href="game/baths.css">
-    <script src="game/baths.js"></script>
-    <link rel="stylesheet" href="game/loot.css">
-    <script src="game/loot.js"></script>
-    <link rel="stylesheet" href="game/shop.css">
-    <script src="game/shop.js"></script>
-    <link rel="stylesheet" href="game/regent.css">
-    <script src="game/regent.js"></script>
-    <link rel="stylesheet" href="game/battle-book.css">
-    <script src="game/battle-book.js"></script>
-    <link rel="stylesheet" href="game/dojo.css">
-    <script src="game/dojo.js"></script>
-    <link rel="stylesheet" href="game/field-guide.css">
-    <link rel="stylesheet" href="game/stagecraft.css">
-    <link rel="stylesheet" href="game/tide.css">
-    <script src="game/tide.js"></script>
-    <script src="game/field-guide.js"></script>
+    <link rel="stylesheet" href="chronicle.css?v=first-edition">
+    <script src="chronicle.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/director.css?v=first-edition">
+    <script src="game/director.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/baths.css?v=first-edition">
+    <script src="game/baths.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/loot.css?v=first-edition">
+    <script src="game/loot.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/shop.css?v=first-edition">
+    <script src="game/shop.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/regent.css?v=first-edition">
+    <script src="game/regent.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/battle-book.css?v=first-edition">
+    <script src="game/battle-book.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/dojo.css?v=first-edition">
+    <script src="game/dojo.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/field-guide.css?v=first-edition">
+    <link rel="stylesheet" href="game/stagecraft.css?v=first-edition">
+    <link rel="stylesheet" href="game/tide.css?v=first-edition">
+    <script src="game/tide.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/revue.css?v=first-edition">
+    <script src="game/revue.js?v=first-edition"></script>
+    <script src="game/legacy.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/folio.css?v=first-edition">
+    <script src="game/folio.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/margot.css?v=first-edition">
+    <script src="game/margot.js?v=first-edition"></script>
+    <script src="game/field-guide.js?v=first-edition"></script>
 </head>
 
 <body>
@@ -13342,7 +13350,8 @@
                 </div>
             </section>
 
-            <section class="b-choice-section" aria-labelledby="b-weapon-heading">
+            <div id="legacy-kit" hidden></div>
+                <section class="b-choice-section" aria-labelledby="b-weapon-heading">
                 <div class="b-choice-head">
                     <div>
                         <div class="b-choice-kicker">First build decision</div>
@@ -13600,6 +13609,7 @@
     <div id="s-result" class="screen">
         <div class="result-wrap fadeUp">
             <div class="res-eye" tabindex="-1">THE SACRED FLUSH</div>
+                <div id="roll-winner"></div><div id="res-unlocks" hidden></div>
             <div class="res-rating" id="res-rating">LEGENDARY</div>
             <div class="res-score" id="res-score">Score: 0</div>
             <div class="res-flavor" id="res-flavor"></div>
@@ -13648,11 +13658,12 @@
     <div id="s-fame" class="screen">
         <div class="fame-wrap">
             <div class="fame-stage">
+                <div id="fame-statue" hidden></div>
                 <div class="party-lineup" id="fame-party" aria-hidden="true"></div>
                 <div class="fame-plate"><b id="fame-squad"></b><span id="fame-weapon"></span></div>
             </div>
             <section class="fame-book" aria-labelledby="fame-title">
-                <div class="fame-eye">The Sacred Archives <span id="fame-count"></span></div>
+                <div class="fame-eye"><span>The Sacred Archives &nbsp; <span id="fame-count"></span></span><button type="button" id="museum-toggle" aria-controls="fame-museum" aria-pressed="false" aria-keyshortcuts="M">Stool Museum</button></div>
                 <h1 id="fame-title">Hall of Magnificent Poops</h1>
                 <div class="fame-detail" aria-live="polite" aria-atomic="true">
                     <div id="fame-legend"></div>
@@ -13660,6 +13671,11 @@
                 </div>
                 <p id="fame-notice" role="status"></p>
                 <div id="fame-list" aria-label="High scores" role="group"></div>
+                <section id="fame-museum" hidden>
+                    <div id="museum-grid" role="group" aria-label="The eight grades"></div>
+                    <p id="museum-note" aria-live="polite"></p>
+                    <div id="museum-bounty"></div>
+                </section>
                 <footer><button class="btn-ghost" onclick="G.show('title')">Back to Title</button>
                 <span id="fame-keys">↑ ↓ &nbsp; Browse runs &nbsp; · &nbsp; Esc &nbsp; Title</span></footer>
             </section>
@@ -13743,6 +13759,7 @@
             ids.forEach((id, i) => CARD_TILES.set(id, { sheet, x: (i % 5) * 25, y: Math.floor(i / 5) * 25 }));
         }
         for(const [id,card] of Object.entries(Dojo.cards)){
+            if(card.portrait){CARD_TILES.set(id,{sheet:card.portrait,x:0,y:0});continue}
             CARD_TILES.set(id,{sheet:'dojo',x:200/3,y:card.school*100/3});
         }
         function cardArtwork(cid) {
@@ -13962,6 +13979,7 @@
             Dojo.pip,
             { name: 'Three-Ply Trickster', em: '🧻', hp: 48, atkBonus: 0, sprite: 'assets/sprites/enemy_three_ply_trickster.png', sheet: 'assets/sprites/dc-enemy_three_ply_trickster_sheet.webp', sheetFrames: 4, phases: PAPER_TRICKSTER_PHASES, intro: 'Its ribbon trap makes next turn’s cards cost +1. Brace for the three-hit flurry, then punish its paper fortress.' },
             ...Baths.rivals,
+            ...Legacy.foes,
             Duel.guardian,
             { name: 'The Mega Cat', em: '💀', hp: Regent.hp, atkBonus: 0, sprite: 'assets/sprites/dc-royal.webp' },
         ];
@@ -14016,6 +14034,7 @@
             { id: 'n8', type: 'treasure', em: '💎', label: 'CACHE', desc: '+2 HP · −2 Stress · +25 ATP', detail: 'A safe cache before the throne: restore 2 HP, remove 2 Stress, and gain 25 ATP.', floor: 3, slot: 2 },
             { id: 'n9', type: 'boss', em: '☠', label: 'BOSS', desc: 'Final battle', detail: 'Defeat The Mega Cat to finish the run.', floor: 4, slot: 0 },
             { id:'n11', type:'fight', label:'Steam Court', floor:1, slot:3 },
+            ...Legacy.foes.map(e=>({id:e.line,type:'fight',label:e.train,floor:1,slot:4,desc:e.intro})),
             { id: 'n10', type: 'elite', em: '◉', label: 'Ninth Stall', desc: 'Optional · The Hush', detail: 'Optional dungeon. Defeat The Hush to win a second life for the rest of the run. A fusion interrupts its first eclipse.', floor: 4, slot: 1 },
         ];
         // Route branches give players a longer build phase before the throne.
@@ -14253,6 +14272,8 @@
             return {
                 seals: Math.max(0, Math.floor(Number(meta?.seals) || 0)),
                 levels,
+                specimens: FLUSH_TIERS.map(t=>t.name).filter(name=>Array.isArray(meta?.specimens)&&meta.specimens.includes(name)),
+                wins: Math.max(unlockedAscension, Number.isSafeInteger(meta?.wins) ? Math.min(999999,meta.wins) : 0),
                 unlockedAscension,
                 difficulty: meta?.difficulty==='panic'?'panic':'chill',
                 selectedAscension: Math.max(0, Math.min(unlockedAscension, Math.floor(Number(meta?.selectedAscension) || 0))),
@@ -15236,25 +15257,25 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 pile.forEach(inst => {
                     const card = cardDataForInstance(inst);
                     if (!card) return;
-                    const key = `${inst.cid}:${inst.upgraded ? 'polished' : 'base'}:${card.masteryLevel}:${inst.masteryUses || 0}`;
+                    const key = `${inst.cid}:${inst.upgraded ? 'polished' : 'base'}:${card.masteryLevel}:${inst.masteryUses || 0}:${inst.boonInfused || ''}`;
                     const entry = grouped.get(key) || { cid: inst.cid, card, count: 0 };
                     entry.count++;
                     grouped.set(key, entry);
                 });
                 const entries = [...grouped.values()].sort((a, b) => a.card.name.localeCompare(b.card.name));
-                const targetLabels = { enemy: 'ENEMY', self: 'YOU', both: 'BOTH' };
                 const summary = which === 'draw'
                     ? 'Card contents · shuffled order stays hidden.'
                     : 'Card contents · grouped by card.';
                 const cardsHtml = entries.length
-                    ? `<div class="pile-inspect-list">${entries.map(({ cid, card, count }) => {
+                    ? `<div class="pile-inspect-list" tabindex="0" role="region" aria-label="Cards">${entries.map(({ cid, card, count }) => {
                         const target = G.cardTarget(card);
                         const targetText = target === 'both' ? 'you and the enemy' : target === 'enemy' ? 'the enemy' : 'you';
                         return `<article class="pile-inspect-card type-${card.type}">
-                            <div class="pile-inspect-card-head">${cardArtwork(cid)}<span class="pile-inspect-kind">${card.type}</span><strong>${card.name}</strong></div>
+                            ${Folio.art(cid)}
+                            <div class="pile-inspect-card-head"><strong>${card.name}</strong><span class="pile-inspect-kind">${card.type} · ${card.cost} Energy</span></div>
                             <span class="pile-inspect-count">×${count}</span>
                             <div class="pile-inspect-desc">${card.desc}</div>
-                            <div class="pile-inspect-target">${targetLabels[target]} · Targets ${targetText}</div>
+                            <div class="pile-inspect-target">Targets ${targetText}</div>
                         </article>`;
                     }).join('')}</div>`
                     : `<div class="pile-inspect-empty">${which === 'draw'
@@ -15311,6 +15332,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         const throneMeta = readThroneMeta();
                         S._throneLevels = throneMeta.levels;
                         S.difficulty = Tide.selected || throneMeta.difficulty;
+                        Legacy.begin(throneMeta);
                         S.ascensionLevel = 0; // Older journeys still restore their saved rank.
                         S._throneApplied = false;
                         S._royalSealsEarned = 0;
@@ -15763,7 +15785,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             ...(duo.weaken ? ['weakens the enemy'] : []),
                         ] : [];
                         preview.textContent = duo
-                            ? `✦ ${duo.name} · ${effects.join(' · ')}`
+                            ? `✦ ${duo.name} · ${effects.join(' · ')}\n${Legacy.describe(pickedInputs.map(input=>COMPANIONS[input.value]))}`
                             : picked === 1 ? 'Choose one more ally to reveal your pair finisher.'
                             : 'Go solo or choose two allies to unlock a Duo Limit Break.';
                     }
@@ -16068,6 +16090,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const container = document.getElementById('b-weapons');
                 if (!container || !S._weaponChoices) return;
                 const partySignatureCards = (S.companions || []).map(companion => COMPANIONS[companion.id]?.starterCard).filter(Boolean);
+                Legacy.offer();
                 const panel = document.getElementById('breach-party');
                 const lineup = panel.querySelector('.party-lineup');
                 lineup.innerHTML = G.lineupArt(S.companions, S._weaponChoices[0]);
@@ -16075,7 +16098,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const duo = G.getDuoUltimate();
                 panel.querySelector('strong').textContent = duo?.ultimateName || S.companions[0]?.ultimateName || 'Paw-Slam';
                 panel.querySelector('small').textContent = duo
-                    ? 'Play four cards in one turn. Tag In supplies a free signature once per fight.'
+                    ? Legacy.describe()+'   ·   Chain four cards for your Duo.'
                     : S.companions.length ? 'Tag In makes your ally’s signature free once per fight.' : 'Chain cards in one turn to charge your finisher.';
                 panel.querySelector('b').textContent = S._weaponChoices[0].name;
                 lead.addEventListener('animationend', () => lead.classList.remove('swing'));
@@ -16206,7 +16229,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 // Group by floor
                 const floors = { 1: [], 2: [], 3: [], 4: [] };
                 const floorLabels = { 1: 'Small Intestine', 2: 'Large Intestine', 3: 'Gurgleworks', 4: 'Sacred Flush' };
-                MAP_DEF.filter(n=>n.id!=='n11').forEach(n => floors[n.floor].push(n));
+                MAP_DEF.filter(n=>n.id!=='n11' && !Legacy.line(n.id)).forEach(n => floors[n.floor].push(n));
                 // Determine available nodes
                 const available = G.getAvailableNodes();
                 [1, 2, 3, 4].forEach(fl => {
@@ -16239,6 +16262,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     container.appendChild(row);
                 });
                 Baths.gate(container);
+                Legacy.gates(container);
                 // Draw SVG connections after nodes are placed
                 requestAnimationFrame(() => {
                     G.drawMapConnections();
@@ -16273,6 +16297,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     const buildLabel = document.createElement('span');
                     buildLabel.className = 'map-kit-label';
                     buildLabel.textContent = `BUILD · ${deckSize} CARDS · ${(S.charms || []).length} CHARMS · ${(S.boons || []).length}/3 BOONS`;
+                    if(S.heirloom)buildLabel.textContent+=' · '+Legacy.items[S.heirloom][0];
+                    if(S.trial)buildLabel.textContent+=' · '+Legacy.trial()[0];
                     const charmList = document.createElement('span');
                     charmList.className = 'map-kit-charms';
                     charmList.setAttribute('aria-label', 'Run charms');
@@ -16375,8 +16401,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 });
             },
             getAvailableNodes() {
-                const detour=S.mapCleared.includes('n11')?[]:['n11'];
-                if (S.mapCleared.every(id=>id==='n11')) return ['n0', 'n1', 'n2', ...detour];
+                const detour=Legacy.detours();
+                if(!S.mapCleared.includes('n11'))detour.push('n11');
+                if(S.mapCleared.every(id=>id==='n11' || Legacy.line(id)))detour.push('n0','n1','n2');
+                for(const e of Legacy.foes){
+                    if(S.mapCleared.includes(e.line) && !S.mapCleared.includes(e.route))detour.push(e.route);
+                }
+                if(S.mapCleared.includes('n10') && !S.mapCleared.includes('n9'))detour.push('n9');
                 // floor 2: unlocked by cleared floor1 nodes
                 const avail = [];
                 MAP_LINKS.forEach(([from, to]) => {
@@ -16388,13 +16419,14 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         }
                     }
                 });
-                return [...new Set(avail), ...detour];
+                return [...new Set([...avail,...detour])];
             },
             clickMapNode(nodeId, type) {
                 if (S.screen !== 'map' || !G.getAvailableNodes().includes(nodeId) ||
                     !MAP_DEF.some(n=>n.id===nodeId && n.type===type)) return;
                 if(nodeId==='n11')return Baths.open();
                 S.mapCurrent = nodeId;
+                S._bookmark=null;
                 if (type === 'fight' || type === 'elite' || type === 'boss') {
                     G.startCorridor(type === 'boss');
                 } else if (type === 'treasure') {
@@ -16518,18 +16550,19 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 return node?.floor === 2 ? CORRIDOR_REGIONS.largeIntestine : CORRIDOR_REGIONS.smallIntestine;
             },
             startCorridor(isBoss) {
+                Folio.preload();
                 G.applyHeroWeaponArt();
                 const resume = S._resumeRoom;
                 delete S._resumeRoom;
                 S._leavingRoom = false;
                 S._nearCorrEnt = null;
                 S._corridorEnemy = null;
-                const ninth = S.mapCurrent === 'n10', court = S.mapCurrent==='n11';
+                const ninth = S.mapCurrent === 'n10', court = S.mapCurrent==='n11', railway=Legacy.line(S.mapCurrent);
                 S._corridorIsBoss = isBoss;
                 const routeNode = MAP_DEF.find(item => item.id === S.mapCurrent);
                 S._corridorIsElite = !isBoss && routeNode?.type === 'elite';
                 const region = isBoss ? null : G.corridorRegion();
-                S._corridorRegion = region?.id || 'throne';
+                S._corridorRegion = railway?'night-line':region?.id || 'throne';
                 charX = isBoss ? 30 : 42;
                 dispX = charX;
                 S.corrEnts = [];
@@ -16545,7 +16578,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     corrScreen.classList.toggle('corr-boss', !!isBoss);
                     corrScreen.classList.toggle('ninth-stall', ninth);
                     corrScreen.classList.toggle('steam-baths', court);
-                    if (region) corrScreen.classList.add(region.cssClass);
+                    corrScreen.classList.toggle('night-line', !!railway);
+                    if (region && !railway) corrScreen.classList.add(region.cssClass);
                 }
                 const omenRail = document.getElementById('corr-omens');
                 if (omenRail) omenRail.replaceChildren();
@@ -16556,6 +16590,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     charX = dispX = resume.x;
                     S.corrEnts = resume.objects;
                     S._corridorEnemy = resume.enemy;
+                } else if(railway){
+                    Legacy.spawn(railway);
                 } else if (court) {
                     Baths.spawn();
                 } else if (ninth) {
@@ -16568,12 +16604,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     S.corrEnts.push({ id: 'boss', type: 'enemy', x: 46, em: '👑', name: 'The Mega Cat', active: true });
                 } else {
                     // The first passage teaches the encounter loop with a visible threat and reward.
-                    const openingEncounter = ((S.floorsCleared || 0) === (S.mapCleared.includes('n11') ? 1 : 0)) && !S._corridorIsElite;
+                    const openingEncounter = ((S.floorsCleared || 0) === S.mapCleared.filter(id=>id==='n11'||Legacy.line(id)).length) && !S._corridorIsElite;
                     const firstEncounter = openingEncounter && region?.id === 'smallIntestine';
                     if (openingEncounter || Math.random() < 0.4) {
                         S.corrEnts.push({ id: 't1', type: 'treasure', x: openingEncounter ? 82 : 80 + Math.random() * 50, em: '🧻', name: 'Sacred Supply Cache', active: true });
                     }
-                    const normalEnemies = ENEMIES.filter(item => item.name !== 'The Mega Cat' && item !== Duel.guardian && item !== Dojo.pip && !item.steam);
+                    const normalEnemies = ENEMIES.filter(item => item.name !== 'The Mega Cat' && item !== Duel.guardian && item !== Dojo.pip && !item.steam && !item.line);
                     const encounterPool = normalEnemies.filter(item => region?.enemies.includes(item.name));
                     const _e = S.mapCurrent==='n3' ? Dojo.guests()[0] : firstEncounter
                         ? normalEnemies.find(item => item.name === 'Cat Ninja')
@@ -16583,7 +16619,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     S.corrEnts.push({ id: 'door', type: 'door', x: firstEncounter ? 126 : S.mapCurrent==='n3' ? 220 : 290, em: '🚪', name: 'Exit', active: true });
                 }
 
-                document.getElementById('corr-title').textContent = court ? 'The Steam Court · Royal Hot Springs' : ninth ? 'The Ninth Stall · Chapel of the Silent Flush' : isBoss
+                document.getElementById('corr-title').textContent = railway ? railway.train+' · The Midnight Line' : court ? 'The Steam Court · Royal Hot Springs' : ninth ? 'The Ninth Stall · Chapel of the Silent Flush' : isBoss
                     ? 'The Royal Throne'
                     : region?.id === 'largeIntestine' ? 'Soapstone Galleries · The Drowned Belfry'
                     : region?.id === 'gurgleworks' ? 'The Gurgleworks · Royal Service Tunnels'
@@ -16601,6 +16637,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 G.show('corridor');
                 G.buildCorridorWorld();
                 Dojo.invite();
+                Margot.place();
                 Director.scout();
                 if (resume && !S.corrEnts.some(ent=>ent.type==='enemy' && ent.active)) {
                     document.getElementById('corr-status').textContent = 'Guardian defeated · Your rewards are safe. Head for the exit.';
@@ -17108,8 +17145,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
 
                 Dojo.invite();
+                Margot.place();
                 G.show('corridor');
-                document.getElementById('corr-status').textContent = S.mapCurrent === 'n11' ? S._corridorEnemy.prize+' won · Head to the exit to equip it.' : S.mapCurrent === 'n10'
+                document.getElementById('corr-status').textContent = Legacy.line(S.mapCurrent) ? 'Ticket punched · Take the exit to open the '+Legacy.line(S.mapCurrent).stop+' shortcut.' : S.mapCurrent === 'n11' ? S._corridorEnemy.prize+' won · Head to the exit to equip it.' : S.mapCurrent === 'n10'
                     ? 'Last Ply acquired · One extra life. The toilet owes you a refund.'
                     : 'Enemy defeated! Continue exploring...';
                 Journey.save();
@@ -17119,6 +17157,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
             // ── FIGHT ──
             startFight(isBoss, zoneId) {
+                document.getElementById('roll-scout')?.remove();
+                S._bookDrawn=null;
                 G.applyHeroWeaponArt();
                 S._fightZoneId = zoneId;
                 S._runXpAwardedForFight = false;
@@ -17126,8 +17166,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._emergencyRollUsed = false;
                 S._boonOpeningUsedThisFight = false;
                 const ascension = Math.max(0, Math.min(ASCENSION_MAX, Number(S.ascensionLevel) || 0));
-                const ascensionHpScale = 1 + (ascension >= 1 ? 0.12 : 0) + (ascension >= 4 ? 0.18 : 0);
-                const ascensionAttack = (ascension >= 2 ? 1 : 0) + (ascension >= 5 ? 2 : 0);
+                const ascensionHpScale = 1 + Legacy.trial()[1]/100 + (ascension >= 1 ? 0.12 : 0) + (ascension >= 4 ? 0.18 : 0);
+                const ascensionAttack = Legacy.trial()[2] + (ascension >= 2 ? 1 : 0) + (ascension >= 5 ? 2 : 0);
                 S._ascensionHpScale = ascensionHpScale;
                 S._ascensionAttack = ascensionAttack;
                 const ascensionBadge = document.getElementById('ascension-fight-badge');
@@ -17240,6 +17280,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         else if (e.name === 'Three-Ply Trickster') eSprite.classList.add('enemy-three-ply-trickster');
                     }
                 }
+                document.getElementById('s-fight').classList.toggle('night-line',!!Legacy.line(S.mapCurrent));
                 Baths.start();
                 Regent.start();
                 Dojo.start();
@@ -17254,6 +17295,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S.riposteTurn = 0;
                 S._tagUsedBy = null;
                 G.stageBattleParty();
+                S.enemy.rainEnergy=false;
                 S.block = 0; S.turn = 1; S.energyPenalty = 0; S._blockAnchored = false;
                 document.querySelectorAll('#s-fight .riposte-art.is-playing').forEach(art => art.classList.remove('is-playing'));
                 G.show('fight');
@@ -17337,6 +17379,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S.cardsPlayedThisTurn = 0;
                 S._partyGearTriggered = {};
                 S._squeakyDecoyUsedThisTurn = false;
+                S.enemy.rainGuard=false;
+                S._bondUsed=false;
+                S._bondPlays={};
                 S._weaponPerksTriggered = { attack: false, skill: false };
                 S.pounceCharge = 0;
                 S.pounceUsedThisTurn = false;
@@ -17352,6 +17397,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (boonOpeningEnergy) S._boonOpeningUsedThisFight = true;
                 S.energy = Math.max(0, S.maxEnergy - (S.energyPenalty || 0)) + supplyCacheEnergy + boonOpeningEnergy;
                 S.energyPenalty = 0;
+                if(S.enemy.rainEnergy){
+                    S.energy++; S.enemy.rainEnergy=false;
+                    G.addLog('Rain Check cashed in · +1 Energy','heal');
+                    G.spawnFloatingText('hero-box','+1 RAIN ENERGY','ft-heal');
+                }
                 if (supplyCacheEnergy) {
                     G.addLog('🧻 Supply Cache: +' + supplyCacheEnergy + ' opening Energy!', 'sys');
                     G.spawnFloatingText('hero-box', '+' + supplyCacheEnergy + ' NRG 🧻', 'ft-heal');
@@ -17440,6 +17490,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
 
                 const drawN = S.maxDraw + (S.bonusDraw || 0) + (S._partyDrawBonus || 0) + (charms.includes('lucky_lint') ? 1 : 0) + (S.bristolStance === 'log' ? 1 : 0) + (S.dietaryArchetype?.tag === 'ZEN HARMONY' ? 1 : 0) + (S.dietaryArchetype?.tag === 'SURGE SPEED' && S.turn === 1 ? 1 : 0);
+                Margot.deal();
                 G.drawCards(drawN);
                 if (S.turn===1 && S.enemy.rival) Baths.prepare();
                 if (charms.includes('lucky_lint')) {
@@ -17477,6 +17528,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     }
                 }
 
+                Legacy.turn();
                 G.updateFightUI();
                 triggeredParty.forEach(id => G.pulsePartyCompanion(id));
                 triggeredCharms.forEach(id => G.pulseRunCharm(id));
@@ -17513,7 +17565,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             },
             stageBattleParty() {
                 const stage = document.getElementById('battle-party');
-                document.querySelectorAll('#s-fight .party-spell, .tag-transfer, #s-fight .combat-readouts').forEach(el => el.remove());
+                document.querySelectorAll('#s-fight .party-spell, .tag-transfer, .folio-flight, #s-fight .combat-readouts').forEach(el => el.remove());
                 stage.innerHTML = S.companions.slice(0, 2).map(c =>
                     `<span class="battle-ally companion-art-animated" id="battle-${c.id}" data-companion="${c.id}" style="--party-accent:${c.accent}">
                         <i class="companion-frame-layer companion-frame-${c.id}"></i>
@@ -17567,7 +17619,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._tagCardId = inst.id;
                 G.addLog(`${ally.name} tags in! ${CARDS[inst.cid].name} costs 0 this turn.`, 'heal');
                 G.updateFightUI();
-                const card = document.querySelector('#hand-area .tag-free');
+                const card = document.querySelector(`#hand-area [data-card-id="${inst.id}"]`);
                 card.focus({ preventScroll: true });
                 card.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
                 G.animatePartyAttack(ally.id, 'support');
@@ -17577,11 +17629,14 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             },
             animateTagIn(ally, card) {
                 if (G.settings?.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                const origin = document.getElementById('battle-' + ally.id).getBoundingClientRect();
-                const end = card.querySelector('.card-art').getBoundingClientRect();
+                const actor = document.getElementById('battle-' + ally.id);
+                if (!actor || !card?.isConnected) return;
+                const origin = actor.getBoundingClientRect();
+                const end = (card.querySelector('.folio-panel')||card).getBoundingClientRect();
                 const light = document.createElement('span');
                 light.className = 'tag-transfer';
-                light.innerHTML = cardArtwork(ally.starterCard);
+                light.innerHTML = Folio.art(ally.starterCard);
+                light.style.width = end.width+'px';
                 light.style.color = ally.accent;
                 light.style.left = (end.left + end.width / 2) + 'px';
                 light.style.top = (end.top + end.height / 2) + 'px';
@@ -17590,8 +17645,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const y = origin.top + origin.height / 2 - parseFloat(light.style.top);
                 const fly = light.animate([
                     { transform: `translate(${x}px, ${y}px) scale(.25)`, opacity: 0 },
-                    { offset: .24, transform: `translate(${x * .88}px, ${y - 16}px) scale(1.3)`, opacity: 1 },
-                    { offset: .86, transform: 'translate(0,0) scale(.85)', opacity: 1 },
+                    { offset: .24, transform: `translate(${x * .88}px, ${y - 16}px) scale(.85)`, opacity: 1 },
+                    { offset: .86, transform: 'translate(0,0) scale(1)', opacity: 1 },
                     { transform: 'scale(1.18)', opacity: 0 }
                 ], { duration: 540, easing: 'ease-in-out' });
                 fly.onfinish = fly.oncancel = () => light.remove();
@@ -17661,7 +17716,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
                 return false;
             },
-            updateBristol(delta = 0) {
+            updateBristol(delta = 0, ctx=Folio.live()) {
+                const {S,G}=ctx;
                 S.bristol = Math.max(1.0, Math.min(S.charms?.includes('bismuth_crystal') ? 5.0 : 7.0, (S.bristol !== undefined ? S.bristol : 4.0) + delta));
                 let stance = 'log';
                 let name = 'TYPE 3-4 · SACRED LOG';
@@ -17692,13 +17748,20 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
                 const changed=S.bristolStance!==stance;
                 S.bristolStance=stance;
+                if(ctx.preview){
+                    if(stance==='deluge' && changed)G.triggerLiquidPurge(ctx);
+                    return;
+                }
                 if(delta && S.screen==='fight' && changed) Director.stance(badge,desc);
                 if (stance==='deluge' && changed) G.triggerLiquidPurge();
                 G.renderBristolUI(stance, name, badge, desc);
             },
-            triggerLiquidPurge() {
-                if (!Director.reduced()) G.screenShake(8);
-                try { if (window.SFX && window.SFX.play) window.SFX.play('win', 0.9); } catch(e){}
+            triggerLiquidPurge(ctx=Folio.live()) {
+                const {S,G}=ctx;
+                if(!ctx.preview){
+                    if (!Director.reduced()) G.screenShake(8);
+                    try { if (window.SFX && window.SFX.play) window.SFX.play('win', 0.9); } catch(e){}
+                }
                 G.addLog('🌊 TYPE 7 LIQUID PURGE OVERDRIVE! 25 True Damage dealt!', 'heal');
                 G.spawnFloatingText('enemy-box', 'PURGE −25', 'ft-damage');
                 if (S.enemy) {
@@ -17710,6 +17773,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
                 S.stress = Math.min(15, S.stress + 1);
                 S.bristol = 4.5;
+                if(ctx.preview)return;
                 const purged=S.enemy;
                 setTimeout(()=>{if(S.screen==='fight' && purged===S.enemy && S.enemy.hp>0)G.updateBristol(0)},400);
             },
@@ -17813,6 +17877,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const layout = fight?.querySelector('.f-layout');
                 const wasInert = !!layout?.inert;
                 const cleanup = () => {
+                    Revue.clear(cinematic);
                     cinematic?.classList.remove('active', 'strike', 'impact', 'boss-ultimate');
                     fight?.classList.remove('ultimate-active');
                     cinematic?.setAttribute('aria-hidden', 'true');
@@ -17849,7 +17914,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
                 try { SFX.play('ultimateCharge', 0.9); } catch (e) { }
 
-                await wait(reducedMotion ? 40 : 360);
+                await wait(reducedMotion ? 40 : 1080);
+                if(!reducedMotion)Revue.openLimit(cinematic,[]);
                 cinematic.classList.add('strike');
                 if (live) live.textContent = 'Paw-Slam unleashed.';
                 const heroWrap = document.getElementById('hero-sprite-wrap');
@@ -17862,19 +17928,20 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._activeProjectile = 'pounce';
                 G.attackHero();
 
-                await wait(reducedMotion ? 90 : 390);
+                await wait(reducedMotion ? 90 : 890);
                 cinematic.classList.add('impact');
                 G.screenShake(S.enemy.isBoss ? 30 : 24);
                 G.screenFlash();
                 try { SFX.play('ultimateImpact', 0.95); } catch (e) { }
                 G.dealDmg(damage);
+                Revue.hit();
                 const dealt = report(true);
                 G.addLog(`PAW-SLAM! ${dealt} damage!`, 'dmg');
                 G.spawnFloatingText('enemy-box', `PAW-SLAM −${damage}`, 'ft-damage');
                 G.createParticleExplosion('enemy-box', reducedMotion ? 8 : S.enemy.isBoss ? 54 : 40, 'gold');
                 G.shakeEnemy();
 
-                await wait(reducedMotion ? 35 : 520);
+                await wait(reducedMotion ? 35 : 1020);
                 cleanup();
                 if (S.enemy.hp <= 0) {
                     G.enemyDefeated();
@@ -17951,6 +18018,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const strike = base => {
                     const damage = damageScale(base);
                     G.dealDmg(damage);
+                    Revue.hit();
                     total = report(true);
                     return S.enemy.hp > 0;
                 };
@@ -17960,7 +18028,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     for (let i = 0; i < 5 && S.enemy.hp > 0; i++) {
                         strike(hit);
                         if (!reducedMotion) G.spawnFloatingText('enemy-box', ['CLAW!', 'RIP!', 'SLASH!', 'PUNCTURE!', 'MOON CUT!'][i], 'ft-damage');
-                        if (i < 4 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 125);
+                        if (i < 4 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 202);
                     }
                     G.addLog(`${ally.name} unleashes five moonclaws for ${total} damage!`, 'dmg');
                     G.createParticleExplosion('enemy-box', reducedMotion ? 8 : S.enemy.isBoss ? 48 : 34, 'gold');
@@ -17969,7 +18037,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     for (let i = 0; i < 3 && S.enemy.hp > 0; i++) {
                         strike(hit);
                         if (S.enemy.hp > 0) G.spawnFloatingText('enemy-box', ['COMET I', 'COMET II', 'SUPERNOVA'][i], 'ft-damage');
-                        if (i < 2 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 190);
+                        if (i < 2 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 317);
                     }
                     G.addLog(`${ally.name} calls down the Orbital Starfall for ${total} damage!`, 'dmg');
                     G.createParticleExplosion('enemy-box', reducedMotion ? 8 : S.enemy.isBoss ? 58 : 42, 'arcane');
@@ -17978,7 +18046,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     for (let i = 0; i < 5 && S.enemy.hp > 0; i++) {
                         strike(hit);
                         if (S.enemy.hp > 0) G.spawnFloatingText('enemy-box', ['BOLT!', 'BOLT!', 'BOLT!', 'BOLT!', 'SKYBREAK!'][i], 'ft-damage');
-                        if (i < 4 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 145);
+                        if (i < 4 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 205);
                     }
                     if (S.enemy.hp > 0) {
                         S.enemyWeaken = Math.max(S.enemyWeaken || 0, 1);
@@ -18015,7 +18083,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     for (let i = 0; i < ally.hits && S.enemy.hp > 0; i++) {
                         strike(hit);
                         if (S.enemy.hp > 0) G.spawnFloatingText('enemy-box', ['DUO I', 'DUO II', 'DUO III', 'DUO IV', 'DUO V', 'LIMIT BREAK!'][Math.min(i, 5)], 'ft-damage');
-                        if (i < ally.hits - 1 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 115);
+                        if (i < ally.hits - 1 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 196);
                     }
                     let duoHealed = 0;
                     if (ally.heal) {
@@ -18051,6 +18119,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const supportUltimate = ['bloom', 'purify'].includes(ally.ultimateMode);
                 const wasInert = !!layout?.inert;
                 const cleanup = () => {
+                    Revue.clear(cinematic);
                     cinematic?.classList.remove('active', 'strike', 'impact', 'boss-ultimate', 'party-ultimate', ...variantClasses);
                     cinematic?.style.removeProperty('--duo-accent');
                     effectLayer?.replaceChildren();
@@ -18117,7 +18186,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
                 try { SFX.play('ultimateCharge', 0.95); } catch (e) { }
 
-                await wait(reducedMotion ? 35 : 460);
+                await wait(reducedMotion ? 35 : 1180);
+                if(!reducedMotion)Revue.openLimit(cinematic,performers,supportUltimate);
                 cinematic.classList.add('strike');
                 for (const actor of performers) {
                     G.animatePartyAttack(actor.id, G.signaturePose(actor.id));
@@ -18130,14 +18200,15 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     G.attackHero();
                 }
 
-                await wait(reducedMotion ? 55 : 440);
+                await wait(reducedMotion ? 55 : 890);
+                if(supportUltimate)Revue.hit();
                 cinematic.classList.add('impact');
                 G.screenShake(supportUltimate ? 12 : S.enemy.isBoss ? 30 : 24);
                 try { SFX.play('ultimateImpact', 1); } catch (e) { }
                 await G.resolvePartyUltimate(companionId, reducedMotion, report);
                 report();
                 if (!supportUltimate) G.shakeEnemy();
-                await wait(reducedMotion ? 20 : 560);
+                await wait(reducedMotion ? 20 : 1040);
                 finish();
             },
 
@@ -18161,19 +18232,19 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const handArea = document.getElementById('hand-area');
                 const cardEls = handArea ? [...handArea.querySelectorAll('.card')] : [];
                 const idx = S.hand.indexOf(inst);
+                const caster = S.companions.find(ally => ally.starterCard === inst.cid);
+                const plan = Revue.plan(inst,card,caster);
                 if (cardEls[idx]) {
-                    _animateCardPlay(cardEls[idx]);
+                    Folio.cast(cardEls[idx],inst,plan);
                     cardEls[idx].classList.add('card-played');
                 }
-                const caster = S.companions.find(ally => ally.starterCard === inst.cid);
-                const contact = Director.windup(inst,card,caster);
+                const contact = Director.windup(inst,card,plan);
                 if (caster) G.castPartySpell(caster, card, contact);
                 const turnEnemy = S.enemy;
                 setTimeout(() => {
                     if(S.screen!=='fight'||S.enemy!==turnEnemy||S._finished) return;
                     if (card.type === 'block') SFX.play('block',.46);
                     else if (card.type === 'skill') SFX.cardSkill();
-                    delete S._cardPlayLocks[instId];
                     S.hand = S.hand.filter(c => c.id !== instId);
                     S.discard.push(inst);
                     Duel.record(inst);
@@ -18213,61 +18284,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                       setTimeout(() => sweep.remove(), 760);
                   }
 
-                    if (S.cardsPlayedThisTurn === 3) {
-                        S.stress = Math.max(0, S.stress - 2);
-                        S.block += 5;
-                        G.addLog('✨ TRIPLE FLUSH! +5 BLK, -2 STRESS', 'heal');
-                        if (S.charms?.includes('probiotic_flask')) {
-                            S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 1;
-                            G.spawnFloatingText('hero-box', '+1 STR 🧪', 'ft-heal');
-                            G.addLog('🧪 Kombucha Flask: +1 Strength from 3-card combo!', 'heal');
-                            G.pulseRunCharm('probiotic_flask');
-                        }
-                    }
-
-                    if (S.cardsPlayedThisTurn === 4) {
-                        S.block += 3;
-                        G.addLog('💫 FLOW STATE! +3 BLK', 'blk');
-                    }
-                    if (S.cardsPlayedThisTurn === 5) {
-                        const healed = Math.min(3, S.hero.maxHp - S.hero.hp);
-                        S.hero.hp += healed;
-                        S.block += 6;
-                        S.stress = Math.max(0, S.stress - 3);
-                        G.addLog('🫧 CLEAN SWEEP! +6 Block, +' + healed + ' HP, −3 Stress!', 'heal');
-                        G.spawnFloatingText('hero-box', 'CLEAN SWEEP · +6 BLOCK', 'ft-block');
-                        if (healed) G.spawnFloatingText('hero-box', '+' + healed + ' HP', 'ft-heal');
-                        G.spawnFloatingText('hero-box', '−3 STRESS', 'ft-heal');
-                    }
-
-                    
-                      if (S.charms?.includes('emergency_roll') && !S._emergencyRollUsed &&
-                          ((S.hero.buffs?.dizzy || 0) > 0 || (S.hero.buffs?.stomachAche || 0) > 0)) {
-                          S._emergencyRollUsed = true;
-                          S.hero.buffs.dizzy = 0;
-                          S.hero.buffs.stomachAche = 0;
-                          G.drawCards(1);
-                          G.addLog('🧻 Emergency Roll: neatly handled the tummy trouble and drew 1 card!', 'heal');
-                          G.spawnFloatingText('hero-box', 'EMERGENCY ROLL · +1 DRAW', 'ft-heal');
-                      }
-                    S._activeCardType = card.type;
-                    S._cardImpact = { hits: 0, damage: 0, blocked: 0 };
-                    G.applyBoonBeforeCard(card);
-                    G.applyCard(card);
-                    if (card.type === 'block') {
-                        S.playedGuard = true;
-                        Regent.arm();
-                    }
-                    G.applyWeaponPerk(card);
-                    G.resolveBoonAfterCard(card);
-                    Baths.played(card,inst.cid);
-                    if (inst.boonInfused === 'sacred_ink') {
-                        const inkDraws = card.inkDraws;
-                        G.drawCards(inkDraws);
-                        G.addLog(`✒️ Sacred Ink: ${card.name} echoes into ${inkDraws} draw${inkDraws === 1 ? '' : 's'}.`, 'heal');
-                        G.spawnFloatingText('hero-box', `+${inkDraws} INK DRAW ✒️`, 'ft-heal');
-                        if (inkDraws === 2) G.pulseRunBoonResonance('glyph_engine');
-                    }
+                    G.resolvePlay(inst,card,Folio.live());
                     if (['attack', 'block'].includes(card.type) && Number.isFinite(Number(CARDS[inst.cid]?.val)) && Number(CARDS[inst.cid].val) > 0) {
                         inst.masteryUses = Math.max(0, Math.floor(Number(inst.masteryUses) || 0)) + 1;
                         const masteryAfter = cardMasteryLevel(inst);
@@ -18307,11 +18324,72 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.spawnFloatingText('hero-box', 'DIZZY CLEARED', 'ft-heal');
                         G.updateFightUI();
                     }
-                    if (S.enemy.hp <= 0) { Director.queueList=[]; G.enemyDefeated(); return; }
-                    Director.drain();
+                    if(plan.recovery)setTimeout(()=>Revue.release(instId,turnEnemy),plan.recovery);
+                    else Revue.release(instId,turnEnemy);
                 }, contact);
             },
-            applyCard(card) {
+            // The forecast uses the very same resolution sequence on private combat data.
+            resolvePlay(inst,card,ctx) {
+                const {S,G}=ctx;
+                if (S.cardsPlayedThisTurn === 3) {
+                    S.stress = Math.max(0, S.stress - 2);
+                    S.block += 5;
+                    G.addLog('✨ TRIPLE FLUSH! +5 BLK, -2 STRESS', 'heal');
+                    if (S.charms?.includes('probiotic_flask')) {
+                        S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 1;
+                        G.spawnFloatingText('hero-box', '+1 STR 🧪', 'ft-heal');
+                        G.addLog('🧪 Kombucha Flask: +1 Strength from 3-card combo!', 'heal');
+                        G.pulseRunCharm('probiotic_flask');
+                    }
+                }
+
+                if (S.cardsPlayedThisTurn === 4) {
+                    S.block += 3;
+                    G.addLog('💫 FLOW STATE! +3 BLK', 'blk');
+                }
+                if (S.cardsPlayedThisTurn === 5) {
+                    const healed = Math.min(3, S.hero.maxHp - S.hero.hp);
+                    S.hero.hp += healed;
+                    S.block += 6;
+                    S.stress = Math.max(0, S.stress - 3);
+                    G.addLog('🫧 CLEAN SWEEP! +6 Block, +' + healed + ' HP, −3 Stress!', 'heal');
+                    G.spawnFloatingText('hero-box', 'CLEAN SWEEP · +6 BLOCK', 'ft-block');
+                    if (healed) G.spawnFloatingText('hero-box', '+' + healed + ' HP', 'ft-heal');
+                    G.spawnFloatingText('hero-box', '−3 STRESS', 'ft-heal');
+                }
+
+
+                  if (S.charms?.includes('emergency_roll') && !S._emergencyRollUsed &&
+                      ((S.hero.buffs?.dizzy || 0) > 0 || (S.hero.buffs?.stomachAche || 0) > 0)) {
+                      S._emergencyRollUsed = true;
+                      S.hero.buffs.dizzy = 0;
+                      S.hero.buffs.stomachAche = 0;
+                      G.drawCards(1);
+                      G.addLog('🧻 Emergency Roll: neatly handled the tummy trouble and drew 1 card!', 'heal');
+                      G.spawnFloatingText('hero-box', 'EMERGENCY ROLL · +1 DRAW', 'ft-heal');
+                  }
+                S._activeCardType = card.type;
+                S._cardImpact = { hits: 0, damage: 0, blocked: 0 };
+                G.applyBoonBeforeCard(card);
+                G.applyCard(card);
+                if (card.type === 'block') {
+                    S.playedGuard = true;
+                    if(!ctx.preview)Regent.arm();
+                }
+                G.applyWeaponPerk(card);
+                G.resolveBoonAfterCard(card);
+                Baths.played(card,inst.cid,ctx);
+                Legacy.play(card,ctx);
+                if (inst.boonInfused === 'sacred_ink') {
+                    const inkDraws = card.inkDraws;
+                    G.drawCards(inkDraws);
+                    G.addLog(`✒️ Sacred Ink: ${card.name} echoes into ${inkDraws} draw${inkDraws === 1 ? '' : 's'}.`, 'heal');
+                    G.spawnFloatingText('hero-box', `+${inkDraws} INK DRAW ✒️`, 'ft-heal');
+                    if (inkDraws === 2) G.pulseRunBoonResonance('glyph_engine');
+                }
+            },
+            applyCard(card,ctx=Folio.live()) {
+                const {S,G,random}=ctx;
                 // The detailed log and the floating total agree even with Hot, Riposte, or guard.
                 const initialHp=S.enemy.hp, initialHealth=S.hero.hp;
                 const dealt=()=>S._cardImpact?.damage ?? (initialHp-S.enemy.hp);
@@ -18344,6 +18422,21 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 };
 
                 switch (card.sp) {
+                    case 'punch_pass': {
+                        const hits=Math.min(3,S.cardsPlayedThisTurn);
+                        for(let i=0;i<hits && S.enemy.hp>0;i++)G.dealDmg(def(card.val),card);
+                        G.addLog(`${card.name} · Stamp ${hits}/3 · ${dealt()} damage.`,'dmg');
+                        break;
+                    }
+                    case 'rain_check': {
+                        const block=cardBlock(card.val);
+                        S.block+=block;
+                        S._blockAnchored=true;
+                        S.enemy.rainGuard=true;
+                        G.spawnFloatingText('hero-box','+'+block+' ANCHORED','ft-block');
+                        G.addLog(`${card.name} · +${block} Block. Parry to bank 1 Energy for next turn.`,'blk');
+                        break;
+                    }
                     case 'moon_paw': {
                         dmg=def(card.val+(S.playedGuard?3:0));
                         G.dealDmg(dmg,card);
@@ -18465,7 +18558,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         break;
                     }
                     case 'twice': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); G.dealDmg(dmg, card); G.addLog(`${card.name}: two hits for ${dealt()} damage!`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}x2`, 'ft-damage'); break;
-                    case 'random': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val + 2 + Math.floor(Math.random() * 12)); G.dealDmg(dmg, card); G.addLog(`${card.name} · Spicy! ${dealt()} dmg`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); break;
+                    case 'random': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val + 2 + Math.floor(random() * 12)); G.dealDmg(dmg, card); G.addLog(`${card.name} · Spicy! ${dealt()} dmg`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); break;
                     case 'pressure': G.playSpriteAnim('hero', 'attack'); S.stress = Math.max(0, S.stress + card.val); G.addLog(`${card.name}: Stress ${card.val}`, 'sys'); G.spawnFloatingText('hero-box', `${card.val > 0 ? '+' : ''}${card.val} Stress`, 'ft-damage'); break;
                     case 'draw1': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); G.drawCards(1); G.addLog(`${card.name}: ${dealt()} dmg +draw`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); break;
                     case 'energy': G.playSpriteAnim('hero', 'heal'); S.energy += card.val; G.addLog(`${card.name}: +${card.val} energy`, 'sys'); G.spawnFloatingText('hero-box', `+${card.val} NRG`, 'ft-heal'); break;
@@ -18475,7 +18568,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     case 'morale': G.playSpriteAnim('hero', 'heal'); S.hero.hp = Math.min(S.hero.hp + card.val, S.hero.maxHp); G.spawnFloatingText('+' + card.val, window.innerWidth * 0.4, window.innerHeight * 0.45, '#4ade80'); G.addLog(`${card.name}: +${recovered()} HP`, 'heal'); G.spawnFloatingText('hero-box', `+${card.val} HP`, 'ft-heal'); break;
                     case 'combo': G.playSpriteAnim('hero', 'block'); S.block += defBlk(3); S.hero.hp = Math.min(S.hero.hp + 3, S.hero.maxHp); G.spawnFloatingText('+' + defBlk(3) + ' BLK', window.innerWidth * 0.4, window.innerHeight * 0.4, '#7ab8ff'); G.addLog(`${card.name}: +${defBlk(3)} Blk, +${recovered()} HP`, 'blk'); G.spawnFloatingText('hero-box', `+${defBlk(3)} 🛡`, 'ft-block'); G.spawnFloatingText('hero-box', `+3 HP`, 'ft-heal'); break;
                     case 'draw': G.playSpriteAnim('hero', 'heal'); G.drawCards(card.val); G.addLog(`${card.name}: Draw ${card.val}`, 'sys'); G.spawnFloatingText('hero-box', `+${card.val} Draw`, 'ft-heal'); break;
-                    case 'miss30': G.playSpriteAnim('hero', 'attack'); if (Math.random() < .3) { G.spawnFloatText('MISS', window.innerWidth * 0.6, window.innerHeight * 0.35, '#a1a1aa'); G.addLog(`${card.name} missed!`, 'sys'); } else { dmg = def(card.val); G.dealDmg(dmg, card); G.addLog(`${card.name}: ${dealt()} dmg`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); } break;
+                    case 'miss30': G.playSpriteAnim('hero', 'attack'); if (random() < .3) { G.spawnFloatText('MISS', window.innerWidth * 0.6, window.innerHeight * 0.35, '#a1a1aa'); G.addLog(`${card.name} missed!`, 'sys'); } else { dmg = def(card.val); G.dealDmg(dmg, card); G.addLog(`${card.name}: ${dealt()} dmg`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); } break;
                     case 'lcourage': G.playSpriteAnim('hero', 'attack'); dmg = def(8); G.dealDmg(dmg, card); G.playSpriteAnim('hero', 'heal'); S.hero.hp = Math.min(S.hero.hp + 4, S.hero.maxHp); G.spawnFloatingText('+4 HP', window.innerWidth * 0.4, window.innerHeight * 0.45, '#4ade80'); G.addLog(`${card.name}: ${dealt()} damage, +${recovered()} HP`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); G.spawnFloatingText('hero-box', `+4 HP`, 'ft-heal'); break;
                     case 'poison3': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.enemy.buffs.poison += 3; G.addLog(`${card.name}: ${dealt()} dmg, +3 Poison`, 'dmg'); G.spawnFloatingText('enemy-box', `+3 Poison`, 'ft-damage'); break;
                     case 'weak2': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.enemy.buffs.weak += 2; G.addLog(`${card.name}: ${dealt()} dmg, +2 Weak`, 'dmg'); G.spawnFloatingText('enemy-box', `+2 Weak`, 'ft-damage'); break;
@@ -18616,7 +18709,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             dmg = def(baseV);
                             G.dealDmg(dmg, card);
                             G.updateBristol(0.2);
-                            if (S.bristolStance === 'spasm' && Math.random() < 0.35) {
+                            if (S.bristolStance === 'spasm' && random() < 0.35) {
                                 S.stress = Math.min(15, S.stress + 1);
                                 G.spawnFloatingText('hero-box', '+1 🧠 SPASM', 'ft-damage');
                                 G.addLog('⚡ Spasm Strain: +1 Stress from furious play!', 'sys');
@@ -18684,36 +18777,40 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     'Porcelain Paladin': { burst: 'soap', weakHit: 'plunger' },
                     'Suds Colossus': { multi: 'bubble', burst: 'soap', weakHit: 'bubble' },
                     'Three-Ply Trickster': { tnt: 'paper', multi: 'paper', weakHit: 'paper' },
+                    'Inspector Rinse': {multi:'paper',atk:'paper',tnt:'paper',weakHit:'paper'},
+                    'Duchess Downpour': {undertowHit:'wave',multi:'wave',atk:'wave',weakHit:'wave'},
                     'The Hush': {multi:'wisp',atk:'knot',weakHit:'siphon'},
                     'The Mega Cat': { atk: 'slash', multi: 'slash', weakHit: 'slash', tnt: 'roar' },
                 };
                 return phase?.projectile || projectiles[S.enemy?.name]?.[phase?.type] || 'fire';
             },
-            nextEnemyMove(hp = S.enemy.hp - (S.enemy.buffs?.poison || 0)) {
+            nextEnemyMove(hp,enemy=S.enemy) {
+                hp ??= enemy.hp - (enemy.buffs?.poison || 0);
                 if (hp <= 0) return null;
-                if (S.enemy.rival) return Baths.intent(S.enemy);
-                if (S.enemy.name === Duel.guardian.name) return Duel.hushIntent(hp);
-                if (S.enemy.isBoss) {
-                    const threshold = S.enemy.maxHp * Regent.threshold();
-                    if (!S.enemy.phaseTwo && hp <= threshold) return BOSS_ENRAGED_PHASES[0];
-                    const phases = S.enemy.phaseTwo ? BOSS_ENRAGED_PHASES : BOSS_PHASES;
-                    return Regent.attack(phases[S.enemy.phaseIdx % phases.length]);
+                if (enemy.rival) return Baths.intent(enemy);
+                if (enemy.name === Duel.guardian.name) return Duel.hushIntent(hp,enemy);
+                if (enemy.isBoss) {
+                    const threshold = enemy.maxHp * Regent.threshold();
+                    if (!enemy.phaseTwo && hp <= threshold) return BOSS_ENRAGED_PHASES[0];
+                    const phases = enemy.phaseTwo ? BOSS_ENRAGED_PHASES : BOSS_PHASES;
+                    return Regent.attack(phases[enemy.phaseIdx % phases.length],enemy);
                 }
-                if (Dojo.soloActive()) return Dojo.solo();
-                if (!S.enemy.berserked && (S.enemy.bell || hp <= S.enemy.maxHp / 2)) {
-                    if(Dojo.lesson())return Dojo.phase(S.enemy);
-                    return { type: 'atk', berserk: true, val: 12 - (S.enemy.atkBonus || 0) + (S.enemy.ascensionAttackBonus || 0), lbl: 'BERSERK', cls: 'int-atk' };
+                if (Dojo.soloActive()) return Dojo.solo(enemy.notes);
+                if (!enemy.berserked && (enemy.bell || hp <= enemy.maxHp / 2)) {
+                    if(Dojo.lesson(enemy))return Dojo.phase(enemy);
+                    return { type: 'atk', berserk: true, val: 12 - (enemy.atkBonus || 0) + (enemy.ascensionAttackBonus || 0), lbl: 'BERSERK', cls: 'int-atk' };
                 }
-                const phases = S.enemy.phases || CAT_PHASES;
-                return phases[S.enemy.phaseIdx % phases.length];
+                const phases = enemy.phases || CAT_PHASES;
+                return phases[enemy.phaseIdx % phases.length];
             },
-            enemyStrike(phase) {
+            enemyStrike(phase,state=S) {
+                const S=state;
                 if (!['atk', 'multi', 'weakHit', 'burst', 'undertowHit', 'fartHit'].includes(phase?.type)) return null;
                 const hits = phase.hits || 1;
                 const charge = phase.type === 'burst' ? S.enemy._chargedDamage || 0 : 0;
                 const base = phase.val + charge + (S.enemy.atkBonus || 0) + (S.enemy.buffs?.strength || 0);
                 const weak = S.enemyWeaken > 0 || S.enemy.buffs?.weak > 0;
-                const perHit = Math.max(0, Math.floor(base * (weak ? .75 : 1) * (S.hero.buffs?.vuln > 0 ? 1.5 : 1))) + Tide.extra();
+                const perHit = Math.max(0, Math.floor(base * (weak ? .75 : 1) * (S.hero.buffs?.vuln > 0 ? 1.5 : 1))) + Tide.extra(S);
                 const stripped = S._blockAnchored ? 0 : Math.min(S.block, phase.strip || 0);
                 const blocked = Math.min(S.block - stripped, perHit * hits);
                 return { perHit, hits, charge, stripped, blocked, damage: perHit * hits - blocked };
@@ -18785,7 +18882,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 G.syncEnemyIntent();
                 return true;
             },
-            applyWeaponPerk(card) {
+            applyWeaponPerk(card,ctx=Folio.live()) {
+                const {S,G}=ctx;
                 const weapon = (S._weaponChoices || []).find(item => item.id === S.weapon);
                 const perk = weapon?.perk;
                 if (!perk) return;
@@ -18825,7 +18923,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 void art.offsetWidth;
                 art.classList.add('is-playing');
             },
-            dealDmg(dmg, card) {
+            dealDmg(dmg, card, ctx=Folio.live()) {
+                const {S,G}=ctx;
                 const vs = S.vibeScanned > 0 ? 1.5 : 1;
                 let finalRaw = Math.floor(dmg * vs);
                 if (card?.type === 'attack' && S.riposteTurn === S.turn) {
@@ -18848,12 +18947,19 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     G.addLog(`🧹 ${weapon.name}: +${bonus} damage on the first attack hit.`, 'dmg');
                     G.spawnFloatingText('enemy-box', `+${bonus} ${weapon.shortName || 'WEAPON'}`, 'ft-damage');
                 }
-                finalRaw = Regent.empower(finalRaw);
+                finalRaw = Regent.empower(finalRaw,ctx);
                 const abs = Math.min(S.enemy.block, finalRaw);
                 const finalDmg = finalRaw - abs;
                 const hpDamage = Math.min(S.enemy.hp, finalDmg);
                 S.enemy.block -= abs; S.enemy.hp = Math.max(0, S.enemy.hp - finalDmg);
                 S.totalDmg = (S.totalDmg || 0) + hpDamage;
+                if(ctx.preview){
+                    if (hpDamage>0 && Dojo.soloActive() && S.enemy.notes)S.enemy.notes--;
+                    S._cardImpact.hits++;
+                    S._cardImpact.damage+=hpDamage;
+                    S._cardImpact.blocked+=abs;
+                    return;
+                }
                 if (hpDamage>0) Dojo.mute();
                 G.checkBossPhaseTransition();
                 G.syncEnemyIntent();
@@ -18951,7 +19057,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         backgroundPositionY: spell.row * 25 + '%', color: ally.accent
                     });
                     scene.appendChild(art);
-                    const timing = { duration: reduced ? 220 : spell.duration, delay: reduced ? 0 : 48 + i * 72, fill: 'both' };
+                    const timing = { duration: reduced ? 220 : contact+260-i*72, delay: reduced ? 0 : 48 + i * 72, fill: 'both' };
                     const land = (contact - timing.delay) / timing.duration;
                     if (reduced) {
                         art.style.backgroundPositionX = '60%';
@@ -19163,6 +19269,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                 if (S.playedGuard) {
                                     Director.parry();
                                     Dojo.earn('Clean guard');
+                                    if(S.enemy.rainGuard)S.enemy.rainEnergy=true;
                                     S.riposteTurn = S.turn + 1;
                                     hb?.classList.add('riposte-earned');
                                     G.playRiposteArt('riposte-guard-art');
@@ -19308,7 +19415,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 try { SFX.loot(); } catch (e) { }
                 return true;
             },
-            applyBoonBeforeCard(card) {
+            applyBoonBeforeCard(card,ctx=Folio.live()) {
+                const {S,G}=ctx;
                 if (!card || !(S.boons || []).length) return;
                 S._boonTurnState = S._boonTurnState || {};
                 const resonances = new Set(G.activeBoonResonances().map(resonance => resonance.id));
@@ -19330,7 +19438,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     if (resonances.has('fortress_flush')) G.pulseRunBoonResonance('fortress_flush');
                 }
             },
-            resolveBoonAfterCard(card) {
+            resolveBoonAfterCard(card,ctx=Folio.live()) {
+                const {S,G}=ctx;
                 if (!card || !(S.boons || []).length) return;
                 S._boonTurnState = S._boonTurnState || {};
                 const resonances = new Set(G.activeBoonResonances().map(resonance => resonance.id));
@@ -19475,11 +19584,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 chip.classList.add('passive-trigger');
                 setTimeout(() => chip.classList.remove('passive-trigger'), 800);
             },
-            triggerPartyGear(id, message, action = 'support') {
+            triggerPartyGear(id, message, action = 'support',ctx=Folio.live()) {
+                const {S,G}=ctx;
                 if (!(S.companions || []).some(companion => companion.id === id)) return false;
                 S._partyGearTriggered = S._partyGearTriggered || {};
                 if (S._partyGearTriggered[id]) return false;
                 S._partyGearTriggered[id] = true;
+                if(ctx.preview)return true;
                 G.addLog(`⚙ ${message}`, action === 'attack' ? 'dmg' : 'heal');
                 setTimeout(() => {
                     G.pulsePartyCompanion(id);
@@ -19646,7 +19757,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                   const card = CARDS[cid];
                                   return `<button type="button" class="reward-card card-${card.type}${card.school!=null?' lesson-card':''}" data-cid="${cid}" aria-pressed="false" onclick="G.chooseRewardCard('${cid}')">
                                       <span class="reward-cost">${card.cost}</span>
-                                      <span class="reward-em">${cardArtwork(cid)}</span>
+                                      <span class="reward-em">${Folio.art(cid)}</span>
                                       <strong>${card.name}</strong>
                                       <small>${card.desc}</small>
                                   </button>`;
@@ -19758,6 +19869,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!S._royalSealsSettled) {
                     S._royalSealsSettled = true;
                     if (mode === 'boss_win') {
+                        Legacy.win();
                         const seals = G.earnRoyalSeals(3);
                         S._royalSealsEarned = (S._royalSealsEarned || 0) + seals;
                         S._ascensionUnlocked = G.unlockNextAscension(S.difficulty==='panic'?ASCENSION_MAX:S.ascensionLevel || 0);
@@ -19773,7 +19885,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const constipPenalty = mode === 'constipation' ? -3000 : 0;
                 const baseScore = foodScore + stressBonus + combatScore + clearBonus + bossBonus + accPenalty + constipPenalty;
                 const ascensionLevel = Math.max(0, Math.min(ASCENSION_MAX, Math.floor(Number(S.ascensionLevel) || 0)));
-                const ascensionScoreBonus = S.difficulty==='panic'?50:ascensionLevel * 10;
+                const ascensionScoreBonus = (S.difficulty==='panic'?50:ascensionLevel * 10)+Legacy.trial()[3];
                 const score = Math.floor(baseScore * (1 + ascensionScoreBonus / 100));
                 const tier = FLUSH_TIERS.find(t => score >= t.min) || FLUSH_TIERS[FLUSH_TIERS.length - 1];
                 S.result = {
@@ -19781,9 +19893,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     royalSealsEarned: S._royalSealsEarned || 0,
                     royalSealsTotal: readThroneMeta().seals,
                     ascensionLevel,
-                    difficulty:S.difficulty, ascensionScoreBonus,
+                    difficulty:S.difficulty, trial:S.trial, ascensionScoreBonus,
                     ascensionUnlocked: readThroneMeta().unlockedAscension,
                 };
+                Legacy.collect(tier);
                 G.showResult();
                 if (mode === 'boss_win' && !S._homecomingShown) {
                     S._homecomingShown = true;
@@ -19802,7 +19915,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             showResult() {
                 const r = S.result, t = r.tier;
                 document.getElementById('res-rating').textContent = t.name;
-                document.getElementById('res-rating').style.color = t.color;
+                document.getElementById('res-rating').style.color = `color-mix(in srgb, ${t.color} 78%, #fff8df)`;
                 document.getElementById('res-score').textContent = 'Score: ' + r.score.toLocaleString();
                 document.getElementById('res-flavor').textContent = t.quote;
                 document.getElementById('res-stats').innerHTML =
@@ -19812,6 +19925,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     `${Tide.name(r)} · +${r.ascensionScoreBonus || 0}% score · Royal stars ${r.ascensionUnlocked || 0}/${ASCENSION_MAX}<br/>` +
                     `HP: ${S.hero.hp}/${S.hero.maxHp}`;
                 RunChronicle.render(S);
+                Legacy.result(r);
                 G.show('result');
             },
 
@@ -19826,6 +19940,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         .map(entry => ({
                             score: Math.max(-999999999,Math.min(999999999,Math.trunc(Number(entry.score)))),
                             company: Tide.company(entry.company),
+                            trial: [1,2].includes(entry.trial)?entry.trial:0,
                             tier: String(entry.tier || 'UNRANKED').slice(0, 48),
                             color: /^#[\da-f]{3,8}$/i.test(String(entry.color || '')) ? String(entry.color) : '#e8c870',
                             foods: String(entry.foods || 'Unknown meal').slice(0, 180),
@@ -19844,7 +19959,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const fresh = {
                     score: r.score, tier: r.tier.name, color: r.tier.color,
                     foods: S.foods.join(' + '), date: new Date().toLocaleDateString(), floors: S.floorsCleared,
-                    difficulty:r.difficulty, ascension: r.ascensionLevel || 0,
+                    difficulty:r.difficulty, trial:r.trial, ascension: r.ascensionLevel || 0,
                     company: Tide.company({
                         members:S.companions.map(c=>c.id), weapon:S.weapon, visits:S.visits,
                         order:S.mapCleared, mode:r.mode
@@ -19939,6 +20054,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     button.title = S.pounceUsedThisTurn
                         ? 'One limit per turn. Build charge again next turn.'
                         : key+'  ·  '+ally.ultimateName+'   /   '+detail+'   /   '+reqCharge+' cards in a turn';
+                    if(isDuo)button.title+='   /   '+Legacy.describe()+(S._bondUsed?' Already triggered.':'');
                     button.setAttribute('aria-description', button.title);
                 });
             },
@@ -20028,12 +20144,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 pst.style.color = pr < 10 ? 'var(--gold)' : 'var(--red)';
                 document.getElementById('pr-val').textContent = pr.toFixed(1) + '/15';
 
-                const affDisp = document.getElementById('affliction-disp');
-                if (S.afflictions.length > 0) {
-                    affDisp.innerHTML = '⚠ ' + S.afflictions.join(' | ');
-                } else {
-                    affDisp.innerHTML = 'No Afflictions';
-                }
+                Legacy.reminder(document.getElementById('affliction-disp'));
 
                 document.getElementById('chip-blk').textContent = '🛡 ' + S.block;
                 document.getElementById('chip-nrg').textContent = '⚡ ' + S.energy + '/' + S.maxEnergy;
@@ -20117,10 +20228,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     const riposteHint = riposteReady && c.type === 'attack' ? ' Riposte adds ' + RIPOSTE_DAMAGE + ' damage to your first hit.' : '';
                     const counters=afford && Baths.fits(c,inst.cid);
                     const rebounds=afford && Regent.fits(c);
-                    const cardLabel = `${counters?'Advances reflection. ':rebounds?'Pair with Cold to return the next strike. ':''}${hotkey ? `Hotkey ${hotkey}. ` : ''}${tagged ? 'Tag In, free this turn. ' : ''}${c.name}. ${c.desc}.${riposteHint} ${masteryHint} Targets ${targetText}. ${cost} energy${taunted ? `, taunted from ${c.cost}` : ''}.${afford ? '' : ` Need ${cost - S.energy} more energy.`}`;
+                    const cardLabel = `${inst.id===S._bookDrawn?'Bookmarked by Margot. ':''}${counters?'Advances reflection. ':rebounds?'Pair with Cold to return the next strike. ':''}${hotkey ? `Hotkey ${hotkey}. ` : ''}${revived ? 'Revived, free this turn. ' : tagged ? 'Tag In, free this turn. ' : ''}${c.name}. ${c.desc}.${riposteHint} ${masteryHint} Targets ${targetText}. ${cost} energy${taunted ? `, taunted from ${c.cost}` : ''}.${afford ? '' : ` Need ${cost - S.energy} more energy.`}`;
                     const div = document.createElement('div');
                     div.dataset.cardId = inst.id;
                     div.className = `card card-${c.type}` + (c.upgraded ? ' card-polished' : '') + (c.masteryLevel ? ' card-mastered' : '') + (c.bondMastered ? ' card-bonded' : '') + (afford ? '' : ' unafford');
+                    if(S._bookDrawn===inst.id)div.classList.add('book-drawn');
                     if (counters || rebounds) div.classList.add('bath-fit');
                     if (rebounds) div.classList.add('rebound-fit');
                     if (tagged) div.classList.add('tag-free');
@@ -20131,19 +20243,25 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     div.setAttribute('role', 'button');
                     div.setAttribute('aria-disabled', String(!afford));
                     div.setAttribute('aria-label', cardLabel);
-                    const inspect = delay => Director.inspectCard(div, inst, c, {cost, riposteHint, counters, targetText, revived, tagged}, delay);
+                    div.dataset.cid=inst.cid;
+                    const projected=afford?Folio.predict(inst,c,cost):null;
+                    if(projected){
+                        div.setAttribute('aria-label',cardLabel+' '+Folio.verdict(projected)+'. '+Folio.explain(projected));
+                        if(projected.rolls.every(p=>p.down))div.classList.add('fd-finisher');
+                    }
+                    const inspect = delay => Director.inspectCard(div, inst, c, {cost, riposteHint, counters, targetText, revived, tagged,projected}, delay);
                     if (hotkey) {
                         div.dataset.hotkey = hotkey;
                         div.setAttribute('aria-keyshortcuts', hotkey);
                     }
                     div.innerHTML = `<div class="card-foil"></div><div class="card-content-wrap">${hotkey ? `<div class="card-hotkey" title="Press ${hotkey}">${hotkey}</div>` : ''}<div class="card-cost${taunted ? ' taunted' : ''}" title="${taunted ? `Base ${c.cost}, taunted +${cost - c.cost}` : `${cost} energy`}" style="background:${afford ? 'var(--gold)' : 'var(--s3)'};color:${afford ? '#000' : 'var(--mu)'}">${cost}${taunted ? `<span class="card-cost-taunt">+${cost - c.cost}</span>` : ''}</div>
-        <div class="card-emoji" aria-hidden="true">${cardArtwork(inst.cid)}</div>
-        <div class="card-marks" aria-hidden="true">${masteryBadge ? '<span class="card-mastery-badge">'+masteryBadge+'</span>' : ''}${c.bondMastered ? '<span class="card-bond-badge">✦</span>' : ''}</div>
+        <div class="card-emoji" aria-hidden="true">${Folio.art(inst.cid)}
+        <div class="card-marks" aria-hidden="true"><span class="fd-kind">${revived?'Revived':tagged?'Tag in':c.type}</span>${masteryBadge ? '<span class="card-mastery-badge">'+masteryBadge+'</span>' : ''}${c.bondMastered ? '<span class="card-bond-badge">✦</span>' : ''}</div></div>
         <div class="card-name">${CARDS[inst.cid].name}</div>
-        <div class="card-desc">${Director.cardBrief(inst,c)}</div>
+        <div class="card-desc">${Folio.note(inst,c,projected)}</div>
         ${afford ? '' : `<div class="card-disabled-reason">NEED ${cost - S.energy} ENERGY</div>`}
-        <div class="card-type-badge type-${c.type}">${revived ? 'REVIVED · FREE' : tagged ? 'TAG IN · FREE' : c.type.toUpperCase() + ' · ' + targetBadge}</div></div>`;
-                    div.onmouseenter = () => { previewCardTarget(target); inspect(270); };
+        <div class="card-type-badge type-${c.type}">${projected?Folio.caption(c,projected):targetBadge}</div></div>`;
+                    div.onmouseenter = () => { previewCardTarget(target); inspect(490); };
                     div.onmouseleave = () => { Director.hideCard(div); if (document.activeElement !== div) clearCardTargetPreview(); };
                     div.onfocus = () => { previewCardTarget(target); if (div.matches(':focus-visible')) inspect(100); };
                     div.onblur = () => { Director.hideCard(div); if (!div.matches(':hover')) clearCardTargetPreview(); };
@@ -20747,6 +20865,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
         document.addEventListener('keydown', e => {
             const pop = document.getElementById('game-popover');
             if (pop?.matches(':popover-open')) {
+                Margot.key(e,pop.querySelector('#roll-library'));
                 if (!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && pop.querySelector('.fg-scout')) {
                     if (e.code === 'KeyG') {e.preventDefault(); G.popOk()}
                     if (e.code === 'KeyA') {e.preventDefault(); pop.querySelector('.fg-play')?.click()}
@@ -20768,6 +20887,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 return;
             }
 
+            if (S.screen==='corridor' && e.code==='KeyM' && !e.ctrlKey && !e.altKey && !e.metaKey && document.getElementById('roll-scout')) {
+                e.preventDefault();
+                if(!e.repeat)Margot.open();
+                return;
+            }
             if (S.screen==='fame' && !e.ctrlKey && !e.metaKey && !e.altKey) { Tide.hallKey(e); return; }
             const directionKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
             const choice = e.target instanceof Element ? e.target.closest('#map-nodes .map-node, #b-weapons .weapon-card') : null;
@@ -21006,10 +21130,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     _ki = 0;
                     SFX.victory();
                     unlockAch('konami', '🕹', 'Konami Master', 'You know the code.');
-                    // Grant secret bonus: add the legendary weapon to next Breach
-                    if (S._weaponChoices) {
-                        S._weaponChoices[2] = { id: 'w_secret', name: '🌟 THE GOLDEN PLUNGER', role: 'Legendary · secret weapon', desc: 'Forged in the sacred flush.', cards: ['grease_bomb', 'double_flush', 'rage_strike'] };
-                        G.renderBreachWeapons();
+                    // A preview swap must not mutate an equipped weapon mid-run.
+                    if (S.screen==='breach' && !S._weaponPicked) {
+                        S._bonusUnlocked=true;
+                        Legacy.gold();
                     }
                     // Visual flash
                     document.body.style.outline = '4px solid oklch(74% 0.14 80)';
@@ -21042,41 +21166,6 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 (charm ? `<br><b style="color:var(--gold)">Relic Discovered: ${charm.em} ${charm.name}</b><br><small style="color:rgba(239,226,203,0.8)">${charm.desc}</small><br>` : '') +
                 `<br><em>The chest groans open… something glitters within.</em>`, 'Claim Loot', () => G.buildMap());
         };
-
-        // ── PHASE 8C: WAAPI Card-Play Animation ──────────────────────────────────
-        function _animateCardPlay(cardEl) {
-            if (!cardEl) return;
-            const start = cardEl.getBoundingClientRect();
-            const tag = cardEl.dataset.cardTag;
-            const targetsEnemy = cardEl.classList.contains('card-attack') || ['BREW', 'EYE'].includes(tag);
-            const target = document.getElementById(targetsEnemy ? 'enemy-box' : 'hero-box');
-            const end = target?.getBoundingClientRect();
-            const dx = end ? end.left + end.width / 2 - (start.left + start.width / 2) : 0;
-            const dy = end ? end.top + end.height / 2 - (start.top + start.height / 2) : -180;
-            const echo = cardEl.cloneNode(true);
-            echo.classList.remove('card-entering', 'card-played', 'hotkey-fired');
-            echo.classList.add('combat-card-echo');
-            echo.setAttribute('aria-hidden', 'true');
-            echo.removeAttribute('role');
-            echo.removeAttribute('tabindex');
-            echo.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-            Object.assign(echo.style, {
-                left: `${start.left}px`, top: `${start.top}px`,
-                width: `${start.width}px`, height: `${start.height}px`
-            });
-            document.body.appendChild(echo);
-
-            const reducedMotion = G.settings?.reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const travel = echo.animate(reducedMotion ? [
-                { opacity: .92, transform: 'scale(1)' },
-                { opacity: 0, transform: 'scale(.86)' }
-            ] : [
-                { opacity: 1, transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)' },
-                { offset: .38, opacity: 1, transform: `translate3d(${dx * .38}px, ${dy * .28}px, 0) rotate(-7deg) scale(.94)` },
-                { opacity: 0, transform: `translate3d(${dx}px, ${dy}px, 0) rotate(16deg) scale(.38)` }
-            ], { duration: reducedMotion ? 150 : 300, easing: 'cubic-bezier(.2, .82, .22, 1)', fill: 'forwards' });
-            travel.onfinish = () => echo.remove();
-        }
 
         // ── BULLETPROOF START BUTTON ──
         (() => {

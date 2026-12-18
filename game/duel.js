@@ -10,8 +10,7 @@ const Duel = {
             {type:'weakHit',val:4,weak:1,lbl:'Vacancy',cls:'int-atk'}
         ]
     },
-    hushIntent(hp) {
-        const enemy = S.enemy;
+    hushIntent(hp,enemy=S.enemy) {
         const phase = this.guardian.phases[enemy.phaseIdx % 3];
         if (enemy.phaseIdx % 3 === 1 && enemy.interrupted) {
             return {type:'def',val:0,interrupted:true,lbl:'Eclipse sealed · no attack',cls:'int-def'};
@@ -85,7 +84,7 @@ const Duel = {
             <p class="duel-intro">Play two different cards. Once per fight, fuse their echoes or bring back a discarded card. Both choices cost <b>0 Energy</b>.</p>
             ${guide ? '' : `<div class="echo-tray" role="group" aria-label="Select two echoes">${echoes.map(c=>
                 `<button type="button" class="echo" data-echo="${c.id}" aria-pressed="${pair.includes(c)}">
-                ${cardArtwork(c.cid)}<span>${CARDS[c.cid].name}<small>${CARDS[c.cid].type} · ${CARDS[c.cid].cost} Energy</small></span></button>`).join('')}
+                ${Folio.art(c.cid)}<span>${CARDS[c.cid].name}<small>${CARDS[c.cid].type} · ${CARDS[c.cid].cost} Energy</small></span></button>`).join('')}
                 ${ready ? '' : `<span>Play ${2-echoes.length} more ${echoes.length?'card':'cards'} to unlock your duel</span>`}</div>`}
             <p id="duel-notice" aria-live="polite"></p>
             <div class="legend-pair">
@@ -142,7 +141,7 @@ const Duel = {
                 button.dataset.revive = card.id;
                 button.disabled = !ready;
                 const current = cardDataForInstance(card);
-                button.innerHTML = cardArtwork(card.cid) + `<span>${current.name}<small>Revive · free</small></span>`;
+                button.innerHTML = Folio.art(card.cid) + `<span>${current.name}<small>Revive · free</small></span>`;
                 button.title = current.desc;
                 button.onclick = () => this.invoke('revive',[card]);
                 bin.append(button);
@@ -179,7 +178,7 @@ const Duel = {
         scene.className = 'duel-cast ' + kind + (motion ? ' animated' : '');
         scene.setAttribute('role','status');
         const figure='<span class="legend-art"></span>';
-        const art=revive?cardArtwork(pair[0].cid):kind==='dragon'?'<span class="tide-cast">'+figure+'</span>':figure;
+        const art=revive?Folio.art(pair[0].cid):kind==='dragon'?'<span class="tide-cast">'+figure+'</span>':figure;
         scene.innerHTML = `<div class="summon-art">${art}</div>
             <div class="fuse-offerings">${pair.map(c=>cardArtwork(c.cid)).join('')}</div>
             <div class="summon-text"><small>${revive ? 'Card revival' : 'Fusion summon'} · ${name}</small>
@@ -195,13 +194,13 @@ const Duel = {
             scene.insertAdjacentHTML('beforeend','<div class="dc-rift"></div>');
         }
         try {
-            const crest=motion && kind==='dragon' ? Stagecraft.deluge(scene) : null;
+            if(!revive)Revue.summon(scene,kind);
             if(reversal){
                 Director.music(0);
                 Director.tone(80,53,.54,.24);
                 Director.tone(330,1320,.58,.13,.23);
             } else SFX.play('ultimateCharge', .72);
-            if (motion) await wait(revive ? 450 : 920);
+            if (motion) await wait(revive ? 915 : 1995);
             scene.classList.add('landed');
             SFX.play('ultimateImpact', .8);
             if(reversal){
@@ -217,6 +216,7 @@ const Duel = {
                 result = 'Returned to hand · free this turn';
             } else {
                 if (kind==='hex') {
+                    Revue.hit();
                     const gain = Math.min(4,S.hero.maxHp-S.hero.hp);
                     S.hero.hp += gain;
                     S.block += 6+recipe.power;
@@ -228,9 +228,9 @@ const Duel = {
                     enemy.block = 0;
                     const start = enemy.hp;
                     for (let i=0;i<3 && enemy.hp>0;i++) {
-                        if (i && motion) await wait(105);
+                        if (i && motion) await wait(220);
                         G.dealDmg(3+recipe.power);
-                        crest?.();
+                        Revue.hit();
                         scene.querySelector('.summon-text span').textContent = `${i+1} / 3 · ${start-enemy.hp} damage`;
                     }
                     result = (guard ? `${guard} guard shattered · ` : '') + (start-enemy.hp) + ' damage';
@@ -242,8 +242,9 @@ const Duel = {
             }
             scene.querySelector('.summon-text span').textContent = result;
             G.addLog(title + ' · ' + result, revive || kind==='hex' ? 'heal':'dmg');
-            if (motion) await wait(reversal ? 575 : 420);
+            if (motion) await wait(revive?990:kind==='hex'?1420:1170);
         } finally {
+            Revue.clear(scene);
             scene.remove();
             layout.inert = false;
             S._ultimateAnimating = false;

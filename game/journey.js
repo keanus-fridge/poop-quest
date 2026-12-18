@@ -1,6 +1,14 @@
 // The Ninth Stall. Only save at stable boundaries, never mid-animation or mid-turn.
 const Journey = {
     key: 'pq_route_v1',
+    golden(arch){
+        const cards=['grease_bomb','double_flush','rage_strike'];
+        if(arch?.tag==='ROCK SOLID')cards.push('colonic_slam');
+        return {id:'w_secret',name:'The Golden Plunger',shortName:'GOLDEN',role:'Royal · counterattack',
+            desc:'Crowned in the sacred flush.',passive:'First attack each turn grants +3 Block.',
+            perk:{type:'attackBlock',value:3},visualSheet:'assets/sprites/gold-hero.webp',
+            visualGlow:'rgba(255,215,100,.87)',cards};
+    },
     weapons(cName, arch) {
         const choices = [
             { id: 'w_b1', name: 'Rusty Plunger', shortName: 'PLUNGER', role: 'Balanced · reliable opener', desc: 'Straightforward hits reward a sturdy follow-through.', passive: 'First attack each turn grants +2 Block.', perk: { type: 'attackBlock', value: 2 }, visualSheet: 'assets/sprites/hero_cat_adventurer_frames.webp', visualGlow: 'rgba(255, 94, 82, .68)', cards: ['basic_punch', 'guard_up', 'visual_analysis'] },
@@ -21,6 +29,7 @@ const Journey = {
         return choices;
     },
     tile(id) {
+        if(Legacy.line(id))return `<span class="hush-token bath-token" aria-hidden="true" style="background-image:url('${Legacy.line(id).sprite}')"></span>`;
         if (id === 'n11') return `<span class="hush-token bath-token" aria-hidden="true" style="background-image:url('${Baths.find(S._bathId)?.sprite || Baths.rivals[0].sprite}')"></span>`;
         if (id === 'n10') return '<span class="hush-token" aria-hidden="true"></span>';
         const index = [0,1,2,3,4,5,6,4,7,8][Number(id.slice(1))];
@@ -47,10 +56,11 @@ const Journey = {
             foods: S.foods, lifestyles: S.lifestyles, charms: S.charms, boons: S.boons,
             afflictions: S.afflictions, heroMasteries: S.heroMasteries, heroClass: S.heroClass,
             members: S.companions.map(c => c.id), weapon: S.weapon, diet: S.dietaryArchetype.tag,
-            difficulty:S.difficulty, visits:S.visits, throne: S._throneLevels, applied: !!S._throneApplied, extraLife: !!S._lastPly,
+            difficulty:S.difficulty, victories:S.victories, trial:S.trial, heirloom:S.heirloom, visits:S.visits, throne: S._throneLevels, applied: !!S._throneApplied, extraLife: !!S._lastPly,
             rift: S._riftEventChoices?.n2 || [],
             room: corridor ? {
                 name: S._corridorIsBoss ? 'The Mega Cat' : S._corridorEnemy.name, x: charX,
+                bookmark: S._bookmark || null,
                 objects: S.corrEnts.map(({id,x,active}) => ({id,x,active}))
             } : null
         });
@@ -76,6 +86,12 @@ const Journey = {
             check(typeof v.difficulty==='string' && Object.hasOwn(Tide.modes,v.difficulty) && s.ascensionLevel===0);
             s.difficulty=v.difficulty;
         }
+        // Older checkpoints predate the Midnight Line and must retain their exact balance.
+        for(const [key,limit] of [['victories',999999],['trial',2],['heirloom',3]]){
+            s[key]=v[key]===undefined?0:v[key];
+            check(Number.isSafeInteger(s[key]) && range(s[key],0,limit));
+        }
+        check(s.heirloom<=s.victories && s.trial<=s.victories);
         for (const k of ['hp','maxHp','vit','str','int','agi']) {
             check(range(v.hero[k], -100, 100000));
             s.hero[k] = v.hero[k];
@@ -115,7 +131,7 @@ const Journey = {
         check(['COMBUSTION','COMPACTED BULK','ZEN HARMONY','SURGE SPEED','ROCK SOLID','BALANCED'].includes(v.diet));
         s.dietaryArchetype = {tag:v.diet};
         s._weaponChoices = this.weapons(s.heroClass, s.dietaryArchetype);
-        if (v.weapon === 'w_secret') s._weaponChoices[2] = {id:'w_secret',name:'The Golden Plunger',shortName:'GOLDEN'};
+        if (v.weapon === 'w_secret') s._weaponChoices[2] = this.golden(s.dietaryArchetype);
         check(s._weaponChoices.some(w=>w.id === v.weapon));
         s.weapon = v.weapon;
         s._weaponPicked = true;
@@ -126,6 +142,8 @@ const Journey = {
         check(!s.mapCleared.includes('n9') && new Set(s.mapCleared).size === s.mapCleared.length);
         check(v.mapCurrent === null || nodes.includes(v.mapCurrent));
         s.mapCurrent = v.mapCurrent;
+        const trains=new Set([...s.mapCleared,s.mapCurrent].filter(id=>Legacy.line(id)));
+        check(trains.size<=1 && [...trains].every(id=>Legacy.line(id).wins<=s.victories));
         if(s.mapCleared.includes('n11') || (v.corridor && s.mapCurrent==='n11')){
             check(!!Baths.find(v.bath));
             s._bathId=v.bath;
@@ -140,6 +158,7 @@ const Journey = {
             const enemy = ENEMIES.find(e=>e.name === room?.name);
             check(enemy && (enemy.name === 'The Mega Cat') === (node.type === 'boss') &&
                 (node.id==='n11' ? enemy===Baths.find(s._bathId) : !enemy.steam) &&
+                (Legacy.line(node.id) ? enemy===Legacy.line(node.id) : !enemy.line) &&
                 (enemy.name === 'The Hush') === (node.id === 'n10') && range(room.x,2,295));
             const kind = node.type === 'boss' ? 'boss' : 'e1';
             const pieces = {
@@ -155,6 +174,12 @@ const Journey = {
                 return {id,x,active,...pieces[id]};
             });
             s._resumeRoom = {x:room.x,enemy,objects};
+            // Old rooms have no bookmark. Only a card actually offered here can be reserved.
+            if(room.bookmark!=null) {
+                check(Margot.eligible({mapCurrent:node.id,corrEnts:objects}) &&
+                      Margot.offers(s.deck).some(it=>it.id===room.bookmark));
+                s._bookmark=room.bookmark;
+            }
         }
         s.visits=RunChronicle.restore(v.visits);
         s._slotContent = raw;

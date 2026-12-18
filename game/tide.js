@@ -29,12 +29,12 @@ const Tide = {
         Director.tone(mode==='panic'?220:440,mode==='panic'?98:659,.2,.08,0,'triangle');
     },
     name(run){
-        return this.modes[run.difficulty] || (run.ascensionLevel?'Legacy ASC '+run.ascensionLevel:this.modes.chill);
+        return (this.modes[run.difficulty] || (run.ascensionLevel?'Legacy ASC '+run.ascensionLevel:this.modes.chill)) + (run.trial?' · '+Legacy.trial(run)[0]:'');
     },
     // The trigger is a card count, never an energy count. The same guard flag
     // controls parries. Passive Block from a weapon does not arm a parry.
-    extra(){
-        return S.difficulty==='panic' && !S.playedGuard && S.cardsPlayedThisTurn>=3 ? 3 : 0;
+    extra(state=S){
+        return state.difficulty==='panic' && !state.playedGuard && state.cardsPlayedThisTurn>=3 ? 3 : 0;
     },
     risk(){
         const badge=document.getElementById('ascension-fight-badge');
@@ -270,6 +270,7 @@ Object.assign(Tide,{
 // Build sprite paths from the game's own catalogs, never from saved display text.
 Object.assign(Tide,{
     gear(id){
+        if(id==='w_secret')return Journey.golden();
         const special=id==='w_leg1'?'Legendary Hedonist':id==='w_leg2'?'Doom Binger':'';
         return Journey.weapons(special).find(w=>w.id===id);
     },
@@ -327,9 +328,10 @@ Object.assign(Tide,{
             button.className='fame-entry';
             button.type='button';
             button.innerHTML='<span class="fame-num"></span><span class="fame-info"><b class="fname"></b><span class="fmeta"></span></span><b class="fame-score"></b>';
-            const mode=entry.difficulty?this.modes[entry.difficulty]:entry.ascension?'ASC '+entry.ascension:'';
+            const mode=entry.difficulty?this.name(entry):entry.ascension?'ASC '+entry.ascension:'';
             button.querySelector('.fame-num').textContent=String(i+1).padStart(2,'0');
             button.querySelector('.fname').textContent=entry.tier;
+            button.querySelector('.fame-num').insertAdjacentHTML('beforeend',Legacy.mascot(entry.tier));
             const n=entry.company?.order.length;
             const count=n?n+(n===1?' fight':' fights'):entry.floors+(entry.floors===1?' corridor':' corridors');
             button.querySelector('.fmeta').textContent=[entry.foods,count,mode].filter(Boolean).join('  ·  ');
@@ -338,10 +340,12 @@ Object.assign(Tide,{
             button.onclick=()=>show(i,true);
             list.append(button);
         });
+        Legacy.prepareMuseum(entries);
         list.scrollTop=0;
         show(index);
     },
     hallKey(event){
+        if(Legacy.museumKey(event))return;
         if(event.code==='Escape'){
             event.preventDefault();
             G.show('title');

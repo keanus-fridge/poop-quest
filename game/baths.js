@@ -182,21 +182,23 @@ const Baths = {
             return;
         }
     },
-    played(card,cid){
-        const foe=S.enemy, r=foe.rival;
-        if(!r)return this.perk(card);
+    played(card,cid,ctx=Folio.live()){
+        const foe=ctx.S.enemy, r=foe.rival;
+        if(!r)return this.perk(card,ctx);
         if(foe.hp<=0||foe.phaseIdx%2)return;
         const p=foe.pattern;
         if(!this.matches(r,p.count,p.seen,card,cid))return;
         p.seen.add(cid);
         p.count++;
+        if(ctx.preview)return;
         Director.tone(370+p.count*84,540+p.count*84,.19,.09);
         if(p.count===r.goal){
             [659,988].forEach((hz,i)=>Director.tone(hz,hz,.54,.08,.08*(i+1)));
             G.addLog(r.phases[0].lbl+' reversed! End turn to return '+r.counter+' damage.','blk');
         }
     },
-    perk(card){
+    perk(card,ctx=Folio.live()){
+        const {S,G}=ctx;
         const foe=S.enemy, r=this.earned();
         if(!r||foe.perkFired)return;
         let msg='';
@@ -212,10 +214,11 @@ const Baths = {
             foe.hp-=dmg; S.totalDmg+=dmg; S.hero.hp+=gain;
             G.checkBossPhaseTransition();
             G.spawnFloatingText('enemy-box','DRAIN −'+dmg,'ft-poison');
-            if(!S._cardImpact?.hits)Director.impact(dmg,0);
+            if(!ctx.preview&&!S._cardImpact?.hits)Director.impact(dmg,0);
             msg='Drain '+dmg+(gain?' · +'+gain+' HP':'');
         }else return;
         foe.perkFired=true;
+        if(ctx.preview)return;
         G.addLog(r.prize+' · '+msg,'heal');
         G.spawnFloatingText('hero-box',msg,r.id==='admiral'?'ft-block':'ft-heal');
         const icon=document.getElementById('bath-medal');

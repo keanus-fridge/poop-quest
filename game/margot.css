@@ -1,0 +1,80 @@
+/* Each action owns one complete row of six independent poses. */
+.margot-wings {
+ display:block;background:url('../assets/sprites/margot.webp') 0 0/600% 400% no-repeat;
+ aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 6px 6px #16062599);
+ animation:margot-read 1.08s steps(6,jump-none) infinite;
+}
+@keyframes margot-read {from{background-position-x:0}to{background-position-x:100%}}
+#roll-scout {
+ position:absolute;z-index:20;top:31%;left:13%;translate:-50% 0;display:grid;justify-items:center;
+ width:clamp(148px,13vw,252px);cursor:pointer;color:#ffe8b7;background:transparent;
+ border:0;padding:0;outline-offset:3px;border-radius:20%;isolation:isolate;
+}
+#roll-scout::before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side,#ffc98265,transparent)}
+#roll-scout .margot-wings {width:clamp(116px,min(11.9vw,22vh),232px);transition:translate .4s ease}
+#roll-scout .roll-sign {
+ display:flex;align-items:center;gap:.45em;line-height:1.04;justify-content:center;max-width:100%;
+ font:700 clamp(13px,1.02vw,20px)/1.07 Georgia,serif;text-shadow:0 2px 3px #000b;padding:.34em .67em;
+ background:linear-gradient(180deg,#391c3eeb,#150e22f5);border:1px solid #e8ad61;border-radius:6px;box-shadow:0 4px 13px #000a;
+}
+#roll-scout kbd,#roll-library kbd {display:inline-grid;place-items:center;flex:none;color:#fff4d8;
+ font:750 .92em/1.26 'Segoe UI',sans-serif;border-radius:4px;background:#1a1025;border:1px solid #e8bb7e;min-width:1.4em}
+#roll-scout.marked .roll-sign {background:linear-gradient(#92383b,#430e28);border-color:#ffdc91}
+#roll-scout:is(:hover,:focus-visible) .roll-sign {box-shadow:0 0 15px #f49e55aa;background:#673766}
+#corr-viewport:has(#hero-sprite.moving) #roll-scout:not(.stamping) .margot-wings {
+ background-position-y:33.3333%;animation-duration:.64s;translate:5% -5%}
+#roll-scout:is(:hover,:focus-visible) .margot-wings,#roll-library .margot-wings {
+ background-position-y:66.6667%;animation-duration:1.45s}
+#roll-scout.stamping .margot-wings {background-position-y:100%;animation:margot-read 1.18s steps(6,jump-none) 1 both}
+#roll-scout.stamping .roll-sign {animation:roll-press .47s .52s ease-out both}
+@keyframes roll-press {0%{scale:1}28%{scale:.86;filter:brightness(.7)}60%{scale:1.09;filter:brightness(1.7)}100%{scale:1}}
+#s-fight #hand-area .book-drawn .card-emoji::before {
+ content:"";position:absolute;inset:0 auto auto 50%;background:linear-gradient(90deg,#8c1931,#e24541 52%,#92233e);
+ box-shadow:inset 0 0 0 2px #ffcf74;width:13%;height:34%;z-index:3;translate:-50% 0;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+#game-popover:has(#roll-library) {
+ width:min(92vw,123vh,1230px);max-width:none;max-height:96vh;overflow-y:auto;margin:0;
+ padding:clamp(14px,2.5vh,32px) clamp(20px,3.8vh,44px);color:#fff3d4;border:1px solid #f0bf75;
+ background:linear-gradient(#160b21ae,#180f2099 22%,#09101cdc 79%,#0a111bfa),
+ url('../assets/three-ply-archive.webp') 50% 50% / cover no-repeat;
+ box-shadow:0 24px 90px #000b,inset 0 0 0 4px #1e0e1e,inset 0 0 0 5px #ca9d696e;
+ line-height:1.2;isolation:isolate}
+#game-popover:has(#roll-library) #pop-title {font:700 clamp(26px,4.35vh,52px)/1.03 Georgia,serif;
+ letter-spacing:.018em;text-align:center;color:#ffdd96;margin:0;text-shadow:0 2px 2px #080512,0 0 18px #3a130a}
+#game-popover:has(#roll-library) #pop-body {padding:0;margin:0;max-height:none;overflow:visible}
+#roll-library {color:#f4e3d3;font:500 clamp(14px,1.94vh,24px)/1.28 'Segoe UI',system-ui,sans-serif}
+#roll-library header {display:flex;align-items:center;justify-content:center;text-align:left;gap:2%;margin:1vh 0;
+ text-shadow:0 2px 3px black,0 0 12px #100920}
+#roll-library .margot-wings {height:17.2vh;flex:none}
+#roll-library header>div {width:72%}
+#roll-library header small,.roll-kind {font-weight:750;font-size:.81em;color:#ffdb91;letter-spacing:.11em;text-transform:uppercase}
+#roll-library header q {display:block;margin:.19em 0 .45em;font:italic 600 1.23em/1.11 Georgia,serif;color:#fff4cb}
+#roll-library header p {margin:0;color:#e3e3f6}
+#roll-library header b {color:#fff}
+.roll-shelf {display:flex;align-items:stretch;justify-content:center;gap:2.05%}
+#roll-library .roll-option {display:flex;flex-flow:column;align-items:center;gap:.33em;text-align:center;
+ flex:0 0 31.9%;min-width:0;position:relative;cursor:pointer;background:linear-gradient(#39233a,#151429 52%,#0b1521);
+ color:#fff6d8;font:inherit;border:1px solid #b98f69;box-shadow:inset 0 0 0 2px #0f0b20,0 3px 12px #0008;
+ border-radius:9px;padding:4px 4px .7em;transition:translate .2s ease, box-shadow .22s}
+#roll-library .roll-option[aria-pressed=true] {border-color:#ffb1ad;background:linear-gradient(#542035,#281227)}
+#roll-library .roll-option:is(:hover,:focus-visible) {outline:1px solid #ffe3a2;outline-offset:2px;box-shadow:0 0 20px #ffb84c66;translate:0 -4px}
+#roll-library .roll-paint {position:relative;width:100%;margin-bottom:.34em}
+#roll-library .folio-panel {border-radius:5px 5px 2px 2px;border-bottom:1px solid #b98f69}
+#roll-library kbd {position:absolute;left:4%;top:6%;font-size:1.1em;background:#100b20f2}
+#roll-library strong {font:700 1.29em/1.14 Georgia,serif}
+#roll-library .roll-rule {color:#d8e6e9;padding:0 5% .2em;text-wrap:pretty}
+#roll-library .roll-option small {font-size:.82em;color:#ffce91;padding:0 .4em .25em}
+#roll-library .roll-pick {margin-top:auto;color:#f2cb8d;padding:.28em .9em;border-radius:4px;
+ background:#251c2d;border:1px solid #795b47;font-weight:650}
+#roll-library .roll-option:is(:hover,:focus-visible) .roll-pick {color:#351829;background:#ffe4a0}
+#roll-library footer {font-size:.92em;color:#dfcfd6;text-align:center;margin:1.8vh auto .92vh}
+#game-popover:has(#roll-library) .pop-actions {justify-content:center}
+#game-popover:has(#roll-library) #pop-ok {background:#0d1627cf;border:1px solid #9a816a;color:#ffe7b5;
+ font:600 clamp(14px,1.82vh,22px)/1.25 'Segoe UI',system-ui;padding:.45em 1.3em;letter-spacing:.01em}
+#game-popover:has(#roll-library) #pop-ok:is(:hover,:focus-visible){background:#503450;color:white}
+html.user-reduced-motion :is(#roll-scout .margot-wings,#roll-library .margot-wings,#roll-scout .roll-sign,#roll-library .roll-option) {
+ animation:none!important;transition:none!important;translate:none!important}
+@media (prefers-reduced-motion:reduce) {
+ #roll-scout .margot-wings,#roll-library .margot-wings,#roll-scout .roll-sign,#roll-library .roll-option {
+  animation:none!important;transition:none!important;translate:none!important}
+}

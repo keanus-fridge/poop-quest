@@ -1,0 +1,264 @@
+.rv-flight {display:block;position:fixed;aspect-ratio:1;pointer-events:none;z-index:1800;background-repeat:no-repeat;filter:drop-shadow(0 3px 4px #07132677);will-change:transform,opacity}
+#s-fight #dc-cue {overflow-wrap:anywhere}
+
+/* The first beat gives the performers the screen. The second brings in the
+   actual opponent or the hero receiving the spell, all above the score line. */
+.rv-stage {position:absolute;inset:0;pointer-events:none;z-index:3;isolation:isolate}
+.rv-target {position:absolute;left:75%;top:43%;width:min(27vw,36vh);aspect-ratio:1;transform:translate(-50%,-50%)}
+.rv-target>i,.rv-bolt,.rv-legend {display:block;position:absolute;aspect-ratio:1;background-repeat:no-repeat;filter:drop-shadow(0 6px 6px #000b)}
+.rv-target>i {inset:0;width:100%}
+.rv-target .rv-impact {inset:-6%;width:112%;filter:drop-shadow(0 3px 6px #32edff71)}
+#s-fight #ultimate-cinematic.rv-strike .ultimate-portrait-frame {translate:-24vw 0;transition:translate .5s cubic-bezier(.16,.85,.39,1)}
+#s-fight #ultimate-cinematic.rv-strike #ultimate-party-effects {display:none}
+#s-fight #ultimate-cinematic.rv-strike .ultimate-copy {position:relative;z-index:5}
+#s-fight #ultimate-cinematic.rv-strike .ultimate-hero-art {animation-duration:1.04s}
+.rv-summon .summon-art,.duel-cast.dc-reversal.rv-summon .summon-art {height:60vh;bottom:39%;display:grid;place-items:center}
+.rv-summon .rv-legend {width:min(46vw,61vh);position:relative;background-size:400% 300%;filter:drop-shadow(0 8px 9px #0009) drop-shadow(0 0 11px #8af2ff57)}
+.duel-cast.rv-summon.hex .rv-legend {filter:drop-shadow(0 8px 9px #000b) drop-shadow(0 0 12px #ec88fe57)}
+.duel-cast.rv-summon .summon-text {top:65%;z-index:4}
+.duel-cast.rv-summon.animated .rv-legend {animation:rv-reveal 3.04s ease-in-out both}
+@keyframes rv-reveal {0%,30% {translate:0 0} 48% {translate:-25vw -1vh} 64% {translate:-22vw 1vh} 84%,100% {translate:-25vw 0}}
+.animated .fuse-offerings {animation-duration:.78s}
+.animated .summon-art {animation-duration:.68s;animation-delay:.48s}
+.duel-cast.rv-summon.animated .summon-text {animation-delay:.49s}
+.duel-cast.rv-summon.dc-reversal .summon-text {top:64%;padding-top:1vh}
+
+/* Curtain Call • the postgame gallery */
+#party-draft-preview {white-space:pre-line}
+#legacy-kit:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#s-breach:has(#legacy-kit:not([hidden])) .breach-heading {min-height:0}
+#legacy-kit .kit-choice {
+ position:relative;display:grid;min-width:0;align-items:center;grid-template-columns:clamp(39px,min(4.3vw,6.1vh),70px) auto minmax(0,1fr) 1em;
+ gap:3px clamp(7px,.73vw,16px);text-align:left;padding:5px clamp(7px,.9vw,16px);
+ border-radius:8px;border:1px solid #987343;color:#ffe1a3;
+ background:linear-gradient(112deg,#24484a,#10222cee 44%,#101620f5);
+ box-shadow:inset 0 0 0 3px #101e27,inset 0 0 0 4px #b58b4824}
+#legacy-kit .kit-choice:has(#legacy-trial) {background:linear-gradient(112deg,#403153,#1a2131f5 44%,#181629f5)}
+#legacy-kit .kit-choice i {width:100%;aspect-ratio:1;grid-column:1;grid-row:1/3;
+ background:center / contain no-repeat;filter:drop-shadow(0 3px 4px #02041596)}
+#legacy-kit .kit-choice span {color:#99e3d6;text-transform:uppercase;align-self:end;
+ font:700 clamp(10px,.77vw,15px)/1.44 system-ui;letter-spacing:.13em}
+#legacy-kit .kit-choice:has(#legacy-trial) span {color:#dbc5ff}
+#legacy-kit .kit-choice strong {align-self:end;font:700 clamp(14px,1.14vw,22px)/1.12 Georgia,serif}
+#legacy-kit .kit-choice small {grid-column:2/4;align-self:start;color:#e3f0f3;font:500 clamp(12px,.94vw,18px)/1.25 system-ui}
+#legacy-kit .kit-choice::after {content:"▾";grid-area:1 / 4 / 3;justify-self:center;font:700 19px/1 system-ui}
+#legacy-kit .kit-choice select {position:absolute;inset:0;opacity:0;width:100%;height:100%;
+ font:500 clamp(12px,1vw,17px)/1.15 system-ui;cursor:pointer;background:#0b1b25;color:#effbea}
+#legacy-kit .kit-choice:is(:hover,:focus-within) {outline:1px solid #ffe3a2;border-color:#ffc66b;
+ box-shadow:inset 0 0 0 3px #10242d,inset 0 0 0 4px #efc3845e,inset 0 0 22px #efb75c22}
+@media (forced-colors:active){
+ #legacy-kit .kit-choice select {opacity:1}
+ #legacy-kit .kit-choice > :not(select),#legacy-kit .kit-choice::after {visibility:hidden}
+}
+#s-result .result-wrap {width:min(95vw,1420px);grid-template-columns:minmax(0,.84fr) minmax(0,1fr) minmax(0,1.16fr);
+ padding:min(3.2vh,2.1vw);gap:min(1.35vh,14px) min(1.75vw,26px);
+ background:linear-gradient(130deg,#081620fa,#0a1a21ee 55%,#161317fa);box-shadow:0 12px 64px #010910d1,inset 0 0 0 5px #142434,inset 0 0 0 6px #8e765d70}
+#s-result #roll-winner {grid-column:1;grid-row:2/6;align-self:stretch;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;padding-bottom:1vh;
+ border:1px solid #d5ab7366;border-radius:8px;
+ background:radial-gradient(ellipse at 50% 42%,#eda94955,transparent 58%),linear-gradient(#091725a8,#0715223b 52%,#091620e8 98%),url('../assets/laurels.webp') center 66%/cover}
+.roll-star {display:block;width:100%;aspect-ratio:1;background-size:600% 400%;background-position:0 calc(var(--row) * 100% / 3);background-repeat:no-repeat;filter:drop-shadow(0 7px 4px #130e22a8)}
+#roll-winner .roll-star {width:min(94%,32vh);filter:drop-shadow(0 10px 7px #130e22a8) drop-shadow(0 0 18px #ffcd676b)}
+#roll-winner b {color:#ffe0a2;font:700 clamp(19px,1.73vw,30px)/1.14 Georgia,serif;text-shadow:0 2px 6px #000;max-width:96%;text-wrap:balance;padding:4px}
+#s-result :is(#res-rating,#res-score,#res-flavor,#res-stats) {grid-column:2}
+#s-result #res-rating {font-size:clamp(28px,3vw,46px);text-shadow:0 2px 3px #010912}
+#s-result #run-chronicle {grid-column:3;max-height:53vh;overflow-y:auto;scrollbar-color:#ad9367 #081423}
+#s-result #res-unlocks:not([hidden]) {grid-column:1/-1;grid-row:6;
+ padding:1.2vh 6px;border-block:1px solid #c9ab6170;text-align:center;background:linear-gradient(90deg,transparent,#21483e,transparent);
+ color:#98ffce;font:700 clamp(14px,1.18vw,20px)/1.3 system-ui;white-space:pre-wrap}
+#s-result .res-btns {grid-row:7;margin:0}
+#s-fame .fame-num {display:flex;align-items:center;gap:clamp(7px,1vw,16px)}
+#s-fame .fame-num .roll-star {width:clamp(47px,7vh,81px)}
+#s-fame .fame-entry {padding-block:clamp(4px,.75vh,10px)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.user-reduced-motion) :is(#roll-winner,.fame-entry[aria-pressed=true]) .roll-star {animation:roll-encore 2.8s linear infinite}
+}
+@keyframes roll-encore {
+ 0%,14%,88%,100% {background-position-x:0;animation-timing-function:steps(6,jump-none)}
+ 49% {background-position-x:100%;animation-timing-function:steps(6,jump-none)}
+}
+@media(max-height:780px),(max-width:1150px){
+ #s-result .result-wrap {padding:16px;gap:7px 13px}
+ #s-result #res-stats {font-size:13px;line-height:1.44}
+ #s-result #res-rating {font-size:29px}
+ #s-result #run-chronicle {padding:10px}
+ #s-result #chronicle-stops small,#s-result #chronicle-hint {font-size:13px}
+}
+/* The Midnight Line. Keep backdrops at their native aspect ratios. */
+#s-map #map-nodes .night-station {
+ position:absolute;display:grid;gap:1vh;z-index:3;top:50%;left:calc(50% - min(47vw,1010px));translate:0 -50%;
+ width:min(17vw,314px)
+}
+#s-map #map-nodes .night-station .map-node {
+ display:grid;grid-template-rows:auto 1fr auto auto;gap:3px;align-items:center;justify-items:center;
+ width:100%;height:auto;transform:none!important;padding:clamp(7px,1.2vh,14px) 2px;
+ border-radius:11px;border:1px solid #8eaccc;box-shadow:0 8px 18px #04091491,inset 0 0 0 4px #08142898,inset 0 0 0 5px #a0deff38;
+ background:linear-gradient(#041028ec,#09133333 49%,#081323e6 78%),url('../assets/night-line.webp') center / cover;
+ color:#f6dfa5;text-shadow:0 1px 5px #000;letter-spacing:normal;text-transform:none;
+}
+#s-map .night-station .map-node img {height:clamp(68px,10.75vh,163px);filter:drop-shadow(0 5px 4px #08061add)}
+#s-map .night-station .map-node span {font:700 clamp(11px,.82vw,16px)/1.2 Consolas,monospace;text-transform:uppercase;letter-spacing:.085em;color:#a6eafa}
+#s-map .night-station .map-node b {font:700 clamp(16px,1.19vw,22px)/1.2 Georgia,serif}
+#s-map .night-station .map-node small {font:500 clamp(11px,.91vw,17px)/1.35 system-ui;color:#fff4d5}
+#s-map #map-nodes .night-station .map-node:is(.dc-destination,:focus-visible,:hover) {border-color:#ffe8b7;filter:brightness(1.23)}
+#s-map #map-nodes .night-station .map-node.cleared {filter:none;opacity:.82}
+#s-corridor.night-line[class] #corr-viewport {
+ --floor:10%;background:linear-gradient(180deg,#040b2755,transparent 45%,#1020462d),url('../assets/night-line.webp') calc(50% - var(--drift,0%)) 50% / cover no-repeat!important;
+}
+#s-corridor.night-line #corr-viewport::after {height:11%;background:linear-gradient(transparent,#070a1f99)!important}
+#s-corridor.night-line #corr-viewport::before {background:none}
+#s-corridor.night-line :is(.corr-parallax,.corr-region-landmark,.corr-floor-tile,.corr-torch,.corr-wall-lantern,.corr-cleaning-prop) {display:none!important}
+#s-corridor.night-line #corr-world #cent-e1 {height:auto;width:clamp(137px,16vw,29vh);aspect-ratio:1;image-rendering:auto;filter:drop-shadow(0 6px 6px #130a1a99)}
+#s-fight.night-line {background:linear-gradient(#0b173dcc,#05051afd),url('../assets/night-line.webp') center/cover}
+#s-fight.night-line .f-arena {--panorama:url('../assets/night-line.webp');--haze:linear-gradient(#04092388,transparent 39%,#0d0a1f15 69%,#040914ba);background:var(--haze),var(--panorama) center 70% / cover!important}
+#s-fight.night-line #enemy-sprite-wrap #enemy-fight-sprite {image-rendering:auto;scale:1.11;filter:drop-shadow(0 7px 4px #120f25b5)}
+
+#s-corridor.night-line :is(.vault-depth,.ledge-art) {display:none!important}
+#s-corridor.night-line[class] #corr-viewport {background-position:calc(50% + 2.8 * var(--drift,0%)) 50%!important}
+
+#s-map #map-nodes:has(.night-station) .map-floor::before {display:none}
+#s-map .night-station .map-node b {font-size:clamp(14px,1.19vw,22px)}
+
+
+
+.card-art.art-inspector {background-image:url('../assets/sprites/inspector.webp')}
+.card-art.art-duchess {background-image:url('../assets/sprites/duchess.webp')}
+.card-art:is(.art-inspector,.art-duchess) {background-size:600% 400%;background-repeat:no-repeat}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.user-reduced-motion) :is(.card:hover,.card:focus-visible,.lesson-card,.lesson-won) .card-art:is(.art-inspector,.art-duchess) {
+   animation:ticket-art .94s steps(6,jump-none) infinite alternate;
+ }
+}
+@keyframes ticket-art {from{background-position:0 66.66667%}to{background-position:100% 66.66667%}}
+
+#s-fight .f-status {align-items:center}
+#s-fight #affliction-disp.bond-hint {
+ text-transform:none;letter-spacing:normal;color:#e0e6ea!important;display:flex;align-items:center;gap:.7em;line-height:1.15;
+ font:500 clamp(11px,.87vw,16px)/1.16 system-ui!important;min-width:0;
+}
+#affliction-disp.bond-hint b {
+ padding:.25em .62em;color:#a8f3e7;border:1px solid #68bcb67a;background:#132a32;border-radius:4px;
+ white-space:nowrap;letter-spacing:.02em
+}
+#affliction-disp.bond-paid b {color:#ffd994;border-color:#967950;background:#302412}
+#affliction-disp.bond-paid b::before {content:'✓ '}
+#s-fight .f-status:has(.bond-hint) {display:grid;grid-template-columns:1fr auto 1fr;gap:8px}
+#s-fight .f-status:has(.bond-hint) .pile-counters {justify-self:end}
+
+#legacy-kit:has(#gold-swap) {grid-template-columns:repeat(2,minmax(0,1fr)) min(19vw,286px)}
+#legacy-kit:has(> #gold-swap:only-child) {grid-template-columns:min(24vw,310px);justify-content:center}
+#gold-swap {display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d5ab60;border-radius:8px;
+ background:linear-gradient(110deg,#3d2c12,#201827);font:700 clamp(13px,1vw,18px)/1.14 Georgia,serif;color:#ffdc91;cursor:pointer}
+#gold-swap i {display:block;flex:none;width:min(4vw,6.1vh);aspect-ratio:1;background:url('../assets/sprites/gold-hero.webp') left top / 600% 400% no-repeat}
+#gold-swap:is(:hover,:focus-visible,[aria-pressed=true]) {background:linear-gradient(110deg,#69512d,#382c25);outline:1px solid #ffdc91;color:#fff4ab}
+#s-fight .gold-shot {filter:sepia(.88) saturate(3.2) brightness(1.16) drop-shadow(0 0 7px #eca02680)}
+/* The eclipse and the painted source of light share an anchor at every PC
+   aspect ratio. Only the sky is darkened. The palette returns on contact. */
+.duel-cast.rv-summon {
+ --paint:url('../assets/sea-of-porcelain.webp');--sky-y:15.8%;--orb:7.54%;
+ background:#040b23;overflow:hidden;
+}
+.duel-cast.rv-summon.hex {
+ --paint:url('../assets/three-ply-archive.webp');--sky-y:16.5%;--orb:16.34%;
+ background:#0b0615;
+}
+.rv-horizon {
+ position:absolute;z-index:-3;top:calc(var(--sky-y) - 1px);left:50%;width:max(100vw,177.684vh);
+ aspect-ratio:1672/941;translate:-50% calc(-1 * var(--sky-y));pointer-events:none;
+ background:var(--paint) center / contain no-repeat;
+}
+.rv-horizon .rv-occult {display:none}
+.duel-cast.rv-summon.dc-reversal .rv-occult {
+ display:block;position:absolute;left:50%;top:var(--sky-y);width:var(--orb);aspect-ratio:1;
+ translate:-50% -50%;border-radius:50%;background:#00000a;
+ box-shadow:inset 0 0 12px #bc3b2e8a,0 0 3px 1px #fffed9,0 0 14px 6px #ff5d31,0 0 55px 11px #ff4d00a8;
+}
+.duel-cast.rv-summon::before {
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(180deg,#03071c14 0%,#030f3c23 26%,#040c28a6 44%,#03091459 58%,#070917e6 70%,#060715ae 100%);
+}
+.duel-cast.rv-summon.hex::before {background:linear-gradient(180deg,#16132c04,#1604233b 48%,#11032522 60%,#0b041ddd 70%,#10091755)}
+.duel-cast.rv-summon.dc-reversal:not(.landed) .rv-horizon {filter:brightness(.46) saturate(.72)}
+.duel-cast.rv-summon.dc-reversal.animated.landed .rv-horizon {animation:rv-daybreak .62s cubic-bezier(.18,.67,.39,1) both}
+.duel-cast.rv-summon.dc-reversal.animated.landed .rv-occult {animation:rv-eclipse-break .49s ease-out both}
+@keyframes rv-daybreak {
+ from {filter:brightness(.46) saturate(.72)}
+ 29% {filter:brightness(1.24) saturate(1.17)}
+ to {filter:none}
+}
+@keyframes rv-eclipse-break {
+ from {opacity:1;scale:1}
+ 45% {opacity:.8;scale:.63}
+ to {opacity:0;scale:.05}
+}
+.duel-cast.rv-summon .summon-text {top:66%;width:100%;padding:1.55vh 2vw;border:0;background:none;text-shadow:0 2px 6px #030517}
+.duel-cast.rv-summon .summon-text small {font:700 clamp(14px,1.3vw,24px)/1.2 Consolas,monospace;letter-spacing:.15em}
+.duel-cast.rv-summon .summon-text strong {font-size:clamp(34px,min(5.5vw,8.35vh),118px);text-wrap:balance}
+.duel-cast.rv-summon .summon-text span {font:700 clamp(17px,1.58vw,31px)/1.16 system-ui}
+.duel-cast.rv-summon .rv-target>i:first-child {filter:drop-shadow(0 10px 6px #000b) drop-shadow(0 0 14px #b1e6ff55)}
+.duel-cast.rv-summon .rv-plume {pointer-events:none;display:block;position:absolute;left:50%;top:0;aspect-ratio:1;transform-origin:50% 76%;background-repeat:no-repeat;filter:drop-shadow(0 0 9px #f0fff878)}
+.duel-cast.rv-summon .rv-target::before,.duel-cast.rv-summon .summon-art::before {content:'';position:absolute;bottom:-1%;left:18%;width:64%;height:8%;background:radial-gradient(ellipse,#060520d8,transparent 71%);pointer-events:none}
+.duel-cast.rv-summon .summon-art::before {width:23%;left:14%;height:6%;opacity:0}
+.duel-cast.rv-summon.animated .summon-art::before {animation:rv-shadow-in .29s 1.49s both}
+@keyframes rv-shadow-in {to{opacity:1}}
+
+/* Each completed run leaves a permanent exhibit, apart from the score table. */
+#roll-winner small {padding:.37em .74em;font:650 clamp(11px,.88vw,16px)/1.15 system-ui;color:#b1f3e7;
+ background:#102a31e8;border:1px solid #6499916b;border-radius:4px;margin-top:.38em}
+#s-fame #museum-toggle {
+ border-radius:6px;border:1px solid #a68e58;background:linear-gradient(140deg,#493522,#221c18);color:#ffe9b0;
+ padding:.57em .82em;font:700 clamp(12px,.93vw,17px)/1.22 system-ui;letter-spacing:.025em;white-space:pre;
+}
+#s-fame #museum-toggle:is(:focus-visible,:hover) {color:#fff7c0;background:#5d4434;outline:2px solid #dfb15d}
+#s-fame.show-museum :is(.fame-detail,#fame-list,#fame-party,#fame-notice,.fame-stage>.fame-plate) {display:none!important}
+#fame-statue:not([hidden]) {display:grid;place-items:center;position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,#091835 4%,#0012279c 31%,transparent 66%)}
+#fame-statue .roll-star {width:83%;margin-top:5%;filter:drop-shadow(0 11px 6px #3724079c) drop-shadow(0 0 16px #fbc86f7d)}
+#fame-statue .fame-plate {height:20%;bottom:0;padding:1.75em 1em .3em;text-shadow:0 2px 6px #000}
+#fame-statue .fame-plate b {text-wrap:balance;font-size:min(3.1vh,2.38vw)}
+#fame-statue.sealed .roll-star,#museum-grid .sealed .roll-star {filter:brightness(.08) drop-shadow(0 0 7px #b1dbff57)}
+#fame-museum:not([hidden]) {display:flex;flex:1;min-height:0;gap:1.24vh;flex-direction:column;justify-content:space-evenly;overflow-y:auto;scrollbar-color:#ad9367 #081423;padding:.5vh 4px}
+#museum-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.3vh,17px)}
+#museum-grid button {
+ display:flex;flex-flow:column;align-items:center;text-align:center;justify-content:space-evenly;gap:.45vh;min-width:0;
+ padding:1.08vh .22vw 1.45vh;border:1px solid #a47b4999;border-radius:8px;
+ background:radial-gradient(ellipse at 50% 27%,#204756c4,#091625ee 71%);color:#fce5b5;
+}
+#museum-grid .roll-star {width:min(11.9vh,7.9vw)}
+#museum-grid .museum-piece.sealed {background:#0b1c2b9c;border-color:#8594a65c;color:#b6caca}
+#museum-grid .museum-piece:is([aria-pressed=true],:hover) {
+ background:radial-gradient(ellipse at 50% 20%,#826337,#36221aea 92%);color:#ffdc95;border-color:#ffcd75;
+ box-shadow:inset 0 0 0 3px #20140f,inset 0 0 0 4px #dca76588;
+}
+#museum-grid .museum-piece:focus-visible {outline:2px solid #a4fff7;outline-offset:1px}
+#museum-grid b {font:700 clamp(11px,.86vw,17px)/1.16 Georgia,serif;text-wrap:balance}
+#museum-grid span {color:#c8e3dc;font:500 clamp(12px,.9vw,17px)/1.18 Consolas,monospace;text-transform:capitalize}
+#museum-note {margin:0;padding:.57vh .4vw;min-height:2.55em;display:grid;place-items:center;
+ text-align:center;text-wrap:balance;color:#fce5ad;font:italic clamp(16px,1.38vw,27px)/1.22 Georgia,serif}
+#museum-bounty {border-block:1px solid #9eb09654;background:linear-gradient(110deg,#1247436b,#08142588);
+ display:flex;align-items:center;gap:1vw;padding:.6vh 1vw;font-size:clamp(13px,1.02vw,19px)}
+#museum-bounty i {width:min(6vw,8.35vh);aspect-ratio:1;flex:none;background-repeat:no-repeat;background-size:contain}
+#museum-bounty .gold-hero {background-size:600% 400%}
+#museum-bounty span {display:block;margin-top:.27em;color:#e8e4d9;text-wrap:pretty}
+#museum-bounty b {color:#a1f7da}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.user-reduced-motion) #s-fame.show-museum #fame-statue:not(.sealed) .roll-star {animation:roll-encore 2.8s linear infinite}
+ html:not(.user-reduced-motion) #s-fame.show-museum #museum-bounty .gold-hero {animation:hero-sheet-idle 1.13s steps(6,jump-none) infinite}
+}
+@media(max-height:780px),(max-width:1180px){
+ #s-fame .fame-eye {font-size:11px;letter-spacing:.1em}
+ #s-fame #museum-toggle {padding:.44em .55em}
+ #museum-grid b {font-size:11px}
+ #museum-grid .roll-star {width:min(10vh,7.4vw)}
+ #museum-grid button {padding:.67vh 2px .9vh}
+ #s-fame.show-museum .fame-book {gap:6px}
+}
+
+/* Keep the last opponent and the rematch advice together on the route slip. */
+#run-chronicle.retry .chronicle-stop-unresolved {grid-column:1/-1;gap:.8em;padding:.6em .8em;
+ background:linear-gradient(115deg,#46242e,#121923 80%);border-color:#ad6358}
+#run-chronicle.retry .chronicle-stop-unresolved .chronicle-art {flex-basis:clamp(54px,8vh,92px);height:auto;aspect-ratio:1}
+#run-chronicle.retry .chronicle-stop-unresolved b {font:700 clamp(16px,1.35vw,23px)/1.25 Georgia,serif}
+#run-chronicle.retry #chronicle-hint {margin-top:1em;border-top:1px solid #876b4866;padding-top:.85em;
+ color:#f6ebcf;font:500 clamp(13px,1vw,18px)/1.5 system-ui}
+#run-chronicle.retry #chronicle-hint::before {content:"REMATCH TIP";display:block;color:#89ddd2;
+ font:750 .79em/1.6 system-ui;letter-spacing:.16em;margin-bottom:.3em}

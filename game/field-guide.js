@@ -2,6 +2,7 @@
 // Preview clocks belong to the book, never to a run or an active fighter.
 const FieldGuide={
     location(e){
+        if(e.line)return ['The Midnight Line','Win '+e.wins+(e.wins===1?' run':' runs')+' against Mega Cat. Board the '+e.train+' to unlock a shortcut to the '+e.stop+'.','night-line'];
         if(e.steam)return ['Steam Court','Visit the Steam Court on the map. Choose one of three bathhouse duels.','steam-court'];
         if(e===Duel.guardian)return ['Ninth Stall','After floor three, make a detour to the Ninth Stall before the throne.','bg_ninth_stall'];
         if(e.name==='The Mega Cat')return ['Royal Throne','Finish three floors and go to the throne. Bring a Block card.','royal-gallery'];
@@ -75,7 +76,7 @@ const FieldGuide={
             :'Bell rung. Parry the signature with a Block card. The skipped move is gone.';
         else if(next.lesson)tip='Signature incoming. The regular move will wait until the next turn.';
         else if(Tide.canRing())tip=this.plungerGuard(Dojo.phase(foe))
-            ?'Press B in battle to swap moves. Your first attack grants +2 Block from the Rusty Plunger, enough to parry the signature.'
+            ?`Press B in battle to swap moves. Your first attack grants +${Tide.gear(S.weapon).perk.value} Block from the ${Tide.gear(S.weapon).name.replace(/^The /,'')}, enough to parry the signature.`
             :'Press B in battle to swap the current move for the half-HP signature now. Parry to learn it.';
         else if(sections.length>1)tip='Deal '+(afterPoison-limit)+' more HP damage to trigger '+(foe.isBoss?'Feline Fury.':'the signature.')+(foe.buffs.poison?' Poison included.':'');
         if(S.difficulty==='panic' && next && !S.playedGuard)tip+=Tide.extra()?' Includes +3 per hit.':' Three cards without Block add 3 per hit.';
