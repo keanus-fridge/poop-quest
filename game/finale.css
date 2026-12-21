@@ -1,0 +1,79 @@
+/* Preserve the cast's ground line across different animation gutters. */
+.companion-frame-layer.companion-frame-star_fox{scale:1.22;transform-origin:50% 92%}
+.companion-frame-layer.companion-frame-moss_rabbit{scale:1.105;transform-origin:50% 92%}
+.fn-player.companion-frame-star_fox,#battle-book .hr-party.companion-frame-star_fox{scale:1.2;transform-origin:0 40%}
+.fn-player.companion-frame-moss_rabbit,#battle-book .hr-party.companion-frame-moss_rabbit{scale:1.09;transform-origin:0 40%}
+/* Grand Finale. The stage uses a single panoramic plate with square cells. */
+#s-fight #limit-table{background:linear-gradient(180deg,#233849,#121724);color:#abeee6;border-color:#548a94}
+#s-fight #limit-table:enabled:is(:hover,:focus-visible){background:#28545c;box-shadow:0 0 12px #9ff8ed4a}
+#game-popover:popover-open:has(#fn-menu){
+ padding:clamp(14px,2.4vh,32px);width:min(95vw,148vh,1550px);max-width:none;inset:0;translate:none;margin:auto;max-height:96vh;overflow:auto;
+ color:#f6e5bb;border:1px solid #d5aa70;border-radius:14px;letter-spacing:0;text-transform:none;
+ background:linear-gradient(150deg,#0b1528bd,#0e1224e8 40%,#070d1bf7),url('../assets/sky-cistern.webp') center / cover;
+ box-shadow:inset 0 0 0 4px #0f1723a6,inset 0 0 0 5px #f4ca7a40,0 12px 65px #030417bf;
+ font:500 clamp(13px,1.8vh,22px)/1.23 'Segoe UI',sans-serif;scrollbar-width:thin;animation:none}
+#game-popover:has(#fn-menu)::backdrop{background:#02051ac7;backdrop-filter:blur(5px)}
+#game-popover:has(#fn-menu) #pop-title{font:700 clamp(25px,4.4vh,50px)/1.12 Georgia,serif;text-transform:none;
+ color:#ffe7b0;margin:0;letter-spacing:.015em;text-shadow:0 2px 6px #000b}
+#game-popover:has(#fn-menu) #pop-body{font:inherit;margin:.72em 0;max-height:none;overflow:visible;padding:0}
+#game-popover:has(#fn-menu) .pop-actions{justify-content:center;padding:0;margin:0;border:none}
+#game-popover:has(#fn-menu) #pop-ok{font:700 1.03em/1.1 Georgia,serif;padding:.59em 2em;letter-spacing:0;text-transform:none}
+#fn-menu .fn-strip{display:flex;align-items:center;justify-content:space-between;gap:1em;color:#d4dfef}
+#fn-menu .fn-strip b,#fn-menu .fn-strip:last-child span:first-child{color:#ffd996;font-weight:700}
+#fn-menu .fn-list{display:grid;gap:.47em;margin:.92em 0}
+#fn-menu .fn-row{
+ --rim:color-mix(in srgb,var(--ink) 55%,#161b29);cursor:pointer;position:relative;
+ display:grid;grid-template-columns:11% 1.16fr 1.3fr .58fr .44fr;align-items:center;text-align:left;
+ gap:1em;min-height:clamp(83px,12.4vh,158px);overflow:hidden;width:100%;margin:0;padding:0 .9em 0 0;
+ background:linear-gradient(110deg,color-mix(in srgb,var(--ink) 17%,#0a1427),#0f1a30 31%,#11192e);
+ color:#fff1d2;border:1px solid var(--rim);border-radius:8px;
+ font:inherit;letter-spacing:0;text-transform:none;text-shadow:0 2px 3px #02061c}
+#fn-menu .fn-row:is(:hover,:focus-visible){outline:2px solid var(--ink);outline-offset:1px;box-shadow:inset 0 0 2em #ffda7c20}
+#fn-menu .fn-print{align-self:stretch;display:grid;place-items:center;position:relative;
+ background:radial-gradient(ellipse,color-mix(in srgb,var(--ink) 25%,transparent),transparent 74%)}
+#fn-menu .fn-print i{position:absolute;height:106%;aspect-ratio:1;background-repeat:no-repeat;
+ background-position-x:80%;filter:drop-shadow(0 4px 5px #000a)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.user-reduced-motion) #fn-menu .fn-row[aria-disabled=false]:is(:hover,:focus-visible) .fn-print i{
+  animation:fn-ready 1.4s steps(1,end) infinite}
+}
+@keyframes fn-ready{0%,100%{background-position-x:80%}28%{background-position-x:100%}48%{background-position-x:0%}58%{background-position-x:20%}70%{background-position-x:40%}85%{background-position-x:60%}}
+#fn-menu small{display:block;color:#b9c9e6;font-size:.95em;margin:.24em 0}
+#fn-menu strong{display:block;font:700 1.21em/1.08 Georgia,serif;color:#fff4d8;text-wrap:balance}
+#fn-menu .fn-row>span:nth-child(2) small{color:var(--ink);font-weight:700}
+#fn-menu .fn-fate b{color:#ffb5a4}
+#fn-menu .fn-fate[data-safe=true] b{color:#84f7d8}
+#fn-menu .fn-action{text-align:center;border-left:1px solid #ffdcaa45;padding-left:.65em}
+#fn-menu kbd{display:inline-block;font:700 1.08em/1.2 Consolas,monospace;padding:.09em .43em;color:#251713;
+ background:#f9dd9f;text-shadow:none;border:1px solid #fff3da;border-radius:5px;box-shadow:0 2px 1px #885f39}
+#fn-menu .fn-action small{color:#ffe7ad;font-weight:700}
+#fn-menu [aria-disabled=true]{cursor:help;border-color:#53617a}
+#fn-menu [aria-disabled=true] kbd{background:#192233;color:#c9d3e6;border-color:#7c8799;box-shadow:none}
+#fn-menu [aria-disabled=true] .fn-action small{color:#c9d3e6;font-weight:500}
+#s-fight #ultimate-cinematic{position:fixed;inset:0;z-index:2000;display:block;background:#09152a;transition:none}
+#s-fight #ultimate-cinematic::before,#s-fight #ultimate-cinematic::after{content:none}
+#ultimate-cinematic .fn-world{position:absolute;inset:0;background:
+ linear-gradient(180deg,#02041769,transparent 30%,#06153322 54%,#03061cda 80%,#03081b 100%),var(--painting) center 46% / cover}
+#ultimate-cinematic .fn-caption{position:absolute;z-index:6;inset:auto 2% 5.2%;display:grid;justify-items:center;gap:.65vh;
+ text-align:center;text-shadow:0 2px 4px #040515,0 0 15px #030313}
+#ultimate-cinematic .fn-kicker{display:flex;align-items:center;gap:1.6em;letter-spacing:.18em;text-transform:uppercase;
+ color:var(--ink);font:800 clamp(12px,1.85vh,26px)/1.25 'Segoe UI',sans-serif}
+#ultimate-cinematic .fn-kicker::before,#ultimate-cinematic .fn-kicker::after{content:"";width:13vw;height:1px;
+ background:linear-gradient(90deg,transparent,var(--ink))}
+#ultimate-cinematic .fn-kicker::after{transform:scaleX(-1)}
+#ultimate-cinematic .fn-title{font:700 min(5.85vh,4.25vw)/1.16 Georgia,serif;letter-spacing:.035em;color:#fff0c1}
+#ultimate-cinematic .fn-quip{color:#d7e5f6;font:italic 500 clamp(15px,2.51vh,34px)/1.35 Georgia,serif}
+#ultimate-cinematic #ultimate-result{min-height:1.35em;color:var(--ink);font:700 clamp(15px,2.62vh,36px)/1.31 'Segoe UI',sans-serif}
+#ultimate-cinematic .rv-target{left:76%;top:48%;width:min(30vw,41vh)}
+#ultimate-cinematic .rv-target>i,.fn-player{filter:drop-shadow(0 10px 6px #030514bf) drop-shadow(0 0 14px #c5f5ff45)}
+#ultimate-cinematic .rv-target::before{content:'';position:absolute;bottom:0;left:8%;width:84%;height:10%;
+ background:radial-gradient(ellipse,#060520d8,transparent 71%)}
+.fn-player,.fn-shot,.fn-seed{position:absolute;display:block;aspect-ratio:1;background-repeat:no-repeat;background-size:600% 400%;
+ transform:translate(-50%,-50%)}
+#ultimate-cinematic .fn-shot,#ultimate-cinematic .fn-seed{left:76%;top:48%;transform:none;
+ margin:0;z-index:2;filter:drop-shadow(0 0 13px color-mix(in srgb,var(--ink) 48%,transparent))}
+#ultimate-cinematic .fn-seed{left:41%;width:min(20vw,28vh);margin-left:max(-10vw,-14vh);margin-top:max(-10vw,-14vh)}
+#ultimate-cinematic .fn-hit,#ultimate-cinematic .fn-gift{position:absolute;left:76%;top:18%;z-index:5;white-space:nowrap;
+ font:900 7vh/1.1 Georgia,serif;color:#fff0af;text-shadow:0 3px 1px #4f1b18,0 0 5px #24081a,0 1px 14px #11041d}
+#ultimate-cinematic .fn-gift{left:23%;top:20%;font-size:3.85vh;color:#c1ffe4;text-shadow:0 3px 1px #072d31,0 0 8px #081026}
+#ultimate-cinematic .fn-gleam{position:absolute;inset:0;background:radial-gradient(ellipse 32% 40% at 76% 48%,var(--ink),transparent)}

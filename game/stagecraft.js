@@ -225,3 +225,135 @@ Object.assign(Stagecraft,{
         this.bellFrame=requestAnimationFrame(draw);
     }
 });
+
+// The painted walk cycles are six poses with two contacts. Use the same
+// distance clock as the footstep sound. Tapping Shift or turning mid-stride
+// must not restart at pose one. This layer never writes movement or run state.
+Object.assign(Stagecraft,{
+    walk(trail){
+        if(!trail||document.hidden)return;
+        const reduced=Director.reduced();
+        let path=this.footpath;
+        if(path && (path.room!==S.corrEnts||reduced||path.w!==innerWidth||path.h!==innerHeight)){
+            path.canvas.remove();
+            for(const a of path.actors){
+                a.node.style.removeProperty('--step-x');
+                a.node.style.removeProperty('--step-height');
+            }
+            trail.classList.remove('in-step');
+            this.footpath=path=null;
+        }
+        if(reduced)return;
+        if(!path){
+            const world=trail.querySelector('#corr-world');
+            const actors=[...world.querySelectorAll('#hero-sprite,.corr-party-follower')].map((node,i)=>{
+                // Foot line measured at the opaque soles in the 6 x 4 atlases.
+                const sole=i?({storm_owl:96,moss_rabbit:95,star_fox:95,paper_mouse:94}[node.dataset.companion]||93)
+                    :S.weapon==='w_secret'?95:S.weapon==='w_b3'?94:93;
+                const resting=!i&&S.weapon==='w_secret'?95:98;
+                node.style.setProperty('--rest-y',resting+'%');
+                return {node,sole,resting,size:node.offsetWidth,previous:node._trailX??dispX,
+                    distance:i===2?10:i===1?4:stride,phase:stride,step:-1,pose:-1};
+            });
+            const canvas=document.createElement('canvas');
+            const width=trail.clientWidth,height=Math.ceil(trail.clientHeight*.22);
+            const res=Math.min(devicePixelRatio,1.5,2048/width);
+            canvas.width=Math.round(width*res);canvas.height=Math.round(height*res);
+            canvas.className='foot-spray';
+            canvas.setAttribute('aria-hidden','true');
+            trail.append(canvas);
+            const ctx=canvas.getContext('2d');
+            if(ctx)ctx.setTransform(res,0,0,res,0,0);
+            const hot=trail.parentElement.matches('.biome-gurgleworks,.night-line');
+            const shade=trail.parentElement.matches('.ninth-stall');
+            this.footpath=path={canvas,ctx,width,height,actors,hot,world,worldWidth:world.clientWidth,room:S.corrEnts,
+                w:innerWidth,h:innerHeight,x:charX,spray:[],light:hot?'#ffcd81':shade?'#e6b7ff':'#8de6ff'};
+            trail.classList.add('in-step');
+        }
+        const now=performance.now();
+        const sprint=path.world.classList.contains('sprinting');
+        const travel=Math.abs(charX-path.x);
+        path.x=charX;
+        path.actors.forEach((a,i)=>{
+            const pos=i?a.node._trailX:dispX;
+            const delta=Math.abs(pos-a.previous);
+            a.previous=pos;
+            if(!a.node.classList.contains('moving')){
+                a.step=a.pose=-1;
+                return;
+            }
+            // Followers ease into formation after the leader stops. Cap the
+            // stride rate on a sudden about-face when they change lanes.
+            if(i)a.distance+=Math.min(delta,Math.max(1.6,travel*1.3));
+            else{
+                // stride resets on each scene entry, including after a fight.
+                if(stride+.001 < a.phase)a.second=!a.second;
+                a.phase=stride;
+                a.distance=(a.second?7:0)+stride;
+            }
+            const step=Math.floor(a.distance/7),f=(a.distance%7)/7;
+            const pose=(step%2*3+Math.floor(f*3)+1)%6;
+            if(pose!==a.pose){
+                a.node.style.setProperty('--step-x',pose*20+'%');
+                a.pose=pose;
+            }
+            // Two short suspension phases per stride. The heel itself lands
+            // on the same row of tiles for the walk and the resting poses.
+            const rise=Math.sin(f*Math.PI)**2*(sprint?3.4:2.1);
+            a.node.style.setProperty('--step-height',(a.resting-a.sole-rise).toFixed(2)+'%');
+            if(step===a.step)return;
+            const dir=i?(a.node.classList.contains('facing-left')?-1:1):charFacing;
+            const x=path.width*(S._corridorIsBoss ? .32 : .43)+(pos-dispX)*path.worldWidth/100;
+            const y=path.height*(i ? .705 : .727)-a.size*(1-a.resting/100);
+            const size=a.size*(i ? .68 : 1)*(sprint?1.22:1);
+            path.spray.push({x:x+a.size*dir*(a.step<0?-.14:.13),y,size,dir,start:now,camera:dispX,hero:!i});
+            a.step=step;
+        });
+        if(!path.spray.length)return;
+        const {ctx:c,width,height}=path;
+        if(!c){path.spray.length=0;return;}
+        c.clearRect(0,0,width,height);
+        path.spray=path.spray.filter(drop=>now-drop.start<530);
+        for(const drop of path.spray)this.footfall(path,drop,now);
+    },
+    footfall(path,drop,now){
+        const {ctx:c,hot,light}=path;
+        const {size,dir,hero}=drop;
+        const t=(now-drop.start)/530;
+        const x=drop.x-(dispX-drop.camera)*path.actors[0].size*.065;
+        c.save();c.translate(x,drop.y);c.scale(dir*size/160,size/160);
+        c.globalCompositeOperation='lighter';
+        c.lineCap='round';
+        const power=(hero ? .94 : .67)*(1-t);
+        if(!hot){
+            // Short broken rings lit by the water overhead.
+            for(let i=0;i<2;i++){
+                const v=t-i*.13;
+                if(v<0)continue;
+                const r=9+Math.sqrt(v)*56;
+                for(let j=0;j<4;j++){
+                    const angle=j*Math.PI*.5+v*.5;
+                    c.globalAlpha=power*(i ? .42 : .8)*(1-v);
+                    c.strokeStyle=j%2?light:'#e5ffff';c.lineWidth=i?1:1.75;
+                    c.beginPath();c.ellipse(0,0,r,r*.18,0,angle,angle+1.31);c.stroke();
+                }
+            }
+        }
+        // Thrown backwards, then falling back onto the tiles. The dry
+        // boiler and train station send up soft amber embers instead.
+        for(let i=0;i<(hero?22:12);i++){
+            const p=.04+t*(1.02+(i%6)*.135);
+            if(p>=1)continue;
+            const vx=Math.sin(i*17.71+4)*49-18;
+            const dy=8+i*47%33;
+            const py=hot?-p*dy*1.5:-4*dy*p*(1-p);
+            const px=11*Math.cos(i*1.9)+vx*p;
+            c.strokeStyle=i%3?light:'#fff8e4';
+            c.globalAlpha=power*Math.sqrt(1-p);
+            c.lineWidth=1+(i%5)*.54;
+            c.beginPath();c.moveTo(px,py);
+            c.lineTo(px-vx*.042,py+(hot?dy*.06:dy*.14*(1-2*p)));c.stroke();
+        }
+        c.restore();
+    }
+});

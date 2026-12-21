@@ -12,6 +12,8 @@ const Revue = {
     },
     // sheet, row, mirror, row count. The base drawing always has six poses.
     art:{
+        firebird:['phoenix-spells',0],aegis:['phoenix-spells',1],
+        quill:['phoenix-spells',2],wingroll:['phoenix-spells',3],
         cup:['arsenal',0],brush:['arsenal',1],koi:['arsenal',2],toxin:['arsenal',3],
         rose:['regalia',0],chip:['regalia',1],heart:['regalia',2],ward:['regalia',3],
         claw:['party_spells',0,0,5],star:['party_spells',1,0,5],leaf:['party_spells',2,0,5],
@@ -46,8 +48,8 @@ const Revue = {
     preload(){
         this.assets ||= new Map();
         const sheets=new Set(Object.values(this.art).map(row=>row[0]));
-        const panoramas=['sea-of-porcelain','three-ply-archive'];
-        for(const key of [...sheets,'refill','deluge',...panoramas]){
+        const panoramas=['sea-of-porcelain','three-ply-archive','last-laundry','sky-cistern','bg_astral_cistern'];
+        for(const key of [...sheets,'refill','deluge','cinderwing',...panoramas]){
             if(this.assets.has(key))continue;
             const pic=new Image();
             this.assets.set(key,pic);
@@ -62,9 +64,15 @@ const Revue = {
         const attack=card.type==='attack';
         const melee=attack && !caster && ['jab','skim','dive','dash'].includes(gesture);
         const heavy=bound || card.cost>=2;
-        const contact=Director.reduced()?80:bound?930:caster?840:heavy?805:attack?690:610;
-        const recovery=Director.reduced()?0:bound?430:heavy?380:315;
-        return {spell,gesture,contact,recovery,caster,attack,heavy,melee,bound};
+        // A fan of particles is not necessarily a volley of damage. Only
+        // actual multi-hit techniques hold the buffer for additional landings.
+        const beats=card.sp==='punch_pass'?Math.min(3,S.cardsPlayedThisTurn+1):
+            ['twice','moon_paw','signature_starfall'].includes(card.sp)?2:
+            ['soap_barrage','resonance_foam'].includes(card.sp)?3:1;
+        const reduced=Director.reduced(),spacing=reduced?0:155;
+        const contact=reduced?80:bound?930:caster?840:heavy?805:attack?690:610;
+        const recovery=reduced?0:(bound?430:heavy?380:315)+(beats-1)*spacing;
+        return {spell,gesture,contact,recovery,caster,attack,heavy,melee,bound,beats,spacing};
     },
     glyph(node,kind){
         const [name,row,mirror,rows=4]=this.art[kind];
@@ -79,86 +87,192 @@ const Revue = {
         const times=[0,at*.22,at*.45,at*.68,at*.88,at,1];
         return node.animate(times.map((offset,i)=>({offset,backgroundPositionX:Math.min(5,i)*20+'%',easing:'steps(1,end)'})),{duration:ms,delay,fill:'both'});
     },
-    // Use real screen bounds to keep trajectories clear of the intent and HP rails.
+    // Paths use arena height as the unit so a shower always clears the
+    // names above the duel and the health rails below it. Each element
+    // animates a row of six painted poses independently of its trajectory.
     flight(inst,plan){
-        const {contact,recovery,spell,gesture,attack,heavy,caster,bound}=plan;
+        if(Director.reduced())return;
+        const {contact,recovery,spell,gesture,attack,heavy,caster,bound,beats,spacing}=plan;
         const fight=document.getElementById('s-fight');
-        const [weapon,title,bow,pitch]=this.weapon();
+        const [weapon,,bow,pitch]=this.weapon();
         const action=CARDS[inst.cid];
         const from=document.getElementById('hero-fight-sprite').getBoundingClientRect();
         const to=document.getElementById('enemy-fight-sprite').getBoundingClientRect();
         const boxes=sel=>[...fight.querySelectorAll('.f-arena '+sel)].map(e=>e.getBoundingClientRect());
-        const top=Math.max(...boxes('.fbox-top').map(r=>r.bottom))+3;
-        const bottom=Math.min(...boxes('.hp-bar-wrap').map(r=>r.top))-4;
+        const top=Math.max(...boxes('.fbox-top').map(r=>r.bottom))+6;
+        const bottom=Math.min(...boxes('.hp-bar-wrap').map(r=>r.top))-7;
         const room=bottom-top;
         if(!Number.isFinite(room)||room<10)return;
-        const x=from.left+from.width*.62, end=to.left+to.width*.4;
+        const hero=from.left+from.width*.48, x=from.left+from.width*.62, end=to.left+to.width*.4;
         const pointY=(top+bottom)/2;
-        const paint=(kind,mode,size,arc,delay,start,finish,lane=0)=>{
+        const tail=recovery-spacing*(beats-1);
+        const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+        const paint=(kind,mode,size,delay,curve,beat=0,reverse=false)=>{
             const item=this.glyph(document.createElement('i'),kind);
             item.classList.add('rv-flight');
             item.dataset.effect=kind;
             item.dataset.card=inst.cid;
+            item.dataset.path=mode;
+            item.dataset.beat=beat;
             item.setAttribute('aria-hidden','true');
             if(mode==='weapon')item.dataset.weapon=S.weapon;
             const side=Math.min(innerWidth*.135,room*size);
-            const d=finish-start;
-            const cap=Math.max(0,(room-side*1.12)/2);
-            const fit=v=>Math.max(-cap,Math.min(cap,v));
-            Object.assign(item.style,{width:side+'px',left:start-side/2+'px',top:pointY-side/2+'px'});
+            const mirror=!!item.style.scale!==reverse;
+            item.style.removeProperty('scale');
+            Object.assign(item.style,{width:side+'px',left:-side/2+'px',top:pointY-side/2+'px'});
             fight.append(item);
-            const ms=contact-delay+recovery,hit=(contact-delay)/ms;
-            const actor=mode==='weapon';
-            const turn=actor?({cup:12,brush:200,chip:285,rose:34,koi:14,toxin:-26}[weapon]||0):0;
+            const landing=contact+beat*spacing;
+            const ms=landing-delay+tail,hit=(landing-delay)/ms;
             const steps=[];
-            const hover=mode==='aura';
-            // Sample a quadratic arc, with an extra wave for the hose and the dart.
-            for(let i=0;i<=14;i++){
-                const t=i/14,u=hover?t:actor?Math.pow(t,1.42):t;
-                const wave=(actor&&kind==='koi'||mode==='skip')?.17*Math.sin(u*2*Math.PI):0;
-                const dx=d*u+(hover?Math.sin(2*t*Math.PI)*side*.11:0);
-                const dy=fit(room*(arc*4*u*(1-u)+wave+lane*(1-.5*t)+(hover?.25-.26*t:0)));
-                steps.push({offset:t*hit,opacity:Math.min(1,t*5),transform:`translate(${dx}px,${dy}px) rotate(${turn*(t-1)}deg) scale(${.55+.45*Math.min(1,t*2)})`});
+            // Mirroring is applied last so the direction of travel never flips.
+            const frame=(offset,[cx,y,turn=0,zoom=1],opacity)=>{
+                const rad=turn*Math.PI/180;
+                const scale=Math.min(zoom,room/side/(Math.abs(Math.cos(rad))+Math.abs(Math.sin(rad))));
+                const half=side*scale*(Math.abs(Math.cos(rad))+Math.abs(Math.sin(rad)))/2;
+                const left=clamp(cx,half,innerWidth-half);
+                const dy=clamp(room*y,half-room/2,room/2-half);
+                steps.push({offset,opacity,transform:`translate(${left}px,${dy}px) rotate(${turn}deg) scale(${scale})${mirror?' scaleX(-1)':''}`});
+            };
+            for(let i=0;i<=18;i++){
+                const t=i/18;
+                frame(t*hit,curve(t),Math.min(1,t*5));
             }
-            const last=steps.at(-1);
-            steps.push({...last,offset:hit+(1-hit)*.28},{offset:1,transform:`translate(${d}px,${fit(room*lane*.5)-side*.055}px) scale(1.09)`,opacity:0});
+            const [a,b,angle=0,zoom=1]=curve(1);
+            frame(hit+(1-hit)*.21,[a,b,angle,zoom*1.05],1);
+            frame(1,[a,b-(mode==='wish'?.15:.045),angle,zoom*1.11],0);
             this.poses(item,ms,delay,hit);
-            // CSS scale precedes transform and would mirror the flight coordinates too.
-            if(item.style.scale){
-                item.style.removeProperty('scale');
-                for(const k of steps)k.transform+=' scaleX(-1)';
-            }
-            const a=item.animate(steps,{duration:ms,delay,fill:'both'});
-            a.oncancel=a.onfinish=()=>item.remove();
+            const anim=item.animate(steps,{duration:ms,delay,fill:'both'});
+            anim.oncancel=anim.onfinish=()=>item.remove();
         };
+        // A weapon follows a heavier, accelerating path. The smaller
+        // technique art comes from a second lane, never underneath it.
         if(attack){
-            const distance=(end-x);
-            paint(weapon,'weapon',heavy?.78:.67,bow,Math.round(contact*.23),x+distance*(plan.melee?.22:.02),end);
-            if(S.weapon==='w_secret')paint('chip','skip',.37,-.3,210,x,end,-.22);
+            const reach=plan.melee?.22:.02;
+            const twist={cup:12,brush:200,chip:285,rose:34,koi:14,toxin:-26}[weapon]||0;
+            paint(weapon,'weapon',heavy?.78:.67,Math.round(contact*.23),t=>{
+                const u=Math.pow(t,1.42), wave=weapon==='koi'?.17*Math.sin(u*2*Math.PI):0;
+                return [x+(end-x)*(reach+(1-reach)*u),bow*4*u*(1-u)+wave,twist*(t-1),.54+.46*Math.min(1,t*2)];
+            });
+            if(S.weapon==='w_secret')paint('chip','sun',.37,210,t=>
+                [x+(end-x)*t,-.19-.17*Math.sin(Math.PI*t),-92*(1-t),.62+.38*t]);
             Director.tone(pitch,pitch*1.72,.24,.055,.15,weapon==='toxin'?'sawtooth':'triangle');
         }
-        // Companion and school spells own their secondary animation.
-        if(caster)return;
-        if(action.school!=null && !action.portrait){
-            if(action.school>0)Dojo.shot(action.school,1,true,contact);
+        // The companion layer supplies the large spell. Add only its smaller
+        // returning effects to avoid hiding the party's performance.
+        if(caster){
+            if(!attack)this.support(inst.cid,paint,hero,room,true);
+            return;
+        }
+        if(action.school!=null && !action.portrait && action.school>0){
+            Dojo.shot(action.school,1,true,contact);
             if(gesture!=='counter')return;
         }
-        if(!attack && !['scan','drain'].includes(gesture)){
-            const at=from.left+from.width*.47;
-            paint(spell,'aura',.81,-.08,30,at,at);
-            if(gesture==='umbrella')for(const s of [-1,1])paint('wave','aura',.4,-.23,97,at+s*room*.49,at+s*room*.22,-.13);
-            if(gesture==='halo'||gesture==='garden')for(const s of [-1,1])
-                paint(gesture==='garden'?'heart':'star','aura',.32,-.34,135,at+s*room*.17,at+s*room*.44,-.05);
-            Director.tone(330,554,.39,.066,.12,'sine');
-        }else{
-            const count=gesture==='stamp'?Math.min(3,S.cardsPlayedThisTurn+1):gesture==='triple'?3:gesture==='twin'?2:1;
-            const arc={lob:-.48,dive:-.5,twin:-.28,triple:.12,skim:.4,skip:.12,scan:-.13,drain:-.35}[gesture]||-.18;
-            for(let i=0;i<count;i++){
-                const lane=count>1?(i/(count-1)-.5)*.65:attack?(bow>0?-.23:.22):0;
-                const a=gesture==='drain'?end:gesture==='dive'?x+(end-x)*.54:x;
-                const b=gesture==='drain'?x:end+lane*room*.36;
-                paint(spell,gesture,count===3?.28:attack?(bound?.49:.38):.7,arc,85+65*i,a,b,lane);
-            }
+        if(!attack&&!['vibe_scan','lcourage'].includes(action.sp)){
+            this.support(inst.cid,paint,hero,room);
+            return;
+        }
+        const count=beats>1?beats:gesture==='triple'?3:gesture==='twin'?2:1;
+        const arc={lob:-.40,dive:-.45,twin:-.28,triple:.12,skim:.33,skip:.12,scan:-.13,drain:-.35,dash:.14}[gesture]||-.16;
+        const drain=gesture==='drain';
+        for(let i=0;i<count;i++){
+            const beat=beats>1?i:0;
+            const lane=count>1?(i/(count-1)-.5)*.6:attack?(bow>0?-.2:.2):0;
+            const a=drain?end:gesture==='dive'?x+(end-x)*.54:x;
+            const b=drain?hero:end+lane*room*.24;
+            const delay=85+(beat?spacing:65)*i;
+            paint(spell,gesture,count===3?.375:attack?(bound?.49:.43):.67,delay,t=>{
+                const u=gesture==='dive'?t*t:t;
+                const wave=gesture==='skip'?.17*Math.sin(u*2*Math.PI):0;
+                const curve=count>1?lane*4*u*(1-u):arc*4*u*(1-u);
+                const angle=gesture==='dive'?47:gesture==='stamp'?-42*(1-u):0;
+                return [a+(b-a)*u,curve+wave+lane*(1-.5*u),angle,.56+.44*Math.min(1,t*2)];
+            },beat,drain);
+        }
+        if(drain)paint('heart','wish',.4,212,t=>[hero-room*.2*(1-t),.28-.37*t,0,.4+.6*t]);
+        if(action.sp==='vibe_scan')paint('knot','focus',.42,270,t=>[end,.06,-65*(1-t),1.25-.52*t]);
+    },
+    // The guard forms in front of the weapon, restoration rises from the
+    // floor and power spells arc in from either side. Each follows its own
+    // musical interval. All motion and sound finish with this cast.
+    support(id,paint,hero,room,partner=false){
+        const art=(kind,mode,size,start,path,mirror=false)=>paint(kind,mode,size,start,t=>{
+            const [offset,y,turn,scale]=path(t);
+            return [hero+room*offset,y,turn,scale];
+        },0,mirror);
+        // Preserve the eye line. Aegis art is borne at the end of the
+        // weapon, while a heart rises to the breastplate, below the face.
+        const rise=(kind,x,size,delay=32)=>art(kind,'rise',size,delay,t=>
+            [x+.045*Math.sin(t*Math.PI),.23*(1-t)**2+(x<.25?.18:.08),0,.45+.6*Math.sin(t*Math.PI*.65)]);
+        const twine=(kind,spread,delay=80)=>{for(const s of [-1,1]){
+            art(kind,'wish',.34,delay+(s>0?52:0),t=>[
+                s*spread*(1+.28*Math.sin(t*Math.PI*2-.92)),.32-.55*t,s*(t-.5)*25,.55+.45*Math.sin(t*Math.PI*.8)
+            ],s<0);
+        }};
+        const waves=(kind,outwards=false)=>{for(const s of [-1,1]){
+            art(kind,'crest',.44,90,t=>[
+                s*(outwards?.08+.34*t:.54-.36*t),.18-.14*Math.sin(Math.PI*t),0,.5+.48*t
+            ],outwards?s<0:s>0);
+        }};
+        const chord=(lo,hi)=>{Director.tone(lo,lo*1.17,.23,.055,.08);Director.tone(hi,hi,.34,.044,.33,'triangle')};
+        switch(id){
+            case 'guard_up':
+                rise('ward',.405,.7);chord(220,440);break;
+            case 'fiber_shield':
+                rise('leaf',.385,.73);rise('paper',.57,.36,124);chord(247,494);break;
+            case 'cistern_counter':
+                art('brass','ratchet',.62,28,t=>[.52-.14*t,-.26*(1-t),360*(t-1),.58+.42*t]);
+                rise('ward',.32,.45,220);chord(196,392);break;
+            case 'tidal_anchor':
+                waves('wave',true);
+                art('brass','drop',.49,60,t=>[.36,-.31+.52*t*t,-88*(1-t),.6+.4*t]);
+                chord(147,294);break;
+            case 'rain_check':
+                for(const s of [-1,1])art('wave','rain',.41,90,t=>[s*(.53-.29*t),-.3+.41*t*t,0,.67+.33*t],s>0);
+                rise('ward',.38,.66);chord(293,587);break;
+            case 'mirror_mitt':
+                rise('ward',.37,.61,112);chord(349,698);break;
+            case 'overclock':
+                for(const s of [-1,1])art('storm','coil',.55,32,t=>
+                    [s*(.59-.38*t),.19-.045*Math.sin(Math.PI*t),s*44*(1-t),.62+.38*t],s>0);
+                rise('star',0,.39,270);chord(523,1046);break;
+            case 'cleanse':
+                twine('wash',.33,30);rise('splash',.12,.62,111);chord(440,880);break;
+            case 'warmth':
+                twine('star',.31);rise('heart',-.04,.64);chord(392,659);break;
+            case 'comfort':
+                rise('ward',.3,.52,35);rise('heart',-.15,.47,113);chord(330,554);break;
+            case 'sugar_rush':
+                for(const s of [-1,1])art('star','wish',.54,s>0?109:30,t=>
+                    [s*(.45-.26*t),-.34+.41*t*t,0,.7+.3*t],s>0);
+                twine('paper',.28,172);chord(494,988);break;
+            case 'flex':
+                for(const s of [-1,1])art('punch','flex',.52,40,t=>
+                    [s*(.13+.22*t),.21-.26*t,s*(-60+31*t),.58+.42*t],s<0);
+                chord(165,330);break;
+            case 'primal_scream':
+                for(const s of [-1,1])art('roar','roar',.59,32,t=>
+                    [s*(.11+.45*t*t),.2-.21*t,s*(-27+21*t),.44+.56*t],s<0);
+                Director.tone(107,264,.45,.08,.08,'triangle');break;
+            case 'peristalsis':
+                waves('wave');twine('paper',.28,140);chord(294,659);break;
+            case 'probiotic_bloom':
+                rise('leaf',0,.72);twine('heart',.34);chord(330,784);break;
+            case 'sacred_equilibrium':
+                for(const s of [-1,1])art('star','zen',.39,35,t=>
+                    [s*.32*Math.cos(t*Math.PI),s*.25*Math.sin(t*Math.PI),t*180,.76+.24*t],s<0);
+                rise('wash',0,.48,153);chord(440,659);break;
+            case 'fusion_verdant_aegis':
+                rise('leaf',.1,.74);twine('heart',.38,154);rise('ward',.405,.49,372);chord(349,880);break;
+            case 'fusion_purifying_tide':
+                waves('wave',true);twine('wash',.35,176);rise('heart',0,.56,325);chord(392,988);break;
+            case 'verdant_rootwall':
+                if(!partner)rise('leaf',.36,.71);
+                twine('heart',.34,204);break;
+            case 'sanctified_spin':
+                if(!partner)rise('splash',.15,.62);
+                twine('wash',.31,176);break;
+            default:
+                rise('wash',.15,.59);chord(392,784);
         }
     },
     release(id,enemy){
@@ -227,15 +341,6 @@ Object.assign(Revue,{
         ],{delay,duration:span,fill:'both'});
         a.onfinish=()=>item.remove();
     },
-    openLimit(root,performers,support=false){
-        const ids=performers.map(c=>c.id);
-        const scene=this.stage(root,ids,'limit',support);
-        if(!scene)return;
-        const skills=ids.length?ids.map(id=>this.schools[id]):S.weapon==='w_secret'?['cup','chip']:[this.weapon()[0]];
-        for(let i=0;i<skills.length;i++)this.bolt(scene,skills[i],270+i*75,620-i*75,skills.length>1?i*2-1:0,true);
-        const chord=ids.length===2?[330,494,660,784]:[261,392,523];
-        chord.forEach((v,i)=>Director.tone(v,v*1.003,.85,.065,i*.148));
-    },
     hit(){
         const scene=this.show;
         if(!scene || !scene.root.isConnected)return;
@@ -252,8 +357,8 @@ Object.assign(Revue,{
             {translate:'0 0',filter:'brightness(1.95)'},{offset:.24,translate:'3vw -1vh',rotate:'7deg',filter:'brightness(1.41)'},
             {translate:'0 0',rotate:'0deg',filter:'none'}
         ],{duration:403,easing:'ease-out'});
-        if(count>0||support){
-            const burst=this.glyph(document.createElement('i'),support?'heart':kind==='dragon'?'splash':this.schools[ids[count%ids.length]]||'claw');
+        if(kind!=='limit'&&(count>0||support||kind==='phoenix')){
+            const burst=this.glyph(document.createElement('i'),kind==='phoenix'?scene.burst:support?'heart':kind==='dragon'?'splash':this.schools[ids[count%ids.length]]||'claw');
             burst.className='rv-impact';
             actor.append(burst);
             this.poses(burst,355,0,.81);

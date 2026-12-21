@@ -30,11 +30,12 @@ const Regent = {
         }
         return '';
     },
-    arm(){
-        const e=S.enemy;
-        if(!e?.isBoss || !e.jammed || !S.playedGuard || e.rebound || e.hp<=0)return;
+    arm(ctx){
+        const e=ctx?.S.enemy||S.enemy;
+        if(!e?.isBoss || !e.jammed || !(ctx?.S||S).playedGuard || e.rebound || e.hp<=0)return;
         // Remain armed through Refill. Passive Block never qualifies.
         e.rebound=true;
+        if(ctx?.preview)return;
         G.addLog('Royal Rebound ready. The next strike sends the throne flying back for '+this.returnDamage+'.','blk');
         G.spawnFloatingText('hero-box','REBOUND READY','ft-block');
         Director.tone(478,720,.26,.07);
@@ -284,7 +285,8 @@ const Regent = {
         const width=Math.max(68,Math.min(innerWidth*.083,r.height*.84));
         const count=Math.max(1,Math.min(hits,3)),end=755+(count-1)*60;
         for(let i=0;i<count;i++){
-            const start=292+i*84;
+            const beat=i*Counterplay.interval;
+            const start=292+i*84+beat*.48;
             const y=(i-(count-1)/2)*.25*width;
             const fx=this.layer('rocket',{width,left:r.left+(r.width-width)/2,top:r.top+r.height*.54-width/2});
             fx.animate([
@@ -292,9 +294,9 @@ const Regent = {
                 {offset:.12,translate:dx*.14+'px '+y+'px',opacity:1,scale:.84},
                 {offset:.54,translate:dx*.49+'px '+(dy*.5+y*2.35-16)+'px',scale:1.04},
                 {translate:dx+'px '+(dy+y*.5)+'px',opacity:.98,scale:1.18}
-            ],{delay:start,duration:end-start,fill:'both'});
+            ],{delay:start,duration:end+beat-start,fill:'both'});
             Director.tone(268+i*92,73,.34,.078,start/1000,'triangle');
-            setTimeout(()=>fx.remove(),end);
+            setTimeout(()=>fx.remove(),end+beat);
         }
         this.later(end,()=>{
             Director.tone(110,25,.31,.15,0,'triangle');

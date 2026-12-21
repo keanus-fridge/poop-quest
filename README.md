@@ -4,7 +4,19 @@
 
 Dinner is over. The bathroom has opened a portal. Assemble a party of animals, grab a plunger and fight through the Toilet Dimension in a turn-based deckbuilding RPG.
 
-## First Edition
+## Grand Finale
+
+[Play the first trial](https://keanus-fridge.github.io/poop-quest/?finale=1) · [Jump to the tenth](https://keanus-fridge.github.io/poop-quest/?finale=10) · [Try Laundry Night](https://keanus-fridge.github.io/poop-quest/?spin=1)
+
+**Pick a pair.** Grand Finale gives each of the ten partner pairs a one-turn battle. Choose an act with the arrow keys or 1–0. Press Enter to start and F for a hint or a retry. The opening act gives you one Energy and an electric toothbrush.
+
+**Spend your charge.** Press U to compare all available Limit Breaks before you commit. See what gets through armor, how much the party heals and what the next attack could do. Solo Limits need three cards in Sacred Log or four otherwise. A duo always needs four. Use one Limit per turn, separate from your summon.
+
+**Bring back a card.** Play an Attack, a Block and a Skill in the same fight. Press D and choose Cinderwing to revive a discard for free. Laundry Night has three puzzles that teach the different effects. Trial and puzzle stamps last until you reload or close the tab. Practice leaves your campaign save untouched.
+
+**Review the action.** Each of the sixteen Limits has its own six-frame spell. Watch turn on the results screen replays the fight one hit at a time. Use the arrow keys to step through the recording.
+
+## Your journey
 
 **Visit the Roll Library.** Look for Margot, the moth with gold spectacles, in the first passage, the Drowned Belfry or the Gurgleworks elite room. Press **M** or click her. Pick a card with **1–3** to reserve it for the second slot in your opening hand. Your meal or newly learned move keeps the first slot. Choose the marked card again to remove the bookmark.
 
@@ -39,7 +51,10 @@ Let him charge Faultline. With the Warden above half HP, play a Block card and a
 | G | Scout the enemy and compare incoming damage |
 | B | Ring the bell when available |
 | D | Open the duel menu in battle |
-| L | Review the battle log |
+| T | Plan up to three cards, then choose whether to play them |
+| V | Spend an earned riposte on an ally assist |
+| L | Review the battle log and step through hits |
+| U | Compare Limits before spending charge |
 | P / Q / W / R | Paw-Slam, first ally, second ally or Duo Limit Break |
 
 Play four cards in one turn with two allies to unlock their **Duo Limit Break**.

@@ -25,6 +25,9 @@ const Director = {
         }
     },
     screen(name) {
+        Playbook.close();
+        Counterplay.clear();
+        Countercall.reset();
         this.hideCard();
         document.getElementById('dc-rescue')?.remove();
         this.music(name==='result' ? .16 : .55);
@@ -97,6 +100,7 @@ const Director = {
         }, this.reduced()?0:550);
     },
     track() {
+        Stagecraft.walk(this.trail);
         if (this.lastWarning && Math.abs(this.lastWarning.x-charX)<19) {
             this.lastWarning=null;
             this.mark?.classList.remove('dc-silhouette');
@@ -150,7 +154,9 @@ Object.assign(Director, {
     drain(){
         if (!this.queueList?.length) return;
         if (S.screen!=='fight'||S._finished||S.hero.hp<=0||S.enemy.hp<=0||S._turnEnding){this.queueList=[];return;}
-        const {kind,id}=this.queueList.shift();
+        const action=this.queueList.shift();
+        const {kind,id}=action;
+        if(kind==='playbook')return Playbook.play(action);
         if(kind==='end') return G.endTurn();
         if(kind==='valve') return Regent.pull(id);
         if(kind==='bell') return Tide.ring();
@@ -188,18 +194,21 @@ Object.assign(Director, {
         const charged=!S.pounceUsedThisTurn && S.pounceCharge>=soloReq;
         const choices=['P',...S.companions.map((_,i)=>['Q','W'][i])];
         if(S.pounceCharge>=4 && S.companions.length===2) choices.push('R');
-        const limitCue='Limit ready   ·   '+choices.join(' / ')+(S.pounceCharge===3 && hand && S.companions.length===2?'   ·   One more card for Duo':'');
+        const limitCue='U  Compare Limits   ·   '+choices.join(' / ')+(S.pounceCharge===3 && hand && S.companions.length===2?'   ·   One more card for Duo':'');
         end.classList.toggle('dc-next',!hand&&!ready&&!charged&&!tag&&!S._turnEnding&&!S._ultimateAnimating);
         const valveHint=S.enemy.isBoss && !S._turnEnding && !S._ultimateAnimating && Regent.hint();
         const lessonHint=Dojo.cue();
         if(S._ultimateAnimating) this.cue(S.duel.used&&dark?'Counter summon':'Limit break');
         else if(S._turnEnding) this.cue(sealed&&eclipse?'No attack   ·   Eclipse sealed':S.enemy.name+' acts');
+        else if(S._spin) this.cue(Spin.cue());
         else if(sealed) this.cue('Eclipse sealed   /   '+(charged?limitCue:play));
         else if(dark && ready) this.cue('Final Eclipse   /   D to fuse and interrupt');
         else if(dark && !S.duel.used) this.cue('Play '+(2-S.duel.echoes.length)+' more   /   Fuse before ending your turn');
         else if(charged) this.cue(limitCue);
         else if(valveHint) this.cue(valveHint);
+        else if(Countercall.available()) this.cue('Riposte +'+RIPOSTE_DAMAGE+'   /   V for an ally assist');
         else if(lessonHint) this.cue(lessonHint);
+        else if(ready && Duel.trinity() && Duel.canReturn()) this.cue('Cinderwing ready   /   D to revive with a bonus');
         else if(ready) this.cue('Two echoes ready   /   D to fuse or revive');
         else if(!hand && tag) this.cue('Free Tag In   /   Z or X');
         else if(!hand && !document.getElementById('btn-pounce').disabled) this.cue('Paw-Slam ready   /   P');
@@ -416,7 +425,7 @@ Object.assign(Director, {
 // Reuse the space vacated by discarded cards. The combat clock owns the lifetime
 // of this panel. The next hand replaces it, without a delay or an input lock.
 Object.assign(Director,{
-    enemyCut(phase,strike) {
+    enemyCut(phase,strike,support) {
         const panel=document.getElementById('hand-area');
         const foe=S.enemy, r=foe.rival, reflect=phase.type==='reflect';
         const actor=ENEMIES.find(entry=>entry.name===foe.name);
@@ -434,7 +443,7 @@ Object.assign(Director,{
         const protectedHit=reflect || phase.type==='silence' || phase.type==='jam' || strike?.damage===0;
         strip.style.setProperty('--cast-color',protectedHit?'#79f8d7':r?.tint||'#ffb274');
         const skill=phase.type==='silence'?'Out of puff':phase.rebound?'Thronefall':phase.type==='jam'?'Waterlogged':reflect ? r.phases[0].lbl : phase.lbl.split(' — ')[0];
-        const line=phase.type==='silence'?'Three notes silenced   ·   No damage':phase.rebound?'Cold + Block   ·   Rebound ready':phase.type==='jam'?phase.stopped.lbl.split(' — ')[0]+' cancelled':
+        const line=support?support.line:phase.type==='silence'?'Three notes silenced   ·   No damage':phase.rebound?'Cold + Block   ·   Rebound ready':phase.type==='jam'?phase.stopped.lbl.split(' — ')[0]+' cancelled':
             phase.type==='pump'?'+'+phase.val+' Block   ·   Thronefall next':
             reflect?'Return to sender   ·   '+r.counter+' damage':!strike?Tide.statusLine(phase):[
             strike.hits>1?strike.hits+' hits':'',
@@ -518,10 +527,27 @@ Object.assign(Director,{
                 ${Folio.explain(projected)?'<div>'+Folio.explain(projected)+'</div>':''}
                 ${status.length?'<footer>'+status.join(' · ')+'</footer>':''}</section>`;
             document.body.append(panel);
-            const pos=el.getBoundingClientRect();
-            const x=Math.min(innerWidth-panel.offsetWidth-9,Math.max(9,pos.left+(pos.width-panel.offsetWidth)/2));
-            panel.style.left=Math.round(x)+'px';
-            panel.style.top=Math.round(Math.max(8,pos.top-panel.offsetHeight-10))+'px';
+            // Keep the entire lower console and both life bars visible, even
+            // with a full hand and an etched, bonded, inked signature.
+            const rect=s=>document.querySelector(s).getBoundingClientRect();
+            const arena=rect('#s-fight .f-arena');
+            const top=Math.max(rect('#hero-status-tag').bottom,rect('#en-intent').bottom)+12;
+            const bottom=Math.min(rect('#hero-hp-bar').top,rect('#hp-bar').top)-12;
+            const left=el.getBoundingClientRect().left+el.offsetWidth/2<innerWidth/2;
+            if(innerWidth>=960 && bottom-top>90){
+                const room=bottom-top;
+                panel.style.width=Math.min(panel.offsetWidth,arena.width*.46)+'px';
+                if(panel.offsetHeight>room)panel.classList.add('folio-compact');
+                if(panel.offsetHeight>room)panel.style.width=Math.min(arena.width-20,Math.max(panel.offsetWidth,arena.width*.59))+'px';
+                const scale=Math.min(1,room/panel.offsetHeight);
+                panel.style.transformOrigin='top left';
+                panel.style.transform='scale('+scale+')';
+                panel.style.left=Math.round(left?arena.left+12:arena.right-panel.offsetWidth*scale-12)+'px';
+                panel.style.top=Math.round(top+(room-panel.offsetHeight*scale)*.38)+'px';
+            }else{
+                panel.style.left=Math.round((innerWidth-panel.offsetWidth)/2)+'px';
+                panel.style.top=Math.max(6,el.getBoundingClientRect().top-panel.offsetHeight-10)+'px';
+            }
         },delay);
     }
 });

@@ -1,0 +1,19 @@
+/* Visual projections of readouts during a volley. The original totals
+   stay in the document, and reappear on the last beat or cancellation. */
+#s-fight #enemy-box .impact-paint {
+    position:absolute;display:block;aspect-ratio:1;z-index:5;pointer-events:none;
+    background-repeat:no-repeat;filter:drop-shadow(0 3px 4px #07132677)
+}
+#s-fight #hp-bar.impact-steps {transition:none!important}
+#s-fight #enemy-box :is(#en-stats[data-impact-stat],.combat-readouts span[data-impact-count]) {
+    position:relative;color:transparent;text-shadow:none;
+}
+#s-fight #enemy-box #en-stats[data-impact-stat]::after {
+    content:attr(data-impact-stat);position:absolute;inset:0;color:#ffeed3;
+    text-shadow:0 2px 3px #010811;
+}
+#s-fight #enemy-box .combat-readouts span[data-impact-count]::after {
+    content:attr(data-impact-count);position:absolute;inset:0;display:grid;place-items:center;
+    color:#fff0aa;text-shadow:0 2px 4px #000;
+}
+#s-fight #enemy-box .combat-readouts .ft-block[data-impact-count]::after {color:#b4edff}

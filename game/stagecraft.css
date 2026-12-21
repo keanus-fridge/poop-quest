@@ -98,3 +98,38 @@ html.user-reduced-motion #vault-flow {display:none}
 .party-spell[data-spell="storm_owl"] {
  mask-image:radial-gradient(ellipse 50% 40% at 50% 41%,#000 82%,transparent 100%);
 }
+
+/* Reflections share the actor's current atlas cell, weapon and facing.
+   Mirror about the sole, then let the dark tile glaze eat the upper half.
+   The inherited backgrounds stay at the original 1:1 sprite proportions. */
+#s-corridor #corr-world :is(#hero-sprite,.corr-party-follower .companion-frame-layer)::after,
+#s-corridor #corr-world .corr-entity-enemy::before {
+    content:"";display:block;position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;background:inherit;background-color:transparent;
+    transform:scaleY(-1);transform-origin:50% calc(var(--rest-y,97%) - var(--step-height,0%));
+    mask-image:linear-gradient(to top,#000 5%,#0009 20%,transparent 42%);
+    opacity:.39;filter:blur(1.3px);z-index:-1;
+}
+#s-corridor #corr-world #hero-sprite,
+#s-corridor #corr-world .corr-party-follower .companion-frame-layer {overflow:visible}
+#s-corridor:is(.night-line,.biome-gurgleworks) #corr-world :is(#hero-sprite,.companion-frame-layer)::after,
+#s-corridor:is(.night-line,.biome-gurgleworks) #corr-world .corr-entity-enemy::before {opacity:.16}
+#s-corridor #corr-world :is(#hero-sprite,.companion-frame-layer)::before {
+    content:"";display:block;position:absolute;pointer-events:none;z-index:-1;
+    inset:auto;opacity:1;animation:none;filter:none;
+    top:calc(var(--rest-y,98%) - var(--step-height,0%) - 6%);left:6%;width:88%;height:13%;
+    background:radial-gradient(ellipse,#000919b8 9%,#03041480 43%,transparent 72%);
+}
+#s-corridor #corr-world :is(#hero-sprite,.corr-party-follower):not(.moving) {--step-height:0%!important}
+#s-corridor .in-step #hero-sprite.moving,
+#s-corridor .in-step #corr-world .corr-party-follower.moving .companion-frame-layer {
+    background-position:var(--step-x,0%) 33.333333%!important;
+    translate:0 var(--step-height,0%);
+}
+#s-corridor .foot-spray {
+    position:absolute;display:block;width:100%;height:22%;left:0;bottom:calc(var(--floor) - 6%);
+    z-index:6;pointer-events:none;
+}
+
+/* The old wall props floated in open air after their pillars were retired. */
+#s-corridor #corr-world :is(.corr-lantern,.corr-torch) {display:none!important}

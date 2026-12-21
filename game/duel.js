@@ -52,9 +52,12 @@ const Duel = {
         Director.advise();
         btn.classList.toggle('charged', ready);
         btn.disabled = !!(used || S._turnEnding || S._ultimateAnimating || S._finished || S.enemy.hp <= 0);
-        const label = used ? 'Duel spent' : ready ? 'Fuse / Revive' : `Duel · ${n}/2`;
+        const flame=ready && this.trinity() && this.canReturn();
+        btn.classList.toggle('has-phoenix',!!flame);
+        const label = used ? 'Duel spent' : flame ? 'Cinderwing' : ready ? 'Fuse / Revive' : `Duel · ${n}/2`;
         document.getElementById('duel-label').textContent = label;
-        btn.title = used ? 'One duel per battle' : 'Play two different cards. Then fuse their echoes or revive a spent card. [D]';
+        btn.title = used ? 'One duel per battle' : flame ? 'Cinderwing is ready. Revive a card with a bonus, or choose another summon. [D]' :
+            'Play two cards to fuse or revive. Collect an Attack, Block and Skill for Cinderwing. [D]';
         if (S.enemy.name === this.guardian.name) {
             const sealed = S.enemy.interrupted;
             const eclipse = S.enemy.phaseIdx % 3 === 1;
@@ -70,85 +73,40 @@ const Duel = {
     open(guide=false) {
         if(!guide && Director.queue('duel','duel')) return;
         if (guide ? S.screen!=='map' : !this.available()) return;
-        const echoes = guide ? [] : S.duel.echoes;
-        const reversal = !guide && S.enemy.name===this.guardian.name && S.enemy.phaseIdx%3===1;
-        const ready = echoes.length >= 2;
-        const pair = echoes.slice(0,1);
-        if (ready) {
-            const isAttack = c => CARDS[c.cid].type === 'attack';
-            pair.push(echoes.find(c=>isAttack(c)!==isAttack(pair[0])) || echoes[1]);
+        if(document.getElementById('game-popover').matches(':popover-open'))return;
+        Director.hideCard();
+        Cistern.open(guide);
+    },
+    // Echoes are unique by instance, even if a reshuffle deals the same card again.
+    discards(){
+        const played=new Set(S.duel.echoes.map(e=>e.id));
+        return S.discard.filter(c=>played.has(c.id)).reverse();
+    },
+    canReturn(){
+        return S.hand.length<10&&this.discards().length>0;
+    },
+    school(c){
+        // Power is a special skill for this recipe. Overclock keeps its
+        // original type everywhere that actually plays or prices the card.
+        const type=CARDS[c.cid].type;
+        return type==='power'?'skill':type;
+    },
+    trinity(echoes=S.duel.echoes){
+        return ['attack','block','skill'].every(t=>echoes.some(c=>this.school(c)===t));
+    },
+    offerings(card){
+        const others=['attack','block','skill'].filter(t=>t!==this.school(card));
+        return [card,...others.map(t=>S.duel.echoes.find(c=>this.school(c)===t))];
+    },
+    suggest(echoes){
+        const attack=echoes.filter(c=>CARDS[c.cid].type==='attack');
+        const other=echoes.filter(c=>CARDS[c.cid].type!=='attack');
+        const strongest=list=>list.slice().sort((a,b)=>CARDS[b.cid].cost-CARDS[a.cid].cost);
+        if(attack.length&&other.length){
+            const pair=[strongest(attack)[0],strongest(other)[0]];
+            return echoes.filter(c=>pair.includes(c));
         }
-        const pop = document.getElementById('game-popover');
-        G.popShow(guide ? 'The Cistern Duel' : reversal ? 'Interrupt Final Eclipse' : 'Time to d-d-d-drain!', `
-            <section id="duel-table">
-            <p class="duel-intro">Play two different cards. Once per fight, fuse their echoes or bring back a discarded card. Both choices cost <b>0 Energy</b>.</p>
-            ${guide ? '' : `<div class="echo-tray" role="group" aria-label="Select two echoes">${echoes.map(c=>
-                `<button type="button" class="echo" data-echo="${c.id}" aria-pressed="${pair.includes(c)}">
-                ${Folio.art(c.cid)}<span>${CARDS[c.cid].name}<small>${CARDS[c.cid].type} · ${CARDS[c.cid].cost} Energy</small></span></button>`).join('')}
-                ${ready ? '' : `<span>Play ${2-echoes.length} more ${echoes.length?'card':'cards'} to unlock your duel</span>`}</div>`}
-            <p id="duel-notice" aria-live="polite"></p>
-            <div class="legend-pair">
-                <button class="legend-choice hex" type="button" data-fuse="hex">
-                    <span class="legend-art"></span><strong>Sir Hex</strong><small>Warlock of the Last Roll</small>
-                    <span class="rite">One non-attack + any</span><span class="rite-stats"></span>
-                </button>
-                <button class="legend-choice dragon" type="button" data-fuse="dragon">
-                    <span class="legend-art"></span><strong>Cerulean</strong><small>Wyrm of the Water Main</small>
-                    <span class="rite">One attack + any</span><span class="rite-stats"></span>
-                </button>
-            </div>
-            <section class="revive-pile"><strong>Back from the Drain</strong>
-            <span>Return a card you played from discard to hand. It costs 0 for this turn.</span><div></div></section>
-            </section>`, null, guide ? 'Return to route' : 'Back to battle');
-        const table = document.getElementById('duel-table');
-        const options = table.querySelectorAll('[data-fuse]');
-        const update = () => {
-            const recipe = this.recipe(pair);
-            const notice = document.getElementById('duel-notice');
-            notice.textContent = guide ? 'More base Energy means a stronger summon. Your cards stay in the deck.' :
-                ready ? `Selected energy · ${recipe.power} / 4   ·   ${S.enemy.name===this.guardian.name ? 'Either summon seals the next eclipse!' : 'Tap an echo to swap it in. Your cards stay yours.'}` :
-                'Your echoes last until this fight ends.';
-            for (const option of options) {
-                const spell = option.dataset.fuse;
-                option.disabled = guide || !recipe[spell];
-                const effect = option.querySelector('.rite-stats');
-                effect.textContent = spell==='hex' ? `+${ready?6+recipe.power:'6–10'} Block · heal 4 HP · −2 Stress` :
-                    `Break guard · 3 × ${ready?3+recipe.power:'3–7'} damage`;
-                option.onclick = () => this.invoke(spell,pair);
-            }
-            table.querySelectorAll('[data-echo]').forEach(button=>{
-                button.setAttribute('aria-pressed',String(pair.some(c=>c.id===button.dataset.echo)));
-            });
-        };
-        table.querySelectorAll('[data-echo]').forEach(button=>{
-            button.onclick = () => {
-                const chosen = echoes.find(c=>c.id===button.dataset.echo);
-                if (pair.includes(chosen)) return;
-                pair.pop();
-                pair.unshift(chosen);
-                update();
-            };
-        });
-        if (!guide) {
-            const bin = table.querySelector('.revive-pile div');
-            const discard = S.discard.filter(c => echoes.some(e=>e.id===c.id)).reverse();
-            if (S.hand.length>=10) bin.textContent = 'Play a card to make room in your hand.';
-            else if (!discard.length) bin.textContent = 'No played cards in discard yet.';
-            else for (const card of discard) {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'echo';
-                button.dataset.revive = card.id;
-                button.disabled = !ready;
-                const current = cardDataForInstance(card);
-                button.innerHTML = Folio.art(card.cid) + `<span>${current.name}<small>Revive · free</small></span>`;
-                button.title = current.desc;
-                button.onclick = () => this.invoke('revive',[card]);
-                bin.append(button);
-            }
-        }
-        update();
-        if(ready) requestAnimationFrame(()=>table.querySelector('[data-fuse=dragon]:enabled,[data-fuse=hex]:enabled')?.focus({preventScroll:true}));
+        return strongest(echoes).slice(0,2);
     },
     recipe(pair) {
         const types = pair.map(e=>CARDS[e.cid].type);
@@ -159,12 +117,77 @@ const Duel = {
             dragon: full && types.includes('attack')
         };
     },
+    // Both the preview and live summon use this specification. No effects
+    // are committed by browsing a different echo or a different discard.
+    plan(kind,pair){
+        const fire=kind==='phoenix',revive=kind==='revive';
+        const type=fire?this.school(pair[0]):null;
+        const dragon=kind==='dragon',hex=kind==='hex';
+        const power=dragon||hex?this.recipe(pair).power:0;
+        const block=hex?6+power:type==='block'?7:0;
+        const heal=hex?Math.min(4,S.hero.maxHp-S.hero.hp):0;
+        const relief=hex||type==='skill'?Math.min(2,S.stress):0;
+        return {kind,type,fire,revive,dragon,hex,block,heal,relief,
+            returnCard:fire||revive?pair[0]:null,
+            anchor:type==='block',energy:type==='skill'?1:0,
+            raw:dragon?3+power:type==='attack'?7:0,shots:dragon?3:type==='attack'?1:0,
+            seal:!revive&&S.enemy.name===this.guardian.name,
+            spell:dragon?'wave':hex?'ward':revive?'wingroll':({attack:'firebird',skill:'quill',block:'aegis'})[type],
+            title:dragon?'Porcelain Deluge':hex?'The Forbidden Refill':revive?'Back from the Drain':
+                ({attack:'Hot off the Press',block:'Down Comforter',skill:'Static Charge'})[type],
+            name:dragon?'Cerulean':hex?'Sir Hex':fire?'Cinderwing':CARDS[pair[0].cid].name};
+    },
+    support(plan,state){
+        state.hero.hp+=plan.heal;
+        state.block+=plan.block;
+        state.stress-=plan.relief;
+        if(plan.anchor)state._blockAnchored=true;
+        state.energy+=plan.energy;
+        if(plan.seal&&state.enemy.hp>0)state.enemy.interrupted=true;
+    },
+    strike(plan,i,ctx=Folio.live()){
+        const e=ctx.S.enemy,hp=e.hp;
+        const strip=plan.dragon&&!i?e.block:0;
+        e.block-=strip;
+        const guard=e.block;
+        G.dealDmg(plan.raw,undefined,ctx);
+        return {hp:e.hp,block:e.block,damage:hp-e.hp,blocked:guard-e.block,strip};
+    },
+    predict(plan){
+        const state={...S,hero:{...S.hero},enemy:{...S.enemy},_cardImpact:{hits:0,damage:0,blocked:0},
+            _partyGearTriggered:{...S._partyGearTriggered},_weaponPerksTriggered:{...S._weaponPerksTriggered}};
+        const ctx={S:state,preview:true,G:{spawnFloatingText:Folio.quiet,addLog:Folio.quiet,
+            triggerPartyGear:(...args)=>G.triggerPartyGear(...args,ctx)}};
+        const hits=[];
+        for(let i=0;i<plan.shots&&state.enemy.hp>0;i++)hits.push(this.strike(plan,i,ctx));
+        this.support(plan,state);
+        if(state.enemy.isBoss&&!state.enemy.phaseTwo&&state.enemy.hp<=state.enemy.maxHp*Regent.threshold()){
+            state.enemy.phaseTwo=true;state.enemy.phaseIdx=0;
+        }
+        return {...Folio.report(state),strikes:hits};
+    },
+    result(plan,hits){
+        const {heal,relief,block,energy,anchor,seal,returnCard}=plan;
+        const loss=hits.reduce((s,h)=>s+h.damage,0);
+        const guard=hits.reduce((s,h)=>s+h.blocked+h.strip,0);
+        return [loss&&loss+' damage',guard&&guard+' enemy Block removed',block&&'+'+block+' Block',
+            anchor&&'Anchored',heal&&'+'+heal+' HP',energy&&'+1 Energy',relief&&'−'+(+relief.toFixed(2))+' Stress',
+            returnCard&&(S.enemy.hp<=0?'Knockout':CARDS[returnCard.cid].name+' free this turn'),seal&&S.enemy.hp>0&&'Eclipse sealed'].filter(Boolean).join(' · ');
+    },
     async invoke(kind, pair) {
-        if (!this.available() || S.duel.echoes.length<2 || !['revive','hex','dragon'].includes(kind)) return false;
-        if (!pair.every(c=>S.duel.echoes.some(e=>e.id===c.id && e.cid===c.cid))) return false;
-        const recipe = this.recipe(pair);
-        const revive = kind==='revive';
-        if (revive ? pair.length!==1 || S.hand.length>=10 || !S.discard.includes(pair[0]) : !recipe[kind]) return false;
+        if (!this.available() || S.duel.echoes.length<2 || !['revive','hex','dragon','phoenix'].includes(kind)) return false;
+        if (!Array.isArray(pair)||!pair.length||!pair.every(c=>c&&S.duel.echoes.some(e=>e.id===c.id && e.cid===c.cid))) return false;
+        if(kind==='revive'||kind==='phoenix'){
+            if(pair.length!==1||S.hand.length>=10||!S.discard.includes(pair[0]))return false;
+            if(kind==='phoenix'&&!this.trinity())return false;
+        }else if(!this.recipe(pair)[kind])return false;
+        const plan=this.plan(kind,pair);
+        const {revive,fire,title,name}=plan;
+        const offerings=fire?this.offerings(pair[0]):pair;
+        const note={side:'party',name:title,legend:kind,caption:revive?'Revival':name,
+            portrait:plan.returnCard?.cid,spell:plan.spell,support:!plan.shots};
+        const record=HitReview.begin(note);
+        const hits=[];
         S.duel.used = kind;
         S._ultimateAnimating = true;
         this.refresh();
@@ -172,17 +195,14 @@ const Duel = {
         const layout = document.querySelector('#s-fight .f-layout');
         const scene = document.createElement('div');
         const motion = !(G.settings?.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches);
-        const name = revive ? CARDS[pair[0].cid].name : kind==='hex' ? 'Sir Hex' : 'Cerulean';
-        const title = revive ? 'Back from the Drain' : kind==='hex' ? 'The Forbidden Refill' : 'Porcelain Deluge';
         const wait = ms=>new Promise(resolve=>setTimeout(resolve,ms));
         scene.className = 'duel-cast ' + kind + (motion ? ' animated' : '');
         scene.setAttribute('role','status');
-        const figure='<span class="legend-art"></span>';
-        const art=revive?Folio.art(pair[0].cid):kind==='dragon'?'<span class="tide-cast">'+figure+'</span>':figure;
-        scene.innerHTML = `<div class="summon-art">${art}</div>
-            <div class="fuse-offerings">${pair.map(c=>cardArtwork(c.cid)).join('')}</div>
-            <div class="summon-text"><small>${revive ? 'Card revival' : 'Fusion summon'} · ${name}</small>
-            <strong>${title}</strong><span>${kind==='hex' ? 'By decree of the three-ply council!' : kind==='dragon' ? 'Your water bill has achieved sentience.' : 'The warranty covers one resurrection.'}</span></div>`;
+        scene.innerHTML = `<div class="summon-art">${revive?Folio.art(pair[0].cid):''}</div>
+            <div class="fuse-offerings">${offerings.map(c=>Folio.art(c.cid)).join('')}</div>
+            <div class="summon-text"><small>${revive ? 'Card revival' : fire?'Three-card fusion':'Fusion summon'} · ${name}</small>
+            <strong>${title}</strong><span>${plan.hex ? 'By decree of the three-ply council!' : plan.dragon ? 'Your water bill has achieved sentience.' :
+                fire ? 'One sock in. One legend out.' : 'The warranty covers one resurrection.'}</span></div>`;
         layout.inert = true;
         document.body.append(scene);
         const enemy = S.enemy;
@@ -194,13 +214,15 @@ const Duel = {
             scene.insertAdjacentHTML('beforeend','<div class="dc-rift"></div>');
         }
         try {
-            if(!revive)Revue.summon(scene,kind);
+            if(fire||revive)Laundry.cast(scene,plan,motion);
+            else Revue.summon(scene,kind);
             if(reversal){
                 Director.music(0);
                 Director.tone(80,53,.54,.24);
                 Director.tone(330,1320,.58,.13,.23);
             } else SFX.play('ultimateCharge', .72);
-            if (motion) await wait(revive ? 915 : 1995);
+            if (motion) await wait(fire?2320:revive?1070:1995);
+            if(S.enemy!==enemy||S.screen!=='fight'||S._finished)return false;
             scene.classList.add('landed');
             SFX.play('ultimateImpact', .8);
             if(reversal){
@@ -208,53 +230,45 @@ const Duel = {
                 Director.sparks(innerWidth*.52,innerHeight*.28,true,'#daffff');
                 [294,440,587,880,1174].forEach((n,i)=>Director.tone(n,n,1.35,.14,i*.052));
             }
-            let result;
-            if (revive) {
-                const [inst] = S.discard.splice(S.discard.indexOf(pair[0]),1);
-                S._revivedCard = inst.id;
-                S.hand.push(inst);
-                result = 'Returned to hand · free this turn';
-            } else {
-                if (kind==='hex') {
-                    Revue.hit();
-                    const gain = Math.min(4,S.hero.maxHp-S.hero.hp);
-                    S.hero.hp += gain;
-                    S.block += 6+recipe.power;
-                    const relief = Math.min(2,S.stress);
-                    S.stress -= relief;
-                    result = `+${6+recipe.power} Block · +${gain} HP · −${+relief.toFixed(2)} Stress`;
-                } else {
-                    const guard = enemy.block;
-                    enemy.block = 0;
-                    const start = enemy.hp;
-                    for (let i=0;i<3 && enemy.hp>0;i++) {
-                        if (i && motion) await wait(220);
-                        G.dealDmg(3+recipe.power);
-                        Revue.hit();
-                        scene.querySelector('.summon-text span').textContent = `${i+1} / 3 · ${start-enemy.hp} damage`;
-                    }
-                    result = (guard ? `${guard} guard shattered · ` : '') + (start-enemy.hp) + ' damage';
-                }
-                if (enemy.name === this.guardian.name && enemy.hp>0) {
-                    enemy.interrupted = true;
-                    result += ' · Eclipse sealed';
-                }
+            if(plan.returnCard){
+                // One move between piles. No copy, redraw, new instance ID or mastery reset.
+                const index=S.discard.indexOf(plan.returnCard);
+                if(index<0||S.hand.length>=10)return false;
+                S.discard.splice(index,1);
+                S._revivedCard=plan.returnCard.id;
+                S.hand.push(plan.returnCard);
             }
-            scene.querySelector('.summon-text span').textContent = result;
-            G.addLog(title + ' · ' + result, revive || kind==='hex' ? 'heal':'dmg');
-            if (motion) await wait(revive?990:kind==='hex'?1420:1170);
+            if(!revive&&!plan.shots)Revue.hit();
+            for(let i=0;i<plan.shots&&enemy.hp>0;i++){
+                if(i&&motion)await wait(220);
+                if(S.enemy!==enemy||S.screen!=='fight'||S._finished)return false;
+                hits.push(this.strike(plan,i));
+                Revue.hit();
+                scene.querySelector('.summon-text span').textContent=`${i+1} / ${plan.shots} · ${hits.reduce((v,h)=>v+h.damage,0)} damage`;
+            }
+            this.support(plan,S);
+            const result=this.result(plan,hits);
+            note.note=result;
+            record(hits);
+            scene.querySelector('.summon-text span').textContent=result;
+            if(fire&&motion)Laundry.deliver(scene,plan);
+            G.addLog(title+' · '+result,plan.shots?'dmg':'heal');
+            if(motion)await wait(fire?1780:revive?1040:plan.hex?1420:1170);
         } finally {
             Revue.clear(scene);
             scene.remove();
             layout.inert = false;
-            S._ultimateAnimating = false;
-            G.updateFightUI();
+            if(S.enemy===enemy){
+                S._ultimateAnimating=false;
+                if(S.screen==='fight')G.updateFightUI();
+            }
         }
+        if(S.enemy!==enemy||S.screen!=='fight'||S._finished)return false;
         if (enemy.hp<=0) G.enemyDefeated();
         else {
-            const target = (revive ? document.querySelector('#hand-area .revived') : document.querySelector('#hand-area .card:not(.unafford)')) || document.querySelector('#btn-end-turn');
+            const target = (plan.returnCard ? document.querySelector('#hand-area .revived') : document.querySelector('#hand-area .card:not(.unafford)')) || document.querySelector('#btn-end-turn');
             target?.focus({preventScroll:true});
-            if (revive) target?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+            if (plan.returnCard) target?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
         }
         return true;
     }

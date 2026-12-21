@@ -1,0 +1,99 @@
+/* The window between discarding the hand and dealing again belongs to the foe. */
+#s-fight.cp-incoming :is(#pip-score,#bell-choice){visibility:hidden}
+#s-fight.cp-incoming #hero-hp-bar {transition:width .11s ease-out}
+#s-fight #hero-box .impact-paint {
+ position:absolute;display:block;aspect-ratio:1;z-index:6;pointer-events:none;
+ background-repeat:no-repeat;filter:drop-shadow(0 3px 4px #07132677)
+}
+#s-fight #hand-area .dc-cast-strip.cp-strip {
+ inset:3% 1%;padding:0 2vw;gap:clamp(10px,2.4vw,47px);
+ background:linear-gradient(90deg,transparent 1%,#0b171ed9 22%,#09161df7 70%,transparent 99%)}
+#s-fight .cp-strip::before {inset:5% 3%;mask-image:linear-gradient(90deg,transparent,#000 17% 83%,transparent)}
+#s-fight .cp-strip>i {height:min(88%,18vw);flex:none}
+#s-fight .cp-strip>div {min-width:0;max-width:36vw;gap:.45em;line-height:1.04}
+#s-fight .cp-strip strong {font-size:clamp(21px,min(2.5vw,4.2vh),54px);text-wrap:balance}
+#s-fight .cp-strip span {font-size:clamp(13px,min(1.2vw,1.94vh),22px);text-wrap:balance}
+#s-fight .cp-beats {
+ list-style:none;display:flex;align-items:stretch;gap:clamp(5px,.55vw,12px);padding:0;
+ margin:0;font:650 clamp(12px,min(1.08vw,1.96vh),24px)/1.2 'Segoe UI',sans-serif}
+#s-fight .cp-beats li {
+ --ink:#c1cde0;display:grid;align-content:center;justify-items:center;gap:.46em;
+ min-width:clamp(76px,7vw,154px);padding:.8em .48em;text-align:center;border-radius:6px;
+ color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 44%,transparent);
+ background:linear-gradient(#1b2233eb,#0a1422f2);text-shadow:0 1px 5px #090816}
+#s-fight .cp-beats li[data-hit] {box-shadow:inset 0 0 1em color-mix(in srgb,var(--ink) 24%,transparent);border-color:var(--ink)}
+#s-fight .cp-beats li[data-hit="guard"] {--ink:#93ffe1}
+#s-fight .cp-beats li[data-hit="damage"] {--ink:#ffac84}
+#s-fight .cp-beats li small {font-size:.77em;letter-spacing:.11em;color:inherit}
+#s-fight .cp-beats li b {font-weight:750;color:#fff4d8}
+#s-fight .cp-beats li em {font-size:.86em;font-style:normal}
+
+/* Clean parry, one ally answer. */
+#s-fight #riposte-chip:not([hidden]) {
+ font:700 clamp(12px,min(1.02vw,1.56vh),21px)/1.14 'Segoe UI',sans-serif;gap:.45em;
+ padding:.24em .65em;cursor:pointer;box-shadow:0 0 11px #37e0c52b}
+#s-fight #riposte-chip:disabled{cursor:default}
+#s-fight #riposte-chip:is(:focus-visible,:enabled:hover){border-color:#ffdc86;color:#ffffd4}
+#riposte-chip kbd,#counter-call kbd {font:700 .94em/1.26 Consolas,monospace;color:inherit;padding:0 .29em;
+ border:1px solid currentColor;border-radius:4px;box-shadow:0 1px 0 #0008}
+#counter-call::backdrop {background:#020711b5;backdrop-filter:blur(4px)}
+#counter-call {
+ --gap:clamp(10px,1.6vh,24px);color:#fff3db;margin:auto;inset:0;position:fixed;
+ width:fit-content;max-width:96vw;max-height:96vh;overflow-y:auto;outline:0;
+ background:linear-gradient(#160e22a8,#051a2ae3 62%,#09101cf5),url('../assets/royal-gallery.webp') center / cover no-repeat;
+ border:1px solid #efcb90;border-radius:14px;box-shadow:0 30px 110px #000b,inset 0 0 0 4px #160f1f,inset 0 0 0 5px #deac766b;
+ font:500 clamp(14px,min(1.11vw,2.1vh),22px)/1.31 'Segoe UI',sans-serif;text-align:center;
+ padding:clamp(16px,2.7vh,38px);text-shadow:0 2px 6px #000a}
+#counter-call header {padding-bottom:1.9vh}
+#counter-call h2 {font:700 2.25em/1.17 Georgia,serif;color:#ffe1a3;margin:.16em 0;letter-spacing:-.02em}
+#counter-call p {margin:0;color:#e6eeff}
+#counter-call small,.cc-banner small {font:700 .86em/1.14 'Segoe UI',sans-serif;text-transform:uppercase;
+ color:var(--tint,#94ffe6);letter-spacing:.13em}
+#counter-call section {display:flex;justify-content:center;gap:var(--gap)}
+#counter-call button {position:relative;display:flex;flex-direction:column;align-items:center;
+ width:min(28vw,40vh,465px);min-width:0;min-height:min(48vh,580px);box-sizing:border-box;
+ gap:.62em;padding:0 0 1.05em;cursor:pointer;text-align:center;overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--tint) 62%,#121325);border-radius:8px;
+ font:inherit;text-transform:none;letter-spacing:normal;color:inherit;
+ background:linear-gradient(180deg,#141831 25%,#101324 85%,#090f1c);
+ box-shadow:inset 0 0 1.4em color-mix(in srgb,var(--tint) 10%,transparent),0 4px 10px #020711b3}
+#counter-call button:enabled:is(:hover,:focus-visible) {
+ outline:2px solid var(--tint);outline-offset:2px;
+ box-shadow:0 7px 24px color-mix(in srgb,var(--tint) 23%,transparent)}
+#counter-call button:disabled{filter:saturate(.38);color:#c3c4cb;cursor:default}
+#counter-call .cc-art {display:block;position:relative;isolation:isolate;width:100%;height:min(22vh,16.3vw,254px);
+ background:linear-gradient(0deg,#111527 0%,#17122338 42%,#0414246b 100%),var(--stage) center 56% / cover no-repeat}
+#counter-call .cc-keep .cc-art{background-position:center,0% 54%;background-size:cover,154% auto}
+#counter-call .cc-art i{height:98%;width:auto;filter:drop-shadow(0 3px 4px #0a041d) drop-shadow(0 0 9px color-mix(in srgb,var(--tint) 48%,transparent))}
+#counter-call strong {font:700 1.55em/1.09 Georgia,serif;letter-spacing:-.01em;color:#fff0cd}
+#counter-call b {padding:0 1em;text-wrap:pretty;max-width:22em;font-weight:600;line-height:1.33}
+#counter-call .cc-danger{color:#ffb088}
+#counter-call em {min-height:3.3em;border-top:1px solid #babdd036;margin:auto 1em 0;padding-top:.7em;color:#c0c6dc;
+ font:italic 1.02em/1.22 Georgia,serif;text-wrap:balance}
+#counter-call kbd {position:absolute;top:.81em;right:.82em;font-size:1.08em;color:var(--tint);background:#091021ee}
+#counter-call footer{font-size:.92em;color:#cedbec;padding-top:1.9vh}
+#battle-party .battle-ally.cp-away {visibility:hidden!important}
+#s-fight.cc-busy :is(.f-mid,.f-status,#hand-area,.party-ultimate-dock,.f-actions,.f-hud button) {pointer-events:none}
+#s-fight.cc-busy #hand-area > .card {visibility:hidden}
+#s-fight.cc-busy :is(.f-actions,.party-ultimate-dock){opacity:.6}
+#s-fight :is(.cc-actor,.cc-magic){position:fixed;aspect-ratio:1;pointer-events:none;z-index:88;display:block;
+ background-repeat:no-repeat;filter:drop-shadow(0 3px 4px #0105198f) drop-shadow(0 0 7px var(--shine))}
+#s-fight .cc-actor {z-index:87;background-size:600% 400%;transform-origin:50% 90%}
+#s-fight #hand-area .cc-banner {
+ position:absolute;display:flex;align-items:center;justify-content:center;gap:2.5vw;
+ pointer-events:none;z-index:96;inset:3% 0;overflow:hidden;text-align:left;isolation:isolate;
+ font:600 clamp(14px,min(1.16vw,2.12vh),24px)/1.3 'Segoe UI',sans-serif;
+ background:linear-gradient(108deg,#071324c2,#101427ef 60%,#0a1422d4),var(--stage) center 54% / cover no-repeat;
+ box-shadow:0 0 18px #030715eb;border-block:1px solid var(--tint)}
+#s-fight .cc-banner .folio-panel{flex:none;width:min(17vw,29vh);border:1px solid var(--tint);border-radius:6px;box-shadow:0 0 25px #0008}
+#s-fight .cc-banner div {display:grid;gap:.42em}
+#s-fight .cc-banner strong {font:700 2.12em/1 Georgia,serif;color:#ffe6b7}
+#s-fight .cc-banner b {color:#ebf4ff}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.user-reduced-motion) #counter-call[open]{animation:pb-open .24s ease-out both}
+ html:not(.user-reduced-motion) #counter-call button{transition:translate .18s ease-out}
+ html:not(.user-reduced-motion) #counter-call button:enabled:is(:hover,:focus-visible) {translate:0 -4px}
+ html:not(.user-reduced-motion) #counter-call button:enabled:is(:hover,:focus-visible) i{animation:companion-sheet-support .9s steps(6,jump-none) 1 both}
+ html:not(.user-reduced-motion) #s-fight #riposte-chip:enabled:not([hidden]){animation:cc-charge .54s ease-out both}
+}
+@keyframes cc-charge{0%{scale:.95;filter:brightness(1.6)}55%{scale:1.05}100%{scale:1;filter:none}}

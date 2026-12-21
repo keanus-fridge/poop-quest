@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <meta name="application-name" content="Poop Quest · First Edition">
+    <meta name="application-name" content="Poop Quest · Grand Finale">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Poop Quest | Sacred Flush · Director’s Cut</title>
@@ -12326,11 +12326,11 @@
         @keyframes companion-support-soap-bloom { 0% { opacity: 0; translate: -6px 12px; scale: .26; rotate: -14deg; } 38% { opacity: 1; scale: .95; } 100% { opacity: 0; translate: 20px -38px; scale: .7; rotate: 22deg; } }
         .companion-art.companion-art-animated { position: relative; background-image: none !important; overflow: visible; }
         .companion-frame-layer { position: absolute; left: 50%; bottom: 0; display: block; width: 100%; height: auto; max-height: 100%; aspect-ratio: 1 / 1; transform: translateX(-50%); pointer-events: none; background-repeat: no-repeat; background-size: 600% 400%; background-position: 0% 0%; animation: companion-sheet-idle 1.08s steps(6, jump-none) infinite; image-rendering: auto; }
-        .companion-frame-cat_basic { background-image: url('assets/sprites/companion_cat_basic_vanguard_frames.webp'); }
-        .companion-frame-star_fox { background-image: url('assets/sprites/companion_star_fox_astral_frames.webp'); }
-        .companion-frame-moss_rabbit { background-image: url('assets/sprites/companion_moss_rabbit_warden_frames.webp'); }
-        .companion-frame-storm_owl { background-image: url('assets/sprites/companion_storm_owl_artillerist_frames.webp'); }
-        .companion-frame-paper_mouse { background-image: url('assets/sprites/companion_paper_mouse_tidekeeper_frames.webp'); }
+        .companion-frame-cat_basic { background-image: url('assets/sprites/companion_cat_basic_vanguard_frames.webp?v=grand-finale'); }
+        .companion-frame-star_fox { background-image: url('assets/sprites/companion_star_fox_astral_frames.webp?v=grand-finale'); }
+        .companion-frame-moss_rabbit { background-image: url('assets/sprites/companion_moss_rabbit_warden_frames.webp?v=grand-finale'); }
+        .companion-frame-storm_owl { background-image: url('assets/sprites/companion_storm_owl_artillerist_frames.webp?v=grand-finale'); }
+        .companion-frame-paper_mouse { background-image: url('assets/sprites/companion_paper_mouse_tidekeeper_frames.webp?v=grand-finale'); }
         #s-house .hs-player {
             width: clamp(56px, 7vw, 88px);
             height: clamp(56px, 7vw, 88px);
@@ -13096,10 +13096,12 @@
             100% { opacity: 0; transform: scale(1.45); }
         }
     </style>
-    <link rel="stylesheet" href="game/chapter.css?v=first-edition">
-    <script src="game/journey.js?v=first-edition"></script>
-    <script src="game/stagecraft.js?v=first-edition"></script>
-    <script src="game/duel.js?v=first-edition"></script>
+    <link rel="stylesheet" href="game/chapter.css?v=grand-finale">
+    <script src="game/journey.js?v=grand-finale"></script>
+    <script src="game/stagecraft.js?v=grand-finale"></script>
+    <script src="game/duel.js?v=grand-finale"></script>
+    <script src="game/cistern.js?v=grand-finale"></script>
+    <script src="game/laundry.js?v=grand-finale"></script>
 <style>
 #pq-homecoming{box-sizing:border-box;width:min(760px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #816f3f;border-radius:20px;background:#141617;color:#fbf0d7;box-shadow:0 24px 100px #000b;font-family:Georgia,serif;text-align:center}
 #pq-homecoming::backdrop{background:#08090bf2}
@@ -13124,34 +13126,49 @@
 @media (max-height:450px){.pqh-frame{height:clamp(125px,42vh,180px)}.pqh-caption{padding-block:12px}.pqh-caption p{margin-bottom:10px}}
 @media (prefers-reduced-motion:reduce){.pqh-seal{animation:none}.pqh-ripple{display:none}}
 </style>
-    <link rel="stylesheet" href="chronicle.css?v=first-edition">
-    <script src="chronicle.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/director.css?v=first-edition">
-    <script src="game/director.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/baths.css?v=first-edition">
-    <script src="game/baths.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/loot.css?v=first-edition">
-    <script src="game/loot.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/shop.css?v=first-edition">
-    <script src="game/shop.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/regent.css?v=first-edition">
-    <script src="game/regent.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/battle-book.css?v=first-edition">
-    <script src="game/battle-book.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/dojo.css?v=first-edition">
-    <script src="game/dojo.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/field-guide.css?v=first-edition">
-    <link rel="stylesheet" href="game/stagecraft.css?v=first-edition">
-    <link rel="stylesheet" href="game/tide.css?v=first-edition">
-    <script src="game/tide.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/revue.css?v=first-edition">
-    <script src="game/revue.js?v=first-edition"></script>
-    <script src="game/legacy.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/folio.css?v=first-edition">
-    <script src="game/folio.js?v=first-edition"></script>
-    <link rel="stylesheet" href="game/margot.css?v=first-edition">
-    <script src="game/margot.js?v=first-edition"></script>
-    <script src="game/field-guide.js?v=first-edition"></script>
+    <link rel="stylesheet" href="chronicle.css?v=grand-finale">
+    <script src="chronicle.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/director.css?v=grand-finale">
+    <script src="game/director.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/baths.css?v=grand-finale">
+    <script src="game/baths.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/loot.css?v=grand-finale">
+    <script src="game/loot.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/shop.css?v=grand-finale">
+    <script src="game/shop.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/regent.css?v=grand-finale">
+    <script src="game/regent.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/battle-book.css?v=grand-finale">
+    <script src="game/battle-book.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/dojo.css?v=grand-finale">
+    <script src="game/dojo.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/field-guide.css?v=grand-finale">
+    <link rel="stylesheet" href="game/stagecraft.css?v=grand-finale">
+    <link rel="stylesheet" href="game/tide.css?v=grand-finale">
+    <script src="game/tide.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/revue.css?v=grand-finale">
+    <script src="game/revue.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/impact.css?v=grand-finale">
+    <script src="game/impact.js?v=grand-finale"></script>
+    <script src="game/legacy.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/folio.css?v=grand-finale">
+    <script src="game/folio.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/margot.css?v=grand-finale">
+    <script src="game/margot.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/playbook.css?v=grand-finale">
+    <script src="game/playbook.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/counterplay.css?v=grand-finale">
+    <script src="game/counterplay.js?v=grand-finale"></script>
+    <script src="game/countercall.js?v=grand-finale"></script>
+    <script src="game/review.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/cistern.css?v=grand-finale">
+    <script src="game/field-guide.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/spin.css?v=grand-finale">
+    <script src="game/spin.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/finale.css?v=grand-finale">
+    <script src="game/finale.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/encore.css?v=grand-finale">
+    <script src="game/encore.js?v=grand-finale"></script>
 </head>
 
 <body>
@@ -13449,6 +13466,16 @@
     <!-- FIGHT -->
     <div id="s-fight" class="screen">
         <div class="warp-bg" id="fight-warp"></div>
+        <div class="ultimate-cinematic" id="ultimate-cinematic" aria-hidden="true">
+            <div class="fn-world"></div>
+            <div class="fn-caption">
+                <span class="fn-kicker"></span>
+                <strong class="fn-title"></strong>
+                <span class="fn-quip"></span>
+                <span id="ultimate-result"></span>
+            </div>
+        </div>
+        <div class="ultimate-live" id="ultimate-live" role="status" aria-live="polite" aria-atomic="true"></div>
         <div class="f-layout">
             <div class="f-hud">
                 <button type="button" id="duel-btn" aria-haspopup="dialog" aria-keyshortcuts="D" onclick="Duel.open()"><span class="legend-icon"></span><span id="duel-label">Duel</span><kbd>D</kbd></button>
@@ -13463,24 +13490,6 @@
                 <div class="fight-intro-title" id="fight-intro-title">Hostile Presence</div>
                 <div class="fight-intro-sub" id="fight-intro-sub">Brace for impact</div>
             </div>
-            <div class="ultimate-cinematic" id="ultimate-cinematic" aria-hidden="true">
-                <div class="ultimate-sigil"></div>
-                <div class="ultimate-party-effects" id="ultimate-party-effects" aria-hidden="true"></div>
-                <div class="ultimate-cutin">
-                        <div class="ultimate-portrait-frame" id="ultimate-portrait-frame">
-                            <span class="ultimate-hero-art" id="ultimate-hero-art" aria-hidden="true"></span>
-                            <span class="ultimate-party-avatar" id="ultimate-party-avatar" aria-hidden="true"></span>
-                        </div>
-                    <div class="ultimate-copy">
-                        <span class="ultimate-kicker">Flow Finisher · Ultimate Art</span>
-                        <strong class="ultimate-title">PAW-SLAM</strong>
-                        <span class="ultimate-subtitle" id="ultimate-subtitle">Celestial Cataclysm</span>
-                        <span id="ultimate-result"></span>
-                    </div>
-                </div>
-            </div>
-            <div class="ultimate-live" id="ultimate-live" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
-            
               <div class="victory-overlay" id="victory-overlay" role="dialog" aria-modal="true" aria-label="Victory rewards" inert>
                   <div class="victory-scroll">
                       <div class="victory-headline">
@@ -13567,7 +13576,7 @@
                     </div>
                 </div>
                 <div class="combat-log">
-                    <button id="open-battle-log" type="button" aria-controls="game-popover" aria-haspopup="dialog" aria-keyshortcuts="L" onclick="BattleBook.open()"><span>Battle log</span><kbd>L</kbd></button>
+                    <button id="open-battle-log" type="button" aria-controls="game-popover" aria-haspopup="dialog" aria-keyshortcuts="L" title="Review hits, cards and assists (L)" onclick="BattleBook.open()"><span>Battle log</span><kbd>L</kbd></button>
                     <div id="log-entries"></div>
                 </div>
             </div>
@@ -13575,11 +13584,13 @@
                 <div class="morale-display" id="affliction-disp"
                     style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--rd)">No Afflictions</div>
                 <div class="chips">
-                    <span class="chip" id="riposte-chip" hidden title="Your next Attack card hit this turn deals bonus damage."></span>
+                    <button class="chip" id="riposte-chip" type="button" aria-keyshortcuts="V" aria-haspopup="dialog" onclick="Countercall.open()" hidden></button>
                     <div class="chip chip-blk" id="chip-blk">🛡 0</div>
                     <div class="chip chip-nrg" id="chip-nrg">⚡ 3/3</div>
                 </div>
                 <div class="pile-counters">
+                    <button type="button" id="limit-table" aria-haspopup="dialog" aria-keyshortcuts="U" title="Compare Limit Breaks · U" onclick="Finale.open()">Limits <kbd>U</kbd></button>
+                    <button type="button" id="plan-turn" aria-haspopup="dialog" aria-keyshortcuts="T" onclick="Playbook.stop() || Playbook.open()"><span>Plan</span> <kbd>T</kbd></button>
                     <button type="button" class="pile-chip draw" id="pile-draw" onclick="G.inspectPile('draw')" aria-controls="game-popover" aria-haspopup="dialog" aria-label="Inspect draw pile">🎴 0</button>
                     <button type="button" class="pile-chip disc" id="pile-disc" onclick="G.inspectPile('discard')" aria-controls="game-popover" aria-haspopup="dialog" aria-label="Inspect discard pile">🗑 0</button>
                 </div>
@@ -14818,11 +14829,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             openBestiary() { FieldGuide.open(); },
             artGalleryCatalog() {
                 const companionSheets = {
-                    cat_basic: 'assets/sprites/companion_cat_basic_vanguard_frames.webp',
-                    star_fox: 'assets/sprites/companion_star_fox_astral_frames.webp',
-                    moss_rabbit: 'assets/sprites/companion_moss_rabbit_warden_frames.webp',
-                    storm_owl: 'assets/sprites/companion_storm_owl_artillerist_frames.webp',
-                    paper_mouse: 'assets/sprites/companion_paper_mouse_tidekeeper_frames.webp',
+                    cat_basic: 'assets/sprites/companion_cat_basic_vanguard_frames.webp?v=grand-finale',
+                    star_fox: 'assets/sprites/companion_star_fox_astral_frames.webp?v=grand-finale',
+                    moss_rabbit: 'assets/sprites/companion_moss_rabbit_warden_frames.webp?v=grand-finale',
+                    storm_owl: 'assets/sprites/companion_storm_owl_artillerist_frames.webp?v=grand-finale',
+                    paper_mouse: 'assets/sprites/companion_paper_mouse_tidekeeper_frames.webp?v=grand-finale',
                 };
                 const hero = [{
                     title: 'The Flush Knight', kicker: 'HERO · RUSTY PLUNGER',
@@ -15195,19 +15206,24 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     <div class="first-run-guide">
                         <div>A big meal opens a portal: when nature calls, you are swept into the Gut Dungeon. Turn your home choices into a deck, recruit a party, and fight your way back to the porcelain throne. Press ? any time to reopen this guide.</div>
                         <ol>
+                            <li><strong>Grand Finale.</strong> Choose any of ten partner trials from the title. Use the arrow keys or 1–0 and press Enter. Each pair gets one turn. Press F for a hint or a retry. Cleared acts last until you reload or close this tab.</li>
+                            <li><strong>Limit Breaks.</strong> Press U in combat to compare damage, healing, Block and the enemy’s next attack. Spend charge once per turn with P for Paw-Slam, Q or W for a partner, or R for a duo. Solo Limits need three cards in Sacred Log or four otherwise. A duo always needs four. Press L to review each hit.</li>
+                            <li><strong>Laundry Night.</strong> Try three one-turn battles from the title screen. Press F during a puzzle for a hint or a retry. Stamps last until you reload or close the tab. You can return to your saved journey at any time.</li>
                             <li><strong>Prepare.</strong> Choose at least two foods or lifestyle rituals. More preparation can improve your starting run.</li>
                             <li><strong>Choose a weapon.</strong> Your first dish sets your opening card. Activities shape your class and stats.</li>
                             <li><strong>Assemble your party.</strong> Pick two allies in Build Party, pick one, or go solo. Quick Auto-Prep pairs Solara with Bramble unless you already chose. Each ally brings gear, a passive, a signature card and an ultimate.</li>
                             <li><strong>Tag In.</strong> Once per fight, tap an ally to bring their signature into your hand from either pile. It costs zero this turn, even if you already drew it. Play it before ending the turn.</li>
-                            <li><strong>Duel (D).</strong> Play two different cards. Fuse their echoes to summon Sir Hex or Cerulean, or revive a spent card for free. You can do this once a fight, alongside your Limit Break.</li>
+                            <li><strong>Duel (D).</strong> Play two cards and press D to summon Sir Hex or Cerulean, or revive a discard for free. Play an Attack, a Block and a Skill in the same fight to call Cinderwing. Pick a spent card to bring back with a bonus based on its type. One Duel per fight. Your Limit Break stays available.</li>
                             <li><strong>Continue.</strong> This browser saves the map and each encounter entrance. A mid-battle reload restarts that fight. Leaving the victory screen saves your reward.</li>
                             <li><strong>Pick a route.</strong> Loot is a forgiving first stop. In the second region, the Rest Nook trades fight rewards for up to 8 HP or 5 Stress recovery.</li>
                             <li><strong>Pick a challenger.</strong> In the first fight corridor, walk up to Cat Ninja or press 2 or 3 for a guest drawn by your meal. Press 1 to switch back.</li>
                             <li><strong>Learn an enemy art.</strong> Look for Learn above the arena. Win on turn one or play a Block card and stop every hit. Take reward 1 to lead your next hand with their move. The notch at half HP marks their signature attack.</li>
                             <li><strong>Crash the concert.</strong> Take Moonpaw to the next Fight on the map. Every hit that damages Pip mutes a note. Land three hits before he plays to cancel Triple Toot and earn a shot at Pocket Toot.</li>
-                            <li><strong>Turn a guard into a riposte.</strong> Play a Block card and absorb every hit of an enemy attack. On your next turn, the first hit you land with an Attack card deals +${RIPOSTE_DAMAGE} damage.</li>
+                            <li><strong>Turn a guard into a riposte.</strong> Play a Block card and absorb every hit of an enemy attack. On your next turn, the first hit you land with an Attack card deals +${RIPOSTE_DAMAGE} damage. Before you spend it, press <strong>V</strong> or click <strong>Riposte</strong> to trade that bonus for one ally assist. Assists cost no Energy and leave your Tag In and Limit available.</li>
                             <li><strong>Steam Court.</strong> Take one optional bathhouse duel from the map. Follow the pattern in the arena and end your turn to reflect a signature spell. Your keepsake lasts for the run, with no charm slot required.</li>
-                            <li><strong>Play your hand.</strong> Draw at least 5 cards and get 3 Energy each turn. Most cards cost 1, so you can usually play about three; free cards can extend your chain. Your third card triggers Triple Flush, and a fourth can charge a Duo Limit Break. Attack and Block cards you use repeatedly become Seasoned after 4 plays and Mastered after 10, gaining permanent damage or Block for this run.</li>
+                            <li><strong>Review a hit.</strong> Press <strong>L</strong> and select <strong>Review hits</strong> or a move in the log. Choose Watch turn or step through hits with the arrow keys to see where your Block ran out. Esc returns to the log. On the victory screen, L replays the final turn before you collect a reward.</li>
+                            <li><strong>Plan a combo.</strong> Press T or right-click a card. Pick up to three cards by number and try swapping their order. Press F to fill empty slots with a Cinderwing combo. Power counts as Skill. Enter plays them with their full animations. Esc closes the book or stops the remaining cards during playback. You decide when to end the turn.</li>
+                            <li><strong>Play your hand.</strong> Draw at least 5 cards and get 3 Energy each turn. Most cards cost 1, so you can usually play about three. Free cards can extend your chain. Your third card triggers Triple Flush, and a fourth can charge a Duo Limit Break. Attack and Block cards you use repeatedly become Seasoned after 4 plays and Mastered after 10, gaining permanent damage or Block for this run.</li>
                             <li><strong>Grow stronger.</strong> Every battle grants run XP. Level up for a stat Mastery or an ally Bond Mastery. After battle, choose a new card, take a unique charm, or pass on both for +12 ATP to keep your deck lean. Every second victory and every elite also drafts a separate Rift Boon; three can bend your rules, Sacred Ink permanently evolves an Attack, and compatible pairs awaken powerful Resonances.</li>
                             <li><strong>Explore and fight.</strong> Move through the passage; contact with an enemy starts combat. Read enemy intent, then end your turn when ready.</li>
                             <li><strong>Build toward the flush.</strong> Advance to the boss and use FLUSH NOW when the battle meter is ready.</li>
@@ -16162,7 +16178,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const weapon = (S._weaponChoices || []).find(item => item.id === S.weapon);
                 const sheet = weapon?.visualSheet || 'assets/sprites/hero_cat_adventurer_frames.webp';
                 const glow = weapon?.visualGlow || 'rgba(255, 94, 82, .58)';
-                ['hero-fight-sprite', 'hero-sprite', 'ultimate-hero-art'].forEach(id => {
+                ['hero-fight-sprite', 'hero-sprite'].forEach(id => {
                     const sprite = document.getElementById(id);
                     if (!sprite) return;
                     sprite.style.setProperty('--hero-sheet-image', `url('${sheet}')`);
@@ -17284,7 +17300,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 Baths.start();
                 Regent.start();
                 Dojo.start();
-                G.recordBestiaryDiscovery(S.enemy.name);
+                if (!S._spin) G.recordBestiaryDiscovery(S.enemy.name);
                 const selectedWeapon = (S._weaponChoices || []).find(weapon => weapon.id === S.weapon);
                 const weaponLabel = document.getElementById('hero-weapon-label');
                 if (weaponLabel) {
@@ -17323,9 +17339,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     const kicker = document.getElementById('fight-intro-kicker');
                     const title = document.getElementById('fight-intro-title');
                     const sub = document.getElementById('fight-intro-sub');
-                    if (kicker) kicker.textContent = isBoss ? 'Boss Encounter' : 'Hostile Presence';
+                    if (kicker) kicker.textContent = S._spin ? Spin.bill(S._spin.i) : isBoss ? 'Boss Encounter' : 'Hostile Presence';
                     if (title) title.textContent = isBoss ? 'THE MEGA CAT' : S.enemy.name.toUpperCase();
-                    if (sub) sub.textContent = isBoss ? 'Break the crown to reach the throne valves' : (S._corridorEnemy?.intro || 'Ritual duel initiated');
+                    if (sub) sub.textContent = S._spin ? Spin.job(S._spin.i).brief :
+                        isBoss ? 'Break the crown to reach the throne valves' : (S._corridorEnemy?.intro || 'Ritual duel initiated');
                     intro.classList.remove('active');
                     void intro.offsetWidth;
                     intro.classList.add('active');
@@ -17529,6 +17546,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
 
                 Legacy.turn();
+                if (S._spin) Spin.deal();
                 G.updateFightUI();
                 triggeredParty.forEach(id => G.pulsePartyCompanion(id));
                 triggeredCharms.forEach(id => G.pulseRunCharm(id));
@@ -17573,7 +17591,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 ).join('');
                 document.getElementById('hand-area').replaceChildren();
             },
-            handCost(inst, card) {
+            handCost(inst, card, state=S) {
+                const S=state;
                 if (S._tagCardId === inst.id || S._revivedCard === inst.id) return 0;
                 if (S.bristolStance === 'spasm' && card.type === 'attack' && card.cost === 1) return 0;
                 return card.cost + (S.playerTaunt > 0 ? 1 : 0);
@@ -17684,6 +17703,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
 
                 if (e.metaKey || e.ctrlKey || e.altKey) return false;
+                if (e.code==='KeyV') return Countercall.open();
+                if (e.code==='KeyT') return Playbook.open();
+                if (e.code==='KeyU') return Finale.open();
+                if (e.code==='Escape' && Playbook.stop()) return true;
                 if (e.code==='KeyL') return BattleBook.open();
                 if (e.code==='KeyG') return FieldGuide.scout();
                 if (e.code==='KeyB') return Tide.ring();
@@ -17806,151 +17829,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
                 return false;
             },
-            pounce() {
-                if (S.screen !== 'fight' || S._turnEnding || Object.keys(S._cardPlayLocks || {}).length ||
-                    S._ultimateAnimating || S.pounceUsedThisTurn || (S.pounceCharge || 0) < (S.bristolStance === 'log' ? 3 : 4) || !S.enemy || S.enemy.hp <= 0) return false;
-
-                S.pounceCharge = 0;
-                S.pounceUsedThisTurn = true;
-                let plungerBonus = 0;
-                if ((S.charms || []).includes('golden_plunger')) {
-                    plungerBonus = 8;
-                    G.pulseRunCharm('golden_plunger');
-                    if (S.afflictions && S.afflictions.length > 0) {
-                        const cured = S.afflictions.pop();
-                        G.addLog(`🪠 Sacred Plunger cleansed: ${cured}!`, 'heal');
-                    }
-                }
-                const raw = Math.max(0, 10 + (S.hero.str || 0) * 2 + (S.hero.buffs?.strength || 0)) + plungerBonus;
-                const damage = Math.floor(raw
-                    * (S.enemyWeaken > 0 ? 1.25 : 1)
-                    * (S.enemy.buffs?.vuln > 0 ? 1.5 : 1)
-                    * (S.hero.buffs?.weak > 0 ? .75 : 1)
-                    * (S.hero.buffs?.dizzy > 0 ? .7 : 1)
-                    * ((S.afflictions || []).includes('Gut Ache') ? .8 : 1));
-                if (S.hero.buffs?.dizzy > 0) {
-                    S.hero.buffs.dizzy = 0;
-                    G.addLog('💫 PAW-SLAM cuts through the spin, though the dizzy aim costs 30% damage.', 'sys');
-                }
-
-                S._ultimateAnimating = true;
-                G.updatePartyUltimateDock();
-                const pounceButton = document.getElementById('btn-pounce');
-                if (pounceButton) {
-                    pounceButton.disabled = true;
-                    pounceButton.classList.remove('ready');
-                    pounceButton.textContent = 'PAW-SLAM!';
-                    pounceButton.setAttribute('aria-label', 'PAW-SLAM ultimate animation in progress');
-                }
-                ['btn-end-turn', 'btn-flush'].forEach(id => {
-                    const button = document.getElementById(id);
-                    if (button) button.disabled = true;
-                });
-                G.addLog('🌟 ULTIMATE ART: PAW-SLAM!', 'sys');
-                void G.playPounceUltimate(damage);
-                return true;
-            },
-            ultimateReporter() {
-                const output = document.getElementById('ultimate-result');
-                const { hp } = S.hero;
-                const block = S.block;
-                const damage = S.totalDmg || 0;
-                let hits = 0;
-                if (output) output.textContent = '';
-                return (hit = false) => {
-                    if (hit) hits++;
-                    const dealt = (S.totalDmg || 0) - damage;
-                    const parts = [];
-                    if (hits) parts.push(hits > 1 ? `${hits} hits · ${dealt} damage` : dealt ? `${dealt} damage` : 'Blocked');
-                    if (S.hero.hp > hp) parts.push(`+${S.hero.hp - hp} HP`);
-                    if (S.block > block) parts.push(`+${S.block - block} Block`);
-                    if (output) output.textContent = parts.join('   ·   ');
-                    return dealt;
-                };
-            },
-            async playPounceUltimate(damage) {
-                const cinematic = document.getElementById('ultimate-cinematic');
-                const fight = document.getElementById('s-fight');
-                const live = document.getElementById('ultimate-live');
-                const reducedMotion = G.settings?.reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-                const layout = fight?.querySelector('.f-layout');
-                const wasInert = !!layout?.inert;
-                const cleanup = () => {
-                    Revue.clear(cinematic);
-                    cinematic?.classList.remove('active', 'strike', 'impact', 'boss-ultimate');
-                    fight?.classList.remove('ultimate-active');
-                    cinematic?.setAttribute('aria-hidden', 'true');
-                    if (layout) layout.inert = wasInert;
-                    const endTurn = document.getElementById('btn-end-turn');
-                    if (endTurn && S.screen === 'fight') endTurn.disabled = false;
-                    S._ultimateAnimating = false;
-                };
-
-                if (!cinematic) {
-                    cleanup();
-                    G.dealDmg(damage);
-                    if (S.enemy.hp <= 0) G.enemyDefeated();
-                    else G.updateFightUI();
-                    return;
-                }
-
-                const report = G.ultimateReporter();
-                cinematic.querySelector('.ultimate-title').textContent = 'PAW-SLAM';
-                cinematic.querySelector('.ultimate-kicker').textContent = 'Flow Finisher · Ultimate Art';
-                document.getElementById('ultimate-subtitle').textContent = S.enemy.isBoss
-                    ? 'Thronebreaker · Boss Finisher'
-                    : S.charms?.includes('golden_plunger') ? 'Sacred Plunger · Flow Breaker' : 'Celestial Cataclysm';
-                cinematic.classList.toggle('boss-ultimate', !!S.enemy.isBoss);
-                cinematic.classList.remove('active', 'strike', 'impact');
-                void cinematic.offsetWidth;
-                cinematic.classList.add('active');
-                cinematic.setAttribute('aria-hidden', 'false');
-                if (layout) layout.inert = true;
-                fight?.classList.add('ultimate-active');
-                if (live) {
-                    live.textContent = 'Ultimate Art: Paw-Slam. Charging the finisher.';
-                    live.focus({ preventScroll: true });
-                }
-                try { SFX.play('ultimateCharge', 0.9); } catch (e) { }
-
-                await wait(reducedMotion ? 40 : 1080);
-                if(!reducedMotion)Revue.openLimit(cinematic,[]);
-                cinematic.classList.add('strike');
-                if (live) live.textContent = 'Paw-Slam unleashed.';
-                const heroWrap = document.getElementById('hero-sprite-wrap');
-                if (heroWrap) {
-                    heroWrap.classList.remove('anim-atk-hero');
-                    void heroWrap.offsetWidth;
-                    heroWrap.classList.add('anim-atk-hero');
-                    setTimeout(() => heroWrap.classList.remove('anim-atk-hero'), reducedMotion ? 50 : 460);
-                }
-                S._activeProjectile = 'pounce';
-                G.attackHero();
-
-                await wait(reducedMotion ? 90 : 890);
-                cinematic.classList.add('impact');
-                G.screenShake(S.enemy.isBoss ? 30 : 24);
-                G.screenFlash();
-                try { SFX.play('ultimateImpact', 0.95); } catch (e) { }
-                G.dealDmg(damage);
-                Revue.hit();
-                const dealt = report(true);
-                G.addLog(`PAW-SLAM! ${dealt} damage!`, 'dmg');
-                G.spawnFloatingText('enemy-box', `PAW-SLAM −${damage}`, 'ft-damage');
-                G.createParticleExplosion('enemy-box', reducedMotion ? 8 : S.enemy.isBoss ? 54 : 40, 'gold');
-                G.shakeEnemy();
-
-                await wait(reducedMotion ? 35 : 1020);
-                cleanup();
-                if (S.enemy.hp <= 0) {
-                    G.enemyDefeated();
-                    document.querySelector('#victory-overlay button')?.focus({ preventScroll: true });
-                    return;
-                }
-                G.updateFightUI();
-                document.getElementById('btn-end-turn')?.focus({ preventScroll: true });
-            },
+            pounce() { return Finale.cast('hero'); },
             getDuoUltimate() {
                 const members = (S.companions || []).filter(c => c?.id).slice(0, 2);
                 if (members.length !== 2) return null;
@@ -17971,247 +17850,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     accent: combo.accent,
                 };
             },
-            duoUltimate() {
-                const duo = G.getDuoUltimate();
-                if (!duo || S.screen !== 'fight' || S._turnEnding || Object.keys(S._cardPlayLocks || {}).length ||
-                    S._ultimateAnimating || S.pounceUsedThisTurn || (S.pounceCharge || 0) < 4 || !S.enemy || S.enemy.hp <= 0) return false;
-                S.pounceCharge = 0;
-                S.pounceUsedThisTurn = true;
-                S._ultimateAnimating = true;
-                G.updatePartyUltimateDock();
-                ['btn-pounce', 'btn-end-turn', 'btn-flush'].forEach(id => {
-                    const button = document.getElementById(id);
-                    if (button) button.disabled = true;
-                });
-                G.addLog(`🌌 DUO LIMIT BREAK: ${duo.ultimateName}!`, 'sys');
-                void G.playPartyUltimate('duo');
-                return true;
-            },
-            partyUltimate(companionId) {
-                const ally = (S.companions || []).find(c => c.id === companionId);
-                const reqCharge = S.bristolStance === 'log' ? 3 : 4;
-                if (!ally || S.screen !== 'fight' || S._turnEnding || Object.keys(S._cardPlayLocks || {}).length ||
-                    S._ultimateAnimating || S.pounceUsedThisTurn || (S.pounceCharge || 0) < reqCharge || !S.enemy || S.enemy.hp <= 0) return false;
-
-                S.pounceCharge = 0;
-                S.pounceUsedThisTurn = true;
-                S._ultimateAnimating = true;
-                G.updatePartyUltimateDock();
-                ['btn-pounce', 'btn-end-turn', 'btn-flush'].forEach(id => {
-                    const button = document.getElementById(id);
-                    if (button) button.disabled = true;
-                });
-                G.addLog(`🌠 PARTY ULTIMATE: ${ally.ultimateName}!`, 'sys');
-                void G.playPartyUltimate(companionId);
-                return true;
-            },
-            async resolvePartyUltimate(companionId, reducedMotion = false, report = G.ultimateReporter()) {
-                const ally = companionId === 'duo' ? G.getDuoUltimate() : COMPANIONS[companionId];
-                if (!ally || !S.enemy || S.enemy.hp <= 0) return;
-                const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-                const damageScale = amount => Math.floor(Math.max(0, amount)
-                    * (S.enemyWeaken > 0 || S.enemy.buffs?.weak > 0 ? 1.25 : 1)
-                    * (S.enemy.buffs?.vuln > 0 ? 1.5 : 1)
-                    * (S.hero.buffs?.weak > 0 ? .75 : 1)
-                    * ((S.afflictions || []).includes('Gut Ache') ? .8 : 1));
-                let total = 0;
-                const strike = base => {
-                    const damage = damageScale(base);
-                    G.dealDmg(damage);
-                    Revue.hit();
-                    total = report(true);
-                    return S.enemy.hp > 0;
-                };
-
-                if (ally.ultimateMode === 'claws') {
-                    const hit = 5 + Math.floor((S.hero.str || 0) * .5) + (S.hero.buffs?.strength || 0);
-                    for (let i = 0; i < 5 && S.enemy.hp > 0; i++) {
-                        strike(hit);
-                        if (!reducedMotion) G.spawnFloatingText('enemy-box', ['CLAW!', 'RIP!', 'SLASH!', 'PUNCTURE!', 'MOON CUT!'][i], 'ft-damage');
-                        if (i < 4 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 202);
-                    }
-                    G.addLog(`${ally.name} unleashes five moonclaws for ${total} damage!`, 'dmg');
-                    G.createParticleExplosion('enemy-box', reducedMotion ? 8 : S.enemy.isBoss ? 48 : 34, 'gold');
-                } else if (ally.ultimateMode === 'meteor') {
-                    const hit = 6 + (S.hero.int || 0) + (S.hero.buffs?.strength || 0);
-                    for (let i = 0; i < 3 && S.enemy.hp > 0; i++) {
-                        strike(hit);
-                        if (S.enemy.hp > 0) G.spawnFloatingText('enemy-box', ['COMET I', 'COMET II', 'SUPERNOVA'][i], 'ft-damage');
-                        if (i < 2 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 317);
-                    }
-                    G.addLog(`${ally.name} calls down the Orbital Starfall for ${total} damage!`, 'dmg');
-                    G.createParticleExplosion('enemy-box', reducedMotion ? 8 : S.enemy.isBoss ? 58 : 42, 'arcane');
-                } else if (ally.ultimateMode === 'storm') {
-                    const hit = 3 + Math.floor((S.hero.agi || 0) * .8) + Math.floor((S.hero.int || 0) * .35);
-                    for (let i = 0; i < 5 && S.enemy.hp > 0; i++) {
-                        strike(hit);
-                        if (S.enemy.hp > 0) G.spawnFloatingText('enemy-box', ['BOLT!', 'BOLT!', 'BOLT!', 'BOLT!', 'SKYBREAK!'][i], 'ft-damage');
-                        if (i < 4 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 205);
-                    }
-                    if (S.enemy.hp > 0) {
-                        S.enemyWeaken = Math.max(S.enemyWeaken || 0, 1);
-                        G.syncEnemyIntent();
-                    }
-                    G.addLog(`${ally.name} fires the Thunder God Engine for ${total} damage${S.enemy.hp > 0 ? ' and weakens the enemy' : ''}!`, 'dmg');
-                    G.createParticleExplosion('enemy-box', reducedMotion ? 8 : S.enemy.isBoss ? 54 : 38, 'blue');
-                } else if (ally.ultimateMode === 'bloom') {
-                    const healed = Math.min(10, S.hero.maxHp - S.hero.hp);
-                    S.hero.hp += healed;
-                    S.block += 8;
-                    const cured = (S.afflictions || []).pop();
-                    G.playSpriteAnim('hero', 'heal');
-                    G.spawnFloatingText('hero-box', `+${healed} HP`, 'ft-heal');
-                    G.spawnFloatingText('hero-box', '+8 BLOCK', 'ft-block');
-                    if (cured) G.spawnFloatingText('hero-box', 'PURIFIED', 'ft-heal');
-                    G.addLog(`${ally.name} casts Verdant Genesis: +${healed} HP, +8 Block${cured ? `, cured ${cured}` : ''}.`, 'heal');
-                    G.createParticleExplosion('hero-box', reducedMotion ? 8 : 38, 'poison');
-                } else if (ally.ultimateMode === 'purify') {
-                    const healed = Math.min(12, S.hero.maxHp - S.hero.hp);
-                    S.hero.hp += healed;
-                    S.block += 10;
-                    const cured = (S.afflictions || []).splice(0);
-                    const buffs = S.hero.buffs || (S.hero.buffs = {});
-                    const scrubbed = ['poison', 'weak', 'vuln', 'dizzy', 'stomachAche'].filter(key => buffs[key] > 0);
-                    ['poison', 'weak', 'vuln', 'dizzy', 'stomachAche'].forEach(key => { buffs[key] = 0; });
-                    G.playSpriteAnim('hero', 'heal');
-                    G.spawnFloatingText('hero-box', '+' + healed + ' HP · +10 BLOCK', 'ft-heal');
-                    G.spawnFloatingText('hero-box', 'FULL PARTY PURIFIED', 'ft-heal');
-                    G.addLog(ally.name + ' completes the Spin Cycle: +' + healed + ' HP, +10 Block, cleanses ' + (cured.length + scrubbed.length) + ' lingering effects.', 'heal');
-                    G.createParticleExplosion('hero-box', reducedMotion ? 8 : 52, 'ice');
-                } else if (ally.ultimateMode === 'duo') {
-                    const hit = ally.power + Math.floor(((S.hero.str || 0) + (S.hero.int || 0) + (S.hero.agi || 0)) * .25);
-                    for (let i = 0; i < ally.hits && S.enemy.hp > 0; i++) {
-                        strike(hit);
-                        if (S.enemy.hp > 0) G.spawnFloatingText('enemy-box', ['DUO I', 'DUO II', 'DUO III', 'DUO IV', 'DUO V', 'LIMIT BREAK!'][Math.min(i, 5)], 'ft-damage');
-                        if (i < ally.hits - 1 && S.enemy.hp > 0) await wait(reducedMotion ? 12 : 196);
-                    }
-                    let duoHealed = 0;
-                    if (ally.heal) {
-                        duoHealed = Math.min(ally.heal, S.hero.maxHp - S.hero.hp);
-                        S.hero.hp += duoHealed;
-                        G.spawnFloatingText('hero-box', `+${duoHealed} HP`, 'ft-heal');
-                    }
-                    if (ally.block) {
-                        S.block += ally.block;
-                        G.spawnFloatingText('hero-box', `+${ally.block} BLOCK`, 'ft-block');
-                    }
-                    let duoWeakened = false;
-                    if (ally.weaken && S.enemy.hp > 0) {
-                        S.enemyWeaken = Math.max(S.enemyWeaken || 0, ally.weaken);
-                        G.syncEnemyIntent();
-                        duoWeakened = true;
-                    }
-                    G.addLog(`${ally.ultimateName}: ${total} damage${ally.heal ? `, +${duoHealed} HP` : ''}${ally.block ? `, +${ally.block} Block` : ''}${duoWeakened ? ', enemy weakened' : ''}!`, 'dmg');
-                    G.createParticleExplosion('enemy-box', reducedMotion ? 10 : S.enemy.isBoss ? 64 : 48, 'arcane');
-                }
-            },
-            async playPartyUltimate(companionId) {
-                const ally = companionId === 'duo' ? G.getDuoUltimate() : (S.companions || []).find(c => c.id === companionId);
-                if (!ally) { S._ultimateAnimating = false; G.updateFightUI(); return; }
-                const cinematic = document.getElementById('ultimate-cinematic');
-                const fight = document.getElementById('s-fight');
-                const live = document.getElementById('ultimate-live');
-                const effectLayer = document.getElementById('ultimate-party-effects');
-                const layout = fight?.querySelector('.f-layout');
-                const reducedMotion = G.settings?.reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-                const variantClasses = ['ult-claw', 'ult-star', 'ult-bloom', 'ult-storm', 'ult-duo', 'ult-purify'];
-                const supportUltimate = ['bloom', 'purify'].includes(ally.ultimateMode);
-                const wasInert = !!layout?.inert;
-                const cleanup = () => {
-                    Revue.clear(cinematic);
-                    cinematic?.classList.remove('active', 'strike', 'impact', 'boss-ultimate', 'party-ultimate', ...variantClasses);
-                    cinematic?.style.removeProperty('--duo-accent');
-                    effectLayer?.replaceChildren();
-                    fight?.classList.remove('ultimate-active');
-                    cinematic?.setAttribute('aria-hidden', 'true');
-                    if (layout) layout.inert = wasInert;
-                    S._ultimateAnimating = false;
-                    const endTurn = document.getElementById('btn-end-turn');
-                    // Party ultimates lock the turn button during their cinematic; restore it on completion.
-                    if (endTurn && S.screen === 'fight' && S.enemy?.hp > 0) endTurn.disabled = false;
-                };
-                const finish = () => {
-                    cleanup();
-                    if (S.enemy.hp <= 0) {
-                        G.enemyDefeated();
-                        document.querySelector('#victory-overlay button')?.focus({ preventScroll: true });
-                    } else {
-                        G.updateFightUI();
-                        document.getElementById('btn-end-turn')?.focus({ preventScroll: true });
-                    }
-                };
-
-                if (!cinematic) {
-                    await G.resolvePartyUltimate(companionId, reducedMotion);
-                    finish();
-                    return;
-                }
-                const title = cinematic.querySelector('.ultimate-title');
-                const kicker = cinematic.querySelector('.ultimate-kicker');
-                const subtitle = document.getElementById('ultimate-subtitle');
-                const avatar = document.getElementById('ultimate-party-avatar');
-                const report = G.ultimateReporter();
-                if (title) title.textContent = ally.ultimateName;
-                if (kicker) kicker.textContent = companionId === 'duo' ? `Duo Limit Break · ${ally.role}` : `Party Ultimate · ${ally.role}`;
-                if (subtitle) subtitle.textContent = S.enemy.isBoss ? `${ally.ultimateSub} · Boss finisher` : ally.ultimateSub;
-                if (avatar) {
-                    if (companionId === 'duo') {
-                        const pair = (S.companions || []).slice(0, 2);
-                        avatar.className = 'ultimate-party-avatar ultimate-duo-portrait';
-                        avatar.innerHTML = pair.map(c => `<span class="ultimate-duo-member companion-art companion-art-${c.id} companion-art-animated" aria-hidden="true"><i class="companion-frame-layer companion-frame-${c.id}"></i></span>`).join('');
-                    } else {
-                        avatar.className = `ultimate-party-avatar companion-art companion-art-${companionId} companion-art-animated`;
-                        avatar.innerHTML = `<i class="companion-frame-layer companion-frame-${companionId}" aria-hidden="true"></i>`;
-                    }
-                }
-                if (companionId === 'duo') cinematic.style.setProperty('--duo-accent', ally.accent || '#d6beff');
-                else cinematic.style.removeProperty('--duo-accent');
-                const performers = companionId === 'duo' ? S.companions.slice(0, 2) : [ally];
-                const flanks = companionId === 'duo' ? performers : [ally, ally];
-                if (effectLayer) effectLayer.innerHTML = flanks.map(c =>
-                    `<span class="party-spell" style="background-position-y:${PARTY_SPELLS[c.id].row * 25}%;color:${c.accent}"></span>`
-                ).join('');
-                cinematic.classList.remove('active', 'strike', 'impact', 'party-ultimate', 'boss-ultimate', ...variantClasses);
-                cinematic.classList.add('party-ultimate', ally.ultimateStyle);
-                cinematic.classList.toggle('boss-ultimate', !!S.enemy.isBoss);
-                void cinematic.offsetWidth;
-                cinematic.classList.add('active');
-                cinematic.setAttribute('aria-hidden', 'false');
-                if (layout) layout.inert = true;
-                fight?.classList.add('ultimate-active');
-                if (live) {
-                    live.textContent = `${ally.name} is charging ${ally.ultimateName}.`;
-                    live.focus({ preventScroll: true });
-                }
-                try { SFX.play('ultimateCharge', 0.95); } catch (e) { }
-
-                await wait(reducedMotion ? 35 : 1180);
-                if(!reducedMotion)Revue.openLimit(cinematic,performers,supportUltimate);
-                cinematic.classList.add('strike');
-                for (const actor of performers) {
-                    G.animatePartyAttack(actor.id, G.signaturePose(actor.id));
-                }
-                if (live) live.textContent = `${ally.name} unleashes ${ally.ultimateName}.`;
-                if (supportUltimate) {
-                    G.playSpriteAnim('hero', 'heal');
-                } else {
-                    S._activeProjectile = ally.ultimateMode === 'claws' ? 'pounce' : ally.ultimateMode === 'storm' ? 'fire' : 'arcane';
-                    G.attackHero();
-                }
-
-                await wait(reducedMotion ? 55 : 890);
-                if(supportUltimate)Revue.hit();
-                cinematic.classList.add('impact');
-                G.screenShake(supportUltimate ? 12 : S.enemy.isBoss ? 30 : 24);
-                try { SFX.play('ultimateImpact', 1); } catch (e) { }
-                await G.resolvePartyUltimate(companionId, reducedMotion, report);
-                report();
-                if (!supportUltimate) G.shakeEnemy();
-                await wait(reducedMotion ? 20 : 1040);
-                finish();
-            },
-
+            duoUltimate() { return Finale.cast('duo'); },
+            partyUltimate(id) { return Finale.cast(id); },
             playCard(instId) {
                 if (S.screen !== 'fight' || S._ultimateAnimating || S._turnEnding || !S.enemy || S.enemy.hp <= 0) return;
                 const inst = S.hand.find(c => c.id === instId);
@@ -18224,7 +17864,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (S._turnEnding || S.hero.hp <= 0 || S._finished || Director.queue('card',instId)) return;
                 Director.hideCard();
                 S._cardPlayLocks[instId] = true;
-                if (S._revivedCard === instId) S._revivedCard = null;
+                if (S._revivedCard === instId) {
+                    if (S._spin && S.duel.used === 'phoenix') S._spin.replayed = inst.cid;
+                    S._revivedCard = null;
+                }
                 if (S._tagCardId === instId) S._tagCardId = null;
                 S.energy -= cost;
                 
@@ -18248,7 +17891,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     S.hand = S.hand.filter(c => c.id !== instId);
                     S.discard.push(inst);
                     Duel.record(inst);
-                    const closeEntry=BattleBook.card(inst,cost);
+                    const closeEntry=BattleBook.card(inst,cost,plan);
 
                     S.cardsPlayedThisTurn++;
                     S.cardsPlayed = (S.cardsPlayed || 0) + 1;
@@ -18324,6 +17967,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.spawnFloatingText('hero-box', 'DIZZY CLEARED', 'ft-heal');
                         G.updateFightUI();
                     }
+                    Impact.land(inst,card,plan,impact);
                     if(plan.recovery)setTimeout(()=>Revue.release(instId,turnEnemy),plan.recovery);
                     else Revue.release(instId,turnEnemy);
                 }, contact);
@@ -18369,12 +18013,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                       G.spawnFloatingText('hero-box', 'EMERGENCY ROLL · +1 DRAW', 'ft-heal');
                   }
                 S._activeCardType = card.type;
-                S._cardImpact = { hits: 0, damage: 0, blocked: 0 };
+                S._cardImpact = { hits: 0, damage: 0, blocked: 0, strikes: [] };
                 G.applyBoonBeforeCard(card);
                 G.applyCard(card);
                 if (card.type === 'block') {
                     S.playedGuard = true;
-                    if(!ctx.preview)Regent.arm();
+                    Regent.arm(ctx);
                 }
                 G.applyWeaponPerk(card);
                 G.resolveBoonAfterCard(card);
@@ -18568,7 +18212,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     case 'morale': G.playSpriteAnim('hero', 'heal'); S.hero.hp = Math.min(S.hero.hp + card.val, S.hero.maxHp); G.spawnFloatingText('+' + card.val, window.innerWidth * 0.4, window.innerHeight * 0.45, '#4ade80'); G.addLog(`${card.name}: +${recovered()} HP`, 'heal'); G.spawnFloatingText('hero-box', `+${card.val} HP`, 'ft-heal'); break;
                     case 'combo': G.playSpriteAnim('hero', 'block'); S.block += defBlk(3); S.hero.hp = Math.min(S.hero.hp + 3, S.hero.maxHp); G.spawnFloatingText('+' + defBlk(3) + ' BLK', window.innerWidth * 0.4, window.innerHeight * 0.4, '#7ab8ff'); G.addLog(`${card.name}: +${defBlk(3)} Blk, +${recovered()} HP`, 'blk'); G.spawnFloatingText('hero-box', `+${defBlk(3)} 🛡`, 'ft-block'); G.spawnFloatingText('hero-box', `+3 HP`, 'ft-heal'); break;
                     case 'draw': G.playSpriteAnim('hero', 'heal'); G.drawCards(card.val); G.addLog(`${card.name}: Draw ${card.val}`, 'sys'); G.spawnFloatingText('hero-box', `+${card.val} Draw`, 'ft-heal'); break;
-                    case 'miss30': G.playSpriteAnim('hero', 'attack'); if (random() < .3) { G.spawnFloatText('MISS', window.innerWidth * 0.6, window.innerHeight * 0.35, '#a1a1aa'); G.addLog(`${card.name} missed!`, 'sys'); } else { dmg = def(card.val); G.dealDmg(dmg, card); G.addLog(`${card.name}: ${dealt()} dmg`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); } break;
+                    case 'miss30': G.playSpriteAnim('hero', 'attack'); if (random() < .3) { S._cardImpact.missed = true; G.spawnFloatText('MISS', window.innerWidth * 0.6, window.innerHeight * 0.35, '#a1a1aa'); G.addLog(`${card.name} missed!`, 'sys'); } else { dmg = def(card.val); G.dealDmg(dmg, card); G.addLog(`${card.name}: ${dealt()} dmg`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); } break;
                     case 'lcourage': G.playSpriteAnim('hero', 'attack'); dmg = def(8); G.dealDmg(dmg, card); G.playSpriteAnim('hero', 'heal'); S.hero.hp = Math.min(S.hero.hp + 4, S.hero.maxHp); G.spawnFloatingText('+4 HP', window.innerWidth * 0.4, window.innerHeight * 0.45, '#4ade80'); G.addLog(`${card.name}: ${dealt()} damage, +${recovered()} HP`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); G.spawnFloatingText('hero-box', `+4 HP`, 'ft-heal'); break;
                     case 'poison3': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.enemy.buffs.poison += 3; G.addLog(`${card.name}: ${dealt()} dmg, +3 Poison`, 'dmg'); G.spawnFloatingText('enemy-box', `+3 Poison`, 'ft-damage'); break;
                     case 'weak2': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.enemy.buffs.weak += 2; G.addLog(`${card.name}: ${dealt()} dmg, +2 Weak`, 'dmg'); G.spawnFloatingText('enemy-box', `+2 Weak`, 'ft-damage'); break;
@@ -18925,6 +18569,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             },
             dealDmg(dmg, card, ctx=Folio.live()) {
                 const {S,G}=ctx;
+                if(S.enemy.hp<=0)return; // A knockout cancels the rest of a volley.
                 const vs = S.vibeScanned > 0 ? 1.5 : 1;
                 let finalRaw = Math.floor(dmg * vs);
                 if (card?.type === 'attack' && S.riposteTurn === S.turn) {
@@ -18965,8 +18610,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 G.syncEnemyIntent();
 
                 const txt = '−' + hpDamage;
-                if (!S._cardImpact || !S._cardImpact.hits) Director.impact(hpDamage,abs,card);
+                if (!S._cardImpact) Director.impact(hpDamage,abs,card);
                 if (S._cardImpact) {
+                    S._cardImpact.strikes.push({damage:hpDamage,blocked:abs,hp:S.enemy.hp,block:S.enemy.block,bonus:!card});
                     S._cardImpact.hits++;
                     S._cardImpact.damage += hpDamage;
                     S._cardImpact.blocked += abs;
@@ -19039,8 +18685,16 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const bounds = scene.getBoundingClientRect();
                 const origin = caster.getBoundingClientRect();
                 const target = document.getElementById(attack ? 'enemy-fight-sprite' : 'hero-fight-sprite').getBoundingClientRect();
-                const diameter = Math.max(80, Math.min(290, target.height * spell.size));
                 const star = ally.id === 'star_fox';
+                // Bound the *scaled* sprite at each key pose, including the
+                // two comets' entry and a protective ward's rising edge.
+                const rails=selector=>[...scene.querySelectorAll(selector)].map(e=>e.getBoundingClientRect());
+                const top=Math.max(...rails('.fbox-top').map(r=>r.bottom))+6;
+                const bottom=Math.min(...rails('.hp-bar-wrap').map(r=>r.top))-7;
+                const room=bottom-top;
+                if(!Number.isFinite(room)||room<10)return;
+                const diameter=Math.min(290,Math.max(80,target.height*spell.size),room*(star?.58:attack?.76:.74));
+                const fit=(y,above,below=above)=>Math.max(top+diameter*above,Math.min(bottom-diameter*below,y));
                 const shots = star && !reduced ? 2 : 1;
                 window.SFX?.play?.('spell-' + spell.sound, .55);
                 for (let i = 0; i < shots; i++) {
@@ -19049,16 +18703,20 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     art.dataset.spell = ally.id;
                     art.setAttribute('aria-hidden', 'true');
                     const tx = target.left + target.width * (shots === 1 ? .5 : i ? .63 : .37);
-                    const ty = target.top + target.height * (ally.id === 'moss_rabbit' ? .61 : .5);
-                    const dx = star ? -diameter * .95 : origin.left + origin.width * .65 - tx;
-                    const dy = star ? -diameter * .85 : origin.top + origin.height * .45 - ty;
+                    const aim=target.top+target.height*(ally.id==='moss_rabbit'?.61:.5);
+                    const ty=attack?fit(aim,.60):fit(aim,.69,.50);
+                    const dx=star?-diameter*(i?1.32:1.75):origin.left+origin.width*.65-tx;
+                    const source=star?top:origin.top+origin.height*.45;
+                    const dy=fit(source,.25)-ty;
+                    const lift=fit(ty+dy*.86,.45)-ty;
                     Object.assign(art.style, {
                         left: tx - bounds.left + 'px', top: ty - bounds.top + 'px', width: diameter + 'px',
                         backgroundPositionY: spell.row * 25 + '%', color: ally.accent
                     });
                     scene.appendChild(art);
-                    const timing = { duration: reduced ? 220 : contact+260-i*72, delay: reduced ? 0 : 48 + i * 72, fill: 'both' };
-                    const land = (contact - timing.delay) / timing.duration;
+                    const extra = !reduced && card.sp==='signature_starfall' ? i * 155 : 0;
+                    const timing = { duration: reduced ? 220 : contact+260-i*72, delay: reduced ? 0 : 48 + i*72 + extra, fill: 'both' };
+                    const land = (contact + extra - timing.delay) / timing.duration;
                     if (reduced) {
                         art.style.backgroundPositionX = '60%';
                     } else {
@@ -19068,7 +18726,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     // Stars descend onto two impact points. Wards grow around the hero's feet.
                     const path = reduced ? [{ opacity: .9 }, { opacity: .9, offset: .7 }, { opacity: 0 }] : attack ? [
                         { opacity: 0, transform: `translate(${dx}px,${dy}px) scale(.5)` },
-                        { opacity: 1, offset: .2, transform: `translate(${dx * .84}px,${dy * .86}px) scale(.9)` },
+                        { opacity: 1, offset: .2, transform: `translate(${dx * .84}px,${lift}px) scale(.9)` },
                         { opacity: 1, offset: land, transform: 'translate(0,0) scale(1.05)' },
                         { opacity: 1, offset: .86, transform: 'translate(0,0) scale(1.12)' },
                         { opacity: 0, transform: 'scale(1.2)' }
@@ -19083,7 +18741,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
             },
             animatePartyAttack(companionId = null, action = 'attack', fromGear = false) {
-                const actors = [...document.querySelectorAll('#battle-party .battle-ally, .corr-party-follower, .ultimate-party-avatar:not(.ultimate-duo-portrait), .ultimate-duo-member')];
+                const actors = [...document.querySelectorAll('#battle-party .battle-ally, .corr-party-follower')];
                 actors.forEach(actor => {
                     const actorId = actor.dataset.companion || [...actor.classList].find(cls => cls.startsWith('companion-art-'))?.replace('companion-art-', '');
                     if (companionId && actorId !== companionId) return;
@@ -19148,7 +18806,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     });
                 }
 
+                const turnOwner=S.enemy,endingTurn=S.turn;
                 setTimeout(() => {
+                    if(S.enemy!==turnOwner||S.turn!==endingTurn||S.screen!=='fight'||!S._turnEnding||S._finished)return;
                     if (S.enemy.buffs && S.enemy.buffs.poison > 0) {
                         const poisonDamage = Math.min(S.enemy.hp, S.enemy.buffs.poison);
                         S.enemy.hp = Math.max(0, S.enemy.hp - S.enemy.buffs.poison);
@@ -19169,9 +18829,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     if (phase.berserk) S.enemy.berserked = true;
                     const strike = G.enemyStrike(phase);
                     const status = Tide.statusLine(phase);
-                    if (strike || status || ['reflect','jam','pump','silence'].includes(phase.type)) Director.enemyCut(phase,strike);
-                    let phaseProjectileMs = 0;
+                    const support=Counterplay.support(phase);
+                    if (strike || status || support || ['reflect','jam','pump','silence'].includes(phase.type)) Director.enemyCut(phase,strike,support);
                     const advanceTurn = () => {
+                        if(S.enemy!==turnOwner||S.turn!==endingTurn||S.screen!=='fight'||!S._turnEnding||S._finished)return;
+                        if (S._spin) return Spin.finish('end',phase);
                         if (!phase.berserk || S.enemy.bell) S.enemy.phaseIdx++;
                         S.enemy.bell = false;
                         if (S.enemy.buffs.weak > 0) S.enemy.buffs.weak--;
@@ -19183,11 +18845,14 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.startPlayerTurn();
                     };
 
-                    if (status) return Tide.castStatus(phase,advanceTurn);
-                    if (phase.type==='silence') return Dojo.hiccup(advanceTurn);
-                    if (phase.type==='reflect') return Baths.resolve(advanceTurn);
-                    if (phase.type==='jam') return Regent.jam(phase,advanceTurn);
-                    if (phase.type==='pump') return Regent.pump(phase,advanceTurn);
+                    if (status || ['silence','reflect','jam','pump'].includes(phase.type)) {
+                        const done=HitReview.special(phase,status,advanceTurn);
+                        if (status) return Tide.castStatus(phase,done);
+                        if (phase.type==='silence') return Dojo.hiccup(done);
+                        if (phase.type==='reflect') return Baths.resolve(done);
+                        if (phase.type==='jam') return Regent.jam(phase,done);
+                        return Regent.pump(phase,done);
+                    }
                     if (strike) {
                         const eSprite = document.getElementById('enemy-fight-sprite');
                         if (phase.type === 'burst' && eSprite) {
@@ -19207,13 +18872,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             setTimeout(() => eSprite.classList.remove('leviathan-riptide'), 720);
                         }
                         const attackForm=G.enemyProjectileFor(phase);
-                        phaseProjectileMs=attackForm==='moon-dive'?Dojo.step():
-                            G.playSpriteAnim('enemy','attack',attackForm,phase.hits||1)||360;
-                        const attacker=S.enemy;
-
-                        // Apply HP changes when the strike lands.
-                        setTimeout(() => {
-                            if(attacker!==S.enemy||S.screen!=='fight'||S._finished||!S.hero.hp||!attacker.hp)return;
+                        return Counterplay.turn(phase,strike,attackForm,()=>{
                             if (phase.strip) {
                                 if (S._blockAnchored) {
                                     G.spawnFloatingText('hero-box', 'ANCHOR HOLDS', 'ft-block');
@@ -19229,23 +18888,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                 }
                             }
                             const { hits: hitCount, blocked: totalAbsorbed, damage: totalTaken } = strike;
-                            S.block -= strike.stripped + totalAbsorbed;
                             if (phase.type === 'burst') S.enemy._chargedDamage = 0;
-
-                  const eWrap = document.getElementById('enemy-sprite-wrap');
-                  if (eWrap) {
-                      
-                      void eWrap.offsetWidth;
-                      
-                      setTimeout(() => eWrap.classList.remove('lunge-left'), 400);
-                  }
-
-                            S.hero.hp = Math.max(0, S.hero.hp - totalTaken);
-
                             const hb = document.getElementById('hero-box');
                             if (totalTaken > 0) {
                                 G.spawnFloatingText('hero-box', '-' + totalTaken, 'ft-damage');
-                                SFX.play('heroHurt',.55);
+                                if(Director.reduced())SFX.play('heroHurt',.55);
                                 const hadMaxStress = S.stress >= 15;
                                 S.stress = Math.min(S.stress + 2, 15);
                                 if (hadMaxStress) {
@@ -19259,13 +18906,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                 G.addLog(`${S.enemy.name} ${hitCount > 1 ? `strikes ${hitCount} times` : 'hits'}! BLOCKED!`, 'blk');
                             }
                             
-                            // flash hero box
-                            if (hb) { hb.classList.add('hero-hit'); setTimeout(() => hb.classList.remove('hero-hit'), 300); }
-
-                            if (totalTaken > 0) {
-                                G.playSpriteAnim('hero', 'hit');
-                            } else if (totalAbsorbed > 0) {
-                                G.playSpriteAnim('hero', 'block');
+                            if (totalTaken===0 && totalAbsorbed>0) {
                                 if (S.playedGuard) {
                                     Director.parry();
                                     Dojo.earn('Clean guard');
@@ -19274,7 +18915,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                     hb?.classList.add('riposte-earned');
                                     G.playRiposteArt('riposte-guard-art');
                                     setTimeout(() => hb?.classList.remove('riposte-earned'), 900);
-                                    G.addLog('Clean guard! Your next Attack card hit next turn deals +' + RIPOSTE_DAMAGE + ' damage.', 'blk');
+                                    G.addLog('Clean guard! Next turn, your first Attack hit deals +' + RIPOSTE_DAMAGE + ' damage.' + (S.companions.length ? ' Press V to trade it for an assist.' : ''), 'blk');
                                 }
                             }
                             if (S.hero.hp <= 0 && !Duel.lastPly()) { G.playerDefeated(); return; }
@@ -19289,78 +18930,72 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                 G.addLog((phase.lesson?phase.lbl.split(' — ')[0]:phase.projectile==='thronefall'?'Thronefall':S.enemy.rival?'Spin Cycle':'The toot cloud')+' makes the room spin. Your next attack deals 30% less damage.', 'dmg');
                                 G.spawnFloatingText('hero-box', 'DIZZY · NEXT ATTACK -30%', 'ft-damage');
                             }
-                            if (attackForm==='moon-dive' && !Director.reduced()){
-                                G.refreshVitals();
-                                setTimeout(()=>{if(attacker===S.enemy && S.screen==='fight' && !S._finished && S.hero.hp>0)advanceTurn()},477);
-                                return;
-                            }
-                            if (phase.projectile==='thronefall' && !Director.reduced()) {
-                                G.refreshVitals();
-                                return Regent.later(335,advanceTurn);
-                            }
                             G.updateFightUI();
                             advanceTurn();
-                        }, phaseProjectileMs);
-                    } else if (phase.type === 'charge') {
-                        S.enemy._chargedDamage = phase.val;
-                        const eSprite = document.getElementById('enemy-fight-sprite');
-                        if (eSprite) eSprite.classList.add(S.enemy.chargeClass || 'warden-charged');
-                        G.playSpriteAnim('enemy', 'block');
-                        G.addLog(S.enemy.chargeMessage || `${S.enemy.name} draws in stone pressure. Its next Faultline gains +${phase.val} damage!`, 'dmg');
-                        G.spawnFloatingText('enemy-box', `CHARGING +${phase.val}`, 'ft-damage');
-                    } else if (phase.type === 'rinse') {
-                        const enemyBuffs = S.enemy.buffs || (S.enemy.buffs = { poison: 0, weak: 0, vuln: 0, strength: 0 });
-                        const poisonCleared = Math.min(2, enemyBuffs.poison || 0);
-                        enemyBuffs.poison = Math.max(0, (enemyBuffs.poison || 0) - poisonCleared);
-                        const weakCleared = enemyBuffs.weak > 0 ? 1 : (S.enemyWeaken > 0 ? 1 : 0);
-                        if (enemyBuffs.weak > 0) enemyBuffs.weak = Math.max(0, enemyBuffs.weak - 1);
-                        else if (S.enemyWeaken > 0) S.enemyWeaken = Math.max(0, S.enemyWeaken - 1);
-                        const vulnCleared = Math.min(1, enemyBuffs.vuln || 0);
-                        enemyBuffs.vuln = Math.max(0, (enemyBuffs.vuln || 0) - vulnCleared);
-                        const scrubbed = poisonCleared + weakCleared + vulnCleared;
-                        const foamBlock = (phase.val || 6) + scrubbed * (phase.perCleanse || 2);
-                        S.enemy.block += foamBlock;
-                        const scrubbedText = [
-                            poisonCleared ? poisonCleared + ' Poison' : '',
-                            weakCleared ? 'Weak' : '',
-                            vulnCleared ? 'Vulnerable' : ''
-                        ].filter(Boolean).join(', ');
-                        const eSprite = document.getElementById('enemy-fight-sprite');
-                        if (eSprite) {
-                            eSprite.classList.remove('suds-rinse');
-                            void eSprite.offsetWidth;
-                            eSprite.classList.add('suds-rinse');
-                            setTimeout(() => eSprite.classList.remove('suds-rinse'), 900);
+                        });
+                    }
+                    const applySupport=()=>{
+                        if (phase.type === 'charge') {
+                            S.enemy._chargedDamage = phase.val;
+                            const eSprite = document.getElementById('enemy-fight-sprite');
+                            if (eSprite) eSprite.classList.add(S.enemy.chargeClass || 'warden-charged');
+                            G.playSpriteAnim('enemy', 'block');
+                            G.addLog(S.enemy.chargeMessage || `${S.enemy.name} draws in stone pressure. Its next Faultline gains +${phase.val} damage!`, 'dmg');
+                            G.spawnFloatingText('enemy-box', `CHARGING +${phase.val}`, 'ft-damage');
+                        } else if (phase.type === 'rinse') {
+                            const enemyBuffs = S.enemy.buffs || (S.enemy.buffs = { poison: 0, weak: 0, vuln: 0, strength: 0 });
+                            const poisonCleared = Math.min(2, enemyBuffs.poison || 0);
+                            enemyBuffs.poison = Math.max(0, (enemyBuffs.poison || 0) - poisonCleared);
+                            const weakCleared = enemyBuffs.weak > 0 ? 1 : (S.enemyWeaken > 0 ? 1 : 0);
+                            if (enemyBuffs.weak > 0) enemyBuffs.weak = Math.max(0, enemyBuffs.weak - 1);
+                            else if (S.enemyWeaken > 0) S.enemyWeaken = Math.max(0, S.enemyWeaken - 1);
+                            const vulnCleared = Math.min(1, enemyBuffs.vuln || 0);
+                            enemyBuffs.vuln = Math.max(0, (enemyBuffs.vuln || 0) - vulnCleared);
+                            const scrubbed = poisonCleared + weakCleared + vulnCleared;
+                            const foamBlock = (phase.val || 6) + scrubbed * (phase.perCleanse || 2);
+                            S.enemy.block += foamBlock;
+                            const scrubbedText = [
+                                poisonCleared ? poisonCleared + ' Poison' : '',
+                                weakCleared ? 'Weak' : '',
+                                vulnCleared ? 'Vulnerable' : ''
+                            ].filter(Boolean).join(', ');
+                            const eSprite = document.getElementById('enemy-fight-sprite');
+                            if (eSprite) {
+                                eSprite.classList.remove('suds-rinse');
+                                void eSprite.offsetWidth;
+                                eSprite.classList.add('suds-rinse');
+                                setTimeout(() => eSprite.classList.remove('suds-rinse'), 900);
+                            }
+                            G.playSpriteAnim('enemy', 'heal');
+                            G.createParticleExplosion('enemy-box', G.settings?.reducedMotion ? 5 : 16, 'clean');
+                            G.addLog('🫧 Suds Colossus performs a Full Rinse' + (scrubbedText ? ', scrubbing ' + scrubbedText : '') + ', then gains ' + foamBlock + ' Foam Guard.', 'blk');
+                            G.spawnFloatingText('enemy-box', scrubbed ? 'SCRUBBED ' + scrubbed : 'FULL RINSE', 'ft-heal');
+                            G.spawnFloatingText('enemy-box', '+' + foamBlock + ' BLOCK', 'ft-block');
+                        } else if (phase.interrupted) {
+                            G.addLog('The Hush raises an empty hand. No attack.', 'heal');
+                            G.spawnFloatingText('enemy-box','ECLIPSE DENIED','ft-block');
+                            Director.tone(830,660,.6,.1);
+                        } else if (phase.type === 'def') {
+                            G.playSpriteAnim('enemy', 'block');
+                            S.enemy.block += phase.val; G.addLog(`Enemy defends! +${phase.val} block`, 'blk'); G.spawnFloatingText('enemy-box', `+${phase.val} 🛡`, 'ft-block');
+                        } else if (phase.type === 'snack') {
+                            G.playSpriteAnim('enemy', 'heal');
+                            const restored=Math.min(S.enemy.maxHp-S.enemy.hp,phase.val);
+                            S.enemy.hp += restored;
+                            S.enemy.block += phase.block || 0;
+                            G.addLog(`${S.enemy.name} snacks: +${restored} HP, +${phase.block || 0} block.`, 'heal');
+                            if(restored)G.spawnFloatingText('enemy-box', `+${restored} HP`, 'ft-heal');
+                            if (phase.block) G.spawnFloatingText('enemy-box', `+${phase.block} 🛡`, 'ft-block');
                         }
-                        G.playSpriteAnim('enemy', 'heal');
-                        G.createParticleExplosion('enemy-box', G.settings?.reducedMotion ? 5 : 16, 'clean');
-                        G.addLog('🫧 Suds Colossus performs a Full Rinse' + (scrubbedText ? ', scrubbing ' + scrubbedText : '') + ', then gains ' + foamBlock + ' Foam Guard.', 'blk');
-                        G.spawnFloatingText('enemy-box', scrubbed ? 'SCRUBBED ' + scrubbed : 'FULL RINSE', 'ft-heal');
-                        G.spawnFloatingText('enemy-box', '+' + foamBlock + ' BLOCK', 'ft-block');
-                        phaseProjectileMs = 520;
-                    } else if (phase.interrupted) {
-                        G.addLog('The Hush raises an empty hand. No attack.', 'heal');
-                        G.spawnFloatingText('enemy-box','ECLIPSE DENIED','ft-block');
-                        Director.tone(830,660,.6,.1);
-                    } else if (phase.type === 'def') {
-                        G.playSpriteAnim('enemy', 'block');
-                        S.enemy.block += phase.val; G.addLog(`Enemy defends! +${phase.val} block`, 'blk'); G.spawnFloatingText('enemy-box', `+${phase.val} 🛡`, 'ft-block');
-                    } else if (phase.type === 'snack') {
-                        G.playSpriteAnim('enemy', 'heal');
-                        S.enemy.hp = Math.min(S.enemy.maxHp, S.enemy.hp + phase.val);
-                        S.enemy.block += phase.block || 0;
-                        G.addLog(`${S.enemy.name} snacks: +${phase.val} HP, +${phase.block || 0} block.`, 'heal');
-                        G.spawnFloatingText('enemy-box', `+${phase.val} HP`, 'ft-heal');
-                        if (phase.block) G.spawnFloatingText('enemy-box', `+${phase.block} 🛡`, 'ft-block');
-                    }
-                    if (!strike) {
-                        G.updateFightUI();
-                        if (phaseProjectileMs > 0) setTimeout(advanceTurn, Math.max(150, phaseProjectileMs + 24));
-                        else advanceTurn();
-                    }
+                    };
+                    if(support)return Counterplay.prepare(phase,support,applySupport,advanceTurn);
+                    applySupport();
+                    G.updateFightUI();
+                    advanceTurn();
                 }, Director.reduced()?55:200);
             },
             doFlush() {
+                if (S._spin) return Spin.pause();
                 if (S.screen !== 'fight' || S._ultimateAnimating || S._turnEnding || S._finished || S.enemy.hp <= 0 ||
                     S.hero.hp <= 0 || Object.keys(S._cardPlayLocks || {}).length) return;
                 S.stressAtFlush = S.stress; G.calcResult();
@@ -19658,6 +19293,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   return true;
               },
               enemyDefeated() {
+                  if (S._spin) return Spin.finish('win');
                   Director.hideCard();
                   Regent.sync();
                   if (S._rewardVictoryOpenedForFight) return;
@@ -19858,11 +19494,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   }
               },
             playerDefeated() {
+                if (S._spin) return Spin.finish('loss');
                 G.addLog('☠ HP depleted — CONSTIPATION', 'sys');
                 S.stressAtFlush = 0;
                 setTimeout(() => G.calcResult('constipation'), 800);
             },
             calcResult(mode) {
+                if (S._spin) return Spin.finish('loss');
                 if (S._finished) return;
                 S._finished = true;
                 Journey.finish();
@@ -20167,7 +19805,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
                 const fb = document.getElementById('btn-flush');
                 fb.disabled = S.stress < 5;
-                fb.classList.toggle('ready', S.stress >= 7 && S.stress < 10);
+                fb.classList.toggle('ready', !S._spin && S.stress >= 7 && S.stress < 10);
+                if (S._spin) {
+                    fb.disabled = !!(S._turnEnding || S._ultimateAnimating || S._finished);
+                    fb.textContent = 'Hint / Retry   F';
+                    fb.title = 'Pause this puzzle, ask for a hint or return to the title';
+                }
                 const pounceButton = document.getElementById('btn-pounce');
                 if (pounceButton) {
                     const reqCharge = S.bristolStance === 'log' ? 3 : 4;
@@ -20192,9 +19835,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
 
                 const riposteReady = S.riposteTurn === S.turn && !S._turnEnding && S.enemy.hp > 0;
-                const riposteChip = document.getElementById('riposte-chip');
-                riposteChip.hidden = !riposteReady;
-                riposteChip.textContent = 'Riposte +' + RIPOSTE_DAMAGE;
+                Countercall.chip(riposteReady);
 
                 const ha = document.getElementById('hand-area');
                 document.querySelectorAll('#s-fight .fighter-box.card-target-preview').forEach(box => box.classList.remove('card-target-preview'));
@@ -20261,6 +19902,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
         <div class="card-desc">${Folio.note(inst,c,projected)}</div>
         ${afford ? '' : `<div class="card-disabled-reason">NEED ${cost - S.energy} ENERGY</div>`}
         <div class="card-type-badge type-${c.type}">${projected?Folio.caption(c,projected):targetBadge}</div></div>`;
+                    div.oncontextmenu = e => { if (!e.shiftKey && Playbook.open(inst)) e.preventDefault(); };
                     div.onmouseenter = () => { previewCardTarget(target); inspect(490); };
                     div.onmouseleave = () => { Director.hideCard(div); if (document.activeElement !== div) clearCardTargetPreview(); };
                     div.onfocus = () => { previewCardTarget(target); if (div.matches(':focus-visible')) inspect(100); };
@@ -20280,6 +19922,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     ha.appendChild(div);
                 });
 
+                Playbook.sync();
                 const cards = [...ha.children];
                 const mid = (cards.length - 1) / 2;
                 cards.forEach((div, idx) => {
@@ -20376,7 +20019,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const fight = document.getElementById('s-fight');
                 const enemyAtCast = S.enemy;
                 const shots = reducedMotion ? 1 : Math.max(1, Math.min(3, hitCount));
-                const launchInterval = syncMs ? 42 : 106;
+                const stagger=isEnemyProjectile && !syncMs && Counterplay.interval;
+                const launchInterval = syncMs ? 42 : stagger || 106;
                 const leadIn = reducedMotion ? 0 : syncMs ? 94 : isEnemyProjectile ? (S.enemy.rival?292:S.enemy.isBoss?316:140) : 0;
                 const duration = reducedMotion ? 92 : syncMs ? syncMs-leadIn : Math.round(profile.duration*.84);
                 const volleyDuration = leadIn + duration + (shots - 1) * launchInterval;
@@ -20425,7 +20069,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     flight.onfinish = finish;
                     setTimeout(finish, delay + duration + 70);
                 }
-                return syncMs || volleyDuration;
+                return syncMs || (stagger ? leadIn+duration : volleyDuration);
             },
 
             createParticleExplosion(targetBoxId, count = 30, type = 'gold') {
@@ -21077,7 +20721,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
         }
 
         function unlockAch(id, icon, title, desc) {
-            if (_achUnlocked.has(id)) return;
+            if (S._spin || _achUnlocked.has(id)) return;
             _achUnlocked.add(id);
             _saveAch();
             SFX.victory();

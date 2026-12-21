@@ -259,7 +259,8 @@ Object.assign(Baths,{
         const reach=Math.max(.56,1-size*.9/Math.abs(dx||1));
         el.animate(reduce?[{opacity:1},{opacity:0}]:[
             point(0,.1,0,.4,.1),point(.09,.18,-12,.93),point(.38,.74,-22,1.04),
-            point(.48,reach,0,1.12),point(.53,reach,0,.15),point(.58,reach,0,-1.47),
+            // Mirror on contact without interpolating the painted shot through zero width.
+            point(.48,reach,0,1.12),point(.53,reach,0,1.02),point(.53,reach,0,-1.02),point(.58,reach,0,-1.47),
             point(.64,reach,0,-1.3),point(.9,.35,18,-1.52),point(1,.08,0,-1.17)
         ],{delay:lead,duration:time,fill:'both'});
         setTimeout(()=>{

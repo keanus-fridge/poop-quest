@@ -3,21 +3,29 @@
 const Folio={
     live(){return {S,G,random:Math.random}},
     quiet(){},
-    simulate(inst,card,cost,roll){
-        const state={...S,hero:{...S.hero,buffs:{...S.hero.buffs}},enemy:{...S.enemy,buffs:{...S.enemy.buffs}},
-            hand:S.hand.filter(x=>x.id!==inst.id),discard:[...S.discard,inst],energy:S.energy-cost,
-            cardsPlayedThisTurn:S.cardsPlayedThisTurn+1};
-        if(S.enemy.pattern)state.enemy.pattern={...S.enemy.pattern,seen:new Set(S.enemy.pattern.seen)};
-        for(const k of ['_weaponPerksTriggered','_partyGearTriggered','_boonTurnState','_bondPlays'])state[k]={...S[k]};
-        const ctx={S:state,preview:true,random:()=>roll};
-        // Explicit allowlist. Adding an unforeseen effect to an attack cannot
-        // accidentally start an animation, alter the RNG or discard a real card.
+    simulate(inst,card,cost,roll,from=S){
+        const state={...from,hero:{...from.hero,buffs:{...from.hero.buffs}},enemy:{...from.enemy,buffs:{...from.enemy.buffs}},
+            hand:from.hand.filter(x=>x.id!==inst.id),discard:[...from.discard,inst],energy:from.energy-cost,
+            deck:Array(from.deck.length), cardsPlayedThisTurn:from.cardsPlayedThisTurn+1};
+        if(state._revivedCard===inst.id)state._revivedCard=null;
+        if(state._tagCardId===inst.id)state._tagCardId=null;
+        if(from.enemy.pattern)state.enemy.pattern={...from.enemy.pattern,seen:new Set(from.enemy.pattern.seen)};
+        for(const k of ['_weaponPerksTriggered','_partyGearTriggered','_boonTurnState','_bondPlays'])state[k]={...from[k]};
+        const ctx={S:state,preview:true,random(){ctx.rolled=true;return roll}};
+        // Track the capacity of the hand, never the identity or order of future draws.
         const silent=this.quiet;
         const fx=ctx.G={
             addLog:silent,spawnFloatingText:silent,spawnFloatText:silent,playSpriteAnim:silent,
             pulseRunBoon:silent,pulseRunBoonResonance:silent,pulseRunCharm:silent,spawnProjectile:silent,
-            createParticleExplosion:silent,drawCards:silent,playRiposteArt:silent,enemyDefeated:silent,
+            createParticleExplosion:silent,playRiposteArt:silent,enemyDefeated:silent,
             checkBossPhaseTransition:silent,activeBoonResonances:()=>G.activeBoonResonances(),
+            drawCards(n){
+                while(n-->0 && state.hand.length<10){
+                    if(!state.deck.length){state.deck=Array(state.discard.length);state.discard=[]}
+                    if(!state.deck.length)break;
+                    state.deck.pop();state.hand.push({});
+                }
+            },
             triggerLiquidPurge:()=>G.triggerLiquidPurge(ctx),
             triggerPartyGear:(id,msg,action)=>G.triggerPartyGear(id,msg,action,ctx),
             dealDmg:(d,c)=>G.dealDmg(d,c,ctx),nextEnemyMove:()=>G.nextEnemyMove(undefined,state.enemy),
@@ -27,22 +35,36 @@ const Folio={
             fx[fn]=value=>G[fn](value,ctx);
         }
         G.resolvePlay(inst,{...card},ctx);
-        if(state.hero.buffs.stomachAche)state.stress=Math.min(15,state.stress+2);
-        const phase=fx.nextEnemyMove(), strike=fx.enemyStrike(phase);
+        const buffs=state.hero.buffs;
+        if(buffs.stomachAche){state.stress=Math.min(15,state.stress+2);buffs.stomachAche=0}
+        if(card.type==='attack'&&buffs.dizzy)buffs.dizzy=0;
+        if(state.bristolStance==='deluge'&&state.bristol<6.8)fx.updateBristol(0);
+        if(state.enemy.isBoss&&!state.enemy.phaseTwo&&state.enemy.hp<=state.enemy.maxHp*Regent.threshold()){
+            state.enemy.phaseTwo=true;state.enemy.phaseIdx=0;
+        }
+        return {...this.report(state,from),rolled:ctx.rolled};
+    },
+    report(state,from=S){
+        const phase=G.nextEnemyMove(undefined,state.enemy),strike=G.enemyStrike(phase,state);
         return {
-            damage:S.enemy.hp-state.enemy.hp,shield:S.enemy.block-state.enemy.block,block:state.block-S.block,
-            heal:state.hero.hp-S.hero.hp,stress:state.stress-S.stress,energy:state.energy,
+            after:state,damage:from.enemy.hp-state.enemy.hp,shield:from.enemy.block-state.enemy.block,block:state.block-from.block,
+            heal:state.hero.hp-from.hero.hp,stress:state.stress-from.stress,energy:state.energy,
             incoming:strike?.damage||0,phase,guarded:!!strike&&!strike.damage,pressure:Tide.extra(state),
             parry:!!strike?.blocked && !strike.damage && state.playedGuard,
             accident:!!strike?.damage && state.stress>=15,
-            hits:state._cardImpact.hits,down:state.enemy.hp<=0,
-            bond:!S._bondUsed&&state._bondUsed?state._bondReward:null,
+            hits:state._cardImpact?.hits||0,down:state.enemy.hp<=0,
+            bond:!from._bondUsed&&state._bondUsed?state._bondReward:null,
             stance:state.bristolStance, anchored:state._blockAnchored
         };
     },
-    predict(inst,card=cardDataForInstance(inst),cost=G.handCost(inst,card)){
-        const dice=card.sp==='random'?12:card.sp==='miss30'?2:1;
-        const rolls=Array.from({length:dice},(_,i)=>this.simulate(inst,card,cost,i/dice));
+    predict(inst,card=cardDataForInstance(inst),cost=G.handCost(inst,card),from=S){
+        const first=this.simulate(inst,card,cost,0,from);
+        const dice=!first.rolled?1:card.sp==='random'?12:2;
+        const rolls=[first];
+        for(let i=1;i<dice;i++)rolls.push(this.simulate(inst,card,cost,i/dice,from));
+        return this.spread(rolls);
+    },
+    spread(rolls){
         const range=key=>{
             const values=rolls.map(v=>v[key]);
             const min=Math.min(...values),max=Math.max(...values);

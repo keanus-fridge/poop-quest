@@ -1,0 +1,365 @@
+// Grand Finale. One roster for the preview, live stage and illustrated log.
+// Animation rows are permanent art addresses, independent of recruitment order.
+const Finale={
+    score:{
+        hero:[0,'sky-cistern','drive','The warranty ends here.'],
+        cat_basic:[1,'bg_astral_cistern','cut','Five claws. Nine lives. One very bad review.'],
+        star_fox:[2,'sky-cistern','rain','Please remain seated during re-entry.'],
+        moss_rabbit:[3,'sky-cistern','rise','From the last sheet, a forest.'],
+        storm_owl:[4,'sea-of-porcelain','dive','The bidet has entered its storm season.'],
+        paper_mouse:[5,'sky-cistern','orbit','Blessed are the squeaky clean.'],
+        'cat_basic|moss_rabbit':[6,'bg_astral_cistern','cut','By moonlight, even the weeds have claws.'],
+        'cat_basic|star_fox':[7,'three-ply-archive','orbit','Nine lives collapse into one supernova.'],
+        'cat_basic|storm_owl':[8,'sea-of-porcelain','dive','There is a cat in the thunderhead.'],
+        'moss_rabbit|star_fox':[9,'bg_astral_cistern','rise','The sun takes root in the dark.'],
+        'moss_rabbit|storm_owl':[10,'sea-of-porcelain','rise','A category five arrangement of fresh herbs.'],
+        'cat_basic|paper_mouse':[11,'bg_astral_cistern','drive','One small plunge for catkind.'],
+        'moss_rabbit|paper_mouse':[12,'sky-cistern','rise','Spring arrives in packs of twelve.'],
+        'paper_mouse|star_fox':[13,'three-ply-archive','orbit','A whole solar system on the delicate cycle.'],
+        'paper_mouse|storm_owl':[14,'sea-of-porcelain','cut','The grout will remember this day.'],
+        'star_fox|storm_owl':[15,'sky-cistern','rain','Two horizons. One plumbing emergency.']
+    },
+    options(){
+        const ids=['hero',...S.companions.slice(0,2).map(c=>c.id)];
+        if(G.getDuoUltimate())ids.push('duo');
+        return ids.map(id=>this.plan(id));
+    },
+    plan(id){
+        const hero=id==='hero',duo=id==='duo';
+        const ally=duo?G.getDuoUltimate():S.companions.find(c=>c.id===id);
+        if(!hero&&!ally)return;
+        const ids=duo?S.companions.slice(0,2).map(c=>c.id):hero?[]:[id];
+        const address=hero?'hero':[...ids].sort().join('|');
+        const [index,world,path,quip]=this.score[address];
+        const people=ids.map(key=>COMPANIONS[key].name).join(' & ')||'Hero';
+        const key=duo?'R':hero?'P':S.companions[0].id===id?'Q':'W';
+        const cost=duo||S.bristolStance!=='log'?4:3;
+        const mode=hero?'slam':ally.ultimateMode;
+        const {str=0,int=0,agi=0,buffs={}}=S.hero;
+        const gold=hero&&S.charms?.includes('golden_plunger');
+        const might=buffs.strength||0;
+        const [shots,base,heal=0,block=0,weaken=0]={
+            slam:[1,Math.max(0,10+str*2+might)+(gold?8:0)],
+            claws:[5,5+Math.floor(str*.5)+might],
+            meteor:[3,6+int+might],
+            storm:[5,3+Math.floor(agi*.8)+Math.floor(int*.35),0,0,1],
+            bloom:[0,0,10,8],purify:[0,0,12,10],
+            duo:[ally?.hits,ally?.power+Math.floor((str+int+agi)*.25),ally?.heal,ally?.block,ally?.weaken]
+        }[mode];
+        // The golden plunger cleanses before Gut Ache is checked. Only
+        // Paw-Slam consumes Dizzy. The party can capitalize on either Weak.
+        const bad=S.afflictions||[],e=S.enemy.buffs||{};
+        const raw=Math.floor(Math.max(0,base)
+            *(S.enemyWeaken>0||(!hero&&e.weak>0)?1.25:1)*(e.vuln>0?1.5:1)
+            *(buffs.weak>0?.75:1)*(hero&&buffs.dizzy>0?.7:1)
+            *((gold?bad.slice(0,-1):bad).includes('Gut Ache')?.8:1));
+        return {id,hero,duo,ids,key,cost,people,mode,world,path,quip,spell:'finale'+index,
+            name:hero?'PAW-SLAM':ally.ultimateName,accent:hero?'#ffcd75':ally.accent,
+            gold,raw,shots,heal,block,weaken,support:!shots};
+    },
+    // All changes other than the strikes are applied once, even when an
+    // early knockout cancels the rest of the sequence.
+    finish(p,state){
+        const {hero,afflictions=[]}=state,b=hero.buffs;
+        const heal=Math.max(0,Math.min(p.heal,hero.maxHp-hero.hp));
+        hero.hp+=heal;
+        state.block+=p.block;
+        const cured=[];
+        if((p.gold||p.mode==='bloom')&&afflictions.length)cured.push(afflictions.pop());
+        if(p.mode==='purify')cured.push(...afflictions.splice(0));
+        const names={poison:'Poison',weak:'Weak',vuln:'Exposed',dizzy:'Dizzy',stomachAche:'Tummy Knot'};
+        for(const key of p.mode==='purify'?Object.keys(names):p.hero?['dizzy']:[]){
+            if(b[key]>0){cured.push(names[key]);b[key]=0}
+        }
+        const weak=state.enemyWeaken||0;
+        if(p.weaken&&state.enemy.hp>0)state.enemyWeaken=Math.max(weak,p.weaken);
+        return {heal,block:p.block,cured,weaken:(state.enemyWeaken||0)>weak?state.enemyWeaken:0};
+    },
+    predict(p){
+        const state={...S,hero:{...S.hero,buffs:{...S.hero.buffs}},enemy:{...S.enemy,buffs:{...S.enemy.buffs}},
+            afflictions:[...(S.afflictions||[])],_cardImpact:{hits:0,damage:0,blocked:0},
+            _partyGearTriggered:{...S._partyGearTriggered},_weaponPerksTriggered:{...S._weaponPerksTriggered},
+            pounceUsedThisTurn:true,pounceCharge:0};
+        const ctx={S:state,preview:true,G:{spawnFloatingText:Folio.quiet,addLog:Folio.quiet,
+            triggerPartyGear:(...args)=>G.triggerPartyGear(...args,ctx)}};
+        const strikes=[];
+        for(let i=0;i<p.shots&&state.enemy.hp>0;i++)strikes.push(Duel.strike(p,i,ctx));
+        const extra=this.finish(p,state),e=state.enemy;
+        if(strikes.length&&e.isBoss&&!e.phaseTwo&&e.hp>0&&e.hp<=e.maxHp*Regent.threshold()){
+            e.phaseTwo=true;e.phaseIdx=0;
+        }
+        return {...Folio.report(state),strikes,extra};
+    },
+    gifts({heal,block,cured,weaken}){
+        return [heal&&'+'+heal+' HP',block&&'+'+block+' Block',weaken&&'Weak ×'+weaken,
+            cured.length&&(cured.length>1?'Cleansed '+cured.length:'Cleared '+cured[0])].filter(Boolean);
+    },
+    summary(hits,extra){
+        const damage=hits.reduce((a,h)=>a+h.damage,0),guard=hits.reduce((a,h)=>a+h.blocked,0);
+        return [hits.length>1&&hits.length+' hits',damage&&damage+' damage',
+            guard&&guard+' blocked',...this.gifts(extra)].filter(Boolean).join('  ·  ')||'No damage';
+    },
+    ready(p){return !S.pounceUsedThisTurn&&(S.pounceCharge||0)>=p.cost},
+    row(p){
+        const a=this.predict(p),e=a.after.enemy;
+        const ready=this.ready(p),remaining=p.cost-(S.pounceCharge||0);
+        const status=S.pounceUsedThisTurn?'Spent':ready?'Cast':remaining+' more card'+(remaining===1?'':'s');
+        const payout=this.gifts(a.extra);
+        const numbers=[a.damage&&a.damage+' damage',a.shield&&a.shield+' blocked',...payout].filter(Boolean);
+        const next=a.down?'Knockout':a.incoming?'Take '+a.incoming+' HP':a.guarded?'Fully guarded':'No direct hit';
+        const focus=a.down?'Finishes on hit '+a.strikes.length:e.phaseTwo&&!S.enemy.phaseTwo?'Phase II':
+            a.strikes.length>1?a.strikes.length+' hits':p.support?'Party support':p.gold?'Golden Plunger':'One hit';
+        const beats=a.strikes.map(h=>(h.blocked?h.blocked+' Block + ':'')+h.damage+' HP').join('  /  ');
+        const detail=[beats,a.extra.cured.length&&'Clears '+a.extra.cured.join(', '),p.hero&&S.hero.buffs.dizzy>0&&'Dizzy reduces power by 30%'].filter(Boolean).join(' · ');
+        return `<button type="button" class="fn-row" data-limit="${p.key}" aria-keyshortcuts="${p.key}"
+            aria-disabled="${!ready}" style="--ink:${p.accent}" title="${detail||p.quip}">
+            <span class="fn-print" aria-hidden="true"><i></i></span>
+            <span><small>${p.people}</small><strong>${p.name}</strong></span>
+            <span><b>${numbers.join(' · ')||'No damage'}</b><small>${focus}${!a.down&&!p.support?'  ·  Foe '+e.hp+' HP':''}</small></span>
+            <span class="fn-fate" data-safe="${a.down||!a.incoming}"><small>${a.down?'Result':'Next attack'}</small><b>${next}</b></span>
+            <span class="fn-action"><kbd>${p.key}</kbd><small>${status}</small></span></button>`;
+    },
+    open(){
+        if(!Playbook.ready())return false;
+        Director.hideCard();
+        const plans=this.options(),charge=S.pounceCharge||0;
+        const hint=S.pounceUsedThisTurn?'Limit spent. Build charge again next turn.':
+            'One Limit per turn. '+(S.bristolStance==='log'?'Solo at 3 cards · Duo at 4':'Play 4 cards to charge.');
+        G.popShow('Limit Breaks',`<section id="fn-menu">
+            <div class="fn-strip"><span>${hint}</span><b>${S.enemy.name}  ·  ${S.enemy.hp} HP  /  ${S.enemy.block} Block</b></div>
+            <div class="fn-list">${plans.map(p=>this.row(p)).join('')}</div>
+            <div class="fn-strip"><span>${S.pounceUsedThisTurn?'Spent':charge+' / 4 charged'}</span>
+            <span>Forecast for this instant · Enemy damage assumes you end the turn next.</span></div>
+            </section>`,null,'Back to hand');
+        const menu=document.getElementById('fn-menu'),pop=menu.closest('#game-popover');
+        const foe=S.enemy,turn=S.turn;
+        const pick=p=>{
+            if(!this.ready(p)||foe!==S.enemy||S.turn!==turn||!pop.matches(':popover-open'))return;
+            G.popOk();
+            this.cast(p.id);
+        };
+        plans.forEach(p=>{
+            const button=menu.querySelector('[data-limit="'+p.key+'"]');
+            Revue.glyph(button.querySelector('i'),p.spell);
+            button.onclick=()=>pick(p);
+        });
+        const controller=new AbortController(),{signal}=controller;
+        pop.addEventListener('beforetoggle',e=>{if(e.newState==='closed')controller.abort()},{signal});
+        document.addEventListener('keydown',e=>{
+            if(!menu.isConnected||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+            const key=e.key.toUpperCase(),p=plans.find(x=>x.key===key);
+            if(!p&&key!=='U')return;
+            e.preventDefault();e.stopImmediatePropagation();
+            if(p)pick(p);else G.popOk();
+        },{signal,capture:true});
+        return true;
+    },
+    cast(id){
+        if(!Playbook.ready())return false;
+        const p=this.plan(id);
+        if(!p||!this.ready(p))return false;
+        const meta={side:'party',name:p.name,caption:p.people+' · '+(p.duo?'Duo Limit':'Limit'),
+            limit:true,actors:p.ids,ally:p.ids[0],world:p.world,spell:p.spell,support:p.support};
+        const record=HitReview.begin(meta);
+        S.pounceCharge=0;
+        S.pounceUsedThisTurn=true;
+        S._ultimateAnimating=true;
+        Director.hideCard();
+        G.updatePartyUltimateDock();
+        for(const key of ['btn-end-turn','btn-pounce','btn-flush','limit-table'])document.getElementById(key).disabled=true;
+        void this.play(p,meta,record);
+        return true;
+    },
+    async play(p,meta,record){
+        const root=document.getElementById('ultimate-cinematic'),live=document.getElementById('ultimate-live');
+        const layout=document.querySelector('#s-fight .f-layout');
+        const enemy=S.enemy,turn=S.turn,hits=[],motion=!Director.reduced();
+        const active=()=>S.enemy===enemy&&S.screen==='fight'&&!S._finished&&turn===S.turn;
+        const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+        layout.inert=true;
+        live.textContent=meta.caption+'. '+p.name;
+        const output=root.querySelector('#ultimate-result');
+        try{
+            root.style.setProperty('--ink',p.accent);
+            root.style.setProperty('--painting',"url('"+new URL('assets/'+p.world+'.webp',document.baseURI).href+"')");
+            root.querySelector('.fn-kicker').textContent=meta.caption;
+            root.querySelector('.fn-title').textContent=p.name;
+            root.querySelector('.fn-quip').textContent=p.quip;
+            output.textContent='';
+            root.classList.add('active');
+            root.closest('#s-fight').classList.add('ultimate-active');
+            root.setAttribute('aria-hidden','false');
+            const scene=motion?this.raise(root,p):null;
+            root.classList.toggle('fn-still',!scene);
+            if(scene){
+                SFX.play('ultimateCharge',.75);
+                await wait(p.duo?1460:1100);
+            }else await wait(85);
+            const contacts=Math.max(1,p.shots);
+            for(let i=0;i<contacts;i++){
+                if(!active()||enemy.hp<=0)return;
+                if(scene)await this.launch(scene,p,i,contacts);
+                if(!active())return;
+                if(p.shots)hits.push(Duel.strike(p,i));
+                const last=i===contacts-1||!enemy.hp;
+                if(scene){
+                    Revue.hit();
+                    this.land(scene,p,hits.at(-1),last);
+                }
+                if(last)break;
+                output.textContent=this.summary(hits,{cured:[]});
+            }
+            const extra=this.finish(p,S);
+            if(p.gold)G.pulseRunCharm('golden_plunger');
+            if(extra.weaken)G.syncEnemyIntent();
+            const result=this.summary(hits,extra);
+            const message=result+(enemy.hp<=0?'  ·  Knockout':'');
+            meta.extra=extra;
+            meta.note=message;
+            record(hits);
+            output.textContent=message;
+            live.textContent=p.name+'. '+message;
+            G.addLog(p.name+' · '+message,p.support?'heal':'dmg');
+            if(scene){
+                if(extra.heal||extra.block)this.bless(scene,extra);
+                SFX.play('ultimateImpact',p.support?.42:.82);
+            }
+            await wait(scene?1130:130);
+        }finally{
+            Revue.clear(root);
+            root.getAnimations({subtree:true}).forEach(a=>a.cancel());
+            root.classList.remove('active','fn-still');
+            root.closest('#s-fight').classList.remove('ultimate-active');
+            root.setAttribute('aria-hidden','true');
+            layout.inert=false;
+            document.getElementById('limit-table').disabled=false;
+            if(enemy===S.enemy){
+                S._ultimateAnimating=false;
+                if(active())G.updateFightUI();
+            }
+        }
+        if(!active())return;
+        if(!enemy.hp)G.enemyDefeated();
+        else document.getElementById('btn-end-turn').focus({preventScroll:true});
+    },
+    // The target stays on the right, with a matching weapon for healing.
+    // Two separate school spells meet in front of the casting pair.
+    raise(root,p){
+        const scene=Revue.stage(root,p.ids,'limit',p.support);
+        if(!scene)return;
+        const {stage}=scene;
+        if(p.support)scene.img.style.scale='-1 1';
+        const actors=p.hero?[null]:p.ids;
+        scene.casters=actors.map((id,i)=>{
+            const actor=document.createElement('i');
+            actor.className='fn-player'+(id?' companion-frame-'+id:'');
+            if(!id)actor.style.backgroundImage="url('"+(Tide.gear(S.weapon)||Journey.weapons()[0]).visualSheet+"')";
+            actor.style.left=(p.duo?15.5+i*14:22)+'%';
+            actor.style.top=(p.duo?44+i*9:48)+'%';
+            actor.style.width=p.duo?'min(23vw,34vh)':'min(29vw,40vh)';
+            stage.append(actor);
+            actor.animate([{opacity:0,translate:'-13vw 5vh'},{offset:.65,opacity:1,translate:'1vw -1vh'},{opacity:1,translate:'0 0'}],
+                {duration:595,delay:125*i,fill:'backwards',easing:'ease-out'});
+            actor.animate([{backgroundPosition:'0% 33.33333%'},{backgroundPosition:'100% 33.33333%'}],
+                {duration:465,delay:90*i,easing:'steps(6,jump-none)'});
+            this.pose(actor,490+85*i,p.duo?765:630,p.support);
+            const item=Revue.glyph(document.createElement('i'),id?Revue.schools[id]:Revue.weapon()[0]);
+            item.className='rv-bolt fn-seed';
+            stage.append(item);
+            const y=p.duo?(i?13:-13):-4,span=p.duo?925:730,delay=p.duo?550:390;
+            Revue.poses(item,span,delay,.88);
+            item.animate([
+                {opacity:0,translate:'-15vw 6vh',transform:'scale(.42)'},
+                {opacity:1,offset:.35,translate:'-9vw '+y+'vh',transform:'scale(.95)'},
+                {opacity:1,offset:.72,translate:'-2vw '+(y*.72)+'vh',transform:'scale(1.15)'},
+                {opacity:0,translate:'0 0',transform:'scale(1.36)'}
+            ],{duration:span,delay,fill:'both'}).onfinish=()=>item.remove();
+            return actor;
+        });
+        root.querySelector('.fn-world').animate([{transform:'scale(1.14)'},{transform:'scale(1.01)'}],
+            {duration:5600,easing:'ease-out',fill:'forwards'});
+        root.querySelector('.fn-caption').animate([{opacity:0,translate:'0 4vh'},{opacity:1,translate:'0 0'}],
+            {duration:590,easing:'ease-out',fill:'backwards'});
+        const chord=p.support?[392,494,587,784]:p.duo?[294,440,587,740,880]:[262,392,523];
+        chord.forEach((v,i)=>Director.tone(v,v*1.004,.86,.066,i*.165));
+        return scene;
+    },
+    pose(actor,delay,duration,support){
+        actor.animate([0,1,2,3,4,5].map(i=>({backgroundPosition:i*20+'% '+(support?'100':'66.66667')+'%',easing:'steps(1,end)'})),
+            {duration,delay});
+        actor.animate([{translate:'0 0'},{offset:.24,translate:'-1.6vw 0'},
+            {offset:.61,translate:support?'0 -4vh':'3.2vw -2vh'},{translate:'0 0'}],{duration,delay});
+    },
+    async launch(scene,p,i,count){
+        const last=i===count-1,first=!i,sign=i%2?-1:1;
+        const span=first?(p.support?1120:800):last?650:count>5?375:455;
+        const side=first||last?'min(31vw,49vh)':'min(23vw,35vh)';
+        const {stage,casters}=scene;
+        const bolt=Revue.glyph(document.createElement('i'),p.spell);
+        bolt.className='fn-shot';
+        bolt.style.width=side;
+        bolt.style.marginLeft=bolt.style.marginTop='calc('+side+' / -2)';
+        stage.append(bolt);
+        const mid={
+            drive:['-21vw -2vh',1],cut:['-17vw '+sign*11+'vh',sign*24],
+            dive:['-13vw -18vh',34],orbit:['-22vw '+sign*12+'vh',-sign*30],
+            rain:['-12vw -21vh',44],rise:['-18vw 11vh',-5]
+        }[p.path];
+        const rise=['rain','dive'].includes(p.path);
+        const at=rise?'-37vw -14vh':'-36vw -3vh';
+        const motion=[
+            {opacity:0,translate:at,transform:'scale(.54)'},
+            {offset:.16,opacity:1,translate:rise?'-29vw -22vh':'-32vw 0',transform:'scale(.85)'},
+            {offset:.53,opacity:1,translate:mid[0],transform:'rotate('+mid[1]+'deg)'},
+            {offset:.95,opacity:1,translate:'-1vw 0',transform:'scale(1.09)'},
+            {opacity:1,translate:'0 0',transform:'scale(1.1)'}
+        ];
+        for(const [j,actor] of casters.entries()){
+            if(last||first||j===i%casters.length)this.pose(actor,0,span+90,p.support);
+        }
+        Director.tone(p.support?392:157+i*41,p.support?784:615+i*51,span/1050,.048,0,'triangle');
+        const travel=bolt.animate(motion,{duration:span,fill:'forwards'});
+        // The sixth frame is reserved for impact. Run the actual strike at
+        // the end of the travel animation, even on a slow rendering frame.
+        bolt.animate([{backgroundPositionX:'0%'},{backgroundPositionX:'80%'}],
+            {duration:span,easing:'steps(5,jump-none)'});
+        await travel.finished.catch(()=>{});
+        bolt.style.backgroundPositionX='100%';
+        travel.cancel();
+        bolt.animate([{opacity:1,transform:'scale(1.1)'},{offset:.5,opacity:.93,transform:'scale(1.21)'},
+            {opacity:0,transform:'scale(1.37)'}],{duration:last?590:320}).onfinish=()=>bolt.remove();
+    },
+    land(scene,p,hit,last){
+        const {stage,count}=scene;
+        if(hit){
+            const txt=document.createElement('b');
+            txt.className='fn-hit';
+            txt.textContent=hit.damage?'−'+hit.damage:'Blocked';
+            stage.append(txt);
+            txt.animate([{opacity:0,translate:'-50% 4vh'},{offset:.2,opacity:1,translate:'-50% 0'},
+                {offset:.65,opacity:1,translate:'-50% -1.6vh'},{opacity:0,translate:'-50% -4vh'}],
+                {duration:last?930:401}).onfinish=()=>txt.remove();
+        }
+        if(last){
+            const gleam=document.createElement('div');
+            gleam.className='fn-gleam';
+            stage.append(gleam);
+            gleam.animate([{opacity:0},{opacity:.83,offset:.16},{opacity:0}],{duration:640}).onfinish=()=>gleam.remove();
+            if(!S.enemy.hp)scene.actor.animate([{opacity:1},{opacity:0}],{delay:285,duration:505,fill:'forwards'});
+        }
+        const note=[330,392,494,587,660,784,988][count-1]||988;
+        Director.tone(note,note*1.004,last?.75:.34,.058,.018);
+    },
+    bless(scene,extra){
+        const award=document.createElement('b');
+        award.className='fn-gift';
+        award.textContent=this.gifts({...extra,weaken:0,cured:[]}).join(' · ');
+        scene.stage.append(award);
+        award.animate([{opacity:0,translate:'-50% 5vh'},{offset:.31,opacity:1,translate:'-50% 0'},
+            {opacity:1,translate:'-50% -2vh'}],{duration:1080,fill:'both'});
+        [523,660,784].forEach((v,i)=>Director.tone(v,v,.63,.043,i*.095));
+    }
+};
+for(const [row] of Object.values(Finale.score)){
+    Revue.art['finale'+row]=['finale-'+'abcd'[Math.floor(row/4)]+'-spells',row%4];
+}

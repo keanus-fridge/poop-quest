@@ -64,7 +64,7 @@ const Legacy = {
             case 'heal': if(type!=='block')return;
                 {const n=Math.min(2,S.hero.maxHp-S.hero.hp); S.hero.hp+=n;msg=n?'+'+n+' HP':'Full HP'}break;
             case 'calm': if(S.cardsPlayedThisTurn!==3)return;
-                {const n=Math.min(S.stress,1);S.stress-=n;msg='−'+Number(n.toFixed(2))+' Stress'}break;
+                {const n=Math.min(S.stress,1);S.stress-=n;msg=n?'−'+Number(n.toFixed(2))+' Stress':'Already calm'}break;
             case 'rain': if(type!=='block'||!h.skill)return;
                 S.energy++;msg='+1 Energy';break;
             case 'cash': if(type!=='skill')return;

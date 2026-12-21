@@ -139,7 +139,7 @@ const Dojo={
         'Suds Colossus':     ['pocket_toot','Deep Foam',       3,3,{dizzy:1}],
         'Three-Ply Trickster':['surf_duck','Decoy Parade',    4,3]
     },
-    lesson(foe=S.enemy){return this.teachers[foe?.name]?.[0]},
+    lesson(foe=S.enemy){return S._spin?null:this.teachers[foe?.name]?.[0]},
     start(){
         this.stopActor();
         for(const el of document.querySelectorAll('.dojo-shot'))el.remove();
@@ -235,12 +235,18 @@ const Dojo={
         const hero=document.getElementById('hero-fight-sprite');
         const a=(ally?hero:sprite).getBoundingClientRect();
         const b=(ally?sprite:hero).getBoundingClientRect();
-        const size=Math.round(Math.min(a.height*1.04,a.width*1.12));
-        if(!size||Director.reduced())return 92;
+        // Keep the entire moon slash, including its high scarf, inside the
+        // painted arena. Both sides use the same headroom at the apex.
+        const edge=q=>[...document.querySelectorAll('.f-arena '+q)].map(el=>el.getBoundingClientRect());
+        const roof=Math.max(...edge('.fbox-top').map(r=>r.bottom))+3;
+        const floor=Math.min(...edge('.hp-bar-wrap').map(r=>r.top))-2;
+        const start=Math.min(a.bottom,floor),finish=Math.min(b.bottom,floor);
+        const size=Math.round(Math.min(a.height*1.04,a.width*1.12,(Math.min(start,finish)-roof)*.94));
+        if(!(size>0)||Director.reduced())return 92;
         const node=document.createElement('i');
         node.className='moon-actor'+(ally?' moon-ally':'')+(intro?' moon-entry':'');
         node.setAttribute('aria-hidden','true');
-        const x=a.left+(a.width-size)/2+(ally?size*.54:0), y=a.bottom-size;
+        const x=a.left+(a.width-size)/2+(ally?size*.54:0), y=start-size;
         const reach=b.left+b.width*.5-x-size*.5+(ally?-1:1)*size*.52;
         Object.assign(node.style,{left:x+'px',top:y+'px',height:size+'px',width:size+'px'});
         const scene=document.getElementById('s-fight');
@@ -256,14 +262,14 @@ const Dojo={
         const pose=node.animate(poses.map((f,i)=>({
             offset:times[i],backgroundPosition:(f%4*100/3)+'% '+(Math.floor(f/4)*100/3)+'%',easing:'steps(1,end)'
         })),{duration,fill:'both'});
-        const height=Math.min(size*.31,Math.max(0,y-18));
+        const height=Math.min(size*.31,Math.max(0,y-roof));
         const path=intro?[
             [0,size*.92,-height*.55,0],[.15,size*.63,-height,1],[.36,size*.3,-height*.72,1],
             [.58,0,0,1],[.71,0,0,1],[.84,0,-size*.035,1],[1,0,0,1]
         ]:[
             [0,0,0,ally?0:1],[.12,0,0,1],[.2,-reach*.045,0,1],
             [.32,reach*.18,-height*.73,1],[.405,reach*.48,-height,1],[.49,reach*.82,-height*.58,1],
-            [land,reach,b.bottom-a.bottom,1],[.665,reach,b.bottom-a.bottom,1],
+            [land,reach,finish-start,1],[.665,reach,finish-start,1],
             [.74,reach*.94,-height*.32,1],[.83,reach*.56,-height*.68,1],
             [.935,0,0,ally ? .4 : 1],[1,0,0,ally?0:1]
         ];
@@ -304,7 +310,7 @@ const Dojo={
             }
         }
     },
-    // One volley converges on one contact frame, independent of the number of hits.
+    // Solo previews converge at once. Live enemy volleys follow the guard beats.
     shot(row,count,ally=false,duration=720){
         if(Director.reduced())return 90;
         const from=document.getElementById((ally?'hero':'enemy')+'-fight-sprite').getBoundingClientRect();
@@ -327,12 +333,13 @@ const Dojo={
             Object.assign(item.style,{width:size+'px',height:size+'px',left:(from.left+(from.width-size)*.5)+'px',
                 top:(startY-size*.5)+'px',backgroundPositionY:row*100/3+'%'});
             document.getElementById('s-fight').append(item);
-            const lag=duration*(ally ? .17 : .29)+i*21;
+            const beat=ally?0:i*Counterplay.interval;
+            const lag=duration*(ally ? .17 : .29)+i*21+beat*.51;
             const lane=i-(count-1)*.5;
             const fan=count>1?(top+bottom)/2+lane*(high-low)/(count-1):startY+dy*.5+size*(row===3 ? .22 : row===1 ? -.36 : -.18);
             const arc=fit(fan)-startY;
             const skew=count>1?lane*Math.min(.066,size*.64/Math.max(1,Math.abs(dx))):0;
-            const span=duration-lag;
+            const span=duration+beat-lag;
             item.animate([{backgroundPositionX:'0%'},{backgroundPositionX:'100%'}],
                 {duration:span,delay:lag,easing:'steps(4,jump-none)',fill:'both'});
             const anim=item.animate([

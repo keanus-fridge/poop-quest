@@ -124,7 +124,7 @@ const Tide = {
 };
 
 // A wave grows at the jaw, prisms leave the eye and the faucet tumbles out of
-// the Warden's horn. Both fangs of a double bite arrive on the damage frame.
+// the Warden's horn. Each fang lands on its own damage frame.
 Object.assign(Tide,{
     // All travel, hit and burst frames are cut from the same pose sheet.
     // Origin is a fraction of the actor box. Arc is relative to usable space.
@@ -167,7 +167,8 @@ Object.assign(Tide,{
         const frame=(frame,offset)=>({backgroundPositionX:frame*20+'%',offset,easing:'steps(1,end)'});
         for(let i=0;i<count;i++){
             const item=element(startX,y0,row);
-            const lag=release+i*42,travel=span-lag;
+            const beat=i*Counterplay.interval;
+            const lag=release+i*42+beat*.45,travel=span+beat-lag;
             const arc=fit((y0+y1)/2+room*(count>1?i*.62/(count-1)-.31:bow))-y0;
             item.animate([frame(0,0),frame(1,.15),frame(2,.31),frame(3,.51),frame(4,.73),frame(5,1)],
                 {duration:travel,delay:lag,fill:'both'});

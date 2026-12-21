@@ -61,3 +61,54 @@
 #battle-book .blk,#s-fight #log-entries .blk {color:#94dafe}
 #battle-book .heal,#s-fight #log-entries .heal {color:#a7e8ba}
 #battle-book .sys,#s-fight #log-entries .sys {color:#ecdfc8}
+
+/* A paused, read-only view of each resolved card, assist and incoming attack. */
+#battle-book button {
+ color:#ffe7b0;border:1px solid #aa8555;background:#2d2731;
+ font:650 .96em/1.26 'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;
+ text-align:center;border-radius:6px;cursor:pointer;padding:.54em .87em;text-shadow:0 1px 3px #010613}
+#battle-book button:enabled:is(:hover,:focus-visible){
+ outline:2px solid #ffdc92;outline-offset:1px;border-color:#ffe6dd}
+#battle-book button:disabled{opacity:.42;cursor:default}
+#battle-book button[data-move="-1"]{flex:none;color:#b9ffef;background:#183338;border-color:#6eb4af}
+#battle-book .bb-hand :is(button,.hr-log-item){
+ display:flex;gap:.65em;padding:.43em;align-items:center;text-align:left;min-width:0}
+#battle-book .bb-hand button{background:#242536;border:1px solid #7f684f}
+#battle-book .bb-hand button>div {min-width:0;display:grid;gap:.15em}
+#battle-book .bb-hand .folio-panel{display:block;width:4.7em;position:relative;overflow:hidden;
+ flex:none;aspect-ratio:5/3;border:1px solid #ab8a63;border-radius:4px}
+#battle-book .bb-hand .folio-panel i{position:absolute;inset:0;background-repeat:no-repeat}
+#battle-book .bb-hand button::after{content:'›';font:1.55em Georgia,serif;color:#fed99c;margin-left:auto}
+#battle-book .bb-extra{display:flex;gap:.4em;flex-wrap:wrap;padding:.65em .85em 0}
+#battle-book .bb-extra button {text-align:left;color:#c5eaff;background:#132638;border-color:#3a6886}
+#battle-book.hr-active :is(header,.bb-rows),#battle-book .hr-review[hidden]{display:none}
+#battle-book .hr-review {display:grid;gap:.74em;margin-top:1.7vh}
+#battle-book .hr-title,#battle-book .hr-nav {display:grid;grid-template-columns:6.6em 1fr 6.6em;gap:.7em;align-items:center;text-align:center}
+#battle-book .hr-title>div {display:grid;gap:.12em}
+#battle-book .hr-title strong {font:700 1.48em/1.12 Georgia,serif;color:#ffdfaa}
+#battle-book .hr-title small {font:700 .86em/1.18 'Segoe UI',sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#92e7d2}
+#battle-book .hr-floor {
+ position:relative;isolation:isolate;height:min(27vh,325px);overflow:hidden;
+ border:1px solid #b39472;border-radius:8px;
+ background:#102233 url('../assets/dc-arena.webp') center 62% /cover no-repeat}
+#battle-book .hr-floor i{display:block;position:absolute;aspect-ratio:1;background-repeat:no-repeat;
+ filter:drop-shadow(0 3px 4px #050619b3)}
+#battle-book .hr-unit{width:auto;height:91%;max-width:37%;bottom:3%;margin:0;transform:translateX(-50%)}
+#battle-book .hr-party{left:22%}
+#battle-book .hr-foe{left:78%}
+#battle-book .hr-spell{height:51%;top:51%;translate:-50% -50%;filter:drop-shadow(0 0 7px #ffcd8444)}
+#battle-book .hr-stats,#battle-book .hr-select{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.6em;text-align:center}
+#battle-book .hr-stats{color:#c3d6e8;gap:1.55em}
+#battle-book .hr-stats b{color:#fff3dc;margin-left:.23em;font-size:1.14em}
+#battle-book .hr-select button{flex:1;display:grid;place-content:center;gap:.18em;background:#1a2030;border-color:#5d5a74;min-width:6em;padding:.5em}
+#battle-book .hr-select button b{font:700 1.12em Georgia,serif}
+#battle-book .hr-select button span{font-size:.94em;color:#e3e3ed}
+#battle-book .hr-select button[aria-pressed=true]{background:#18413e;border-color:#71efce;color:#b1ffe5}
+#battle-book .hr-nav span {color:#b4c6de;font-size:.95em}
+#battle-book .hr-nav{grid-template-columns:6.5em minmax(0,1fr) 8.8em 6.5em}
+#battle-book .hr-nav [data-op=auto]{color:#ffe7ab;border-color:#c29759;background:#38243b}
+#victory-overlay #victory-encore{background:#121c2fe6;color:#ffedc5;border:1px solid #dcb168;
+ border-radius:6px;cursor:pointer;padding:.68em .93em;font:650 clamp(14px,1.81vh,22px)/1.2 'Segoe UI',sans-serif;
+ letter-spacing:0;text-transform:none;text-shadow:0 2px 3px #010613}
+#victory-overlay #victory-encore kbd {margin-left:.5em;color:#ffce86;font-family:Consolas,monospace}
+#victory-overlay #victory-encore:is(:focus-visible,:hover) {outline:2px solid #ffdc8d;outline-offset:3px}

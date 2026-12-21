@@ -1,0 +1,79 @@
+/* A late shift at the Last Laundry. All actors use square atlas cells. */
+#s-title #wash-ticket{
+ position:absolute;z-index:5;right:3.5vw;bottom:5vh;display:flex;align-items:center;text-align:left;
+ border-radius:11px;border:1px solid #deb172;box-shadow:0 6px 25px #0f041dc7,inset 0 0 0 4px #180f1fa3;
+ padding:.45em 1.4em .45em .65em;gap:.45em;letter-spacing:normal;
+ font:600 clamp(14px,1.12vw,22px)/1.28 'Segoe UI',sans-serif;color:#f4dfbc;text-transform:none;
+ background:linear-gradient(100deg,#4012135c,#19151dea 44%,#0a111ef7),url('../assets/last-laundry.webp') left center / cover}
+#wash-ticket span{display:grid;gap:.12em}
+#wash-ticket b{color:#ffe1a0;font:700 1.52em/1.12 Georgia,serif}
+#wash-ticket i{display:block;width:4.7em;aspect-ratio:1;background:url('../assets/sprites/cinderwing.webp') 0 0 / 400% 300%}
+#s-title #wash-ticket:is(:hover,:focus-visible){outline:2px solid #fff1bd;outline-offset:3px;box-shadow:0 0 22px #ffc95759}
+#wash-board{
+ --ink:#fbeac8;--gold:#ffcf77;--ice:#a9f1dc;
+ margin:auto;padding:0;width:min(93vw,144vh,1500px);max-width:96vw;max-height:94vh;
+ background:#0b1525;color:var(--ink);border:1px solid #c29151;border-radius:17px;
+ text-transform:none;letter-spacing:normal;text-shadow:0 2px 6px #050413;text-align:left;
+ font:500 clamp(13px,min(1.17vw,1.96vh),23px)/1.36 'Segoe UI',sans-serif;scrollbar-width:thin;
+ box-shadow:0 21px 76px #000b}
+#wash-board::backdrop{background:#040815ce;backdrop-filter:blur(6px)}
+#wash-board .wash-stage{display:grid;grid-template-columns:41% 59%;min-height:min(67vh,729px);
+ background:linear-gradient(134deg,#221a25f8 20%,#08162afa 77%),url('../assets/three-ply-archive.webp') center / cover}
+#wash-board .wash-sky{position:relative;isolation:isolate;display:grid;align-content:space-between;padding:1.55em 1em;text-align:center;
+ border-right:1px solid #c49854;background:linear-gradient(#130e1bd6,transparent 28%,#08091422 61%,#090d1bf7 95%),
+ url('../assets/last-laundry.webp') 13% 48% / cover}
+#wash-board .wash-sky strong{position:relative;z-index:1;font:700 2.67em/1.1 Georgia,serif;letter-spacing:-.05em;
+ text-shadow:0 2px 8px #290b07,0 3px 20px #000;color:#ffe0a2}
+#wash-board .wash-sky em{font:italic 1.18em/1.42 Georgia,serif;padding:0 .94em;text-wrap:balance;color:#fff4db;z-index:1}
+#wash-board .wash-actor{position:absolute;width:min(97%,39vh);aspect-ratio:1;
+ left:50%;top:46%;translate:-50% -50%;background-repeat:no-repeat;background-size:600% 400%;
+ filter:drop-shadow(0 11px 6px #250c11c2) drop-shadow(0 0 16px #f4a95780)}
+#wash-board .wash-hush{background-size:400% 400%}
+#wash-board .wash-phoenix{background-size:400% 300%}
+#wash-board .wash-body{display:flex;flex-direction:column;justify-content:center;gap:.97em;min-width:0;padding:1.87em 2.02em 1.46em}
+#wash-board header,#wash-board nav,#wash-board footer{display:flex;align-items:center;gap:.55em}
+#wash-board header{justify-content:space-between;font:750 .86em/1.22 'Segoe UI',sans-serif;text-transform:uppercase;
+ color:var(--gold);letter-spacing:.11em}
+#wash-board header b{color:var(--ice)}
+#wash-board h2{color:#ffebbe;font:700 2.67em/1.02 Georgia,serif;letter-spacing:-.045em;margin:0}
+#wash-board .wash-facts{margin-top:-.46em;color:var(--ice);font-weight:650;white-space:pre-wrap}
+#wash-board p{margin:0}
+#wash-board .wash-goal{font-size:1.19em;line-height:1.32;color:#fff6e3;text-wrap:pretty}
+#wash-board .wash-how{color:#d1dfef}
+#wash-board kbd{font:bold .91em/1.1 Consolas,monospace;color:#ffe0a2;
+ border:1px solid #937454;background:#171420;border-radius:.25em;padding:0 .33em}
+#wash-board .wash-hand{display:flex;gap:.54em;align-items:start}
+#wash-board .wash-hand>span{display:grid;gap:.23em;flex:0 1 27%;text-align:center;min-width:0}
+#wash-board .wash-hand:empty{display:none}
+#wash-board .wash-hand small{font-size:.77em;color:var(--ice)}
+#wash-board .wash-body:has([data-encore]) footer button{padding-inline:.72em}
+#wash-board .wash-hand b{font:700 .93em/1.16 Georgia,serif}
+#wash-board .folio-panel{width:100%;border:1px solid #ca954b;border-radius:7px;box-shadow:0 3px 10px #0006}
+#wash-board button,#wash-board summary{
+ color:#e4e6f4;border-radius:6px;border:1px solid #a68d696e;background:#202839;min-width:0;padding:.63em .93em;
+ cursor:pointer;letter-spacing:0;text-transform:none;font:650 .96em/1.17 'Segoe UI',sans-serif}
+#wash-board nav button{flex:1;background:#0a1422;font-size:.95em;text-align:left;padding:.63em}
+#wash-board nav small{color:#c3bdd5;display:block;margin-bottom:.3em;text-transform:uppercase;letter-spacing:.11em}
+#wash-board nav button[aria-pressed=true]{color:#ffebbe;background:#382737;border-color:#ffc47a}
+#wash-board nav button[aria-pressed=true] small{color:#ffbd75}
+#wash-board [data-start]{background:linear-gradient(123deg,#e7a855,#ffedb7 58%,#ffc26a);
+ border-color:#ffdc91;color:#361805;font-weight:800;flex:1;min-height:2.7em;text-shadow:none}
+#wash-board :is(button,summary):is(:hover,:focus-visible){outline:2px solid #fff0bc;outline-offset:2px}
+#wash-board summary{background:#192233;color:#ffdea4}
+#wash-board details[open] p{padding:.49em .26em 0;line-height:1.36;color:#d6fbf1}
+#wash-board .wash-no-save{color:#becbd9;letter-spacing:.03em;text-align:center;font-size:.83em}
+#s-fight.wash-attempt #btn-flush{background:linear-gradient(#452e42,#25192b);border:1px solid #dea764;color:#ffe3a7;text-shadow:none}
+@keyframes wash-breath{0%,100%{background-position-x:0%}24%,72%{background-position-x:20%}48%{background-position-x:40%}}
+@media(prefers-reduced-motion:reduce){
+ #wash-board,#wash-board *,#wash-board *::before,#wash-board *::after,#s-title #wash-ticket,
+ #battle-book button,#victory-overlay #victory-encore{animation:none!important;transition:none!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.user-reduced-motion) :is(#wash-ticket i,#wash-board .wash-phoenix,#wash-board .wash-hush){
+  animation:cw-idle 2s steps(1,end) infinite}
+ html:not(.user-reduced-motion) #wash-board .wash-actor:not(.wash-hush,.wash-phoenix){animation:wash-breath 1.9s steps(1,end) infinite}
+}
+@media (max-width:1120px),(max-height:750px){
+ #wash-board .wash-body{gap:.82em;padding:1.47em}
+ #wash-board .wash-sky em{padding:0 .44em}
+}

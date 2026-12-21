@@ -29,6 +29,17 @@ const Loot = {
         const foe=S.enemy;
         const caption=overlay.querySelector('.victory-title');
         caption.innerHTML=`<small>${foe.name} defeated</small>${foe.isBoss?'Royal Flush':'Victory'}`;
+        let encore=overlay.querySelector('#victory-encore');
+        if(!encore){
+            encore=document.createElement('button');
+            encore.type='button';
+            encore.id='victory-encore';
+            encore.setAttribute('aria-keyshortcuts','L');
+            encore.innerHTML='Watch turn  <kbd>L</kbd>';
+            encore.onclick=()=>BattleBook.open(true);
+            caption.after(encore);
+        }
+        encore.hidden=!BattleBook.rounds?.some(r=>r.moves?.length);
         const loom=overlay.querySelector('#victory-loot');
         const summary=document.createElement('div');
         summary.className='prize-strip';
@@ -49,6 +60,13 @@ const Loot = {
     key(e){
         const overlay=document.getElementById('victory-overlay');
         if(!overlay?.classList.contains('active')||e.ctrlKey||e.altKey||e.metaKey)return;
+        if(document.querySelector('#game-popover:popover-open'))return;
+        if(e.code==='KeyL'){
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            if(!e.repeat&&!document.getElementById('victory-encore')?.hidden)BattleBook.open(true);
+            return;
+        }
         const options=this.active();
         if(!options.length)return;
         const idx=options.indexOf(document.activeElement);

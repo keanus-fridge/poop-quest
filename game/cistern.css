@@ -1,0 +1,123 @@
+/* The Cistern Duel. Use square cells at any PC aspect ratio, with the
+   actual summoning grounds behind each full silhouette. */
+#s-fight #duel-btn.has-phoenix{
+ background:linear-gradient(115deg,#481d27,#592c12);color:#fff3cb;border-color:#ffc76d;box-shadow:0 0 11px #ff8e364f}
+#s-fight #duel-btn.has-phoenix .legend-icon{background:url('../assets/sprites/cinderwing.webp') 0 0 / 400% 300% no-repeat;aspect-ratio:1}
+#game-popover:popover-open:has(#duel-table){
+ --cw-ink:#fce5b8; --cw-cream:#ffedc7;
+ padding:clamp(14px,2.2vh,30px);width:min(94vw,132vh,1440px);max-height:96vh;
+ background:linear-gradient(155deg,#19263aeb,#080e1cf9 40%,#101124fa),url('../assets/three-ply-archive.webp') center / cover;
+ border-radius:14px;letter-spacing:0;text-transform:none;color:#fce5b8;
+ font:500 clamp(13px,1.77vh,21px)/1.22 'Segoe UI',sans-serif;scrollbar-width:thin;overflow:auto;animation:none}
+#game-popover:has(#duel-table)::backdrop{background:#030519b3;backdrop-filter:blur(5px)}
+#game-popover:has(#duel-table) #pop-title{font:700 clamp(25px,3.8vh,48px)/1.13 Georgia,serif;text-transform:none;
+ color:var(--cw-cream);margin:0;text-shadow:0 2px 6px #000b}
+#game-popover:has(#duel-table) #pop-body{font:inherit;margin:.34em 0 .71em;max-height:none;overflow:visible;padding:0}
+#game-popover:has(#duel-table) .pop-actions{justify-content:center;padding:0;margin:0;border:none}
+#game-popover:has(#duel-table) #pop-ok{font:700 1.03em/1.1 Georgia,serif;padding:.59em 2em;letter-spacing:0;text-transform:none}
+#duel-table{font:inherit;line-height:1.23;letter-spacing:0;color:#d4deed;text-shadow:0 2px 6px #000a}
+#duel-table [hidden]{display:none!important}
+#duel-table .duel-intro{max-width:none;margin:0 auto .67em}
+#duel-table button{letter-spacing:normal;line-height:1.15;text-transform:none;min-width:0}
+#duel-table button:enabled:is(:hover,:focus-visible){outline:2px solid #ffdb88;outline-offset:-2px;border-color:#ffdb88}
+#duel-table kbd{font:750 1em/1.23 Consolas,monospace;color:#ffe4a3;background:#07111ce8;border:1px solid #d5b888;
+ padding:.13em .42em;border-radius:4px;box-shadow:0 2px 3px #0308166e}
+#duel-table .cw-stage kbd,#duel-table .cw-list kbd{position:absolute;z-index:2;right:.59em;top:.59em}
+#duel-table .echo-tray,#duel-table .revive-pile div{
+ display:flex;gap:.45em;justify-content:safe center;padding:.23em 0;scrollbar-color:#ad9160 #0c1628;overscroll-behavior:contain}
+#duel-table .echo{gap:.52em;padding:.26em .68em .26em .26em;border-radius:6px;max-width:23em;flex:none}
+#duel-table .echo .folio-panel{width:clamp(58px,8.2vh,104px);border:1px solid #fffcda40}
+#duel-table .echo>span:last-child{font:700 1em/1.2 Georgia,serif;text-align:left;gap:.12em}
+#duel-table .echo>span small{font-size:.87em;text-transform:capitalize}
+#duel-table .echo[aria-pressed=true]{border-color:#e4c78e;background:#342a30}
+#duel-table .echo[aria-pressed=true]::before{background:#ffe5a0}
+#duel-table #duel-notice{margin:.48em 0 .66em;font:650 .96em/1.12 'Segoe UI',sans-serif;color:#f3d09d}
+#duel-table .cw-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.83em}
+#duel-table .legend-choice{background:linear-gradient(165deg,#262136,#160f23);padding:0 0 .57em;gap:.24em;
+ overflow:hidden;color:var(--spell);border:1px solid color-mix(in srgb,var(--spell) 65%,#30223b);
+ box-shadow:inset 0 0 2.8em #0d061d52,0 6px 11px #06091157}
+#duel-table .legend-choice.dragon{background:linear-gradient(165deg,#152f41,#051524)}
+#duel-table .legend-choice.phoenix{--spell:#ffc375;background:linear-gradient(165deg,#492129,#1f1019)}
+#duel-table .cw-stage{display:grid;place-items:center;position:relative;width:100%;height:min(22.5vh,20.8vw);isolation:isolate;
+ background:linear-gradient(#0b032031,#1706296b),url('../assets/three-ply-archive.webp') 50% 40% / cover}
+#duel-table .dragon .cw-stage{background:linear-gradient(#04122b18,#0016352e),url('../assets/sea-of-porcelain.webp') center / cover}
+#duel-table .phoenix .cw-stage{background:linear-gradient(#0904212b,#24122033),url('../assets/last-laundry.webp') 25% 35% / cover}
+#duel-table .cw-stage::after{content:'';position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,#03091a9c);z-index:-1}
+.cw-portrait{display:block;position:relative;aspect-ratio:1;background-size:400% 300%;background-repeat:no-repeat;
+ filter:drop-shadow(0 6px 6px #010417d4) drop-shadow(0 0 5px #ffe2af69)}
+#duel-table .cw-stage .cw-portrait{height:100%;width:auto;position:absolute;top:0}
+#duel-table .legend-choice strong{font:700 1.58em/1.14 Georgia,serif;color:var(--spell);margin-top:.13em}
+#duel-table .legend-choice small{font:600 .94em/1.18 'Segoe UI',sans-serif;color:#f3e5d6;min-height:0}
+#duel-table .legend-choice .rite{font:600 .92em/1.14 'Segoe UI',sans-serif;margin:.11em 0 .2em;padding:0}
+#duel-table .rite-stats{display:grid;place-items:center;width:96%;font:650 .99em/1.16 'Segoe UI',sans-serif;flex:1;
+ padding:.47em .18em;color:#ffefcf;min-height:2.06em;background:#0509149e}
+#duel-table .cw-outcome{font:700 .94em/1.1 'Segoe UI',sans-serif;text-align:center;color:#97f5d6;padding:.15em 0}
+#duel-table:has(.echo-tray) .legend-choice:disabled{opacity:.79;filter:saturate(.64)}
+#duel-table :disabled .cw-outcome{color:#f9cca4}
+#duel-table .revive-pile{margin:.72em 0 0;padding:.48em 1em;background:linear-gradient(120deg,#132935c9,#102331c9);border-radius:8px}
+#duel-table .revive-pile strong{display:inline;font:700 1.12em/1.2 Georgia,serif;color:#b1ffe2}
+#duel-table .revive-pile>span{display:inline;margin-left:.72em;font-size:.94em}
+#duel-table .revive-pile div{margin-top:.32em}
+#duel-table .cw-nest{display:grid;grid-template-columns:43% 1fr;gap:1em;height:min(63vh,734px);margin-top:1em}
+#duel-table .cw-roost{position:relative;overflow:hidden;border:1px solid #c89556;border-radius:10px;
+ background:linear-gradient(#250f2b25,transparent 54%,#150c1ade 76%,#101023),url('../assets/last-laundry.webp') 12% 50% / cover}
+#duel-table .cw-roost .cw-portrait{width:min(98%,42vh);top:37%;left:50%;translate:-50% -50%}
+#duel-table .cw-roost>div{position:absolute;left:2%;right:2%;bottom:6%;display:grid;gap:.39em}
+#duel-table .cw-roost strong{font:700 2.25em/1 Georgia,serif;color:#ffdf9a}
+#duel-table .cw-roost em{font:italic 1.12em/1.3 Georgia,serif}
+#duel-table .cw-roost small,#duel-table .cw-list small{font:800 .81em/1.18 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#ffbd75}
+#duel-table .cw-return{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.8em}
+#duel-table .cw-return header{display:grid;gap:.34em;text-align:left}
+#duel-table .cw-return header b{font:700 1.58em/1.1 Georgia,serif;color:#ffdf9a}
+#duel-table .cw-list{display:flex;flex-direction:column;justify-content:safe center;gap:.59em;overflow:auto;
+ scrollbar-width:thin;scrollbar-color:#ad9160 #0c1628;overscroll-behavior:contain;padding-right:.2em}
+#duel-table .cw-list button{position:relative;display:grid;grid-template-columns:27% 1fr;gap:.76em;align-items:center;
+ padding:.48em 2em .48em .48em;background:linear-gradient(110deg,#3b1a24,#221924);border:1px solid #ae704a;border-radius:7px;flex-shrink:0}
+#duel-table .cw-list button[data-school=block]{background:linear-gradient(110deg,#183144,#111a2b);border-color:#589ab3}
+#duel-table .cw-list button[data-school=skill]{background:linear-gradient(110deg,#16353a,#0d1b25);border-color:#4b9d8b}
+#duel-table .cw-list button .folio-panel{border-radius:4px;border:1px solid #fed48355}
+#duel-table .cw-list button span:nth-child(2){display:grid;gap:.23em}
+#duel-table .cw-list strong{font:700 1.25em/1.18 Georgia,serif}
+#duel-table .cw-list b{font:650 .95em/1.12 'Segoe UI',sans-serif;color:#e4f0ff}
+#duel-table .cw-list em{color:#a7f4df;font:600 .91em/1.1 'Segoe UI',sans-serif}
+#duel-table .cw-back{margin-right:auto;background:#202237;padding:.55em .9em;border-radius:6px;border:1px solid #b39472}
+/* Disable the base popover's focus transitions as well as sprite loops. */
+@media (prefers-reduced-motion:reduce){
+ #game-popover:has(#duel-table) button{transition:none!important}
+}
+html.user-reduced-motion #game-popover:has(#duel-table) button{transition:none!important}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.user-reduced-motion) #duel-table :is(.cw-roost,.legend-choice:enabled:is(:hover,:focus-visible)) .cw-portrait{animation:cw-idle 2s steps(1,end) infinite}
+}
+/* The film, the three offerings and the painted spell hit. */
+.duel-cast .fuse-offerings {display:flex;justify-content:center;align-items:center;gap:2vw;z-index:6;pointer-events:none}
+.duel-cast .fuse-offerings .folio-panel{width:min(23vw,32vh);flex:none;border-radius:8px;
+ border:2px solid #ffd78c;box-shadow:0 6px 24px #100a18cc}
+.duel-cast .fuse-offerings .folio-panel:first-child{rotate:-7deg}
+.duel-cast .fuse-offerings .folio-panel:last-child{rotate:7deg}
+.duel-cast.animated .fuse-offerings{animation:cw-feed .84s cubic-bezier(.36,.15,.57,.98) both}
+@keyframes cw-feed{0%{opacity:0;gap:4vw;scale:.63}24%,52%{opacity:1;scale:1;gap:2vw}84%{opacity:.94;gap:0;scale:.52}100%{opacity:0;scale:.09}}
+.duel-cast.animated.revive .fuse-offerings{display:none}
+.duel-cast.cw-show{--accent:#ffdc95;background:#100717}
+.duel-cast.cw-show .cw-kiln{position:absolute;inset:0;z-index:-3;background:
+ linear-gradient(180deg,#10032000,#0c081632 55%,#140817da 71%,#0a0919ec),url('../assets/last-laundry.webp') 30% 42% / cover}
+.duel-cast.cw-show::before{background:linear-gradient(90deg,transparent 35%,#0414253d 58%,#070d2066)}
+.duel-cast.cw-show.dc-reversal:not(.landed) .cw-kiln{filter:brightness(.38)}
+.duel-cast.cw-show.dc-reversal.animated.landed .cw-kiln{animation:rv-daybreak .62s ease-out both}
+.duel-cast.cw-show.animated .summon-art,.duel-cast.cw-show.dc-reversal.animated .summon-art{
+ width:min(45vw,55vh);height:auto;bottom:auto;left:29%;top:35%;translate:-50% -50%;animation:none}
+.duel-cast.cw-show.animated .summon-art::before{display:none}
+.duel-cast.cw-show.animated .rv-legend{width:100%;animation:none;filter:drop-shadow(0 10px 6px #2c0914db) drop-shadow(0 0 8px #f7a5506b)}
+.duel-cast.cw-show .rv-target{top:42%;left:74%}
+.duel-cast.cw-show .summon-text,.duel-cast.cw-show.dc-reversal .summon-text{top:67%;padding:1vh 2vw;border:none;background:none;z-index:7}
+.duel-cast.cw-show .summon-text span{max-width:92vw;text-wrap:balance;color:#ffefcb}
+.cw-angel,.cw-spark{pointer-events:none;position:absolute;display:block;aspect-ratio:1;background-repeat:no-repeat;filter:drop-shadow(0 3px 6px #160811ba)}
+.cw-spark{left:32%;top:43%;width:min(11vw,16vh)}
+.cw-angel{width:min(22vw,29vh);top:35%}
+.cw-delivery,#battle-book .hr-gift{display:grid;position:absolute;justify-items:center;left:50%;top:30%;z-index:5;width:min(17vw,26vh);gap:.52em}
+.cw-delivery b{background:#10232b;color:#afffe0;padding:.29em .93em;font:700 clamp(16px,2.1vh,28px)/1.14 'Segoe UI',sans-serif;
+ border:1px solid #8ccfbd;border-radius:5px}
+.cw-delivery .folio-panel,#battle-book .hr-gift .folio-panel{border:2px solid #ffd69e;border-radius:7px;box-shadow:0 3px 20px #120413cc}
+#battle-book .hr-gift{width:21%;top:31%}
+#battle-book .hr-gift .folio-panel i{filter:none;aspect-ratio:auto}
+@keyframes cw-idle{0%,100%{background-position:0 0}19%,80%{background-position:33.3333% 0}39%,60%{background-position:66.6667% 0}}

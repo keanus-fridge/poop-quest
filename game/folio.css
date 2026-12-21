@@ -84,9 +84,15 @@ html.user-reduced-motion #s-fight #hand-area .card.card-entering {animation:none
 #s-fight #hp-bar.fd-predict {position:relative}
 #s-fight #hp-bar.fd-predict::after {content:"";position:absolute;inset:0 0 0 auto;width:var(--fd-max);
  background:linear-gradient(to left,#ffbc5d var(--fd-min),#ffef9da6 var(--fd-min));border-left:1px solid #ffe4a8}
+/* A pointer left on Start can land on the newly dealt hand. Keep its
+   tooltip behind the entrance until both fighters are visible. */
+#s-fight.active:has(#fight-intro.active) ~ #card-inspect {visibility:hidden!important}
 #card-inspect {display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center;gap:14px;
  width:clamp(484px,35vw,722px);padding:10px 14px 10px 10px;overflow:hidden;border-radius:8px;
  background:linear-gradient(110deg,#142c3a,#07121dfc);border-color:#c49c67;box-shadow:0 8px 25px #000b}
+#card-inspect.folio-compact {padding:6px 10px;gap:10px;grid-template-columns:26% minmax(0,1fr);font-size:13px}
+#card-inspect.folio-compact .folio-copy {line-height:1.13}
+#card-inspect.folio-compact .folio-copy :is(b,footer,header){margin-block:2px;padding-block:0}
 #card-inspect .folio-inset .folio-panel {border:1px solid #dcb67091;border-radius:6px}
 #card-inspect .folio-copy {line-height:1.22}
 #card-inspect .folio-copy header {margin:0 0 .26em}
