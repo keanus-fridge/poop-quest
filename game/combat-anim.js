@@ -16,6 +16,7 @@ const CombatAnim = {
         if (this.arenaAnim) { try { this.arenaAnim.cancel(); } catch {} this.arenaAnim = null; }
         if (this.enemyAnim) { try { this.enemyAnim.cancel(); } catch {} this.enemyAnim = null; }
         if (typeof CardCinema !== 'undefined') CardCinema.clear();
+        if (typeof TacticsHUD !== 'undefined') TacticsHUD.clearBanter();
         document.querySelectorAll('#s-fight .cb-fx, #s-fight .amb-turn').forEach(n => n.remove());
     },
     trackNode(el, cls, ms) {
@@ -444,6 +445,21 @@ const CombatAnim = {
         }
         return true;
     },
+    popNum(arena, cx, cy, text, color, big = false) {
+        if (!arena || !text) return;
+        const el = this.trackNode(document.createElement('div'), big ? 'cb-popnum cb-popnum-big' : 'cb-popnum', 660);
+        el.style.setProperty('--cb-ink', color);
+        el.style.left = Math.round(cx) + 'px';
+        el.style.top = Math.round(Math.max(46, cy - 34)) + 'px';
+        el.textContent = text;
+        arena.append(el);
+        this.anims.push(el.animate([
+            { opacity: 0, transform: 'translate(-50%,-10%) scale(.42)', easing: 'cubic-bezier(.16,.92,.26,1.15)' },
+            { offset: .22, opacity: 1, transform: 'translate(-50%,-62%) scale(1.18)' },
+            { offset: .76, opacity: 1, transform: 'translate(-50%,-86%) scale(1.02)', easing: 'ease-in' },
+            { opacity: 0, transform: 'translate(-50%,-122%) scale(.9)' }
+        ], { duration: 620, easing: 'linear', fill: 'forwards' }));
+    },
     // Called on every hit beat from Impact.contact(scene, hit, i)
     hit(scene, hit, i) {
         SFX.combatHit?.(scene, hit, i);
@@ -470,13 +486,18 @@ const CombatAnim = {
             this.ring(arena, cx, cy, heavy ? 210 : 148, color, heavy ? 420 : 310);
             this.burst(arena, cx, cy, color, heavy);
             this.cameraPunch(arena, heavy, -4);
+            this.popNum(arena, Math.min(ar.width - 54, cx + 64), cy + 6, `−${hit.damage}${heavy ? '!' : ''}`, color, heavy);
             if (hit.hp <= 0 && scene?.foe && !scene.foe._koShown) {
                 scene.foe._koShown = true;
                 this.koFinish(!!scene.foe.isBoss);
+            } else if (hit.hp > 0 && scene?.foe) {
+                if (hit.hp / Math.max(1, scene.foe.maxHp) <= 0.32) TacticsHUD?.banter?.('lowHp');
+                else if (hit.damage >= 18) TacticsHUD?.banter?.('bigHit');
             }
         } else if (hit.blocked > 0) {
             this.ring(arena, cx - 18, cy, 152, '#80e8ff', 340);
             this.burst(arena, cx - 18, cy, '#80e8ff', !hit.block);
+            if (!hit.block) this.popNum(arena, cx, cy - 26, 'GUARD BROKEN!', '#ffe066', true);
         }
     },
 
@@ -694,6 +715,7 @@ const CombatAnim = {
     // Boss Phase 2 Awakening spectacle (hooked from Regent.sync revealDue)
     phaseShift(title = 'FELINE FURY!', sub = 'PHASE II · ROYAL THRONE AWAKENS') {
         SFX.phaseShift?.();
+        TacticsHUD?.banter?.('phase2');
         if (Director.reduced()) return;
         const arena = document.querySelector('#s-fight .f-arena');
         const foeEl = document.getElementById('enemy-fight-sprite');

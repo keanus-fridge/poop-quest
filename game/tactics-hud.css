@@ -1,4 +1,4 @@
-/* Live Tactical Card Badges (LETHAL / PARRY / BOND / BREAKER), Combat Efficiency Grade Seal & Low-HP Danger Pulse */
+/* Live Tactical Card Badges, Combat Efficiency Grade Seal, Run Report Card, Boss Banter & Low-HP Danger Pulse */
 
 /* Crisp tactical pill centered along top edge of playable cards (clears hotkey left & cost orb right) */
 #hand-area .card { position: relative; }
@@ -33,17 +33,17 @@
  50%{transform:translateX(-50%) scale(1.09)}
 }
 
-/* Victory Overlay Tactical Efficiency Grade Seal */
+/* Victory Overlay & End-of-Run Tactical Efficiency Grade Seal */
 .th-grade-banner {
- width:100%;max-width:520px;margin:0 auto 6px;
+ width:100%;max-width:540px;margin:0 auto 8px;
  display:flex;align-items:center;justify-content:center;gap:14px;
  padding:9px 18px;border-radius:14px;
  border:1.5px solid color-mix(in srgb,var(--th-ink,#ffd868) 78%,#fff);
- background:linear-gradient(110deg,#0c1020f0,color-mix(in srgb,var(--th-ink,#ffd868) 20%,#121024f0));
+ background:linear-gradient(110deg,#0c1020f2,color-mix(in srgb,var(--th-ink,#ffd868) 20%,#121024f2));
  box-shadow:0 10px 26px #000b,0 0 22px color-mix(in srgb,var(--th-ink,#ffd868) 38%,transparent);
 }
 .th-grade-seal {
- flex:none;width:46px;height:46px;border-radius:50%;
+ flex:none;width:48px;height:48px;border-radius:50%;
  display:grid;place-items:center;
  font:900 22px/1 Georgia,serif;color:#140c04;
  background:radial-gradient(circle at 35% 30%,#fff9d8,var(--th-ink,#ffd868) 60%,#9a6410);
@@ -57,6 +57,40 @@
 }
 .th-grade-meta small {
  font:600 11.5px/1.25 system-ui,sans-serif;color:#e6dec8;opacity:.92;
+}
+.th-bonus-chip {
+ display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;
+ background:rgba(255,224,102,.18);border:1px solid #ffe066aa;
+ color:#fff3b0;font:800 10px/1.3 Consolas,monospace;vertical-align:middle;
+}
+
+/* Reactive Boss & Enemy JRPG Speech Bubble (sits in open sky beside enemy — zero sprite overlap!) */
+#s-fight .f-arena .th-banter {
+ position:absolute;right:24%;top:13%;z-index:76;pointer-events:none;
+ max-width:min(310px,30vw);padding:8px 14px;border-radius:14px 14px 4px 14px;
+ border:1.5px solid color-mix(in srgb,var(--th-ink,#ffb868) 82%,#fff);
+ background:linear-gradient(135deg,#0d1020f4,#1a1228f0);
+ box-shadow:0 10px 26px #000c,0 0 18px color-mix(in srgb,var(--th-ink,#ffb868) 38%,transparent);
+ text-align:left;
+}
+#s-fight .f-arena .th-banter small {
+ display:block;font:800 9.5px/1.1 Consolas,monospace;letter-spacing:.16em;
+ text-transform:uppercase;color:var(--th-ink,#ffd478);margin-bottom:2px;
+}
+#s-fight .f-arena .th-banter q {
+ display:block;font:700 clamp(11.5px,1vw,13.5px)/1.28 Georgia,serif;font-style:italic;
+ color:#fff7e2;text-shadow:0 1px 4px #000;quotes:none;
+}
+
+/* Punchy Arcade Impact Pop-Numbers on Big Hits & Guard Breaks */
+#s-fight .f-arena .cb-popnum {
+ position:absolute;z-index:75;pointer-events:none;white-space:nowrap;
+ font:900 clamp(22px,2.3vw,36px)/1 Georgia,serif;letter-spacing:.03em;
+ color:#fff8dc;transform:translate(-50%,-50%);
+ text-shadow:0 3px 0 #1a0a10,0 -2px 0 #1a0a10,2px 0 0 #1a0a10,-2px 0 0 #1a0a10,0 0 22px var(--cb-ink,#ff8840);
+}
+#s-fight .f-arena .cb-popnum.cb-popnum-big {
+ font-size:clamp(28px,3vw,46px);
 }
 
 /* Low-HP Adrenaline Danger Heartbeat Pulse (HP <= 35%) */
@@ -75,4 +109,8 @@
 html.user-reduced-motion #hand-area .card .th-pill,
 html.user-reduced-motion #s-fight.th-low-hp .f-arena::before {
  animation:none!important;
+}
+html.user-reduced-motion #s-fight .f-arena .th-banter,
+html.user-reduced-motion #s-fight .f-arena .cb-popnum {
+ display:none!important;
 }

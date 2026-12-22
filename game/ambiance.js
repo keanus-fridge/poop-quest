@@ -274,6 +274,27 @@ const Ambiance = {
                 ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
             }
         }
+        // Subtle golden rising beacon shimmer on interactive Corridor POIs (Chests, Margot, Exit)
+        if (this.screen === 'corridor' && this.canvas) {
+            const hostRect = this.canvas.getBoundingClientRect();
+            const sx = hostRect.width > 0 ? w / hostRect.width : 1;
+            const sy = hostRect.height > 0 ? h / hostRect.height : 1;
+            const pois = document.querySelectorAll('#s-corridor.active .corr-entity-treasure:not(.collected), #s-corridor.active .corr-entity-door');
+            ctx.globalCompositeOperation = 'lighter';
+            pois.forEach((node, idx) => {
+                const r = node.getBoundingClientRect();
+                if (!r.width || r.right < hostRect.left || r.left > hostRect.right) return;
+                const cx = (r.left + r.width * 0.5 - hostRect.left) * sx;
+                const cy = (r.top + r.height * 0.45 - hostRect.top) * sy;
+                for (let k = 0; k < 4; k++) {
+                    const u = (t * 0.65 + k * 0.25 + idx * 0.37) % 1;
+                    const px = cx + Math.sin(t * 2.2 + k * 1.8) * 14 * sx;
+                    const py = cy - u * 48 * sy;
+                    ctx.fillStyle = `rgba(255,228,128,${(Math.sin(u * Math.PI) * 0.68).toFixed(3)})`;
+                    ctx.beginPath(); ctx.arc(px, py, (2.2 + (1 - u) * 2.2) * sx, 0, Math.PI * 2); ctx.fill();
+                }
+            });
+        }
         ctx.restore();
     },
 

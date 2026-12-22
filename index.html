@@ -19644,6 +19644,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     `HP: ${S.hero.hp}/${S.hero.maxHp}`;
                 RunChronicle.render(S);
                 Legacy.result(r);
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.onResult();
                 G.show('result');
             },
 
@@ -19658,7 +19659,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         .map(entry => ({
                             score: Math.max(-999999999,Math.min(999999999,Math.trunc(Number(entry.score)))),
                             company: Tide.company(entry.company),
-                            trial: [1,2].includes(entry.trial)?entry.trial:0,
+                            trial: [1,2,3,4].includes(entry.trial)?entry.trial:0,
                             tier: String(entry.tier || 'UNRANKED').slice(0, 48),
                             color: /^#[\da-f]{3,8}$/i.test(String(entry.color || '')) ? String(entry.color) : '#e8c870',
                             foods: String(entry.foods || 'Unknown meal').slice(0, 180),
