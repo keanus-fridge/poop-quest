@@ -122,6 +122,8 @@ const Progression = {
                     bestAvgPct: Math.max(0, Math.min(100, Math.floor(Number(rec.bestAvgPct) || 0))),
                     gauntletBest: Math.max(0, Math.min(3, Math.floor(Number(rec.gauntletBest) || 0))),
                     gauntletClears: Math.max(0, Math.floor(Number(rec.gauntletClears) || 0)),
+                    dailyClears: Math.max(0, Math.floor(Number(rec.dailyClears) || 0)),
+                    lastDailyDate: typeof rec.lastDailyDate === 'string' ? rec.lastDailyDate : '',
                     kills: Object.fromEntries(Object.entries(kills).map(([k, v]) => [k, Math.max(0, Math.floor(Number(v) || 0))]))
                 }
             };
@@ -129,9 +131,95 @@ const Progression = {
             return {
                 xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam',
                 easterFound: false, classicCards: false,
-                records: { runs: 0, hardWins: 0, totalKills: 0, totalParries: 0, flawlessFights: 0, sRanks: 0, bestAvgPct: 0, gauntletBest: 0, gauntletClears: 0, kills: {} }
+                records: { runs: 0, hardWins: 0, totalKills: 0, totalParries: 0, flawlessFights: 0, sRanks: 0, bestAvgPct: 0, gauntletBest: 0, gauntletClears: 0, dailyClears: 0, lastDailyDate: '', kills: {} }
             };
         }
+    },
+
+    // ── DAILY VETERAN CONTRACT (Deterministic Seeded Daily Challenge + Mutator!) ──
+    DAILY_MUTATORS: [
+        { id: 'glass_plunger', em: '🩸', name: 'Glass Plunger', desc: 'Start every fight with +3 Strength & +1 Turn-1 Energy, but −4 Max HP.' },
+        { id: 'iron_counter', em: '🛡', name: 'Iron Counter', desc: 'Every Riposte Parry heals +3 HP & +1 Limit Charge; enemies start with +6 Block.' },
+        { id: 'scoville_overdrive', em: '🔥', name: 'Scoville Overdrive', desc: 'Spice & Poison cards deal +4 bonus damage; Stress climbs +0.5 faster each turn.' },
+        { id: 'hyper_tempo', em: '⚡', name: 'Hyper Tempo', desc: 'Draw +1 extra card/turn & 0-cost cards grant +2 Block; enemies have +25% HP.' },
+        { id: 'monarchs_tax', em: '👑', name: 'Monarch’s Tax', desc: 'Start with +100 ATP, 1 random Run Charm & 1/2 Royal Throne Keys already unsealed!' }
+    ],
+
+    dailySeedKey(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    },
+
+    todayContract(dateObj = new Date()) {
+        const key = this.dailySeedKey(dateObj);
+        let h = 2166136261;
+        for (let i = 0; i < key.length; i++) {
+            h ^= key.charCodeAt(i);
+            h = Math.imul(h, 16777619) >>> 0;
+        }
+        const skinPool = ['veteran', 'ronin', 'alchemist', 'corsair'];
+        const allyPairs = [
+            ['iron_boar', 'plague_crow'],
+            ['star_fox', 'moss_rabbit'],
+            ['iron_boar', 'star_fox'],
+            ['plague_crow', 'moss_rabbit']
+        ];
+        const foodPairs = [
+            ['Taco', 'Salad'],
+            ['Ghost Jerky', 'Coffee'],
+            ['Burger', 'Fiber Bowl'],
+            ['Sludge Espresso', 'Bone Broth']
+        ];
+        const skinId = skinPool[h % skinPool.length];
+        const mutator = this.DAILY_MUTATORS[(h >>> 3) % this.DAILY_MUTATORS.length];
+        const allies = allyPairs[(h >>> 6) % allyPairs.length];
+        const foods = foodPairs[(h >>> 9) % foodPairs.length];
+        const difficulty = ((h >>> 12) % 2 === 0) ? 'panic' : 'chill';
+        const clearedToday = this.read().records.lastDailyDate === key;
+        return { key, skinId, skin: this.SKINS[skinId], mutator, allies, foods, difficulty, clearedToday };
+    },
+
+    startDailyContract() {
+        document.getElementById('game-popover')?.hidePopover?.();
+        document.getElementById('pq-homecoming')?.close?.();
+        const c = this.todayContract();
+        S = newState();
+        window.S = S;
+        const throneMeta = readThroneMeta();
+        S._throneLevels = throneMeta.levels;
+        S.difficulty = c.difficulty;
+        Legacy.begin(throneMeta);
+        S.trial = 0;
+        S.foods = c.foods.slice();
+        S.lifestyles = [0, 3];
+        S.companions = c.allies.map(id => COMPANIONS[id]).filter(Boolean);
+        S._partyChosen = true;
+        S.heroClass = 'Daily Contractor';
+        S.dietaryArchetype = { name: `📅 ${c.mutator.name}`, tag: 'DAILY CONTRACT', desc: c.mutator.desc };
+        S._dailyContract = c.key;
+        S._dailyMutator = c.mutator.id;
+        S._dailySkinOverride = c.skinId;
+        S._weaponChoices = Journey.weapons('Veteran', S.dietaryArchetype);
+        const w = S._weaponChoices[0];
+        S.weapon = w.id;
+        const foodCards = S.foods.flatMap(f => FOOD_CARDS[f] || []);
+        const partyCards = S.companions.map(comp => comp.starterCard).filter(Boolean);
+        S.deck = [...w.cards, ...foodCards, ...partyCards].filter(cid => !!CARDS[cid]).map(cid => mkInst(cid));
+        G.shuffle(S.deck);
+        S.lifestyles.forEach(l => EVENTS[l]?.apply?.(S));
+        if (c.mutator.id === 'hyper_tempo') S.maxDraw = (S.maxDraw || 4) + 1;
+        if (c.mutator.id === 'monarchs_tax') {
+            S.atp = (S.atp || 0) + 100;
+            S._runPuzzleKey = true;
+            const charmPool = Object.keys(RUN_CHARMS || {});
+            if (charmPool.length) S.charms = [charmPool[0]];
+        }
+        G.applyHeroWeaponArt();
+        G.showMap();
+        SFX.play?.('click');
+        return true;
     },
 
     write(data) {
@@ -176,6 +264,9 @@ const Progression = {
     },
 
     activeSkin(data = this.read()) {
+        if (typeof S !== 'undefined' && S?._dailySkinOverride && this.SKINS[S._dailySkinOverride]) {
+            return this.SKINS[S._dailySkinOverride];
+        }
         const id = this.isUnlocked('skin', data.skin, data) ? data.skin : 'veteran';
         return this.SKINS[id] || this.SKINS.veteran;
     },
@@ -314,6 +405,25 @@ const Progression = {
             S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 2);
             G.addLog('🐦‍⬛ Vex (Plague Alchemist): Inflicts 2 opening Poison!', 'sys');
         }
+        // Daily Veteran Contract Mutator Fight Hooks
+        if (S._dailyMutator === 'glass_plunger') {
+            if (!S._dailyGlassHpApplied) {
+                S._dailyGlassHpApplied = true;
+                S.hero.maxHp = Math.max(10, S.hero.maxHp - 4);
+                S.hero.hp = Math.min(S.hero.hp, S.hero.maxHp);
+            }
+            S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 3;
+            S.energy = (S.energy || 0) + 1;
+            G.addLog('🩸 Daily Glass Plunger: +3 STR & +1 Turn-1 Energy (−4 Max HP)!', 'sys');
+        } else if (S._dailyMutator === 'iron_counter' && S.enemy) {
+            S.enemy.block = (S.enemy.block || 0) + 6;
+            G.addLog('🛡 Daily Iron Counter: Enemy +6 Block · Parries heal +3 HP & +1 Limit!', 'sys');
+        } else if (S._dailyMutator === 'hyper_tempo' && S.enemy) {
+            const extra = Math.round(S.enemy.maxHp * 0.25);
+            S.enemy.maxHp += extra;
+            S.enemy.hp += extra;
+            G.addLog('⚡ Daily Hyper Tempo: +1 Draw & 0-cost cards +2 Block (Enemy +25% HP)!', 'sys');
+        }
     },
 
     onTurnStart() {
@@ -322,11 +432,18 @@ const Progression = {
         S._corsairCritReady = S._activeSkinId === 'corsair';
         S._boarVulnReady = (S.companions || []).some(c => c.id === 'iron_boar');
         S._crowDrawReady = (S.companions || []).some(c => c.id === 'plague_crow');
+        if (S._dailyMutator === 'scoville_overdrive' && S.turn > 1) {
+            S.stress = Math.min(15, Math.round(((S.stress || 0) + 0.5) * 10) / 10);
+        }
     },
 
     onAfterCard(card, ctx = Folio.live()) {
         const st = ctx.S;
         if (st._spin) return;
+        if (st._dailyMutator === 'hyper_tempo' && Number(card.cost) === 0) {
+            st.block = (st.block || 0) + 2;
+            if (!ctx.preview) ctx.G.addLog('⚡ Daily Hyper Tempo: 0-cost card granted +2 Block!', 'blk');
+        }
         // Wasteland Alchemist: 1st Skill/turn refunds +1 Energy
         if (st._activeSkinId === 'alchemist' && !st._alchSkillRefunded && card.type === 'skill') {
             st._alchSkillRefunded = true;
@@ -388,8 +505,10 @@ const Progression = {
         const unlocked = keys >= 2;
         const status = document.getElementById('map-status');
         if (status && !status.querySelector('.pg-map-keys')) {
+            const mut = S._dailyMutator ? this.DAILY_MUTATORS.find(m => m.id === S._dailyMutator) : null;
+            const dailyChip = mut ? ` &nbsp;·&nbsp; <span class="pg-map-daily" title="${mut.desc}">📅 ${mut.em} ${mut.name}</span>` : '';
             status.insertAdjacentHTML('beforeend',
-                ` &nbsp;·&nbsp; <button type="button" class="pg-map-keys pg-map-keys-btn" onclick="Progression.openKeyTracker()" style="color:${unlocked ? '#8cf8be' : '#ff9da6'}" title="Click to inspect all Throne Key sources for unsealing The Mega Cat!">🔑 Keys ${Math.min(keys, 2)}/2</button>`);
+                ` &nbsp;·&nbsp; <button type="button" class="pg-map-keys pg-map-keys-btn" onclick="Progression.openKeyTracker()" style="color:${unlocked ? '#8cf8be' : '#ff9da6'}" title="Click to inspect all Throne Key sources for unsealing The Mega Cat!">🔑 Keys ${Math.min(keys, 2)}/2</button>${dailyChip}`);
         }
         const bossNode = document.getElementById('mnode-n9');
         if (bossNode) {
@@ -435,15 +554,23 @@ const Progression = {
         const hud = document.querySelector('#s-fight .f-hud');
         if (!hud) return;
         let gPill = hud.querySelector('.pg-gauntlet-hud');
-        if (S.screen === 'fight' && S._gauntlet && S.enemy && S.enemy.hp > 0) {
+        if (S.screen === 'fight' && (S._gauntlet || S._dailyMutator) && S.enemy && S.enemy.hp > 0) {
             if (!gPill) {
                 gPill = document.createElement('span');
                 gPill.className = 'pg-gauntlet-hud';
                 const turnEl = document.getElementById('hud-turn');
                 if (turnEl) turnEl.before(gPill); else hud.prepend(gPill);
             }
-            gPill.textContent = `☠️ GAUNTLET · WAVE ${S._gauntlet.wave + 1}/3`;
-            gPill.title = '3-Boss Endgame Gauntlet: Cat Ninja → Goldie the Unflushable → The Mega Cat (+8 HP heal between waves, +150 XP & +3 Royal Seals on clear!)';
+            if (S._gauntlet) {
+                gPill.classList.remove('is-daily');
+                gPill.textContent = `☠️ GAUNTLET · WAVE ${S._gauntlet.wave + 1}/3`;
+                gPill.title = '3-Boss Endgame Gauntlet: Cat Ninja → Goldie the Unflushable → The Mega Cat (+8 HP heal between waves, +150 XP & +3 Royal Seals on clear!)';
+            } else {
+                const mut = this.DAILY_MUTATORS.find(m => m.id === S._dailyMutator);
+                gPill.classList.add('is-daily');
+                gPill.textContent = `📅 DAILY · ${mut ? mut.em + ' ' + mut.name : 'CONTRACT'}`;
+                gPill.title = mut ? `Daily Veteran Contract (${S._dailyContract}): ${mut.desc}` : 'Daily Veteran Contract';
+            }
         } else {
             gPill?.remove();
         }
@@ -777,20 +904,32 @@ const Progression = {
 
         const renderRecords = () => {
             const r = d.records;
+            const daily = this.todayContract();
+            const allyNames = daily.allies.map(id => COMPANIONS[id]?.name || id).join(' + ');
             const trophies = [
                 { icon: '🐱', name: 'Cat Ninja Slayer', ok: (r.kills['Cat Ninja'] || 0) > 0 },
                 { icon: '🐟', name: 'Koi Palace Conqueror', ok: d.bossKills.includes('Goldie the Unflushable') || (r.kills['Goldie the Unflushable'] || 0) > 0 },
                 { icon: '◉', name: 'Ninth Stall Silencer', ok: d.bossKills.includes('The Hush') || (r.kills['The Hush'] || 0) > 0 },
                 { icon: '👑', name: 'Porcelain Monarch', ok: d.wins > 0 || d.bossKills.includes('The Mega Cat') },
                 { icon: '🔥', name: 'Pro Hard Legend', ok: r.hardWins > 0 },
-                { icon: '☠️', name: 'Gauntlet Champion', ok: r.gauntletClears > 0 }
+                { icon: '☠️', name: 'Gauntlet Champion', ok: r.gauntletClears > 0 },
+                { icon: '📅', name: 'Daily Contractor', ok: r.dailyClears > 0 }
             ];
             const topKills = Object.entries(r.kills).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
             const killsHtml = topKills.length
                 ? topKills.map(([name, cnt]) => `<div class="pg-kill-row"><span>${name}</span><b>${cnt} slain</b></div>`).join('')
-                : `<p class="pg-card-desc" style="opacity:.8">Win fights in Campaign or Boss Gauntlet to populate your lifetime kill ledger!</p>`;
+                : `<p class="pg-card-desc" style="opacity:.8">Win fights in Campaign, Daily Contract, or Boss Gauntlet to populate your lifetime kill ledger!</p>`;
 
             return `<div class="pg-rec-wrap">` +
+                `<div class="pg-daily-card${daily.clearedToday ? ' done' : ''}">` +
+                `<div class="pg-gauntlet-copy">` +
+                `<small>📅 DAILY VETERAN CONTRACT · ${daily.key} · ${daily.difficulty === 'panic' ? 'PRO HARD' : 'NORMAL'}</small>` +
+                `<strong>${daily.mutator.em} ${daily.mutator.name} · ${daily.skin.name} (${allyNames})</strong>` +
+                `<p>${daily.mutator.desc} ${daily.clearedToday ? '<b>✓ Today’s Bounty Claimed!</b> (Replay anytime for practice)' : 'First clear today awards <b>+200 Veteran XP</b> &amp; <b>+3 Royal Seals</b>!'}</p>` +
+                `</div>` +
+                `<div class="pg-gauntlet-btns">` +
+                `<button type="button" class="pg-btn pg-btn-daily" onclick="Progression.startDailyContract()">${daily.clearedToday ? '📅 Replay Daily Contract' : '📅 Launch Today’s Contract →'}</button>` +
+                `</div></div>` +
                 `<div class="pg-gauntlet-card">` +
                 `<div class="pg-gauntlet-copy">` +
                 `<small>☠️ ENDGAME ARENA · 3-BOSS BACK-TO-BACK CHALLENGE</small>` +
@@ -839,6 +978,7 @@ const Progression = {
     // ── 3-BOSS ENDGAME GAUNTLET MODE (Cat Ninja → Goldie → The Mega Cat) ──
     startGauntlet(difficulty = 'chill') {
         document.getElementById('game-popover')?.hidePopover?.();
+        document.getElementById('pq-homecoming')?.close?.();
         const d = this.read();
         S = newState();
         window.S = S;
@@ -954,6 +1094,40 @@ const Progression = {
         }
         this.write(d);
 
+        // Daily Contract First-Clear Bounty (+200 XP & +3 Royal Seals!)
+        if (enemy.isBoss && S._dailyContract && d.records.lastDailyDate !== S._dailyContract) {
+            d.records.lastDailyDate = S._dailyContract;
+            d.records.dailyClears++;
+            this.write(d);
+            G.earnRoyalSeals?.(3);
+            S._royalSealsEarned = (S._royalSealsEarned || 0) + 3;
+            const dailyRes = this.awardXp(200, 'Daily Contract Bounty');
+            S._runVeteranXp = (S._runVeteranXp || 0) + 200;
+            if (dailyRes.newly.length) S._runNewUnlocks = [...(S._runNewUnlocks || []), ...dailyRes.newly.map(u => u.name)];
+            if (lootCont) {
+                const db = document.createElement('div');
+                db.className = 'pg-victory-unlock';
+                db.innerHTML = `<span>📅 DAILY CONTRACT COMPLETE! <b>+200 Veteran XP · +3 Royal Seals</b></span>`;
+                lootCont.prepend(db);
+            }
+        }
+        // Gauntlet Intermission Banner & Dynamic Next-Boss Continue CTA
+        const contBtn = document.getElementById('victory-continue');
+        if (contBtn) {
+            if (S._gauntlet) {
+                const nextNames = ['☠️ WAVE 2/3: FACE GOLDIE →', '👑 FINAL WAVE 3/3: THE MEGA CAT →', '🏆 CLAIM GAUNTLET CROWN'];
+                contBtn.textContent = nextNames[Math.min(2, S._gauntlet.wave)] || 'CONTINUE';
+                if (lootCont && S._gauntlet.wave < 2) {
+                    const gb = document.createElement('div');
+                    gb.className = 'pg-victory-unlock pg-gauntlet-inter';
+                    gb.innerHTML = `<span>☠️ GAUNTLET WAVE ${S._gauntlet.wave + 1}/3 CLEARED · <b>+8 HP &amp; −4 Stress</b> recovery before next boss!</span>`;
+                    lootCont.prepend(gb);
+                }
+            } else {
+                contBtn.textContent = 'CONTINUE';
+            }
+        }
+
         S._runVeteranXp = (S._runVeteranXp || 0) + gain;
         S._runNewUnlocks = [...(S._runNewUnlocks || []), ...res.newly.map(u => u.name)];
         if (res.newly.length && lootCont) {
@@ -1021,6 +1195,8 @@ const Progression = {
 
     // Instant Rematch: immediately starts a fresh Floor-1 run with the same loadout & latest Throne Perks!
     rematch() {
+        document.getElementById('game-popover')?.hidePopover?.();
+        document.getElementById('pq-homecoming')?.close?.();
         const prevFoods = (S.foods || []).slice(0, 2);
         const prevLife = (S.lifestyles || []).slice(0, 2);
         const prevComps = (S.companions || []).map(c => c.id);

@@ -18784,8 +18784,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 finalRaw = Regent.empower(finalRaw,ctx);
                 if (!S._spin) {
                     if (S.charms?.includes('rusty_knuckles') && card?.type === 'attack') finalRaw += 2;
-                    if (S._activeSkinId === 'alchemist' && card && (['scoville_hit','stress_hit','poison3','glass_dart','volatile_brew','plague_flask'].includes(card.sp) || /spicy|hot|capsaicin|poison|volatile|plague/i.test(card.name || ''))) {
-                        finalRaw += 3;
+                    if ((S._activeSkinId === 'alchemist' || S._dailyMutator === 'scoville_overdrive') && card && (['scoville_hit','stress_hit','poison3','glass_dart','volatile_brew','plague_flask'].includes(card.sp) || /spicy|hot|capsaicin|poison|volatile|plague/i.test(card.name || ''))) {
+                        if (S._activeSkinId === 'alchemist') finalRaw += 3;
+                        if (S._dailyMutator === 'scoville_overdrive') finalRaw += 4;
                     }
                     if (S._corsairCritReady && card?.type === 'attack') {
                         S._corsairCritReady = false;

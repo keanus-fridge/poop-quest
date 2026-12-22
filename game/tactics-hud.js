@@ -139,6 +139,12 @@ const TacticsHUD = {
 
     onParry() {
         if (this.fight) this.fight.parries++;
+        if (S._dailyMutator === 'iron_counter' && S.hero) {
+            const heal = Math.min(3, Math.max(0, S.hero.maxHp - S.hero.hp));
+            if (heal) S.hero.hp += heal;
+            S.pounceCharge = Math.min(4, (S.pounceCharge || 0) + 1);
+            G.addLog(`🛡 Daily Iron Counter: Parry restored +${heal} HP & +1 Limit Charge!`, 'heal');
+        }
         this.banter('parry');
     },
 
@@ -531,7 +537,7 @@ const TacticsHUD = {
                 ['V', 'Open Countercall Assist preview']
             ]},
             { title: 'Tactical Intel & Speed', keys: [
-                ['I', 'Enemy Dossier — Full Move Cycle & Counters'],
+                ['I / A', 'Enemy Move Dossier · Your Hero Arsenal & Build'],
                 ['S', 'Toggle Turbo Combat Speed (1× / 1.5×)'],
                 ['T / L / G', 'Turn Plan · Battle Log · Field Guide Scout'],
                 ['? / Esc', 'Open this Hotkey Sheet · Close any modal']
@@ -544,6 +550,78 @@ const TacticsHUD = {
         ).join('');
         G.popShow('⌨️ Combat Controls & Hotkeys',
             `<section class="th-hk-modal">${html}</section>`, null, 'Got it');
+        SFX.play?.('click');
+        return true;
+    },
+
+    // Live Hero Arsenal & Build Overview Modal (Click Hero Header or press A in Combat)
+    openHeroArsenal() {
+        if (S.screen !== 'fight' || !S.hero) return false;
+        const skin = typeof Progression !== 'undefined'
+            ? (Progression.SKINS[S._activeSkinId] || Progression.activeSkin())
+            : { name: 'Scarred Veteran', portrait: 'assets/sprites/hero_cat_veteran_portrait.webp', tag: 'DEFAULT', perk: 'Baseline stats' };
+        const weapon = (S._weaponChoices || []).find(w => w.id === S.weapon);
+        const bond = typeof Legacy !== 'undefined' ? Legacy.bond() : null;
+        const arch = S.dietaryArchetype || { name: 'Standard Digestion', tag: 'BALANCED', desc: 'Neutral rhythm' };
+        const charms = (S.charms || []).map(id => typeof RUN_CHARMS !== 'undefined' && RUN_CHARMS[id] ? `<li><b>${RUN_CHARMS[id].name}</b> — ${RUN_CHARMS[id].desc}</li>` : '').filter(Boolean);
+        const boons = (S.boons || []).map(id => typeof RIFT_BOONS !== 'undefined' && RIFT_BOONS[id] ? `<li><b>${RIFT_BOONS[id].name}</b> — ${RIFT_BOONS[id].desc}</li>` : '').filter(Boolean);
+        const dailyMut = S._dailyMutator && typeof Progression !== 'undefined' ? Progression.DAILY_MUTATORS.find(m => m.id === S._dailyMutator) : null;
+        const allCards = [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])];
+        const avgCost = allCards.length ? (allCards.reduce((sum, inst) => sum + (Number(cardDataForInstance(inst)?.cost) || 0), 0) / allCards.length).toFixed(2) : '0.00';
+
+        const alliesHtml = (S.companions || []).length
+            ? S.companions.map(c => `<span class="th-ars-pill">🐾 ${c.name} · ${c.role || 'Ally'}</span>`).join('')
+            : '<span class="th-ars-pill muted">Solo Run</span>';
+
+        G.popShow(`⚔️ Hero Arsenal · ${skin.name}`,
+            `<section class="th-dossier-modal">` +
+            `<div class="th-dossier-head">` +
+            `<span class="th-dossier-img"><img src="${skin.portrait}" alt="${skin.name}"></span>` +
+            `<div class="th-dossier-meta">` +
+            `<div class="th-dossier-badges">` +
+            `<span>HP ${S.hero.hp}/${S.hero.maxHp}</span><span>🛡 Blk ${S.block || 0}</span>` +
+            `<span>STR ${(S.hero.str || 0) + (S.hero.buffs?.strength || 0)}</span><span>INT ${S.hero.int || 0}</span>` +
+            `<span>Lv.${S.heroLevel || 1}</span><span>💰 ${S.atp || 0} ATP</span>` +
+            `</div>` +
+            `<small>Skin Passive: <b>${skin.perk}</b></small>` +
+            (dailyMut ? `<p class="th-dossier-tip" style="border-left-color:#c888ff">📅 Daily Mutator · <b>${dailyMut.em} ${dailyMut.name}</b>: ${dailyMut.desc}</p>` : '') +
+            `</div></div>` +
+            `<div class="th-ars-grid">` +
+            `<div class="th-ars-box"><h4>🗡 Weapon &amp; Archetype</h4>` +
+            `<p><b>${weapon?.name || 'Battle Plunger'}</b> — ${weapon?.passive || 'Reliable combat stance.'}</p>` +
+            `<p><b>${arch.name}</b> (${arch.tag}) — ${arch.desc}</p>` +
+            (S._throneBlessingSummary ? `<p class="th-ars-gold">👑 Throne Perks: ${S._throneBlessingSummary}</p>` : '') +
+            `</div>` +
+            `<div class="th-ars-box"><h4>🐾 Party &amp; Deck Curve</h4>` +
+            `<div class="th-ars-pills">${alliesHtml}</div>` +
+            `<p>${bond ? `★ Bond <b>${bond[0]}</b>: ${bond[1]}` : 'No active Party Bond'}</p>` +
+            `<p class="th-ars-mono">🎴 Draw: ${(S.deck || []).length} · ✋ Hand: ${(S.hand || []).length} · 🗑 Discard: ${(S.discard || []).length} · ⚡ ${avgCost} Avg</p>` +
+            `</div>` +
+            `<div class="th-ars-box"><h4>✨ Run Charms (${charms.length})</h4>${charms.length ? `<ul>${charms.join('')}</ul>` : '<p class="muted">None equipped yet — visit Monty’s Shop or win fights!</p>'}</div>` +
+            `<div class="th-ars-box"><h4>🌀 Rift Boons (${boons.length})</h4>${boons.length ? `<ul>${boons.join('')}</ul>` : '<p class="muted">No Rift Boons active — clear Elites or Rift nodes!</p>'}</div>` +
+            `</div></section>`, null, 'Back to Fight');
+        SFX.play?.('click');
+        return true;
+    },
+
+    // Clickable Bristol Combat Stance Mastery Reference
+    openBristolGuide() {
+        if (S.screen !== 'fight') return false;
+        const cur = S.bristolStance || 'log';
+        const rows = [
+            { id: 'pebble', range: 'Type 1–2', name: 'Compacted Pebble (ROCK FORM)', desc: 'All Block cards grant +50% Block. Paw-Slam adds Stun / heavy armor crush. Ideal for surviving multi-hit boss turns.' },
+            { id: 'log', range: 'Type 3–4', name: 'Sacred Log (ZEN FORM)', desc: 'Draw +1 extra card every turn & Paw-Slam triggers at just 3 cards played instead of 4. Highest all-around efficiency.' },
+            { id: 'spasm', range: 'Type 5–6', name: 'Soft Spasm (SURGE FORM)', desc: '1-cost Attack cards cost 0 Energy! Extreme burst combo potential, at the risk of +Stress buildup.' },
+            { id: 'liquid', range: 'Type 7', name: 'Liquid Purge (OVERDRIVE)', desc: 'Volatile overdrive blasts with high bonus damage — watch Stress closely so you don’t hit 15/15 Accident!' }
+        ];
+        const html = rows.map(r =>
+            `<div class="th-dossier-row" data-tone="${r.id === cur ? 'now' : 'util'}">` +
+            `<span class="th-dossier-tag">${r.id === cur ? '▶ ACTIVE' : r.range}</span>` +
+            `<strong>${r.name}</strong><em style="text-align:left;font-family:system-ui,sans-serif">${r.desc}</em></div>`
+        ).join('');
+        G.popShow('🧭 Bristol Stance Mastery Guide',
+            `<section class="th-dossier-modal"><p class="th-dossier-tip">Current Bristol Score: <b>${(Number(S.bristol) || 3.5).toFixed(1)}</b> · Play Fiber/Block cards to shift lower (Pebble/Log) or Spicy/Coffee cards to surge higher (Spasm/Purge)!</p><div class="th-dossier-list">${html}</div></section>`,
+            null, 'Back to Fight');
         SFX.play?.('click');
         return true;
     },
@@ -917,14 +995,19 @@ const TacticsHUD = {
             if (e.target?.closest?.('#hand-area .card')) this.clearPreview();
         });
 
-        // Click #en-intent to open Enemy Move-Cycle Dossier!
+        // Click #en-intent -> Enemy Dossier, #hero-box .fbox-name -> Hero Arsenal, #bristol-gauge -> Bristol Guide!
         document.addEventListener('click', (e) => {
-            if (e.target?.closest?.('#en-intent') && S.screen === 'fight' && S.enemy?.hp > 0) {
+            if (S.screen !== 'fight') return;
+            if (e.target?.closest?.('#en-intent') && S.enemy?.hp > 0) {
                 this.openEnemyDossier();
+            } else if (e.target?.closest?.('#hero-box .fbox-name')) {
+                this.openHeroArsenal();
+            } else if (e.target?.closest?.('#bristol-gauge')) {
+                this.openBristolGuide();
             }
         });
 
-        // Collision-free combat hotkeys: I (Enemy Dossier), S (Turbo 1.5x toggle), ? / F1 (Hotkey Cheat-Sheet)
+        // Collision-free combat hotkeys: I (Enemy Dossier), A (Hero Arsenal), S (Turbo 1.5x toggle), ? / F1 (Hotkey Sheet)
         document.addEventListener('keydown', (e) => {
             if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
             const pop = document.getElementById('game-popover');
@@ -932,6 +1015,7 @@ const TacticsHUD = {
             if (S.screen !== 'fight' || S._ultimateAnimating) return;
             if (document.getElementById('victory-overlay')?.classList.contains('active')) return;
             if (e.code === 'KeyI') { e.preventDefault(); this.openEnemyDossier(); }
+            else if (e.code === 'KeyA') { e.preventDefault(); this.openHeroArsenal(); }
             else if (e.code === 'KeyS') { e.preventDefault(); this.toggleSpeed(); }
             else if (e.key === '?' || e.code === 'F1') { e.preventDefault(); this.openHotkeys(); }
         });
@@ -985,6 +1069,18 @@ const TacticsHUD = {
             intentEl.dataset.thClickable = '1';
             intentEl.style.cursor = 'pointer';
             intentEl.title = 'Click (or press I) to inspect full Enemy Move Cycle & Counter-Strategy!';
+        }
+        const heroName = document.querySelector('#hero-box .fbox-name');
+        if (heroName && !heroName.dataset.thClickable) {
+            heroName.dataset.thClickable = '1';
+            heroName.style.cursor = 'pointer';
+            heroName.title = 'Click (or press A) to inspect your full Hero Arsenal, Charms, Boons & Build!';
+        }
+        const bristolEl = document.getElementById('bristol-gauge');
+        if (bristolEl && !bristolEl.dataset.thClickable) {
+            bristolEl.dataset.thClickable = '1';
+            bristolEl.style.cursor = 'pointer';
+            bristolEl.title = 'Click to open the Bristol Stance Mastery Guide!';
         }
     },
 

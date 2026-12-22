@@ -463,6 +463,28 @@
  box-shadow:0 2px 0 rgba(0,0,0,.6);
 }
 
+/* Live Hero Arsenal Build Grid */
+.th-ars-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:9px}
+.th-ars-box {
+ display:grid;gap:6px;padding:10px 12px;border-radius:11px;align-content:start;
+ background:rgba(12,16,28,.94);border:1px solid rgba(255,216,126,.24);font-size:11.5px;color:#e4dac8;
+}
+.th-ars-box h4 {
+ margin:0;font:900 10.5px/1.2 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;
+ color:#ffd874;border-bottom:1px solid rgba(255,216,126,.18);padding-bottom:4px;
+}
+.th-ars-box p {margin:0;line-height:1.38}
+.th-ars-box p.muted {opacity:.72}
+.th-ars-box p.th-ars-gold {color:#ffe694;font-weight:700}
+.th-ars-box p.th-ars-mono {font:700 10.5px/1.3 Consolas,monospace;color:#9ef2d0}
+.th-ars-box ul {margin:0;padding-left:16px;display:grid;gap:4px;line-height:1.35}
+.th-ars-pills {display:flex;flex-wrap:wrap;gap:5px}
+.th-ars-pill {
+ padding:2px 8px;border-radius:999px;font:800 10px/1.25 Consolas,monospace;
+ background:rgba(126,248,192,.14);border:1px solid rgba(126,248,192,.44);color:#d8ffec;
+}
+.th-ars-pill.muted {background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#bfb7a8}
+
 html.user-reduced-motion #hand-area .card .th-pill,
 html.user-reduced-motion #s-fight.th-low-hp .f-arena::before,
 html.user-reduced-motion #s-fight .f-arena .th-forecast {
