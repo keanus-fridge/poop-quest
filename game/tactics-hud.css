@@ -150,6 +150,62 @@
  box-shadow:0 0 18px rgba(102,248,184,.58),inset 0 0 10px rgba(102,248,184,.24)!important;
 }
 
+/* Live DMC-style Combat Efficiency Rank Meter in .f-hud */
+#s-fight .f-hud .th-live-rank {
+ display:inline-flex;align-items:center;gap:6px;
+ padding:2px 9px 2px 5px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--th-ink,#ffd868) 76%,#fff);
+ background:linear-gradient(120deg,#0b0f1ee8,color-mix(in srgb,var(--th-ink,#ffd868) 22%,#0e1222e8));
+ box-shadow:0 0 14px color-mix(in srgb,var(--th-ink,#ffd868) 32%,transparent);
+ font:800 10.5px/1 Consolas,monospace;letter-spacing:.08em;color:#f4ebd4;
+ white-space:nowrap;
+}
+#s-fight .f-hud .th-live-rank b {
+ display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;
+ font:900 11px/1 Georgia,serif;color:#140c04;
+ background:radial-gradient(circle at 35% 30%,#fff9d8,var(--th-ink,#ffd868) 65%,#9a6410);
+ box-shadow:0 0 8px var(--th-ink,#ffd868);
+}
+
+/* House Pre-Run Tactical Readiness Strip */
+.th-house-prep {
+ margin-top:8px;padding:8px 10px;border-radius:10px;
+ border:1px solid rgba(255,216,116,.3);
+ background:linear-gradient(135deg,rgba(14,18,32,.92),rgba(24,18,36,.88));
+ display:grid;gap:6px;font-size:11.5px;
+}
+.th-house-prep-row {
+ display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.th-house-diff {
+ font:800 10px/1.2 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;
+ padding:2px 7px;border-radius:999px;border:1px solid rgba(255,216,116,.45);
+ color:#ffe494;background:rgba(255,204,88,.12);
+}
+.th-house-diff[data-mode="panic"] {
+ color:#ff9ea8;border-color:rgba(255,98,118,.65);background:rgba(255,58,82,.16);
+}
+.th-house-bond {
+ font:600 11px/1.25 system-ui,sans-serif;color:#aef8cc;
+}
+.th-house-bond.muted {color:#a8b4c4;opacity:.82}
+.th-house-work {
+ padding:3px 9px;border-radius:7px;cursor:pointer;
+ font:800 10px/1.2 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;
+ background:linear-gradient(135deg,#3e2a0c,#7c5416);color:#fff2bc;
+ border:1px solid #ffd87499;
+}
+.th-house-work:hover {filter:brightness(1.18)}
+
+/* Monty's Shop Smart Recommendation Tags */
+#shop-items .th-shop-tag {
+ display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;
+ font:900 9px/1.25 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;
+ vertical-align:middle;
+}
+#shop-items .th-shop-warn {background:rgba(255,74,88,.22);border:1px solid #ff7480;color:#ffd0d4}
+#shop-items .th-shop-go {background:rgba(255,216,102,.2);border:1px solid #ffe072;color:#fff4be}
+
 html.user-reduced-motion #hand-area .card .th-pill,
 html.user-reduced-motion #s-fight.th-low-hp .f-arena::before {
  animation:none!important;

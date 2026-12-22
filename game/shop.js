@@ -106,6 +106,7 @@ const Shop = {
         }
         list.dataset.tab=this.tab;
         list.innerHTML=view;
+        if(typeof TacticsHUD!=='undefined')TacticsHUD.enhanceShop();
         const shelf=list.querySelector('.shop-shelf');
         if(shelf&&keep)shelf.scrollTop=oldScroll;
         if(focus)(list.querySelector('[data-select]:enabled,button[data-buy]:enabled:not(#shop-commit)')||list.querySelector('button:enabled'))?.focus({preventScroll:true});

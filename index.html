@@ -15048,6 +15048,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const grid = document.getElementById('throne-upgrade-grid');
                 if (grid) grid.innerHTML = G.renderThroneUpgradeCards(meta);
                 if (message) message.textContent = `${upgrade.name} reached level ${level + 1}. It will apply on your next descent.`;
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.syncHousePrep();
                 try { SFX.loot(); } catch (e) { }
                 document.getElementById(`throne-upgrade-btn-${id}`)?.focus();
                 return true;
@@ -15899,6 +15900,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     ? `${S.companions.map(c => c.name).join(' + ') || 'Solo'} · change team`
                     : 'Choose up to 2 allies · edit anytime';
                 if (partyButton) partyButton.classList.toggle('is-ready', Boolean(S._partyChosen));
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.syncHousePrep();
                 const houseScreen = document.getElementById('s-house');
                 if (houseScreen) {
                     houseScreen.classList.toggle('house-ready', totalPrepared >= 2);

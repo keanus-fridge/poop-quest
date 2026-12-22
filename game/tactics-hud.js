@@ -393,10 +393,81 @@ const TacticsHUD = {
         });
     },
 
+    // Live DMC-style Combat Efficiency Rank Meter in .f-hud
+    syncLiveRank() {
+        const hud = document.querySelector('#s-fight .f-hud');
+        if (!hud) return;
+        let badge = hud.querySelector('.th-live-rank');
+        if (S.screen !== 'fight' || S._spin || S._finished || !S.enemy || S.enemy.hp <= 0) {
+            badge?.remove();
+            return;
+        }
+        const g = this.computeGrade();
+        const prev = badge?.dataset.rank;
+        if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'th-live-rank';
+            badge.setAttribute('aria-label', 'Live tactical efficiency grade');
+            const turnEl = document.getElementById('hud-turn');
+            if (turnEl) turnEl.after(badge); else hud.append(badge);
+        }
+        badge.style.setProperty('--th-ink', g.ink);
+        badge.dataset.rank = g.rank;
+        badge.title = `Live Tactical Efficiency: ${g.pct}% (${g.rank}) — ${g.summary}. Earn S+ (≥95%) for +12 Bonus ATP or S (≥88%) for +6 Bonus ATP!`;
+        badge.innerHTML = `<b>${g.rank}</b><span>${g.pct}%</span>`;
+        if (prev && prev !== g.rank && !(typeof Director !== 'undefined' && Director.reduced())) {
+            badge.animate([
+                { transform: 'scale(1.26)' }, { transform: 'scale(0.96)' }, { transform: 'scale(1)' }
+            ], { duration: 280, easing: 'cubic-bezier(.16,.88,.26,1)' });
+        }
+    },
+
+    // Pre-Run Tactical Readiness Strip in House Sidebar (Difficulty, Live Party Bond & Quick Throne Workshop!)
+    syncHousePrep() {
+        const card = document.querySelector('#s-house .sb-card-status');
+        if (!card) return;
+        let box = card.querySelector('.th-house-prep');
+        if (!box) {
+            box = document.createElement('div');
+            box.className = 'th-house-prep';
+            card.append(box);
+        }
+        const meta = typeof readThroneMeta === 'function' ? readThroneMeta() : { seals: 0, levels: {} };
+        const diff = (typeof Tide !== 'undefined' && (Tide.selected || meta.difficulty)) || S.difficulty || 'chill';
+        const isHard = diff === 'panic';
+        const totalPerks = Object.values(meta.levels || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        const maxPerks = (typeof THRONE_UPGRADES !== 'undefined' ? THRONE_UPGRADES.length : 6) * 3;
+        const bond = typeof Legacy !== 'undefined' ? Legacy.bond() : null;
+        box.innerHTML =
+            `<div class="th-house-prep-row">` +
+            `<span class="th-house-diff" data-mode="${isHard ? 'panic' : 'chill'}">${isHard ? 'PRO HARD · +70% HP' : 'NORMAL · +30% HP'}</span>` +
+            `<button type="button" class="th-house-work" onclick="G.openThroneWorkshop()">👑 ${totalPerks}/${maxPerks} · ${meta.seals} Seals</button>` +
+            `</div>` +
+            `<div class="th-house-bond${bond ? '' : ' muted'}">${bond ? `★ ${bond[0]} · ${bond[1]}` : 'Pick 2 allies to awaken a Party Bond passive'}</div>`;
+    },
+
+    // Smart Tactical Recommendation Badges inside Monty's Shop
+    enhanceShop() {
+        const list = document.getElementById('shop-items');
+        if (!list) return;
+        if (list.dataset.tab === 'stock') {
+            const lowHp = S.hero && S.hero.maxHp > 0 && (S.hero.hp / S.hero.maxHp) <= 0.65;
+            const healBtn = list.querySelector('button[data-buy="heal"]:not(:disabled)');
+            if (lowHp && healBtn && !healBtn.querySelector('.th-shop-tag')) {
+                healBtn.querySelector('strong')?.insertAdjacentHTML('beforeend', '<span class="th-shop-tag th-shop-warn">⚠ LOW HP</span>');
+            }
+            const fuseBtn = list.querySelector('button[data-tab="fuse"]:not(:disabled)');
+            if (fuseBtn && typeof Monty !== 'undefined' && Monty.fusions?.().some(f => !f.missing.length) && !fuseBtn.querySelector('.th-shop-tag')) {
+                fuseBtn.querySelector('strong')?.insertAdjacentHTML('beforeend', '<span class="th-shop-tag th-shop-go">★ READY</span>');
+            }
+        }
+    },
+
     sync() {
         this.scanHand();
         this.syncNextMove();
         this.syncClutchTags();
+        this.syncLiveRank();
     }
 };
 window.TacticsHUD = TacticsHUD;
