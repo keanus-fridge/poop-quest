@@ -7,7 +7,7 @@ const Cistern={
         ['phoenix','Cinderwing','Keeper of the Lint Trap','Attack + Block + Skill']
     ],
     sheet(kind){
-        return ({hex:'refill',dragon:'deluge',phoenix:'cinderwing'})[kind];
+        return ({hex:'refill',dragon:'deluge',phoenix:'cinderwing',kraken:'riptide-rest'})[kind];
     },
     portrait(kind){
         return `<i class="cw-portrait" aria-hidden="true" style="background-image:url('assets/sprites/${this.sheet(kind)}.webp')"></i>`;
@@ -41,7 +41,11 @@ const Cistern={
         const missing=types.filter(t=>!echoes.some(c=>Duel.school(c)===t.toLowerCase()));
         const active=!missing.length&&room&&discard.length;
         const need=!room?'Hand full · play a card first':!discard.length?'No played card in discard':'';
-        const hints=['Gain 6–10 Block, up to 4 HP and lose up to 2 Stress.','Shatter Block and strike up to three times.','Revive for free with a bonus spell. Power counts as Skill.'];
+        const hasKraken = !S._spin && typeof Progression !== 'undefined' && Progression.isUnlocked('summon', 'kraken');
+        const activeLegends = hasKraken
+            ? [...this.legends, ['kraken', 'Drain Kraken', 'Unlocked Abyssal Summon', 'Any 2 echoes']]
+            : this.legends;
+        const hints=['Gain 6–10 Block, up to 4 HP and lose up to 2 Stress.','Shatter Block and strike up to three times.','Revive for free with a bonus spell. Power counts as Skill.','Shatter ALL Block, deal 18–22 dmg & +2 Vulnerable!'];
         const echo=(c,revive)=>{
             const a=CARDS[c.cid];
             return `<button type="button" class="echo" data-${revive?'revive':'echo'}="${c.id}" ${revive&&!ready?'disabled':''}>
@@ -63,7 +67,7 @@ const Cistern={
                 ${echoes.map(c=>echo(c,false)).join('')}${ready?'':'<b>Play '+(2-echoes.length)+' more '+(echoes.length?'card':'cards')+'</b>'}
             </div>`}
             <p id="duel-notice" aria-live="polite">Higher base Energy powers up Sir Hex and Cerulean. All three summons cost 0 Energy.</p>
-            <div class="cw-choices">${this.legends.map(legend).join('')}</div>
+            <div class="cw-choices">${activeLegends.map(legend).join('')}</div>
             <section class="revive-pile"><strong>Back from the Drain</strong>
             <span>${guide?'You can also spend your Duel to return one played card from discard. It costs 0 for this turn.':'Pick a discard to return for 0 Energy this turn. This spends your Duel.'}</span>
             ${guide?'':`<div>${need||discard.map(c=>echo(c,true)).join('')}</div>`}</section></div>
@@ -85,6 +89,15 @@ const Cistern={
                     b.disabled=!active;
                     line.textContent=active?'Revive + bonus spell':'Revive with a bonus';
                     hint.textContent=active?'Choose a discard  ›':missing.length?'Need '+missing.join(' + '):need;
+                }else if(k==='kraken'){
+                    if(!ready){
+                        b.disabled=true;hint.textContent='Need two echoes';line.textContent='Shatter ALL Block & +2 Vuln';
+                    }else{
+                        const plan=Duel.plan('kraken',pair),r=Duel.predict(plan);
+                        b.disabled=false;
+                        line.textContent=`${r.damage} dmg · Shatter Block · +2 Vuln`;
+                        hint.textContent=this.reaction(r);
+                    }
                 }else if(!rec[k]){
                     b.disabled=true;
                     hint.textContent=ready?(k==='hex'?'Add a Block or Skill':'Add an Attack'):'Need two echoes';
@@ -111,6 +124,7 @@ const Cistern={
         });
         choices[0].onclick=()=>move('hex',pair);
         choices[1].onclick=()=>move('dragon',pair);
+        if(choices[3])choices[3].onclick=()=>move('kraken',pair);
         const focus=b=>{if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})}};
         const heading=document.getElementById('pop-title');
         const back=()=>{

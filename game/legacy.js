@@ -11,7 +11,18 @@ const Legacy = {
         'moss_rabbit|storm_owl':['Rain Barrel','Skill then Block gives 1 Energy','rain'],
         'paper_mouse|star_fox':['Lucky Roll','First Skill earns 3 ATP','cash'],
         'paper_mouse|storm_owl':['Deep Clean','First Skill gives 3 Block','ward'],
-        'star_fox|storm_owl':['Acid Rain','Attack after Skill adds 3 Poison','poison']
+        'star_fox|storm_owl':['Acid Rain','Attack after Skill adds 3 Poison','poison'],
+        'cat_basic|iron_boar':['Alley Brawlers','Attack after Block gives 4 Block','guard'],
+        'iron_boar|moss_rabbit':['Iron Thicket','First Block heals 2 HP','heal'],
+        'iron_boar|paper_mouse':['Riot Shield','Block after Attack draws 1','draw'],
+        'iron_boar|star_fox':['Star Crusher','Two attacks give 1 Energy','energy'],
+        'iron_boar|storm_owl':['Shock Knuckle','Second attack inflicts 1 Weak','weak'],
+        'iron_boar|plague_crow':['Gutter Syndicate','Attack after Skill adds 3 Poison','poison'],
+        'cat_basic|plague_crow':['Venom Claws','Attack after Skill adds 3 Poison','poison'],
+        'moss_rabbit|plague_crow':['Toxic Bloom','Third card removes 1 Stress','calm'],
+        'paper_mouse|plague_crow':['Biohazard Wash','First Skill gives 3 Block','ward'],
+        'plague_crow|star_fox':['Eclipse Blight','First Skill earns 3 ATP','cash'],
+        'plague_crow|storm_owl':['Plague Storm','Skill then Block gives 1 Energy','rain']
     },
     bond(group=S.companions){
         return group?.length===2 ? this.bonds[group.map(m=>m.id).sort().join('|')] : null;

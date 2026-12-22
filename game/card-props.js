@@ -338,6 +338,42 @@ const CardProps = {
             ink: '#ffe458', tag: 'RADICAL QUACK', sub: 'Surfing rubber duck steals Block!', word: 'QUACKSLIDE!',
             motion: 'surf', fx: 'water', sfx: 'quack', size: [158, 132],
             svg: `<svg viewBox="0 0 174 144"><defs><linearGradient id="cp-bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1ca8f0"/><stop offset="50%" stop-color="#68f4ff"/><stop offset="100%" stop-color="#1e8ce0"/></linearGradient><radialGradient id="cp-dk" cx="42%" cy="32%" r="68%"><stop offset="0%" stop-color="#fff88c"/><stop offset="58%" stop-color="#ffd61e"/><stop offset="100%" stop-color="#d88c04"/></radialGradient></defs><ellipse cx="88" cy="114" rx="74" ry="15" fill="url(#cp-bd)" stroke="#ffffff" stroke-width="3.5"/><path d="M26 114 Q88 106 150 114" stroke="#ffffffaa" stroke-width="3" fill="none"/><path d="M42 96 C42 64 64 54 84 62 C90 40 118 36 126 56 C134 72 126 98 104 104 L56 104 Z" fill="url(#cp-dk)" stroke="#6e3c04" stroke-width="3.5"/><path d="M56 80 Q76 74 96 86 Q76 96 56 86 Z" fill="#ffb810" stroke="#965608" stroke-width="2"/><ellipse cx="102" cy="52" rx="8" ry="4" fill="#ffffff88"/><polygon points="124,58 148,64 124,72" fill="#ff6814" stroke="#6e2404" stroke-width="2.2"/><rect x="96" y="47" width="26" height="11" rx="3" fill="#101420" stroke="#7cf2ff" stroke-width="2.2"/><line x1="101" y1="51" x2="108" y2="51" stroke="#7cf2ff" stroke-width="2"/></svg>`
+        },
+        // 57. Rust-Pipe Flurry (Unlockable Veteran Card)
+        shiv_barrage: {
+            ink: '#ff8a4c', tag: 'RUST-PIPE FLURRY ×3', sub: 'Jagged triple wrench-shiv combo!', word: 'SHREDDED!',
+            motion: 'punch', fx: 'blade', sfx: 'metal', size: [148, 118],
+            svg: `<svg viewBox="0 0 160 124"><path d="M18 92 L116 26 L142 18 L128 44 L30 108 Z" fill="#9ea8b8" stroke="#2c1608" stroke-width="4"/><path d="M46 72 L122 24 L132 34 L56 82 Z" fill="#ff7c32" opacity=".75"/><path d="M16 44 L94 84 L120 96 L90 96 L12 58 Z" fill="#c6d0dc" stroke="#2c1608" stroke-width="3.5"/><circle cx="122" cy="30" r="9" fill="#ffe688"/></svg>`
+        },
+        // 58. Skullcracker Guard (Unlockable Veteran Card)
+        iron_headbutt: {
+            ink: '#ffd068', tag: 'SKULLCRACKER GUARD', sub: 'Iron manhole slam & heavy guard!', word: 'CRACKED!',
+            motion: 'punch', fx: 'meteor', sfx: 'metal', size: [144, 144],
+            svg: `<svg viewBox="0 0 156 156"><circle cx="78" cy="78" r="58" fill="#5e6878" stroke="#1e222e" stroke-width="6"/><circle cx="78" cy="78" r="44" fill="#7c8898" stroke="#d8e2ee" stroke-width="3" stroke-dasharray="12 8"/><path d="M48 78 L108 78 M78 48 L78 108" stroke="#363c48" stroke-width="7"/><circle cx="78" cy="78" r="14" fill="#ff9838" stroke="#fff4be" stroke-width="3"/></svg>`
+        },
+        // 59. Molotov Laxative (Unlockable Veteran Card)
+        volatile_brew: {
+            ink: '#8cff48', tag: 'MOLOTOV LAXATIVE', sub: 'Flaming toxic acid bottle explodes!', word: 'KABOOM!',
+            motion: 'chili', fx: 'bomb', sfx: 'fire', size: [132, 146],
+            svg: `<svg viewBox="0 0 140 156"><path d="M54 34 L86 34 L94 64 C112 76 116 124 94 140 L46 140 C24 124 28 76 46 64 Z" fill="#54d838" stroke="#162e0c" stroke-width="4.5"/><path d="M62 12 C76 4 94 14 82 32 C68 24 58 26 62 12 Z" fill="#ff6e20" stroke="#ffe462" stroke-width="3"/><circle cx="62" cy="98" r="10" fill="#c8ff78"/><circle cx="84" cy="112" r="7" fill="#c8ff78"/></svg>`
+        },
+        // 60. Veteran's Grit (Unlockable Veteran Card)
+        blood_oath: {
+            ink: '#ff485e', tag: 'VETERAN’S GRIT', sub: 'Pain fuels pure battle overdrive!', word: 'GRIT!',
+            motion: 'powerSelf', fx: 'crimsonRage', sfx: 'power', size: [136, 136],
+            svg: `<svg viewBox="0 0 150 150"><polygon points="75,14 94,56 140,62 104,92 114,138 75,114 36,138 46,92 10,62 56,56" fill="#d82038" stroke="#ffe484" stroke-width="4.5"/><path d="M54 56 L96 98 M96 56 L54 98" stroke="#fff4cc" stroke-width="7" stroke-linecap="round"/></svg>`
+        },
+        // 61. Gutter Knuckle (Grit Companion Signature)
+        gutter_knuckle: {
+            ink: '#ff7a38', tag: 'GUTTER KNUCKLE', sub: 'Spiked brass haymaker & riot guard!', word: 'HAYMAKER!',
+            motion: 'punch', fx: 'punch', sfx: 'hit', size: [152, 122],
+            svg: `<svg viewBox="0 0 170 132"><rect x="26" y="42" width="118" height="58" rx="22" fill="#d89c2e" stroke="#3c1e04" stroke-width="5"/><circle cx="52" cy="70" r="14" fill="#1c1824"/><circle cx="85" cy="70" r="14" fill="#1c1824"/><circle cx="118" cy="70" r="14" fill="#1c1824"/><polygon points="48,38 56,14 64,38" fill="#ffe68c" stroke="#3c1e04" stroke-width="2.5"/><polygon points="81,38 89,12 97,38" fill="#ffe68c" stroke="#3c1e04" stroke-width="2.5"/><polygon points="114,38 122,14 130,38" fill="#ffe68c" stroke="#3c1e04" stroke-width="2.5"/></svg>`
+        },
+        // 62. Plague Flask (Vex Companion Signature)
+        plague_flask: {
+            ink: '#6cff78', tag: 'PLAGUE FLASK', sub: 'Venomous brass-crow censer burst!', word: 'MIASMA!',
+            motion: 'dropFoe', fx: 'toxic', sfx: 'poison', size: [134, 144],
+            svg: `<svg viewBox="0 0 144 156"><circle cx="72" cy="96" r="42" fill="#32b848" stroke="#102814" stroke-width="5"/><rect x="58" y="28" width="28" height="28" rx="6" fill="#9c7a38" stroke="#2c1c06" stroke-width="3.5"/><path d="M46 96 Q72 78 98 96 Q72 114 46 96 Z" fill="#a8ff74" opacity=".8"/><circle cx="58" cy="84" r="7" fill="#e4ffba"/><circle cx="86" cy="108" r="5" fill="#e4ffba"/></svg>`
         }
     }
 };

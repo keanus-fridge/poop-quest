@@ -122,22 +122,22 @@ const Duel = {
     // Both the preview and live summon use this specification. No effects
     // are committed by browsing a different echo or a different discard.
     plan(kind,pair){
-        const fire=kind==='phoenix',revive=kind==='revive';
+        const fire=kind==='phoenix',revive=kind==='revive',kraken=kind==='kraken';
         const type=fire?this.school(pair[0]):null;
         const dragon=kind==='dragon',hex=kind==='hex';
-        const power=dragon||hex?this.recipe(pair).power:0;
+        const power=dragon||hex||kraken?this.recipe(pair).power:0;
         const block=hex?6+power:type==='block'?7:0;
         const heal=hex?Math.min(4,S.hero.maxHp-S.hero.hp):0;
         const relief=hex||type==='skill'?Math.min(2,S.stress):0;
-        return {kind,type,fire,revive,dragon,hex,block,heal,relief,
+        return {kind,type,fire,revive,dragon,hex,kraken,block,heal,relief,
             returnCard:fire||revive?pair[0]:null,
             anchor:type==='block',energy:type==='skill'?1:0,
-            raw:dragon?3+power:type==='attack'?7:0,shots:dragon?3:type==='attack'?1:0,
+            raw:kraken?18+power:dragon?3+power:type==='attack'?7:0,shots:kraken?1:dragon?3:type==='attack'?1:0,
             seal:!revive&&S.enemy.name===this.guardian.name,
-            spell:dragon?'wave':hex?'ward':revive?'wingroll':({attack:'firebird',skill:'quill',block:'aegis'})[type],
-            title:dragon?'Porcelain Deluge':hex?'The Forbidden Refill':revive?'Back from the Drain':
+            spell:kraken?'wave':dragon?'wave':hex?'ward':revive?'wingroll':({attack:'firebird',skill:'quill',block:'aegis'})[type],
+            title:kraken?'Abyssal Drain Crush':dragon?'Porcelain Deluge':hex?'The Forbidden Refill':revive?'Back from the Drain':
                 ({attack:'Hot off the Press',block:'Down Comforter',skill:'Static Charge'})[type],
-            name:dragon?'Cerulean':hex?'Sir Hex':fire?'Cinderwing':CARDS[pair[0].cid].name};
+            name:kraken?'Drain Kraken':dragon?'Cerulean':hex?'Sir Hex':fire?'Cinderwing':CARDS[pair[0].cid].name};
     },
     support(plan,state){
         state.hero.hp+=plan.heal;
@@ -145,12 +145,13 @@ const Duel = {
         state.stress-=plan.relief;
         if(plan.anchor)state._blockAnchored=true;
         state.energy+=plan.energy;
+        if(plan.kraken&&state.enemy.hp>0)state.enemy.buffs.vuln=(state.enemy.buffs.vuln||0)+2;
         if(plan.seal&&state.enemy.hp>0)state.enemy.interrupted=true;
         if(plan.pardon&&state.enemy.hp>0)state.enemy.pardoned=true;
     },
     strike(plan,i,ctx=Folio.live()){
         const e=ctx.S.enemy,hp=e.hp;
-        const strip=plan.dragon&&!i?e.block:0;
+        const strip=(plan.dragon||plan.kraken)&&!i?e.block:0;
         e.block-=strip;
         const guard=e.block;
         G.dealDmg(plan.raw,undefined,ctx);
@@ -178,11 +179,13 @@ const Duel = {
             returnCard&&(S.enemy.hp<=0?'Knockout':CARDS[returnCard.cid].name+' free this turn'),seal&&S.enemy.hp>0&&'Eclipse sealed'].filter(Boolean).join(' · ');
     },
     async invoke(kind, pair) {
-        if (!this.available() || S.duel.echoes.length<2 || !['revive','hex','dragon','phoenix'].includes(kind)) return false;
+        if (!this.available() || S.duel.echoes.length<2 || !['revive','hex','dragon','phoenix','kraken'].includes(kind)) return false;
         if (!Array.isArray(pair)||!pair.length||!pair.every(c=>c&&S.duel.echoes.some(e=>e.id===c.id && e.cid===c.cid))) return false;
         if(kind==='revive'||kind==='phoenix'){
             if(pair.length!==1||S.hand.length>=10||!S.discard.includes(pair[0]))return false;
             if(kind==='phoenix'&&!this.trinity())return false;
+        }else if(kind==='kraken'){
+            if(pair.length!==2||!(typeof Progression!=='undefined'&&Progression.isUnlocked('summon','kraken')))return false;
         }else if(!this.recipe(pair)[kind])return false;
         const plan=this.plan(kind,pair);
         const {revive,fire,title,name}=plan;
@@ -216,9 +219,9 @@ const Duel = {
             scene.querySelector('.summon-text span').textContent = 'Break the silence';
             scene.insertAdjacentHTML('beforeend','<div class="dc-rift"></div>');
         }
-        const ocColor = kind==='dragon'?'#58e8ff':kind==='phoenix'?'#ff9642':kind==='hex'?'#ff6470':'#ffe284';
+        const ocColor = kind==='kraken'?'#8aff66':kind==='dragon'?'#58e8ff':kind==='phoenix'?'#ff9642':kind==='hex'?'#ff6470':'#ffe284';
         try {
-            const stage=fire||revive?Laundry.cast(scene,plan,motion):Revue.summon(scene,kind);
+            const stage=fire||revive?Laundry.cast(scene,plan,motion):Revue.summon(scene,kind==='kraken'?'dragon':kind);
             if(motion){
                 OverdriveCinema?.mount(scene,{
                     label:fire?'TRINITY SUMMON':revive?'CARD REVIVAL':reversal?'COUNTER SUMMON':'ANCIENT SUMMON',

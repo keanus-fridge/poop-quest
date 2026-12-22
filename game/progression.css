@@ -1,0 +1,216 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POOP QUEST: VETERAN'S CUT — SPIRE PROGRESSION, SKINS, WINGS & TRIALS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* New Badass Unlockable Companions (6x4 animated sheets + crisp portraits) */
+.companion-art-iron_boar { background-image: url('../assets/sprites/companion_iron_boar.webp'); }
+.companion-frame-iron_boar { background-image: url('../assets/sprites/companion_iron_boar_frames.webp'); }
+.companion-art-plague_crow { background-image: url('../assets/sprites/companion_plague_crow.webp'); }
+.companion-frame-plague_crow { background-image: url('../assets/sprites/companion_plague_crow_frames.webp'); }
+.corr-party-follower.companion-art-iron_boar:not(.moving):not(.companion-attacking):not(.companion-supporting) { animation: corridor-cat-idle 1.6s ease-in-out infinite; }
+.corr-party-follower.companion-art-plague_crow:not(.moving):not(.companion-attacking):not(.companion-supporting) { animation: corridor-owl-idle 1.9s ease-in-out infinite; }
+.corr-party-follower.companion-art-iron_boar.moving { animation: corridor-cat-walk .3s ease-in-out infinite; }
+.corr-party-follower.companion-art-plague_crow.moving { animation: corridor-owl-glide .26s ease-in-out infinite; }
+
+/* Locked Companion Cards inside Party Draft */
+.party-draft-card.pg-comp-locked {
+ opacity: .58;
+ filter: grayscale(.65);
+ border-style: dashed!important;
+ position: relative;
+}
+.party-draft-card.pg-comp-locked input { pointer-events: none; }
+.pg-lock-ribbon {
+ display: inline-block;
+ margin-top: 4px;
+ padding: 2px 7px;
+ border-radius: 999px;
+ font: 800 9.5px/1.2 Consolas, monospace;
+ letter-spacing: .07em;
+ text-transform: uppercase;
+ background: rgba(255, 108, 96, .2);
+ border: 1px solid rgba(255, 134, 118, .6);
+ color: #ffd4cc;
+}
+
+/* Unlockable House Wing & Skin Quick-Bar Buttons */
+.rq-btn.pg-wing-btn {
+ border-color: rgba(255, 178, 88, .55);
+ background: linear-gradient(135deg, rgba(48, 22, 14, .88), rgba(22, 16, 28, .9));
+ color: #ffe6b8;
+}
+.rq-btn.pg-wing-btn.locked {
+ opacity: .66;
+ border-style: dashed;
+ border-color: rgba(255, 255, 255, .24);
+ color: #b9b0a0;
+}
+.rq-btn.pg-skin-btn {
+ border-color: rgba(164, 128, 255, .62);
+ background: linear-gradient(135deg, rgba(30, 18, 54, .92), rgba(14, 20, 36, .92));
+ color: #e8dcff;
+}
+
+/* Map Boss 2-Key Royal Gate Seal */
+#mnode-n9 .pg-boss-lock {
+ position: absolute;
+ left: 50%;
+ bottom: -10px;
+ transform: translateX(-50%);
+ white-space: nowrap;
+ padding: 2px 8px;
+ border-radius: 999px;
+ font: 900 9.5px/1.2 Consolas, monospace;
+ letter-spacing: .07em;
+ text-transform: uppercase;
+ background: linear-gradient(135deg, #4c101a, #8c1e2e);
+ border: 1px solid #ff8c98;
+ color: #ffe6d0;
+ box-shadow: 0 3px 12px rgba(0, 0, 0, .7);
+ z-index: 6;
+}
+#mnode-n9 .pg-boss-lock.open {
+ background: linear-gradient(135deg, #1b522e, #2f8a4e);
+ border-color: #9af8bc;
+ color: #ecfff2;
+}
+
+/* In-Run Tactical Puzzle Shrine Button in Map Header Tools */
+#map-trials-btn {
+ border-color: rgba(192, 132, 255, .68)!important;
+ background: linear-gradient(135deg, rgba(38, 16, 62, .92), rgba(16, 22, 42, .92))!important;
+ color: #efe2ff!important;
+ box-shadow: 0 0 12px rgba(178, 114, 255, .3);
+}
+#map-trials-btn:hover {
+ filter: brightness(1.14);
+}
+#map-vault-btn {
+ border-color: rgba(255, 208, 108, .62)!important;
+ color: #ffe9b0!important;
+}
+
+/* Vault & Armory Popover */
+#game-popover:has(.pg-vault),
+#game-popover:has(.pg-trials-modal),
+#game-popover:has(.pg-wing-modal) {
+ width: min(920px, 95vw)!important;
+ max-width: 95vw!important;
+}
+.pg-vault { display: grid; gap: 9px; max-height: 60vh; overflow: auto; padding-right: 4px; text-align: left; }
+.pg-grid.pg-grid-2 { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+.pg-xp-head {
+ display: grid; gap: 6px; padding: 10px 14px; border-radius: 12px;
+ background: linear-gradient(135deg, rgba(24, 18, 38, .94), rgba(12, 18, 30, .94));
+ border: 1px solid rgba(255, 212, 118, .35);
+}
+.pg-xp-row {
+ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+ font: 800 11.5px/1.2 Consolas, monospace; color: #ffe8b0; letter-spacing: .06em; text-transform: uppercase;
+}
+.pg-xp-track {
+ height: 9px; border-radius: 999px; background: rgba(255, 255, 255, .09); overflow: hidden;
+ border: 1px solid rgba(255, 216, 128, .22);
+}
+.pg-xp-fill {
+ height: 100%; border-radius: 999px;
+ background: linear-gradient(90deg, #d9781e, #ffd866 60%, #fff4b8);
+ box-shadow: 0 0 12px rgba(255, 212, 96, .55);
+ transition: width .35s ease;
+}
+.pg-tabs { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+.pg-tab {
+ padding: 6px 13px; border-radius: 999px; cursor: pointer;
+ font: 800 11px/1.2 Consolas, monospace; letter-spacing: .06em; text-transform: uppercase;
+ background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .18); color: #dcd2bf;
+}
+.pg-tab.active {
+ background: linear-gradient(135deg, #684208, #c88a1c); color: #fff8dc;
+ border-color: #ffe68c; box-shadow: 0 0 12px rgba(255, 212, 98, .35);
+}
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 10px; }
+.pg-card {
+ display: grid; gap: 8px; padding: 11px 12px; border-radius: 12px;
+ background: linear-gradient(155deg, rgba(16, 20, 34, .95), rgba(10, 13, 22, .95));
+ border: 1px solid rgba(255, 216, 126, .26);
+ position: relative;
+}
+.pg-card.locked { opacity: .72; border-style: dashed; border-color: rgba(255, 255, 255, .2); }
+.pg-card.equipped { border-color: #7ef8c0; box-shadow: 0 0 16px rgba(104, 248, 184, .3); }
+.pg-card-top { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center; }
+.pg-portrait {
+ width: 74px; height: 74px; border-radius: 10px; overflow: hidden;
+ border: 1px solid rgba(255, 220, 140, .34); background: radial-gradient(circle at 50% 60%, rgba(255, 198, 92, .16), #0b101c);
+ display: grid; place-items: center;
+}
+.pg-portrait img { width: 100%; height: 100%; object-fit: contain; }
+.pg-card.locked .pg-portrait img { filter: grayscale(.8) brightness(.7); }
+.pg-card-copy { display: grid; gap: 3px; min-width: 0; }
+.pg-card-copy strong { font: 800 13.5px/1.15 Georgia, serif; color: #fff4d8; }
+.pg-card-copy small { font: 700 10px/1.2 Consolas, monospace; color: #ffcf72; text-transform: uppercase; letter-spacing: .06em; }
+.pg-card-desc { margin: 0; font: 500 11.5px/1.35 system-ui, sans-serif; color: #dad2c4; }
+.pg-card-perk {
+ padding: 5px 8px; border-radius: 7px; font: 700 10.5px/1.3 Consolas, monospace;
+ background: rgba(110, 240, 184, .1); border-left: 2.5px solid #6ef0b8; color: #cefce6;
+}
+.pg-card.locked .pg-card-perk {
+ background: rgba(255, 255, 255, .05); border-left-color: #9e968a; color: #c5bdb0;
+}
+.pg-btn {
+ padding: 6px 12px; border-radius: 8px; cursor: pointer;
+ font: 800 11px/1.2 Consolas, monospace; letter-spacing: .07em; text-transform: uppercase;
+ background: linear-gradient(135deg, #68420a, #cc8e1e); color: #160c02; border: 1px solid #ffefb0;
+}
+.pg-btn:disabled {
+ cursor: default; background: rgba(255, 255, 255, .08); color: #9c958a; border-color: rgba(255, 255, 255, .16);
+}
+.pg-btn.is-on {
+ background: linear-gradient(135deg, #164e36, #288a5e); color: #ebfff4; border-color: #8cf8c6;
+}
+
+/* Map Puzzle Shrine Modal */
+.pg-trials-modal { display: grid; gap: 11px; max-height: 62vh; overflow: auto; padding-right: 4px; text-align: left; }
+.pg-trials-banner {
+ padding: 10px 13px; border-radius: 10px;
+ background: linear-gradient(135deg, rgba(44, 18, 72, .92), rgba(16, 20, 38, .92));
+ border: 1px solid rgba(196, 138, 255, .48);
+ font: 600 12px/1.4 system-ui, sans-serif; color: #efe4ff;
+}
+.pg-trials-banner b { color: #ffe072; }
+.pg-trial-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 9px; }
+.pg-trial-item {
+ display: grid; gap: 5px; padding: 10px 11px; border-radius: 10px;
+ background: rgba(14, 18, 30, .94); border: 1px solid rgba(192, 136, 255, .3);
+}
+.pg-trial-item.cleared { border-color: rgba(114, 244, 184, .58); }
+.pg-trial-item header { display: flex; justify-content: space-between; gap: 6px; font: 800 10px/1.2 Consolas, monospace; color: #cfa8ff; text-transform: uppercase; }
+.pg-trial-item.cleared header span:last-child { color: #82f6be; }
+.pg-trial-item strong { font: 800 13px/1.2 Georgia, serif; color: #fff4d8; }
+.pg-trial-item small { font: 500 11px/1.3 system-ui, sans-serif; color: #d0c8bc; }
+
+/* Unlockable House Wing Modal */
+.pg-wing-modal { display: grid; gap: 11px; text-align: left; }
+.pg-wing-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.pg-wing-choice {
+ display: grid; gap: 5px; padding: 11px 12px; border-radius: 11px; text-align: left; cursor: pointer;
+ background: linear-gradient(150deg, rgba(28, 18, 16, .95), rgba(14, 16, 26, .95));
+ border: 1px solid rgba(255, 192, 98, .42); color: #f6ead4;
+}
+.pg-wing-choice:hover:not(:disabled) { border-color: #ffe482; box-shadow: 0 0 14px rgba(255, 200, 96, .28); }
+.pg-wing-choice:disabled { opacity: .55; cursor: default; }
+.pg-wing-choice strong { font: 800 13.5px/1.2 Georgia, serif; color: #ffe6a8; }
+.pg-wing-choice small { font: 600 11px/1.35 system-ui, sans-serif; color: #d6cebe; }
+.pg-wing-choice em { font: 700 10px/1.25 Consolas, monospace; font-style: normal; color: #88f4c4; }
+
+/* Result Screen XP & Unlock Banner */
+.pg-run-xp {
+ margin: 0 auto 12px; max-width: 620px; padding: 11px 15px; border-radius: 12px; text-align: left;
+ border: 1.5px solid rgba(255, 212, 108, .55);
+ background: linear-gradient(135deg, rgba(28, 22, 42, .94), rgba(14, 18, 30, .94));
+ display: grid; gap: 7px;
+}
+.pg-run-xp-new {
+ padding: 6px 10px; border-radius: 8px;
+ background: rgba(110, 245, 184, .14); border: 1px solid rgba(114, 248, 188, .52);
+ font: 800 11.5px/1.35 Consolas, monospace; color: #dcffec;
+}

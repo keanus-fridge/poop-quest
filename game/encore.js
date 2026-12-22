@@ -209,6 +209,10 @@ const Encore={
         if(win){
             this.stamps.add(i);
             document.querySelector('#encore-ticket small').textContent=this.stamps.size+' / 10 clear this visit  ›';
+            if(typeof Progression!=='undefined'&&Progression._savedRun){
+                setTimeout(()=>Progression.restoreMapAfterPuzzle(true),Director.reduced()?0:460);
+                return;
+            }
         }
         const facts=[S.cardsPlayedThisTurn+(S.cardsPlayedThisTurn===1?' card':' cards'),Math.max(0,S.hero.hp)+' HP',S.block+' Block',S.stress+' Stress'].join('   ·   ');
         const attempt=S;

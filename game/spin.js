@@ -80,6 +80,9 @@ const Spin={
         this.leave();
     },
     leave(){
+        if(typeof Progression!=='undefined'&&Progression._savedRun){
+            return Progression.restoreMapAfterPuzzle(false);
+        }
         this.panel.close();
         if(S._spin){
             Dojo.stopActor();
@@ -295,6 +298,10 @@ const Spin={
             i===1?'Riptide slipped through. End your turn with an anchored guard.':
             'Still stressed. Spend the bonus Energy on the second Cleanse before ending the turn.';
         if(win)this.cleared.add(i);
+        if(win&&typeof Progression!=='undefined'&&Progression._savedRun){
+            setTimeout(()=>Progression.restoreMapAfterPuzzle(true),Director.reduced()?0:460);
+            return;
+        }
         const attempt=S;
         setTimeout(()=>{
             if(attempt!==S||S.screen!=='fight')return;

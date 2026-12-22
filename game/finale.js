@@ -17,7 +17,20 @@ const Finale={
         'moss_rabbit|paper_mouse':[12,'sky-cistern','rise','Spring arrives in packs of twelve.'],
         'paper_mouse|star_fox':[13,'three-ply-archive','orbit','A whole solar system on the delicate cycle.'],
         'paper_mouse|storm_owl':[14,'sea-of-porcelain','cut','The grout will remember this day.'],
-        'star_fox|storm_owl':[15,'sky-cistern','rain','Two horizons. One plumbing emergency.']
+        'star_fox|storm_owl':[15,'sky-cistern','rain','Two horizons. One plumbing emergency.'],
+        iron_boar:[1,'bg_astral_cistern','drive','Manhole cover first. Questions never.'],
+        plague_crow:[2,'sea-of-porcelain','rain','Doctor’s orders: double the venom.'],
+        'cat_basic|iron_boar':[6,'bg_astral_cistern','drive','Alley steel and spiked knuckles.'],
+        'iron_boar|moss_rabbit':[9,'bg_astral_cistern','rise','Bramble iron and riot steel.'],
+        'iron_boar|paper_mouse':[11,'bg_astral_cistern','drive','Scrubbed hard enough to leave sparks.'],
+        'iron_boar|star_fox':[7,'three-ply-archive','orbit','Cosmic haymaker incoming.'],
+        'iron_boar|storm_owl':[8,'sea-of-porcelain','dive','Thunder-knuckle express!'],
+        'iron_boar|plague_crow':[15,'sea-of-porcelain','cut','Gutter Syndicate collects in full.'],
+        'cat_basic|plague_crow':[14,'bg_astral_cistern','cut','Venom-coated moonblades.'],
+        'moss_rabbit|plague_crow':[10,'sky-cistern','rise','Wild thorns dipped in plague brew.'],
+        'paper_mouse|plague_crow':[12,'sea-of-porcelain','orbit','Sanitized by toxic fire.'],
+        'plague_crow|star_fox':[13,'three-ply-archive','rain','Blight raining from the cosmos.'],
+        'plague_crow|storm_owl':[15,'sea-of-porcelain','dive','Acid lightning across the drain.']
     },
     options(){
         const ids=['hero',...S.companions.slice(0,2).map(c=>c.id)];
@@ -30,20 +43,23 @@ const Finale={
         if(!hero&&!ally)return;
         const ids=duo?S.companions.slice(0,2).map(c=>c.id):hero?[]:[id];
         const address=hero?'hero':[...ids].sort().join('|');
-        const [index,world,path,quip]=this.score[address];
+        const [index,world,path,quip]=this.score[address] || this.score.hero;
         const people=ids.map(key=>COMPANIONS[key].name).join(' & ')||'Hero';
         const key=duo?'R':hero?'P':S.companions[0].id===id?'Q':'W';
         const cost=duo||S.bristolStance!=='log'?4:3;
         const mode=hero?'slam':ally.ultimateMode;
         const {str=0,int=0,agi=0,buffs={}}=S.hero;
         const gold=hero&&S.charms?.includes('golden_plunger');
+        const overkill=hero&&!S._spin&&typeof Progression!=='undefined'&&Progression.isUnlocked('limit','veteran_overkill')&&Progression.read().limitStyle==='veteran_overkill';
         const might=buffs.strength||0;
         const [shots,base,heal=0,block=0,weaken=0]={
-            slam:[1,Math.max(0,10+str*2+might)+(gold?8:0)],
+            slam:[1,Math.max(0,(overkill?26:10)+str*2+might)+(gold?8:0),0,overkill?6:0],
             claws:[5,5+Math.floor(str*.5)+might],
             meteor:[3,6+int+might],
             storm:[5,3+Math.floor(agi*.8)+Math.floor(int*.35),0,0,1],
             bloom:[0,0,10,8],purify:[0,0,12,10],
+            brawler:[3,8+str+might,0,8,0],
+            plague:[4,5+int+might,0,0,2],
             duo:[ally?.hits,ally?.power+Math.floor((str+int+agi)*.25),ally?.heal,ally?.block,ally?.weaken]
         }[mode];
         // The golden plunger cleanses before Gut Ache is checked. Only
@@ -54,8 +70,8 @@ const Finale={
             *(buffs.weak>0?.75:1)*(hero&&buffs.dizzy>0?.7:1)
             *((gold?bad.slice(0,-1):bad).includes('Gut Ache')?.8:1));
         return {id,hero,duo,ids,key,cost,people,mode,world,path,quip,spell:'finale'+index,
-            name:hero?'PAW-SLAM':ally.ultimateName,accent:hero?'#ffcd75':ally.accent,
-            gold,raw,shots,heal,block,weaken,support:!shots};
+            name:hero?(overkill?'VETERAN OVERKILL':'PAW-SLAM'):ally.ultimateName,accent:hero?(overkill?'#ff5e68':'#ffcd75'):ally.accent,
+            gold,overkill,raw,shots,heal,block,weaken,support:!shots};
     },
     // All changes other than the strikes are applied once, even when an
     // early knockout cancels the rest of the sequence.
@@ -73,6 +89,8 @@ const Finale={
         }
         const weak=state.enemyWeaken||0;
         if(p.weaken&&state.enemy.hp>0)state.enemyWeaken=Math.max(weak,p.weaken);
+        if(p.overkill&&state.enemy.hp>0)state.enemy.buffs.vuln=(state.enemy.buffs.vuln||0)+1;
+        if(p.mode==='plague'&&state.enemy.hp>0)state.enemy.buffs.poison=Math.min(12,(state.enemy.buffs.poison||0)+4);
         return {heal,block:p.block,cured,weaken:(state.enemyWeaken||0)>weak?state.enemyWeaken:0};
     },
     predict(p){

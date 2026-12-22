@@ -13187,6 +13187,8 @@
     <script src="game/ambiance.js"></script>
     <link rel="stylesheet" href="game/tactics-hud.css">
     <script src="game/tactics-hud.js"></script>
+    <link rel="stylesheet" href="game/progression.css">
+    <script src="game/progression.js"></script>
 </head>
 
 <body>
@@ -13765,6 +13767,12 @@
             verdant_rootwall: { name: 'Three-Ply Rootwall', cost: 1, type: 'block', val: 7, sp: 'signature_rootwall', desc: 'Gain 7 +2 per AGI Block; restore 2 HP', em: 'FLORA', svg: 'assets/sprites/card_probiotic_bloom.svg', partyOnly: true },
             bidet_arc_cannon: { name: 'Bidet Arc Cannon', cost: 1, type: 'attack', val: 5, scalesWith: 'int', sp: 'signature_arc', desc: 'Deal 5 +2 per INT and apply 1 Weak; gain 1 Energy if an attack is coming', em: 'BOLT', svg: 'assets/sprites/card_resonance.png', partyOnly: true },
             sanctified_spin: { name: 'Sanctified Spin Cycle', cost: 1, type: 'skill', val: 0, sp: 'signature_spin', desc: 'Heal 4 HP, clear Poison, Dizzy and Tummy Knot, and remove 2 Stress', em: 'PURE', svg: 'assets/sprites/card_sacred_zen.svg', partyOnly: true },
+            shiv_barrage: { name: 'Rust-Pipe Flurry', cost: 1, type: 'attack', val: 4, sp: 'shiv_barrage', desc: 'Deal 4 damage × 3 and apply 1 Vulnerable', em: 'SHIV', unlockable: true },
+            iron_headbutt: { name: 'Skullcracker Guard', cost: 2, type: 'attack', val: 11, sp: 'iron_headbutt', desc: 'Deal 11 damage and gain 9 Block', em: 'IRON', unlockable: true },
+            volatile_brew: { name: 'Molotov Laxative', cost: 1, type: 'attack', val: 10, sp: 'volatile_brew', desc: 'Deal 10 damage, apply 4 Poison (+1.5 Stress)', em: 'BREW', unlockable: true },
+            blood_oath: { name: 'Veteran’s Grit', cost: 0, type: 'skill', val: 0, sp: 'blood_oath', desc: 'Lose 2 HP to gain +2 Energy and Draw 2 cards', em: 'GRIT', unlockable: true },
+            gutter_knuckle: { name: 'Gutter Knuckle', cost: 1, type: 'attack', val: 9, scalesWith: 'str', sp: 'gutter_knuckle', desc: 'Deal 9 +2 per STR damage and gain 7 Block', em: 'BOAR', partyOnly: true },
+            plague_flask: { name: 'Plague Flask', cost: 1, type: 'skill', val: 0, sp: 'plague_flask', desc: 'Apply 4 Poison and 2 Weak, then Draw 1 card', em: 'CROW', partyOnly: true },
 
         };
         // Explicit atlas coordinates keep art stable when new cards join the deck.
@@ -13793,8 +13801,12 @@
         }
         function cardArtwork(cid) {
             const tile = CARD_TILES.get(cid);
-            if (!tile) return '';
-            return `<span class="card-art art-${tile.sheet}" aria-hidden="true" style="background-position:${tile.x}% ${tile.y}%"></span>`;
+            if (tile) return `<span class="card-art art-${tile.sheet}" aria-hidden="true" style="background-position:${tile.x}% ${tile.y}%"></span>`;
+            const spec = typeof CardProps !== 'undefined' ? CardProps.cards?.[cid] : null;
+            if (spec?.svg) {
+                return `<span class="folio-panel pg-svg-card" aria-hidden="true" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,${spec.ink || '#ff9c54'}44,#0b1320 82%);padding:4px">${spec.svg.replace('<svg ', '<svg style="width:76%;height:76%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.75))" ')}</span>`;
+            }
+            return '';
         }
         const RIPOSTE_DAMAGE = 3;
         const CARD_POLISH_COST = 35;
@@ -13869,6 +13881,10 @@
             'Ramen': ['warmth', 'noodle_whip', 'probiotic_bloom'],
             'Chocolate': ['comfort', 'sugar_rush', 'peristalsis'],
             'Alcohol': ['rage_strike', 'liquid_courage', 'capsaicin_burst'],
+            'Ghost Jerky': ['spicy', 'shiv_barrage', 'capsaicin_burst'],
+            'Bone Broth': ['iron_headbutt', 'fiber_shield', 'warmth'],
+            'Sludge Espresso': ['overclock', 'volatile_brew', 'jitter_strike'],
+            'Midnight Moonshine': ['blood_oath', 'rage_strike', 'liquid_courage'],
         };
         const EVENTS = [
             { em: '💤', name: 'The Quiet Stall', desc: '+1 card draw each turn', apply: s => { s.maxDraw++; } },
@@ -13878,6 +13894,8 @@
             { em: '🏐', name: 'Bidet Volleyball', desc: '+1 Energy per turn', apply: s => { s.maxEnergy++; } },
             { em: '📜', name: 'Toilet Scroll Spiral', desc: 'Start with 2 extra cards', apply: s => { s.bonusDraw = 2; } },
             { em: '✧', name: 'Mireglass Spring', desc: 'Beneath the glass lilies, a clean current raises Max HP by 3, restores 5 HP, and clears all Poison.', apply: s => { if (s.hero) { s.hero.maxHp += 3; s.hero.hp = Math.min(s.hero.maxHp, s.hero.hp + 5); if (s.hero.buffs) s.hero.buffs.poison = 0; } } },
+            { em: '🥊', name: 'Iron Punching Bag', desc: '+2 Starting STR · −2 Max HP', apply: s => { if (s.hero) { s.hero.str = (s.hero.str || 0) + 2; s.hero.maxHp = Math.max(8, s.hero.maxHp - 2); s.hero.hp = Math.min(s.hero.hp, s.hero.maxHp); } } },
+            { em: '💼', name: 'Black-Market Stash', desc: '+45 Starting ATP & 1 random Charm', apply: s => { s.atp = (s.atp || 0) + 45; const pool = Object.keys(RUN_CHARMS).filter(id => !(s.charms || []).includes(id)); if (pool.length) s.charms.push(pool[Math.floor(Math.random() * pool.length)]); } },
         ];
         const RIFT_EVENT_REWARDS = [
             { id: 'moonwash_rinse', em: '🌙', name: 'Moonwash Rinse', desc: 'Restore up to 6 HP, clear 2 Stress, and wash away Poison.', apply: s => { const heal = Math.min(6, Math.max(0, s.hero.maxHp - s.hero.hp)); s.hero.hp += heal; const stress = Math.min(2, s.stress || 0); s.stress = Math.max(0, (s.stress || 0) - 2); const poison = s.hero.buffs?.poison || 0; if (s.hero.buffs) s.hero.buffs.poison = 0; return `Restored ${heal} HP, cleared ${stress} Stress, and cleansed ${poison} Poison.`; } },
@@ -14103,14 +14121,18 @@
             star_fox: { id: 'star_fox', name: 'Solara', em: '🦊', role: 'Astral Starcaller', buffDesc: 'Draw 1 extra card each turn', gearName: 'Astral Flush Lever', gearDesc: 'The first skill each turn grants +2 Block.', starterCard: 'astral_starfall', passive: 'draw', ultimateName: 'ORBITAL STARFALL', ultimateShort: 'STARFALL', ultimateSub: 'Three comets. One point of impact.', ultimateStyle: 'ult-star', ultimateMode: 'meteor', accent: '#c8a5ff' },
             moss_rabbit: { id: 'moss_rabbit', name: 'Bramble', em: '🐇', role: 'Verdant Warden', buffDesc: 'Restore 2 HP at the start of each turn', gearName: 'Three-Ply Tower Shield', gearDesc: 'The first Block card each turn restores 2 HP, or grants +2 Block at full health.', starterCard: 'verdant_rootwall', passive: 'heal', ultimateName: 'VERDANT GENESIS', ultimateShort: 'GENESIS', ultimateSub: 'The whole party blooms again', ultimateStyle: 'ult-bloom', ultimateMode: 'bloom', accent: '#8ff0b3' },
             storm_owl: { id: 'storm_owl', name: 'Volt', em: '🦉', role: 'Stormwing Artillerist', buffDesc: 'Gain 1 Energy on even-numbered turns', gearName: 'Bidet Arc Cannon', gearDesc: 'The first attack card each turn applies 1 Weak.', starterCard: 'bidet_arc_cannon', passive: 'energy', ultimateName: 'THUNDER GOD ENGINE', ultimateShort: 'THUNDER GOD', ultimateSub: 'Five bolts split the sky', ultimateStyle: 'ult-storm', ultimateMode: 'storm', accent: '#91dcff' },
-            paper_mouse: { id: 'paper_mouse', name: 'Pip', em: '🐭', role: 'Porcelain Tidekeeper', buffDesc: '+2 Block; scrub 1 Poison and clear Dizzy/Tummy Knot each turn', gearName: 'Ruby Scrub Wand', gearDesc: 'Scrubbing any affliction also grants +2 Block.', starterCard: 'sanctified_spin', passive: 'purify', applyBuff: s => { s.block += 2; }, ultimateName: 'SANCTIFIED SPIN CYCLE', ultimateShort: 'SPIN CYCLE', ultimateSub: 'A sparkling reset for the whole party', ultimateStyle: 'ult-purify', ultimateMode: 'purify', ultimateGlyph: '✧', accent: '#7ee9df' }
+            paper_mouse: { id: 'paper_mouse', name: 'Pip', em: '🐭', role: 'Porcelain Tidekeeper', buffDesc: '+2 Block; scrub 1 Poison and clear Dizzy/Tummy Knot each turn', gearName: 'Ruby Scrub Wand', gearDesc: 'Scrubbing any affliction also grants +2 Block.', starterCard: 'sanctified_spin', passive: 'purify', applyBuff: s => { s.block += 2; }, ultimateName: 'SANCTIFIED SPIN CYCLE', ultimateShort: 'SPIN CYCLE', ultimateSub: 'A sparkling reset for the whole party', ultimateStyle: 'ult-purify', ultimateMode: 'purify', ultimateGlyph: '✧', accent: '#7ee9df' },
+            iron_boar: { id: 'iron_boar', name: 'Grit', em: '🐗', role: 'Gutter Brawler', buffDesc: '+3 Opening Block & +1 Strength at fight start', gearName: 'Spiked Brass Knuckles', gearDesc: 'Your first Attack each turn applies 1 Vulnerable.', starterCard: 'gutter_knuckle', passive: 'brawler', ultimateName: 'IRON WRECKING BALL', ultimateShort: 'WRECKING BALL', ultimateSub: 'Three haymakers + 8 Riot Block', ultimateStyle: 'ult-claw', ultimateMode: 'brawler', accent: '#ff8a48', unlockReq: '120 XP or 1 Win' },
+            plague_crow: { id: 'plague_crow', name: 'Vex', em: '🐦‍⬛', role: 'Plague Alchemist', buffDesc: 'Inflict 2 opening Poison at fight start', gearName: 'Venom Censer', gearDesc: 'Your first Poison or Debuff card each turn draws 1.', starterCard: 'plague_flask', passive: 'plague', ultimateName: 'MIASMA CATACLYSM', ultimateShort: 'MIASMA', ultimateSub: 'Four toxic strikes + 4 Poison & 2 Weak', ultimateStyle: 'ult-storm', ultimateMode: 'plague', accent: '#76f88c', unlockReq: '220 XP or 2 Wins' }
         };
         const PARTY_SPELLS = {
             cat_basic:   { row: 0, duration: 490, size: .94, sound: 'slash' },
             star_fox:    { row: 1, duration: 560, size: .78, sound: 'arcane' },
             moss_rabbit: { row: 2, duration: 840, size: .98, sound: 'brew' },
             storm_owl:   { row: 3, duration: 540, size: .91, sound: 'ice' },
-            paper_mouse: { row: 4, duration: 820, size: 1.12, sound: 'soap' }
+            paper_mouse: { row: 4, duration: 820, size: 1.12, sound: 'soap' },
+            iron_boar:   { row: 0, duration: 500, size: .96, sound: 'hit' },
+            plague_crow: { row: 3, duration: 580, size: .94, sound: 'poison' }
         };
         const DUO_ULTIMATES = {
             'cat_basic|moss_rabbit': { name: 'MOONLIT GENESIS', subtitle: 'Five claw arcs. A whole party reborn.', hits: 5, power: 7, heal: 7, block: 5, accent: '#b8f0a2', glyph: '❀' },
@@ -14122,7 +14144,18 @@
             'moss_rabbit|paper_mouse': { name: 'SANITATION BLOOM', subtitle: 'Petals, bubbles, and a full recovery.', hits: 3, power: 7, heal: 10, block: 8, accent: '#9ff2c4', glyph: '❀' },
             'paper_mouse|star_fox': { name: 'SOAP ORBIT', subtitle: 'A constellation of clean comets.', hits: 5, power: 7, weaken: 1, accent: '#b8c5ff', glyph: '✦' },
             'paper_mouse|storm_owl': { name: 'STATIC SCRUB', subtitle: 'Lightning turns every bubble into a star.', hits: 7, power: 6, weaken: 2, accent: '#8ce9ef', glyph: '⚡' },
-            'star_fox|storm_owl': { name: 'SUPERNOVA STORMBREAK', subtitle: 'Two horizons collapse into one.', hits: 6, power: 8, weaken: 2, accent: '#b7c7ff', glyph: '✹' }
+            'star_fox|storm_owl': { name: 'SUPERNOVA STORMBREAK', subtitle: 'Two horizons collapse into one.', hits: 6, power: 8, weaken: 2, accent: '#b7c7ff', glyph: '✹' },
+            'cat_basic|iron_boar': { name: 'ALLEY BRAWL FINALE', subtitle: 'Moonblades and spiked knuckles tear the stage.', hits: 6, power: 8, block: 6, accent: '#ff9c54', glyph: '⚔' },
+            'iron_boar|moss_rabbit': { name: 'IRON THICKET CRUSH', subtitle: 'Riot steel and briar thorns lock the line.', hits: 4, power: 9, heal: 6, block: 10, accent: '#a8f08c', glyph: '🛡' },
+            'iron_boar|paper_mouse': { name: 'STEEL SCRUB SLAM', subtitle: 'Industrial steel wool meets manhole shield.', hits: 5, power: 8, block: 10, accent: '#98e8df', glyph: '✧' },
+            'iron_boar|star_fox': { name: 'METEOR HAYMAKER', subtitle: 'A starfall strapped to a brass fist.', hits: 6, power: 8, block: 4, accent: '#e0b0ff', glyph: '✦' },
+            'iron_boar|storm_owl': { name: 'THUNDER KNUCKLE', subtitle: 'High-voltage riot smash.', hits: 6, power: 8, weaken: 2, accent: '#90e2ff', glyph: '⚡' },
+            'iron_boar|plague_crow': { name: 'GUTTER SYNDICATE', subtitle: 'Venomous steel breaks every bone in the drain.', hits: 6, power: 9, block: 6, weaken: 2, accent: '#8aff6c', glyph: '☠' },
+            'cat_basic|plague_crow': { name: 'VENOM MOONBLADE', subtitle: 'Razor claws dipped in alchemical blight.', hits: 6, power: 7, weaken: 2, accent: '#7ef8a2', glyph: '☠' },
+            'moss_rabbit|plague_crow': { name: 'NIGHTSHADE BLOOM', subtitle: 'Healing roots for you, poison rot for them.', hits: 4, power: 8, heal: 8, weaken: 2, accent: '#8ef59c', glyph: '✿' },
+            'paper_mouse|plague_crow': { name: 'BIOHAZARD RINSE', subtitle: 'Scrubs your party clean while melting the foe.', hits: 5, power: 7, heal: 6, block: 6, weaken: 2, accent: '#82f2d2', glyph: '✧' },
+            'plague_crow|star_fox': { name: 'ECLIPSE PESTILENCE', subtitle: 'Starlight turns toxic across the ceiling.', hits: 6, power: 8, weaken: 2, accent: '#c2a6ff', glyph: '✦' },
+            'plague_crow|storm_owl': { name: 'ACID THUNDERHEAD', subtitle: 'Corrosive lightning tears down the pipes.', hits: 7, power: 7, weaken: 2, accent: '#8cf4c8', glyph: '⚡' }
         };
         const RUN_CHARMS = {
             padded_paw: { icon: 'assets/sprites/loot/padded_paw.webp', name: 'Padded Paw', em: '🐾', desc: '+2 Block at the start of every turn.' },
@@ -14137,7 +14170,10 @@
             bidet_nozzle: { icon: 'assets/sprites/loot/bidet_nozzle.webp', name: 'Chrome Bidet', em: '🚿', desc: 'At the end of each battle, reduce Stress by 3.' },
             golden_plunger: { icon: 'assets/sprites/loot/golden_plunger.webp', name: 'Sacred Plunger', em: '🪠', desc: 'Paw-Slam deals +8 bonus true damage and cleanses 1 affliction.' },
             emergency_roll: { icon: 'assets/sprites/loot/emergency_roll.webp', name: 'Emergency Roll', em: '🧻', desc: 'Once per battle, cancel DIZZY and TUMMY KNOT before they affect a card, then draw 1.' },
-            squeaky_decoy: { icon: 'assets/sprites/loot/squeaky_decoy.webp', name: 'Squeaky Decoy', em: '🦆', desc: 'Your first Attack each turn launches the Squeaky Decoy for 4 bonus damage and 1 Weak.' }
+            squeaky_decoy: { icon: 'assets/sprites/loot/squeaky_decoy.webp', name: 'Squeaky Decoy', em: '🦆', desc: 'Your first Attack each turn launches the Squeaky Decoy for 4 bonus damage and 1 Weak.' },
+            rusty_knuckles: { name: 'Brass Knuckles', em: '🥊', desc: 'Attacks pierce 3 Enemy Block and deal +2 bonus damage.' },
+            flask_of_fury: { name: 'Moonshine Canteen', em: '🥃', desc: 'First time HP drops ≤50% per fight, gain +3 Strength & +10 Block.' },
+            skull_plunger: { name: 'Grim Plunger', em: '☠️', desc: 'Winning any battle restores +4 HP and grants +1 Limit Charge next fight.' }
         };
         const RUN_BOONS = {
             brass_plungerhead: { name: 'Brass Plungerhead', em: '🪠', accent: '#f0bd83', desc: 'Your first Attack each turn gains +3 damage.' },
@@ -15396,6 +15432,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         
                         G.refreshHouseLighting();
                         G.detectRoomZone();
+                        if (typeof Progression !== 'undefined') Progression.syncHouseUI();
                         G.startHouseLoop();
                         
                         // Reset title opacity for next time (hidden)
@@ -15783,13 +15820,16 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 pop.classList.add('party-draft-open');
                 const companions = Object.values(COMPANIONS);
                 const selected = new Set((S._partyChosen || S.companions?.length ? S.companions.map(c => c.id) : ['cat_basic']).slice(0, 2));
-                const cards = companions.map(c => `
-                    <label class="party-draft-card" style="--party-accent:${c.accent}">
-                        <input class="party-draft-choice" type="checkbox" value="${c.id}" ${selected.has(c.id) ? 'checked' : ''}>
+                const cards = companions.map(c => {
+                    const unlocked = typeof Progression === 'undefined' || Progression.isUnlocked('companion', c.id);
+                    return `
+                    <label class="party-draft-card${unlocked ? '' : ' pg-comp-locked'}" style="--party-accent:${c.accent}">
+                        <input class="party-draft-choice" type="checkbox" value="${c.id}" ${unlocked && selected.has(c.id) ? 'checked' : ''} ${unlocked ? '' : 'disabled'}>
                         <span class="party-draft-em companion-art companion-art-${c.id} companion-art-animated" aria-hidden="true"><i class="companion-frame-layer companion-frame-${c.id}"></i></span>
-                        <span class="party-draft-copy"><strong>${c.name}</strong><small>${c.role}</small><small>${c.buffDesc}</small><small class="party-draft-gear">⚙ ${c.gearName}: ${c.gearDesc}</small><small class="party-draft-signature" title="${CARDS[c.starterCard].desc}">${cardArtwork(c.starterCard)}${CARDS[c.starterCard].name}</small><b>ULT · ${c.ultimateName}</b></span>
+                        <span class="party-draft-copy"><strong>${c.name}</strong><small>${c.role}</small><small>${c.buffDesc}</small><small class="party-draft-gear">⚙ ${c.gearName}: ${c.gearDesc}</small><small class="party-draft-signature" title="${CARDS[c.starterCard].desc}">${cardArtwork(c.starterCard)}${CARDS[c.starterCard].name}</small><b>ULT · ${c.ultimateName}</b>${unlocked ? '' : `<span class="pg-lock-ribbon">🔒 Unlock: ${c.unlockReq || 'Vault'}</span>`}</span>
                     </label>
-                `).join('');
+                `;
+                }).join('');
                 G.popShow('Assemble your party', `
                     <p class="party-draft-intro">Choose up to two allies. Each adds a signature card to your deck. Once per fight, use <strong>Tag In</strong> to bring one signature to your hand for free that turn. Play four cards in one turn to unlock your Duo Limit Break.</p>
                     <div class="party-draft-grid">${cards}
@@ -16211,15 +16251,18 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
             applyHeroWeaponArt() {
                 const weapon = (S._weaponChoices || []).find(item => item.id === S.weapon);
-                const sheet = weapon?.visualSheet || 'assets/sprites/hero_cat_adventurer_frames.webp';
-                const glow = weapon?.visualGlow || 'rgba(255, 94, 82, .58)';
+                const skin = typeof Progression !== 'undefined' ? Progression.activeSkin() : null;
+                const sheet = skin ? skin.sheet : (weapon?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
+                const glow = skin ? skin.glow : (weapon?.visualGlow || 'rgba(255, 94, 82, .58)');
                 ['hero-fight-sprite', 'hero-sprite'].forEach(id => {
                     const sprite = document.getElementById(id);
                     if (!sprite) return;
                     sprite.style.setProperty('--hero-sheet-image', `url('${sheet}')`);
                     sprite.style.setProperty('--hero-weapon-glow', glow);
                     sprite.dataset.weaponVisual = weapon?.id || 'w_b1';
+                    if (skin) sprite.dataset.heroSkin = skin.id;
                 });
+                if (typeof Progression !== 'undefined') Progression.applySkinVisuals();
             },
 
             pickWeapon(idx) {
@@ -16339,6 +16382,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     `${progressLabel} &nbsp;|&nbsp; HP ${S.hero.hp}/${S.hero.maxHp} &nbsp;·&nbsp; Stress ${stressFmt}${enemyRisk}${ascensionRisk} &nbsp;·&nbsp; <span style="color:var(--gold)">${S.atp || 0} ATP</span>`;
                 document.getElementById('map-status').insertAdjacentHTML('beforeend', ` &nbsp;·&nbsp; <span style="color:#f0d386" title="Permanent currency for the Royal Throne Workshop">👑 ${readThroneMeta().seals} Seals</span>`);
                 if (typeof TacticsHUD !== 'undefined') TacticsHUD.syncMap();
+                if (typeof Progression !== 'undefined') Progression.decorateMap();
                 // Keep the entire fork in view. Let the player inspect one branch at a time.
                 const route = id => MAP_DEF.find(n => n.id===id);
                 const preferred = S.mapCleared.some(id=>id!=='n11'&&id!=='n14') ? available.reduce((best,id)=>
@@ -16473,7 +16517,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         }
                     }
                 });
-                return [...new Set([...avail,...detour])];
+                const combined = [...new Set([...avail,...detour])];
+                // Hard Royal Throne Gate: Mega Cat (n9) requires 2 Throne Keys from Elites/Optional Bosses/Trials!
+                if (typeof Progression !== 'undefined' && !Progression.bossUnlocked(S)) {
+                    return combined.filter(id => id !== 'n9');
+                }
+                return combined;
             },
             clickMapNode(nodeId, type) {
                 if (S.screen !== 'map' || !G.getAvailableNodes().includes(nodeId) ||
@@ -17434,8 +17483,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._boonTurnState = {};
                 S._turnEnding = false;
                 S._heroWeakTickedThisTurn = false;
+                if (typeof Progression !== 'undefined') Progression.onTurnStart();
                 S.block = 0;
                 if (S.turn === 1 && !S._spin) {
+                    if (typeof Progression !== 'undefined') Progression.onFightStart();
                     if ((S._throneOpeningBlock || 0) > 0) {
                         const openingBlock = S._throneOpeningBlock;
                         S.block += openingBlock;
@@ -18095,6 +18146,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 G.resolveBoonAfterCard(card);
                 Baths.played(card,inst.cid,ctx);
                 Legacy.play(card,ctx);
+                if (typeof Progression !== 'undefined') Progression.onAfterCard(card, ctx);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
                     G.drawCards(inkDraws);
@@ -18183,6 +18235,58 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.dealDmg(def(card.val),card);
                         if(stolen)G.spawnFloatingText('hero-box','+'+stolen+' STOLEN','ft-block');
                         G.addLog(`${card.name} · Stole ${stolen} Block, then dealt ${dealt()} damage.`,'dmg');
+                        break;
+                    }
+                    case 'shiv_barrage': {
+                        G.playSpriteAnim('hero', 'attack');
+                        dmg = def(card.val);
+                        for (let i = 0; i < 3 && S.enemy.hp > 0; i++) G.dealDmg(dmg, card);
+                        if (S.enemy.hp > 0) S.enemy.buffs.vuln = (S.enemy.buffs.vuln || 0) + 1;
+                        G.addLog(`${card.name} · 3 shivs for ${dealt()} damage + 1 Vulnerable!`, 'dmg');
+                        break;
+                    }
+                    case 'iron_headbutt': {
+                        G.playSpriteAnim('hero', 'attack');
+                        G.dealDmg(def(card.val), card);
+                        const blk = cardBlock(9);
+                        S.block += blk;
+                        G.spawnFloatingText('hero-box', '+' + blk + ' BLOCK', 'ft-block');
+                        G.addLog(`${card.name} · ${dealt()} damage & +${blk} Block!`, 'dmg');
+                        break;
+                    }
+                    case 'volatile_brew': {
+                        G.playSpriteAnim('hero', 'attack');
+                        G.dealDmg(def(card.val), card);
+                        if (S.enemy.hp > 0) S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 4);
+                        S.stress = Math.min(15, S.stress + 1.5);
+                        G.addLog(`${card.name} · ${dealt()} dmg, +4 Poison, +1.5 Stress!`, 'dmg');
+                        break;
+                    }
+                    case 'blood_oath': {
+                        S.hero.hp = Math.max(1, S.hero.hp - 2);
+                        S.energy += 2;
+                        G.drawCards(2);
+                        G.spawnFloatingText('hero-box', '−2 HP · +2⚡ · +2 DRAW', 'ft-heal');
+                        G.addLog(`${card.name} · Paid 2 HP for +2 Energy & 2 cards!`, 'heal');
+                        break;
+                    }
+                    case 'gutter_knuckle': {
+                        G.playSpriteAnim('hero', 'attack');
+                        G.dealDmg(def(card.val), card);
+                        const blk = cardBlock(7);
+                        S.block += blk;
+                        G.spawnFloatingText('hero-box', '+' + blk + ' RIOT BLK', 'ft-block');
+                        G.addLog(`${card.name} · Grit slams for ${dealt()} damage & +${blk} Block!`, 'dmg');
+                        break;
+                    }
+                    case 'plague_flask': {
+                        if (S.enemy.hp > 0) {
+                            S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 4);
+                            S.enemy.buffs.weak = (S.enemy.buffs.weak || 0) + 2;
+                        }
+                        G.drawCards(1);
+                        G.spawnFloatingText('enemy-box', '+4 POISON · +2 WEAK', 'ft-damage');
+                        G.addLog(`${card.name} · Vex applies 4 Poison, 2 Weak & draws 1!`, 'sys');
                         break;
                     }
                     case 'plunger_comet': {
@@ -18666,7 +18770,19 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     G.spawnFloatingText('enemy-box', `+${bonus} ${weapon.shortName || 'WEAPON'}`, 'ft-damage');
                 }
                 finalRaw = Regent.empower(finalRaw,ctx);
-                const abs = Math.min(S.enemy.block, finalRaw);
+                if (!S._spin) {
+                    if (S.charms?.includes('rusty_knuckles') && card?.type === 'attack') finalRaw += 2;
+                    if (S._activeSkinId === 'alchemist' && card && (['scoville_hit','stress_hit','poison3','glass_dart','volatile_brew','plague_flask'].includes(card.sp) || /spicy|hot|capsaicin|poison|volatile|plague/i.test(card.name || ''))) {
+                        finalRaw += 3;
+                    }
+                    if (S._corsairCritReady && card?.type === 'attack') {
+                        S._corsairCritReady = false;
+                        finalRaw += 5;
+                        if (!ctx.preview) G.spawnFloatingText('enemy-box', '+5 VOID CRIT', 'ft-damage');
+                    }
+                }
+                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0);
+                const abs = Math.min(Math.max(0, S.enemy.block - pierce), finalRaw);
                 const finalDmg = finalRaw - abs;
                 const hpDamage = Math.min(S.enemy.hp, finalDmg);
                 S.enemy.block -= abs; S.enemy.hp = Math.max(0, S.enemy.hp - finalDmg);
@@ -18994,6 +19110,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                 }
                             }
                             if (S.hero.hp <= 0 && !Duel.lastPly()) { G.playerDefeated(); return; }
+                            if (typeof Progression !== 'undefined') Progression.checkLowHpCharm();
                             if (phase.weak) {
                                 S.hero.buffs.weak = Math.max(S.hero.buffs.weak || 0, phase.weak);
                                 G.addLog(`${S.enemy.name} leaves you WEAK for ${phase.weak} turns.`, 'sys');
@@ -19202,8 +19319,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             },
             rollRewardCards(count = 3) {
                 const owned = new Set([...(S.deck || []), ...(S.hand || []), ...(S.discard || [])].map(inst => inst.cid));
-                const pool = Object.keys(CARDS).filter(cid => CARDS[cid].school==null && !CARDS[cid].fusionOnly && !CARDS[cid].partyOnly && !owned.has(cid) && !['basic_punch', 'guard_up'].includes(cid));
-                const fallback = Object.keys(CARDS).filter(cid => CARDS[cid].school==null && !CARDS[cid].fusionOnly && !CARDS[cid].partyOnly && !['basic_punch', 'guard_up'].includes(cid));
+                const locked = typeof Progression !== 'undefined' ? Progression.lockedCards() : new Set();
+                const pool = Object.keys(CARDS).filter(cid => CARDS[cid].school==null && !CARDS[cid].fusionOnly && !CARDS[cid].partyOnly && !locked.has(cid) && !owned.has(cid) && !['basic_punch', 'guard_up'].includes(cid));
+                const fallback = Object.keys(CARDS).filter(cid => CARDS[cid].school==null && !CARDS[cid].fusionOnly && !CARDS[cid].partyOnly && !locked.has(cid) && !['basic_punch', 'guard_up'].includes(cid));
                 const source = pool.length >= count ? pool : fallback;
                 const choices = S.enemy.lessonWon && Dojo.lesson() && count>0 ? [Dojo.lesson()] : [];
                 while (choices.length < count && source.length) {
@@ -19446,6 +19564,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                       lootCont.appendChild(div);
                   });
                   if (typeof TacticsHUD !== 'undefined') TacticsHUD.onVictory(lootCont);
+                  if (typeof Progression !== 'undefined') Progression.onFightWon(S.enemy);
 
                   if (S._pendingLevelUps > 0) {
                       const levelPanel = document.createElement('section');
@@ -19457,7 +19576,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   }
 
                   S._rewardPicked = null;
-                  const availableCharms = Object.keys(RUN_CHARMS).filter(id => !(S.charms || []).includes(id));
+                  const lockedCharms = typeof Progression !== 'undefined' ? Progression.lockedCharms() : new Set();
+                  const availableCharms = Object.keys(RUN_CHARMS).filter(id => !(S.charms || []).includes(id) && !lockedCharms.has(id));
                   const charmId = !S.enemy.isBoss && availableCharms.length
                       ? availableCharms[Math.floor(Math.random() * availableCharms.length)]
                       : null;
@@ -19660,6 +19780,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 RunChronicle.render(S);
                 Legacy.result(r);
                 if (typeof TacticsHUD !== 'undefined') TacticsHUD.onResult();
+                if (typeof Progression !== 'undefined') Progression.onResult();
                 G.show('result');
             },
 

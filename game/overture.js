@@ -224,6 +224,10 @@ const Overture={
             this.played.add(duel.spell);
             const crown=moves.find(m=>m.crown);
             if(crown)this.crowns.add(crown.spell);
+            if(typeof Progression!=='undefined'&&Progression._savedRun){
+                setTimeout(()=>Progression.restoreMapAfterPuzzle(true),Director.reduced()?0:460);
+                return;
+            }
         }
         const program=moves.filter(m=>m.limit||m.legend||m.crown).map(m=>m.name);
         const feedback=!S.hero.hp?'Guard against the eclipse or seal it with a summon.':

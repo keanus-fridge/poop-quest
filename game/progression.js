@@ -1,0 +1,657 @@
+// ═══════════════════════════════════════════════════════════════════════
+// POOP QUEST: VETERAN'S CUT — SLAY-THE-SPIRE PROGRESSION, SKINS,
+// UNLOCKABLE CARDS / CHARMS / COMPANIONS / SUMMONS / HOUSE WINGS,
+// 2-KEY ROYAL THRONE GATE & IN-RUN MAP PUZZLE TRIALS!
+// ═══════════════════════════════════════════════════════════════════════
+const Progression = {
+    STORAGE_KEY: 'pq_unlocks_v1',
+    _savedRun: null,
+    _activeMapPuzzle: null,
+
+    SKINS: {
+        veteran: {
+            id: 'veteran', name: 'Scarred Veteran', tag: 'DEFAULT · EYE-PATCH BRAWLER',
+            reqXp: 0, reqWins: 0, reqLabel: 'Unlocked by default',
+            sheet: 'assets/sprites/hero_cat_veteran_frames.webp',
+            portrait: 'assets/sprites/hero_cat_veteran_portrait.webp',
+            glow: 'rgba(255, 134, 62, .62)',
+            lore: 'Notched ear, leather eye-patch, spiked pauldron, and a brass-studded battle plunger. Zero Disney nonsense.',
+            perk: 'Classic Veteran · Pure baseline stats with full weapon synergy'
+        },
+        ronin: {
+            id: 'ronin', name: 'Iron Ronin Shogun', tag: 'ARMOR BREAKER',
+            reqXp: 120, reqWins: 1, reqLabel: '120 Veteran XP or 1 Win',
+            sheet: 'assets/sprites/hero_skin_ronin_frames.webp',
+            portrait: 'assets/sprites/hero_skin_ronin_portrait.webp',
+            glow: 'rgba(255, 76, 68, .66)',
+            lore: 'Cracked crimson samurai lacquer and a broken golden kabuto—forged to duel Goldie on equal footing.',
+            perk: '+3 Opening Block every fight · Attacks pierce 3 Enemy Block'
+        },
+        alchemist: {
+            id: 'alchemist', name: 'Wasteland Alchemist', tag: 'SPICE & VENOM',
+            reqXp: 220, reqWins: 2, reqLabel: '220 Veteran XP or 2 Wins',
+            sheet: 'assets/sprites/hero_skin_alchemist_frames.webp',
+            portrait: 'assets/sprites/hero_skin_alchemist_portrait.webp',
+            glow: 'rgba(116, 255, 92, .62)',
+            lore: 'Cracked neon-green goggles, volatile hot-sauce vials, and a pressurized chemical plunger flamethrower.',
+            perk: '+2 INT · Spice & Poison cards deal +3 bonus dmg · 1st Skill/turn refunds +1 Energy'
+        },
+        corsair: {
+            id: 'corsair', name: 'Void Corsair', tag: 'GLASS CANNON CRIT',
+            reqXp: 480, reqWins: 4, reqLabel: '480 Veteran XP or 4 Wins',
+            sheet: 'assets/sprites/hero_skin_corsair_frames.webp',
+            portrait: 'assets/sprites/hero_skin_corsair_portrait.webp',
+            glow: 'rgba(182, 108, 255, .68)',
+            lore: 'Midnight-furred dark-fantasy mercenary wielding a violet lightning halberd from the Ninth Stall.',
+            perk: '+1 Energy on Turn 1 · 1st Attack/turn deals +5 bonus dmg · −2 Max HP'
+        }
+    },
+
+    UNLOCKS: [
+        { id: 'card_shiv_barrage', kind: 'card', target: 'shiv_barrage', name: 'Rust-Pipe Flurry', reqXp: 60, reqWins: 1, reqLabel: '60 XP or 1 Win', desc: '1⚡ Attack · Deal 4 damage × 3 and inflict 1 Vulnerable.' },
+        { id: 'charm_rusty_knuckles', kind: 'charm', target: 'rusty_knuckles', name: 'Brass Knuckles', reqXp: 60, reqWins: 1, reqLabel: '60 XP or 1 Win', desc: 'Trinket · Attacks pierce 3 Enemy Block and deal +2 bonus damage.' },
+        { id: 'skin_ronin', kind: 'skin', target: 'ronin', name: 'Iron Ronin Shogun', reqXp: 120, reqWins: 1, reqLabel: '120 XP or 1 Win', desc: 'Hero Skin · +3 Opening Block/fight & Attacks pierce 3 Armor.' },
+        { id: 'comp_iron_boar', kind: 'companion', target: 'iron_boar', name: 'Grit · Gutter Brawler', reqXp: 120, reqWins: 1, reqLabel: '120 XP or 1 Win', desc: 'Playable Ally · Spiked-knuckle boar tank with Manhole Shield & Iron Wrecking Ball.' },
+        { id: 'wing_basement', kind: 'wing', target: 'basement', name: 'Basement Smokehouse', reqXp: 120, reqWins: 1, reqLabel: '120 XP or 1 Win', desc: 'House Wing · Unlocks Ghost Jerky, Bone Broth & Iron Punching Bag starter builds.' },
+        { id: 'card_iron_headbutt', kind: 'card', target: 'iron_headbutt', name: 'Skullcracker Guard', reqXp: 220, reqWins: 2, reqLabel: '220 XP or 2 Wins', desc: '2⚡ Attack · Deal 11 damage and gain 9 Block in one brutal smash.' },
+        { id: 'skin_alchemist', kind: 'skin', target: 'alchemist', name: 'Wasteland Alchemist', reqXp: 220, reqWins: 2, reqLabel: '220 XP or 2 Wins', desc: 'Hero Skin · +2 INT, +3 Spice/Poison dmg & 1st Skill refunds 1 Energy.' },
+        { id: 'comp_plague_crow', kind: 'companion', target: 'plague_crow', name: 'Vex · Plague Alchemist', reqXp: 220, reqWins: 2, reqLabel: '220 XP or 2 Wins', desc: 'Playable Ally · Brass-masked venom crow with Plague Flask & Miasma Cataclysm.' },
+        { id: 'charm_flask_of_fury', kind: 'charm', target: 'flask_of_fury', name: 'Moonshine Canteen', reqXp: 220, reqWins: 2, reqLabel: '220 XP or 2 Wins', desc: 'Trinket · First time HP drops ≤50% per fight, gain +3 STR & +10 Block.' },
+        { id: 'card_volatile_brew', kind: 'card', target: 'volatile_brew', name: 'Molotov Laxative', reqXp: 340, reqWins: 3, reqLabel: '340 XP or 3 Wins', desc: '1⚡ Attack · Deal 10 damage + 4 Poison (+1.5 Stress).' },
+        { id: 'wing_rooftop', kind: 'wing', target: 'rooftop', name: 'Rooftop Brew Lab', reqXp: 340, reqWins: 3, reqLabel: '340 XP or 3 Wins', desc: 'House Wing · Unlocks Sludge Espresso, Midnight Moonshine & Black-Market Stash.' },
+        { id: 'summon_kraken', kind: 'summon', target: 'kraken', name: 'Drain Kraken Summon', reqXp: 340, reqWins: 3, reqLabel: '340 XP or 3 Wins', desc: '4th Duel Summon · Any 2 echoes → 22 dmg, shatters ALL Block & +2 Vulnerable!' },
+        { id: 'card_blood_oath', kind: 'card', target: 'blood_oath', name: 'Veteran’s Grit', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: '0⚡ Skill · Pay 2 HP to gain +2 Energy and Draw 2 cards.' },
+        { id: 'skin_corsair', kind: 'skin', target: 'corsair', name: 'Void Corsair', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Hero Skin · +1 Turn-1 Energy & +5 dmg on 1st Attack/turn (−2 Max HP).' },
+        { id: 'limit_overkill', kind: 'limit', target: 'veteran_overkill', name: 'Veteran Overkill Limit', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Upgrades Paw-Slam into a 26 true-damage + 6 Block + 1 Vulnerable finisher!' },
+        { id: 'charm_skull_plunger', kind: 'charm', target: 'skull_plunger', name: 'Grim Plunger', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Trinket · Winning any fight restores +4 HP and grants +1 Limit Charge next fight.' }
+    ],
+
+    WINGS: {
+        basement: {
+            id: 'basement', name: 'Basement Smokehouse', em: '🔥', reqLabel: '120 XP or 1 Win',
+            desc: 'Gritty underground smoker & rusty punching bag—built for aggressive brawler & bleed decks.',
+            items: [
+                { kind: 'food', food: 'Ghost Jerky', em: '🥩', desc: 'Adds Spicy Surprise, Rust-Pipe Flurry & Capsaicin Burst to your starter deck.' },
+                { kind: 'food', food: 'Bone Broth', em: '🍖', desc: 'Adds Skullcracker Guard, Fiber Shield & Warmth for a bruiser block-smash deck.' },
+                { kind: 'lifestyle', evIdx: 7, name: 'Iron Punching Bag', em: '🥊', desc: 'Start the run with +2 Strength (−2 Max HP).' }
+            ]
+        },
+        rooftop: {
+            id: 'rooftop', name: 'Rooftop Brew Lab', em: '🧪', reqLabel: '340 XP or 3 Wins',
+            desc: 'Illicit moonshine still & black-market stash—built for high-risk poison, tempo & berserker runs.',
+            items: [
+                { kind: 'food', food: 'Sludge Espresso', em: '☣️', desc: 'Adds Overclock, Molotov Laxative & Jitter Strike for turbo poison-tempo turns.' },
+                { kind: 'food', food: 'Midnight Moonshine', em: '🥃', desc: 'Adds Veteran’s Grit, Rage Strike & Liquid Courage for reckless high-burst combos.' },
+                { kind: 'lifestyle', evIdx: 8, name: 'Black-Market Stash', em: '💼', desc: 'Start with +45 ATP and 1 random Run Charm.' }
+            ]
+        }
+    },
+
+    read() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || '{}');
+            return {
+                xp: Math.max(0, Math.floor(Number(raw.xp) || 0)),
+                wins: Math.max(0, Math.floor(Number(raw.wins) || 0)),
+                bossKills: Array.isArray(raw.bossKills) ? [...new Set(raw.bossKills)] : [],
+                puzzlesCleared: Array.isArray(raw.puzzlesCleared) ? [...new Set(raw.puzzlesCleared.map(Number))] : [],
+                skin: this.SKINS[raw.skin] ? raw.skin : 'veteran',
+                limitStyle: raw.limitStyle === 'veteran_overkill' ? 'veteran_overkill' : 'paw_slam'
+            };
+        } catch {
+            return { xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam' };
+        }
+    },
+
+    write(data) {
+        try { localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data)); } catch {}
+        return data;
+    },
+
+    isUnlocked(kind, target, data = this.read()) {
+        if (kind === 'skin' && target === 'veteran') return true;
+        const item = this.UNLOCKS.find(u => u.kind === kind && u.target === target);
+        if (!item) return true;
+        return data.xp >= item.reqXp || data.wins >= item.reqWins;
+    },
+
+    unlockedCards(data = this.read()) {
+        return this.UNLOCKS.filter(u => u.kind === 'card' && this.isUnlocked('card', u.target, data)).map(u => u.target);
+    },
+
+    lockedCards(data = this.read()) {
+        return new Set(this.UNLOCKS.filter(u => u.kind === 'card' && !this.isUnlocked('card', u.target, data)).map(u => u.target));
+    },
+
+    lockedCharms(data = this.read()) {
+        return new Set(this.UNLOCKS.filter(u => u.kind === 'charm' && !this.isUnlocked('charm', u.target, data)).map(u => u.target));
+    },
+
+    activeSkin(data = this.read()) {
+        const id = this.isUnlocked('skin', data.skin, data) ? data.skin : 'veteran';
+        return this.SKINS[id] || this.SKINS.veteran;
+    },
+
+    equipSkin(skinId) {
+        const d = this.read();
+        if (!this.SKINS[skinId] || !this.isUnlocked('skin', skinId, d)) return false;
+        d.skin = skinId;
+        this.write(d);
+        this.applySkinVisuals();
+        this.syncHouseUI();
+        SFX.play?.('click');
+        return true;
+    },
+
+    toggleLimitStyle() {
+        const d = this.read();
+        if (!this.isUnlocked('limit', 'veteran_overkill', d)) return false;
+        d.limitStyle = d.limitStyle === 'veteran_overkill' ? 'paw_slam' : 'veteran_overkill';
+        this.write(d);
+        SFX.play?.('click');
+        return true;
+    },
+
+    awardXp(amount, reason = '', opts = {}) {
+        const before = this.read();
+        const prevUnlocked = new Set(this.UNLOCKS.filter(u => this.isUnlocked(u.kind, u.target, before)).map(u => u.id));
+        const next = { ...before, xp: before.xp + Math.max(0, Math.round(amount || 0)) };
+        if (opts.win) next.wins++;
+        if (opts.boss && !next.bossKills.includes(opts.boss)) next.bossKills = [...next.bossKills, opts.boss];
+        if (Number.isInteger(opts.puzzle) && !next.puzzlesCleared.includes(opts.puzzle)) {
+            next.puzzlesCleared = [...next.puzzlesCleared, opts.puzzle];
+        }
+        this.write(next);
+        const newly = this.UNLOCKS.filter(u => !prevUnlocked.has(u.id) && this.isUnlocked(u.kind, u.target, next));
+        return { xpGained: amount, totalXp: next.xp, newly, reason };
+    },
+
+    // Apply equipped skin sprite sheet to House, Corridor, Combat & Hero Portrait!
+    applySkinVisuals() {
+        const skin = this.activeSkin();
+        const url = `url('${skin.sheet}')`;
+        const hsPlayer = document.getElementById('hs-player');
+        if (hsPlayer) hsPlayer.style.backgroundImage = url;
+        ['hero-fight-sprite', 'hero-sprite'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.style.setProperty('--hero-sheet-image', url);
+            el.style.setProperty('--hero-weapon-glow', skin.glow);
+            el.dataset.heroSkin = skin.id;
+        });
+        if (typeof FIGHT_BOX_ART !== 'undefined' && FIGHT_BOX_ART.hero) {
+            FIGHT_BOX_ART.hero.art = skin.portrait;
+        }
+    },
+
+    // Combat Hooks for Gameplay-Altering Skins & Unlockable Charms / Companions
+    onFightStart() {
+        if (S._spin) return;
+        const skin = this.activeSkin();
+        S._activeSkinId = skin.id;
+        S._canteenTriggered = false;
+        S._alchSkillRefunded = false;
+        S._corsairCritReady = false;
+        S._boarVulnReady = false;
+        S._crowDrawReady = false;
+
+        if (!S._skinRunApplied) {
+            S._skinRunApplied = true;
+            if (skin.id === 'alchemist') { S.hero.int = (S.hero.int || 0) + 2; }
+            if (skin.id === 'corsair') { S.hero.maxHp = Math.max(8, S.hero.maxHp - 2); S.hero.hp = Math.min(S.hero.hp, S.hero.maxHp); }
+        }
+        if (skin.id === 'ronin') {
+            S.block += 3;
+            G.addLog('⛩ Iron Ronin Skin: +3 opening Block & attacks pierce 3 Armor.', 'sys');
+        }
+        if (skin.id === 'corsair') {
+            S.energy = (S.energy || 0) + 1;
+            G.addLog('☠ Void Corsair Skin: +1 Turn-1 Energy & +5 bonus damage on 1st Attack.', 'sys');
+        }
+        if (S._skullPlungerNextLimit) {
+            S._skullPlungerNextLimit = false;
+            S.pounceCharge = Math.min(4, (S.pounceCharge || 0) + 1);
+            G.addLog('🪠 Grim Plunger: +1 starting Limit charge!', 'sys');
+        }
+        // New Unlockable Companion Start-of-Fight Passives
+        if ((S.companions || []).some(c => c.id === 'iron_boar')) {
+            S.block += 3;
+            S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 1;
+            G.addLog('🐗 Grit (Gutter Brawler): +3 opening Block & +1 Strength!', 'sys');
+        }
+        if ((S.companions || []).some(c => c.id === 'plague_crow') && S.enemy) {
+            S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 2);
+            G.addLog('🐦‍⬛ Vex (Plague Alchemist): Inflicts 2 opening Poison!', 'sys');
+        }
+    },
+
+    onTurnStart() {
+        if (S._spin) return;
+        S._alchSkillRefunded = false;
+        S._corsairCritReady = S._activeSkinId === 'corsair';
+        S._boarVulnReady = (S.companions || []).some(c => c.id === 'iron_boar');
+        S._crowDrawReady = (S.companions || []).some(c => c.id === 'plague_crow');
+    },
+
+    onAfterCard(card, ctx = Folio.live()) {
+        const st = ctx.S;
+        if (st._spin) return;
+        // Wasteland Alchemist: 1st Skill/turn refunds +1 Energy
+        if (st._activeSkinId === 'alchemist' && !st._alchSkillRefunded && card.type === 'skill') {
+            st._alchSkillRefunded = true;
+            st.energy += 1;
+            if (!ctx.preview) ctx.G.addLog('🧪 Wasteland Alchemist: +1 Energy refunded!', 'heal');
+        }
+        // Grit Gear: 1st Attack/turn applies 1 Vulnerable
+        if (st._boarVulnReady && card.type === 'attack' && st.enemy?.hp > 0) {
+            st._boarVulnReady = false;
+            st.enemy.buffs.vuln = (st.enemy.buffs.vuln || 0) + 1;
+            if (!ctx.preview) {
+                ctx.G.addLog('🐗 Grit’s Spiked Knuckles: +1 Vulnerable!', 'sys');
+                G.pulsePartyCompanion?.('iron_boar');
+            }
+        }
+        // Vex Gear: 1st Poison/Debuff card draws 1
+        if (st._crowDrawReady && ['poison3', 'weak2', 'vuln2', 'glass_dart', 'plague_flask', 'volatile_brew', 'vibe_scan'].includes(card.sp)) {
+            st._crowDrawReady = false;
+            ctx.G.drawCards(1);
+            if (!ctx.preview) {
+                ctx.G.addLog('🐦‍⬛ Vex’s Venom Censer: Draw 1 card!', 'sys');
+                G.pulsePartyCompanion?.('plague_crow');
+            }
+        }
+    },
+
+    // Check Moonshine Canteen charm when hero HP drops <= 50%
+    checkLowHpCharm() {
+        if (S._spin || S._canteenTriggered || !S.charms?.includes('flask_of_fury')) return;
+        if (S.hero && S.hero.hp > 0 && S.hero.hp <= S.hero.maxHp * 0.5) {
+            S._canteenTriggered = true;
+            S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 3;
+            S.block += 10;
+            G.addLog('🥃 Moonshine Canteen triggered! +3 STR & +10 Block!', 'heal');
+            G.spawnFloatingText?.('hero-box', '🥃 +3 STR · +10 BLK', 'ft-heal');
+        }
+    },
+
+    // ── 2-KEY ROYAL THRONE GATE (Harder path to The Mega Cat!) ──
+    KEY_NODES: ['n6', 'n14', 'n11', 'n10'],
+    throneKeys(state = S) {
+        const cleared = state?.mapCleared || [];
+        let keys = 0;
+        this.KEY_NODES.forEach(id => { if (cleared.includes(id)) keys++; });
+        if (typeof Legacy !== 'undefined' && Array.isArray(Legacy.foes)) {
+            Legacy.foes.forEach(f => { if (cleared.includes(f.line)) keys++; });
+        }
+        if (state?._runPuzzleKey) keys++;
+        return keys;
+    },
+
+    bossUnlocked(state = S) {
+        return this.throneKeys(state) >= 2;
+    },
+
+    // Decorate Map Header & Boss Node with Keys, Puzzle Shrine & Vault!
+    decorateMap() {
+        const keys = this.throneKeys();
+        const unlocked = keys >= 2;
+        const status = document.getElementById('map-status');
+        if (status && !status.querySelector('.pg-map-keys')) {
+            status.insertAdjacentHTML('beforeend',
+                ` &nbsp;·&nbsp; <span class="pg-map-keys" style="color:${unlocked ? '#8cf8be' : '#ff9da6'}" title="Earn 2 Throne Keys from Elites, Koi Palace, Steam Court, Ninth Stall, or Tactical Trials to unseal The Mega Cat!">🔑 Keys ${Math.min(keys, 2)}/2</span>`);
+        }
+        const bossNode = document.getElementById('mnode-n9');
+        if (bossNode) {
+            bossNode.querySelector('.pg-boss-lock')?.remove();
+            const badge = document.createElement('span');
+            badge.className = 'pg-boss-lock' + (unlocked ? ' open' : '');
+            badge.textContent = unlocked ? '🔓 UNSEALED' : `🔐 ${keys}/2 KEYS`;
+            bossNode.append(badge);
+            if (!unlocked) {
+                bossNode.title = `Mega Cat Sealed (${keys}/2 Throne Keys). Clear Elites, Koi Palace, Steam Court, Ninth Stall, or Map Tactical Trials to earn keys!`;
+            }
+        }
+        const tools = document.querySelector('#s-map .route-tools');
+        if (tools) {
+            let trialsBtn = document.getElementById('map-trials-btn');
+            if (!trialsBtn) {
+                trialsBtn = document.createElement('button');
+                trialsBtn.type = 'button';
+                trialsBtn.id = 'map-trials-btn';
+                trialsBtn.className = 'map-bestiary';
+                trialsBtn.onclick = () => this.openMapTrials();
+                tools.prepend(trialsBtn);
+            }
+            const clearedCount = this.read().puzzlesCleared.length;
+            const totalTrials = this.allPuzzles().length || 23;
+            trialsBtn.textContent = `🧩 Trials (${clearedCount}/${totalTrials})${S._runPuzzleKey ? ' ✓' : ' +KEY'}`;
+            trialsBtn.title = 'Play tactical one-turn puzzles during your run for +35 ATP, +1 Throne Key, Card Upgrade & Veteran XP!';
+
+            let vaultBtn = document.getElementById('map-vault-btn');
+            if (!vaultBtn) {
+                vaultBtn = document.createElement('button');
+                vaultBtn.type = 'button';
+                vaultBtn.id = 'map-vault-btn';
+                vaultBtn.className = 'map-bestiary';
+                vaultBtn.onclick = () => this.openVault();
+                tools.append(vaultBtn);
+            }
+            vaultBtn.textContent = `🏆 Vault (${this.read().xp} XP)`;
+        }
+    },
+
+    // ── IN-RUN TACTICAL PUZZLE SHRINE (Embedded inside Map Exploration!) ──
+    allPuzzles() {
+        const list = [];
+        if (typeof Spin !== 'undefined' && Array.isArray(Spin.jobs)) {
+            Spin.jobs.forEach((j, idx) => list.push({ id: idx, series: 'Laundry Night', title: j.title, foe: j.foe, brief: j.brief }));
+        }
+        if (typeof Encore !== 'undefined' && Array.isArray(Encore.acts)) {
+            Encore.acts.forEach((j, idx) => list.push({ id: 3 + idx, series: 'Grand Finale', title: j.title, foe: j.foe, brief: j.brief }));
+        }
+        if (typeof Overture !== 'undefined' && Array.isArray(Overture.shows)) {
+            Overture.shows.forEach((j, idx) => list.push({ id: Overture.first + idx, series: 'Double Feature', title: j.title, foe: j.foe, brief: j.brief }));
+        }
+        return list;
+    },
+
+    openMapTrials() {
+        const data = this.read();
+        const clearedSet = new Set(data.puzzlesCleared);
+        const list = this.allPuzzles();
+        const runLootClaimed = !!S._runPuzzleKey;
+        const rows = list.map(p => {
+            const done = clearedSet.has(p.id);
+            return `<article class="pg-trial-item${done ? ' cleared' : ''}">` +
+                `<header><span>${p.series}</span><span>${done ? '✓ CLEARED' : '+40 XP · +1 SEAL'}</span></header>` +
+                `<strong>${p.title} · vs ${p.foe}</strong>` +
+                `<small>${p.brief}</small>` +
+                `<button type="button" class="pg-btn" onclick="Progression.launchMapPuzzle(${p.id})">${done ? 'Replay Trial' : 'Enter Trial →'}</button>` +
+                `</article>`;
+        }).join('');
+        G.popShow('🧩 Dungeon Tactical Trials',
+            `<section class="pg-trials-modal">` +
+            `<div class="pg-trials-banner">` +
+            (runLootClaimed
+                ? `<b>Run Trial Bounty Claimed!</b> You already earned this run’s <b>+1 Throne Key</b>, <b>+35 ATP</b> &amp; Card Polish. Clear any remaining unsolved puzzles for permanent <b>+40 Veteran XP</b> &amp; <b>+1 Royal Seal</b> each!`
+                : `Solve any 1-turn tactical puzzle right from the dungeon map without losing your run! Winning awards <b>+1 Throne Key</b> (unseals Mega Cat), <b>+35 ATP</b>, a free <b>Card Polish ★</b>, plus permanent <b>+40 Veteran XP</b> &amp; <b>+1 Royal Seal</b>!`) +
+            `</div><div class="pg-trial-grid">${rows}</div></section>`, null, 'Back to Map');
+    },
+
+    async launchMapPuzzle(index) {
+        if (typeof Spin === 'undefined') return false;
+        document.getElementById('game-popover')?.hidePopover?.();
+        this._savedRun = S;
+        this._activeMapPuzzle = index;
+        Spin.open(index);
+        await Spin.start(index);
+        return !!S._spin;
+    },
+
+    restoreMapAfterPuzzle(won) {
+        if (!this._savedRun) return false;
+        const puzzleIdx = this._activeMapPuzzle;
+        const saved = this._savedRun;
+        this._savedRun = null;
+        this._activeMapPuzzle = null;
+
+        // Clean up spin fight UI & restore exact active campaign state!
+        if (typeof Spin !== 'undefined') {
+            Spin.panel?.close?.();
+            const btn = document.getElementById('btn-flush');
+            if (btn && Spin.flushLabel) { btn.textContent = Spin.flushLabel; btn.title = Spin.flushTitle || ''; }
+        }
+        document.getElementById('s-fight')?.classList.remove('wash-attempt');
+        Dojo?.stopActor?.();
+        Director?.hideCard?.();
+        if (typeof Director !== 'undefined') Director.queueList = [];
+
+        S = saved;
+        window.S = S;
+        G.showMap();
+        this.applySkinVisuals();
+
+        if (won && Number.isInteger(puzzleIdx)) {
+            const firstClear = !this.read().puzzlesCleared.includes(puzzleIdx);
+            const msgs = [];
+            if (!S._runPuzzleKey) {
+                S._runPuzzleKey = true;
+                S.atp = (S.atp || 0) + 35;
+                msgs.push('🔑 +1 Throne Key', '💰 +35 ATP');
+                const unupgraded = [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])].find(c => !c.upgraded);
+                if (unupgraded) {
+                    unupgraded.upgraded = true;
+                    msgs.push(`★ Polished ${CARDS[unupgraded.cid]?.name || 'Card'}`);
+                }
+            }
+            if (firstClear) {
+                G.earnRoyalSeals?.(1);
+                S._royalSealsEarned = (S._royalSealsEarned || 0) + 1;
+                const award = this.awardXp(40, 'Tactical Trial cleared', { puzzle: puzzleIdx });
+                msgs.push('👑 +1 Royal Seal', '⭐ +40 Veteran XP');
+                if (award.newly.length) msgs.push(`🎉 UNLOCKED: ${award.newly.map(u => u.name).join(', ')}`);
+            } else {
+                this.awardXp(10, 'Trial practice');
+                msgs.push('⭐ +10 Veteran XP');
+            }
+            G.buildMap();
+            SFX.victoryFanfare?.('S');
+            G.popShow('🧩 Tactical Trial Conquered!',
+                `<div class="pg-trials-banner"><b>Victory!</b> Your run continues with fresh rewards:<br><br><b>${msgs.join(' &nbsp;·&nbsp; ')}</b></div>`,
+                null, 'Continue Run');
+        }
+        return true;
+    },
+
+    // ── UNLOCKABLE STARTING HOUSE WINGS & SKIN SELECTOR ──
+    syncHouseUI() {
+        const bar = document.querySelector('#s-house .room-quick-bar');
+        if (!bar) return;
+        const data = this.read();
+        ['basement', 'rooftop'].forEach(wId => {
+            const wing = this.WINGS[wId];
+            const unlocked = this.isUnlocked('wing', wId, data);
+            let btn = document.getElementById(`pg-wing-${wId}`);
+            if (!btn) {
+                btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `pg-wing-${wId}`;
+                btn.className = 'rq-btn pg-wing-btn';
+                bar.append(btn);
+            }
+            btn.classList.toggle('locked', !unlocked);
+            btn.textContent = unlocked ? `${wing.em} ${wing.name.split(' ')[1]}` : `🔒 ${wing.name.split(' ')[1]}`;
+            btn.title = unlocked ? `${wing.name}: ${wing.desc}` : `Locked — Unlock at ${wing.reqLabel} in the Vault!`;
+            btn.onclick = () => unlocked ? this.openHouseWing(wId) : this.openVault('wings');
+        });
+
+        let skinBtn = document.getElementById('pg-house-skin-btn');
+        if (!skinBtn) {
+            skinBtn = document.createElement('button');
+            skinBtn.type = 'button';
+            skinBtn.id = 'pg-house-skin-btn';
+            skinBtn.className = 'rq-btn pg-skin-btn';
+            skinBtn.onclick = () => this.openVault('skins');
+            bar.append(skinBtn);
+        }
+        const skin = this.activeSkin(data);
+        skinBtn.textContent = `🎭 ${skin.name.split(' ')[0]}`;
+        skinBtn.title = `Active Hero Skin: ${skin.name} — ${skin.perk}. Click to open Vault & swap skins!`;
+        this.applySkinVisuals();
+    },
+
+    openHouseWing(wingId) {
+        const wing = this.WINGS[wingId];
+        if (!wing) return;
+        const choices = wing.items.map((item, idx) => {
+            const taken = item.kind === 'food'
+                ? (S.foods || []).includes(item.food)
+                : (S.lifestyles || []).includes(item.evIdx);
+            const full = item.kind === 'food' ? (S.foods || []).length >= 2 : (S.lifestyles || []).length >= 2;
+            const disabled = taken || full;
+            const status = taken ? '✓ Sealed in loadout' : full ? 'Slot full (2/2)' : 'Click to add to starter build';
+            return `<button type="button" class="pg-wing-choice" ${disabled ? 'disabled' : ''} onclick="Progression.pickWingItem('${wingId}',${idx})">` +
+                `<strong>${item.em} ${item.kind === 'food' ? item.food : item.name}</strong>` +
+                `<small>${item.desc}</small><em>${status}</em></button>`;
+        }).join('');
+        G.popShow(`${wing.em} ${wing.name}`,
+            `<section class="pg-wing-modal"><p style="margin:0;color:#dfd4be;font-size:.86rem">${wing.desc}</p>` +
+            `<div class="pg-wing-choices">${choices}</div></section>`, null, 'Close');
+    },
+
+    pickWingItem(wingId, idx) {
+        const wing = this.WINGS[wingId];
+        const item = wing?.items?.[idx];
+        if (!item) return;
+        if (item.kind === 'food') {
+            if ((S.foods || []).length >= 2 || S.foods.includes(item.food)) return;
+            S.foods.push(item.food);
+        } else {
+            if ((S.lifestyles || []).length >= 2 || S.lifestyles.includes(item.evIdx)) return;
+            S.lifestyles.push(item.evIdx);
+        }
+        SFX.play?.('loot');
+        G.updateHouseSidebar?.();
+        this.openHouseWing(wingId);
+    },
+
+    // ── TITLE SCREEN VAULT BUTTON ──
+    mountTitleButton() {
+        const btns = document.querySelector('#s-title .t-btns');
+        if (!btns || document.getElementById('btn-spire-vault')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'btn-spire-vault';
+        btn.className = 'btn-ghost';
+        btn.setAttribute('aria-haspopup', 'dialog');
+        btn.setAttribute('aria-controls', 'game-popover');
+        btn.onclick = () => this.openVault('skins');
+        const throneBtn = btns.querySelector('.throne-title-button');
+        if (throneBtn) throneBtn.after(btn); else btns.append(btn);
+        this.syncTitleButton();
+    },
+
+    syncTitleButton() {
+        const btn = document.getElementById('btn-spire-vault');
+        if (!btn) return;
+        const d = this.read();
+        const unlocked = this.UNLOCKS.filter(u => this.isUnlocked(u.kind, u.target, d)).length;
+        btn.innerHTML = `🏆 VAULT &amp; SKINS <span>${unlocked}/${this.UNLOCKS.length} · ${d.xp} XP</span>`;
+    },
+
+    // ── SPIRE UNLOCK VAULT & ARMORY MODAL ──
+    openVault(tab = 'skins') {
+        const d = this.read();
+        const unlockedCount = this.UNLOCKS.filter(u => this.isUnlocked(u.kind, u.target, d)).length;
+        const nextLocked = this.UNLOCKS.find(u => !this.isUnlocked(u.kind, u.target, d));
+        const maxXp = 480;
+        const pct = Math.min(100, Math.round((d.xp / maxXp) * 100));
+
+        const renderSkins = () => Object.values(this.SKINS).map(skin => {
+            const ok = this.isUnlocked('skin', skin.id, d);
+            const eq = d.skin === skin.id;
+            return `<article class="pg-card${ok ? '' : ' locked'}${eq ? ' equipped' : ''}">` +
+                `<div class="pg-card-top"><span class="pg-portrait"><img src="${skin.portrait}" alt="${skin.name}"></span>` +
+                `<div class="pg-card-copy"><strong>${skin.name}</strong><small>${skin.tag}</small></div></div>` +
+                `<p class="pg-card-desc">${skin.lore}</p>` +
+                `<div class="pg-card-perk">${skin.perk}</div>` +
+                `<button type="button" class="pg-btn${eq ? ' is-on' : ''}" ${!ok || eq ? 'disabled' : ''} onclick="if(Progression.equipSkin('${skin.id}'))Progression.openVault('skins')">${eq ? '✓ Equipped' : ok ? 'Equip Skin' : `🔒 ${skin.reqLabel}`}</button>` +
+                `</article>`;
+        }).join('');
+
+        const renderWings = () => {
+            const comps = [
+                { id: 'iron_boar', name: 'Grit · Gutter Brawler', tag: 'PLAYABLE ALLY', img: 'assets/sprites/companion_iron_boar.webp', desc: 'Scarred punk iron-tusked boar tank with Brass Knuckles & Manhole Riot Shield.', perk: '+3 Opening Block & +1 STR · 1st Attack/turn inflicts 1 Vulnerable · Ult: Iron Wrecking Ball', req: '120 XP or 1 Win' },
+                { id: 'plague_crow', name: 'Vex · Plague Alchemist', tag: 'PLAYABLE ALLY', img: 'assets/sprites/companion_plague_crow.webp', desc: 'Brass-masked dark-fantasy crow mercenary slinging toxic flasks & venom censer.', perk: '2 Opening Poison · 1st Poison/Debuff card draws 1 · Ult: Miasma Cataclysm', req: '220 XP or 2 Wins' }
+            ].map(c => {
+                const ok = this.isUnlocked('companion', c.id, d);
+                return `<article class="pg-card${ok ? '' : ' locked'}">` +
+                    `<div class="pg-card-top"><span class="pg-portrait"><img src="${c.img}" alt="${c.name}"></span>` +
+                    `<div class="pg-card-copy"><strong>${c.name}</strong><small>${c.tag}</small></div></div>` +
+                    `<p class="pg-card-desc">${c.desc}</p><div class="pg-card-perk">${c.perk}</div>` +
+                    `<button type="button" class="pg-btn${ok ? ' is-on' : ''}" disabled>${ok ? '✓ Available in Party Draft' : `🔒 ${c.req}`}</button></article>`;
+            });
+            const wings = Object.values(this.WINGS).map(w => {
+                const ok = this.isUnlocked('wing', w.id, d);
+                return `<article class="pg-card${ok ? '' : ' locked'}">` +
+                    `<div class="pg-card-copy"><strong>${w.em} ${w.name}</strong><small>STARTING HOUSE WING</small></div>` +
+                    `<p class="pg-card-desc">${w.desc}</p>` +
+                    `<div class="pg-card-perk">${w.items.map(i => i.em + ' ' + (i.food || i.name)).join(' · ')}</div>` +
+                    `<button type="button" class="pg-btn${ok ? ' is-on' : ''}" disabled>${ok ? '✓ Unlocked in Sim House' : `🔒 ${w.reqLabel}`}</button></article>`;
+            });
+            return [...comps, ...wings].join('');
+        };
+
+        const renderArsenal = () => this.UNLOCKS.filter(u => ['card', 'charm', 'summon', 'limit'].includes(u.kind)).map(u => {
+            const ok = this.isUnlocked(u.kind, u.target, d);
+            const isLimit = u.kind === 'limit';
+            const armed = isLimit && d.limitStyle === 'veteran_overkill';
+            return `<article class="pg-card${ok ? '' : ' locked'}${armed ? ' equipped' : ''}">` +
+                `<div class="pg-card-copy"><strong>${u.name}</strong><small>${u.kind.toUpperCase()}</small></div>` +
+                `<p class="pg-card-desc">${u.desc}</p>` +
+                (isLimit
+                    ? `<button type="button" class="pg-btn${armed ? ' is-on' : ''}" ${ok ? '' : 'disabled'} onclick="Progression.toggleLimitStyle();Progression.openVault('arsenal')">${!ok ? `🔒 ${u.reqLabel}` : armed ? '✓ Armed (Veteran Overkill)' : 'Arm Veteran Overkill'}</button>`
+                    : `<button type="button" class="pg-btn${ok ? ' is-on' : ''}" disabled>${ok ? '✓ Unlocked in Run Pool' : `🔒 ${u.reqLabel}`}</button>`) +
+                `</article>`;
+        }).join('');
+
+        const bodyHtml = tab === 'wings' ? renderWings() : tab === 'arsenal' ? renderArsenal() : renderSkins();
+        G.popShow('🏆 Veteran’s Vault & Armory',
+            `<section class="pg-vault">` +
+            `<div class="pg-xp-head">` +
+            `<div class="pg-xp-row"><span>⭐ Veteran XP: ${d.xp} / ${maxXp}</span><span>🏆 Wins: ${d.wins} · 🧩 Trials: ${d.puzzlesCleared.length}/${this.allPuzzles().length || 23} · 🔓 ${unlockedCount}/${this.UNLOCKS.length}</span></div>` +
+            `<div class="pg-xp-track"><div class="pg-xp-fill" style="width:${pct}%"></div></div>` +
+            `<small style="color:#d6cbb8;font-size:11px">${nextLocked ? `Next milestone: <b>${nextLocked.name}</b> (${nextLocked.reqLabel}) — earn XP from fights, bosses, and Map Trials!` : 'All Veteran milestones unlocked! Every skin, mercenary, wing, card, charm & summon is yours.'}</small>` +
+            `</div>` +
+            `<div class="pg-tabs" role="tablist">` +
+            `<button type="button" class="pg-tab${tab === 'skins' ? ' active' : ''}" onclick="Progression.openVault('skins')">🎭 Hero Skins (4)</button>` +
+            `<button type="button" class="pg-tab${tab === 'wings' ? ' active' : ''}" onclick="Progression.openVault('wings')">🐾 Mercs &amp; House Wings (4)</button>` +
+            `<button type="button" class="pg-tab${tab === 'arsenal' ? ' active' : ''}" onclick="Progression.openVault('arsenal')">🃏 Cards, Charms &amp; Summons (9)</button>` +
+            `</div>` +
+            `<div class="pg-grid${tab !== 'arsenal' ? ' pg-grid-2' : ''}">${bodyHtml}</div>` +
+            `</section>`, null, 'Close');
+        this.syncTitleButton();
+    },
+
+    // Award Veteran XP on combat victories & run completion
+    onFightWon(enemy) {
+        if (S._spin || !enemy) return;
+        const gain = enemy.isBoss ? (S.difficulty === 'panic' ? 200 : 120)
+            : (enemy.name === 'Goldie the Unflushable' || enemy.name === 'The Hush' || enemy.rival) ? 60
+            : enemy.isElite ? 45 : 25;
+        const res = this.awardXp(gain, enemy.name, { win: !!enemy.isBoss, boss: enemy.isBoss || enemy.isElite || enemy.rival ? enemy.name : null });
+        S._runVeteranXp = (S._runVeteranXp || 0) + gain;
+        S._runNewUnlocks = [...(S._runNewUnlocks || []), ...res.newly.map(u => u.name)];
+        if (S.charms?.includes('skull_plunger')) {
+            const heal = Math.min(4, Math.max(0, S.hero.maxHp - S.hero.hp));
+            if (heal) S.hero.hp += heal;
+            S._skullPlungerNextLimit = true;
+            G.addLog(`🪠 Grim Plunger: +${heal} HP & +1 Limit charge next fight!`, 'heal');
+        }
+        this.syncTitleButton();
+    },
+
+    onResult() {
+        const statsEl = document.getElementById('res-stats');
+        if (!statsEl) return;
+        statsEl.parentElement?.querySelector('.pg-run-xp')?.remove();
+        const d = this.read();
+        const gained = S._runVeteranXp || 0;
+        const unlocked = [...new Set(S._runNewUnlocks || [])];
+        const pct = Math.min(100, Math.round((d.xp / 480) * 100));
+        const box = document.createElement('section');
+        box.className = 'pg-run-xp';
+        box.innerHTML =
+            `<div class="pg-xp-row"><span>⭐ Veteran Progression · +${gained} XP This Run (${d.xp} Total)</span>` +
+            `<button type="button" class="pg-btn" onclick="Progression.openVault()">🏆 Open Vault</button></div>` +
+            `<div class="pg-xp-track"><div class="pg-xp-fill" style="width:${pct}%"></div></div>` +
+            (unlocked.length ? `<div class="pg-run-xp-new">🎉 NEWLY UNLOCKED: ${unlocked.join(' · ')}</div>` : '');
+        statsEl.before(box);
+        this.syncTitleButton();
+    }
+};
+window.Progression = Progression;
+document.addEventListener('DOMContentLoaded', () => {
+    Progression.mountTitleButton();
+    Progression.applySkinVisuals();
+});
