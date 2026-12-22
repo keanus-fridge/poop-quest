@@ -376,11 +376,176 @@ const TacticsHUD = {
         if (!pill) {
             pill = document.createElement('div');
             pill.className = 'th-next-move';
-            pill.setAttribute('aria-hidden', 'true');
+            pill.setAttribute('role', 'button');
+            pill.setAttribute('tabindex', '0');
+            pill.title = 'Click (or press I) to open full Enemy Move Cycle & Counter-Strategy Dossier!';
+            pill.onclick = () => this.openEnemyDossier();
+            pill.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.openEnemyDossier(); } };
             box.append(pill);
         }
         pill.dataset.tone = tone;
-        pill.innerHTML = `<span>NEXT →</span><b>${title} · ${detail}</b>`;
+        pill.innerHTML = `<span>NEXT →</span><b>${title} · ${detail}</b><em class="th-peek-i" aria-hidden="true">I</em>`;
+    },
+
+    // Full Interactive Enemy Move Cycle & Counter-Strategy Dossier (Click #en-intent / NEXT → or press I)
+    enemyCounterTip(name) {
+        const tips = {
+            'Cat Ninja': 'Block Turn 1 Twin Plunger Slash (4×2) to trigger a Riposte Parry and steal Moonpaw, or burst before his 3-hit Plunger Fan!',
+            'Gut Goblin': 'Watch for Pickpocket (+1 Card Cost next turn) and Toot Cloud (Dizzy). Burst him before Snack Break heals +4 HP.',
+            'Sludge Slug': 'High HP tank. Save multi-hits/pierce for Slime Coat (+15 Block) and guard hard on Sludge Slam (12 dmg).',
+            'Tummy Troll': 'Tummy Rumble makes your next card add +2 Stress—play a cheap Calm/Block card right after it.',
+            'Bloat Spirit': 'Siphon steals −1 Energy next turn. Spend your heavy 2-cost cards on the Siphon turn and brace for Poltergeist Parade (3×3).',
+            'Cramp Demon': 'Lockup applies Vulnerable (+50% dmg taken)—either cleanse, over-block, or Weak-debuff him before Knot Strike lands!',
+            'Cistern Warden': 'Pressure builds on Faultline Windup (+6 next hit) before Faultline bursts. Guard or Weak him right on the burst turn!',
+            'Mireglass Oracle': 'Glass Miasma poisons & weakens you. Use Block/Skills during Weak turns and punish Refraction.',
+            'Sump Leviathan': 'Riptide strips 5 Block BEFORE hitting—either anchor Block, over-block by 5+, or go full offense on Scale Shell turns.',
+            'Porcelain Paladin': 'Break its Charge rhythm: guard Bidet Jetstream (multi-hit + charge) and chip through Chrome Guard.',
+            'Suds Colossus': 'Full Rinse scrubs Poison/Weak/Vuln into extra Foam Block! Wait until right AFTER Full Rinse to commit big debuffs.',
+            'Three-Ply Trickster': 'Ribbon Snare makes cards cost +1 next turn—bank 0-cost cards or Energy skills for that turn and parry Three-Ply Flurry (3×3).',
+            'Goldie the Unflushable': 'Hold your Duel summon and charge Limit for Turn 2—firing Crown Fusion turns The Great Flush into a +4 HP Royal Pardon!',
+            'The Hush': 'Never waste Energy in the Ninth Stall. Pair Companion Tag-Ins with Fusion/Limits to interrupt its Eclipse!',
+            'The Mega Cat': 'Track the ⚡ Fury notch (70% Pro Hard / 55% Normal)! Don’t push Phase II on an empty Block turn—burst past it with Guard or Limit ready.'
+        };
+        return tips[name] || 'Check the exact move order below: stack Block on heavy multi-hit turns to score Riposte Parries and burn big combos on Defense turns.';
+    },
+
+    formatPhaseRow(phase, clone, tag) {
+        if (!phase) return '';
+        const strike = G.enemyStrike(phase, { ...S, enemy: clone, block: 0, cardsPlayedThisTurn: 0, playedGuard: false });
+        const title = (phase.lbl || 'Move').split(' — ')[0];
+        let effect = '';
+        let tone = 'util';
+        if (strike) {
+            tone = (strike.damage >= 12 || strike.hits >= 3 || phase.strip) ? 'danger' : 'atk';
+            effect = strike.hits > 1 ? `⚔ ${strike.perHit} × ${strike.hits} (${strike.perHit * strike.hits} dmg)` : `⚔ ${strike.perHit} dmg`;
+            if (phase.strip) effect += ` · Strips ${phase.strip} Blk`;
+            if (phase.weak) effect += ` · Weak ${phase.weak}`;
+            if (phase.dizzy) effect += ' · Dizzy';
+        } else if (phase.type === 'def' || phase.type === 'pump' || phase.type === 'rinse') {
+            tone = 'def';
+            const defVal = (phase.val || 0) + (S._spin ? 0 : S.difficulty === 'panic' ? 6 : 2);
+            effect = `🛡 +${defVal} Block${phase.type === 'rinse' ? ' · Scrubs debuffs' : phase.type === 'pump' ? ' · Charges Slam' : ''}`;
+        } else if (phase.type === 'charge') {
+            tone = 'danger';
+            effect = `⚡ +${phase.val} Charge to next burst`;
+        } else if (phase.type === 'tnt') {
+            tone = 'debuff';
+            effect = '⛓ All cards cost +1 Energy next turn';
+        } else if (phase.type === 'poison' || phase.type === 'miasma') {
+            tone = 'debuff';
+            effect = `☠ +${phase.val || 2} Poison${phase.weak ? ` · Weak ${phase.weak}` : ''}`;
+        } else if (phase.type === 'drain') {
+            tone = 'debuff';
+            effect = `🔋 Steals −${phase.val || 1} Energy next turn`;
+        } else if (phase.type === 'vuln') {
+            tone = 'danger';
+            effect = `🎯 Applies ${phase.val || 2} Vulnerable (+50% dmg)`;
+        } else if (phase.type === 'stomach') {
+            tone = 'debuff';
+            effect = '💢 Next card adds +2 Stress';
+        } else if (phase.type === 'snack') {
+            tone = 'def';
+            effect = `🍖 Heals +${phase.val || 4} HP · +${phase.block || 4} Block`;
+        } else {
+            effect = phase.lbl || 'Special maneuver';
+        }
+        return `<div class="th-dossier-row" data-tone="${tone}${tag ? ' ' + tag : ''}">` +
+            `<span class="th-dossier-tag">${tag === 'now' ? '▶ NOW' : tag === 'next' ? '⏭ NEXT' : tag === 'phase2' ? '⚡ PHASE II' : '• CYCLE'}</span>` +
+            `<strong>${title}</strong><em>${effect}</em></div>`;
+    },
+
+    openEnemyDossier() {
+        if (S.screen !== 'fight' || !S.enemy) return false;
+        const foe = S.enemy;
+        const clone = { ...foe };
+        const diffLbl = S.difficulty === 'panic' ? 'PRO HARD' : 'NORMAL';
+        const curMove = G.nextEnemyMove(foe.hp, foe);
+        const halfNow = !foe.berserked && !foe.isBoss && (foe.bell || foe.hp <= foe.maxHp / 2);
+        const nextClone = { ...foe, phaseIdx: (foe.phaseIdx || 0) + (halfNow ? 0 : 1), bell: false, berserked: foe.berserked || halfNow };
+        const nextMove = G.nextEnemyMove(foe.hp, nextClone);
+
+        let rowsHtml = '';
+        if (foe.isBoss && typeof BOSS_PHASES !== 'undefined') {
+            const p1 = foe.phaseTwo ? BOSS_ENRAGED_PHASES : BOSS_PHASES;
+            const curIdx = (foe.phaseIdx || 0) % p1.length;
+            const nextIdx = ((foe.phaseIdx || 0) + 1) % p1.length;
+            rowsHtml += p1.map((m, i) => this.formatPhaseRow(Regent.attack(m, foe), clone, i === curIdx ? 'now' : i === nextIdx ? 'next' : '')).join('');
+            if (!foe.phaseTwo && typeof BOSS_ENRAGED_PHASES !== 'undefined') {
+                const thresh = Math.round((typeof Regent !== 'undefined' ? Regent.threshold() : 0.55) * 100);
+                rowsHtml += `<div class="th-dossier-sep">⚡ Phase II Enraged Rotation (Triggers at ≤ ${thresh}% HP)</div>`;
+                rowsHtml += BOSS_ENRAGED_PHASES.map(m => this.formatPhaseRow(m, clone, 'phase2')).join('');
+            }
+        } else if (typeof Palace !== 'undefined' && Palace.inside(foe) && Array.isArray(Palace.lord?.phases)) {
+            const pList = Palace.lord.phases;
+            const curIdx = Math.max(0, (S.turn || 1) - 1) % pList.length;
+            const nextIdx = (curIdx + 1) % pList.length;
+            rowsHtml += pList.map((m, i) => this.formatPhaseRow(m, clone, i === curIdx ? 'now' : i === nextIdx ? 'next' : '')).join('');
+            rowsHtml += `<div class="th-dossier-sep">👑 Crown Fusion Pardon: Fire Crown Fusion on The Great Flush to turn it into +4 HP!</div>`;
+        } else if (Array.isArray(foe.phases) && foe.phases.length && !foe.rival && foe.name !== Duel?.guardian?.name) {
+            const curIdx = (foe.phaseIdx || 0) % foe.phases.length;
+            const nextIdx = ((foe.phaseIdx || 0) + 1) % foe.phases.length;
+            rowsHtml += foe.phases.map((m, i) => this.formatPhaseRow(m, clone, i === curIdx && !halfNow ? 'now' : i === nextIdx ? 'next' : '')).join('');
+            if (!foe.berserked) {
+                rowsHtml += `<div class="th-dossier-sep">🔥 Half-HP Trigger (≤ 50% HP)</div>`;
+                rowsHtml += this.formatPhaseRow({ type: 'atk', val: 12 - (foe.atkBonus || 0) + (foe.ascensionAttackBonus || 0), lbl: 'BERSERK — Heavy Enraged Strike' }, clone, 'phase2');
+            }
+        } else {
+            if (curMove) rowsHtml += this.formatPhaseRow(curMove, clone, 'now');
+            if (nextMove && nextMove !== curMove) rowsHtml += this.formatPhaseRow(nextMove, nextClone, 'next');
+        }
+
+        const buffs = Object.entries(foe.buffs || {}).filter(([, v]) => v > 0).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(' · ') || 'None';
+        const portrait = (typeof FIGHT_BOX_ART !== 'undefined' && FIGHT_BOX_ART[foe.name]?.art) || foe.sprite || '';
+        const threshText = foe.isBoss
+            ? (foe.phaseTwo ? '⚡ Phase II Active' : `⚡ Phase II @ ${Math.round((typeof Regent !== 'undefined' ? Regent.threshold() : 0.55) * 100)}% HP (${Math.ceil(foe.maxHp * (typeof Regent !== 'undefined' ? Regent.threshold() : 0.55))} HP)`)
+            : foe.berserked ? '🔥 Berserk Triggered' : `🔥 Half-HP Trigger @ ${Math.floor(foe.maxHp / 2)} HP`;
+
+        G.popShow(`🔍 Tactical Dossier · ${foe.name}`,
+            `<section class="th-dossier-modal">` +
+            `<div class="th-dossier-head">` +
+            (portrait ? `<span class="th-dossier-img"><img src="${portrait}" alt="${foe.name}"></span>` : '') +
+            `<div class="th-dossier-meta">` +
+            `<div class="th-dossier-badges"><span>HP ${foe.hp}/${foe.maxHp}</span><span>🛡 Block ${foe.block || 0}</span><span>${diffLbl}</span><span>${threshText}</span></div>` +
+            `<small>Active Statuses: <b>${buffs}</b></small>` +
+            `<p class="th-dossier-tip">💡 ${this.enemyCounterTip(foe.name)}</p>` +
+            `</div></div>` +
+            `<div class="th-dossier-list">${rowsHtml}</div>` +
+            `</section>`, null, 'Back to Fight');
+        SFX.play?.('click');
+        return true;
+    },
+
+    // Interactive Combat Hotkey Cheat-Sheet Overlay (? button in HUD or press ? / F1)
+    openHotkeys() {
+        const groups = [
+            { title: 'Core Combat', keys: [
+                ['1 – 9 / 0', 'Play hand card slot 1–10 immediately'],
+                ['Enter', 'End Turn (with Smart Safety Guardrail)'],
+                ['Z / X', 'Free Companion Tag-In (Slot 1 / Slot 2)'],
+                ['F', 'Sacred Flush finisher (when Stress & stance ready)']
+            ]},
+            { title: 'Overdrives & Limits', keys: [
+                ['D', 'Open Duel Summon / Fire Crown Fusion'],
+                ['U', 'Compare & preview all Limit Breaks'],
+                ['P / Q / W / R', 'Hero Limit · Ally 1 · Ally 2 · Duo Ultimate'],
+                ['V', 'Open Countercall Assist preview']
+            ]},
+            { title: 'Tactical Intel & Speed', keys: [
+                ['I', 'Enemy Dossier — Full Move Cycle & Counters'],
+                ['S', 'Toggle Turbo Combat Speed (1× / 1.5×)'],
+                ['T / L / G', 'Turn Plan · Battle Log · Field Guide Scout'],
+                ['? / Esc', 'Open this Hotkey Sheet · Close any modal']
+            ]}
+        ];
+        const html = groups.map(g =>
+            `<div class="th-hk-group"><h4>${g.title}</h4>` +
+            g.keys.map(([k, d]) => `<div class="th-hk-row"><kbd>${k}</kbd><span>${d}</span></div>`).join('') +
+            `</div>`
+        ).join('');
+        G.popShow('⌨️ Combat Controls & Hotkeys',
+            `<section class="th-hk-modal">${html}</section>`, null, 'Got it');
+        SFX.play?.('click');
+        return true;
     },
 
     // Highlight Companion Tag-In buttons if their free signature gives a LETHAL or PARRY this turn!
@@ -751,6 +916,25 @@ const TacticsHUD = {
         document.addEventListener('focusout', (e) => {
             if (e.target?.closest?.('#hand-area .card')) this.clearPreview();
         });
+
+        // Click #en-intent to open Enemy Move-Cycle Dossier!
+        document.addEventListener('click', (e) => {
+            if (e.target?.closest?.('#en-intent') && S.screen === 'fight' && S.enemy?.hp > 0) {
+                this.openEnemyDossier();
+            }
+        });
+
+        // Collision-free combat hotkeys: I (Enemy Dossier), S (Turbo 1.5x toggle), ? / F1 (Hotkey Cheat-Sheet)
+        document.addEventListener('keydown', (e) => {
+            if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+            const pop = document.getElementById('game-popover');
+            if (pop?.matches(':popover-open')) return;
+            if (S.screen !== 'fight' || S._ultimateAnimating) return;
+            if (document.getElementById('victory-overlay')?.classList.contains('active')) return;
+            if (e.code === 'KeyI') { e.preventDefault(); this.openEnemyDossier(); }
+            else if (e.code === 'KeyS') { e.preventDefault(); this.toggleSpeed(); }
+            else if (e.key === '?' || e.code === 'F1') { e.preventDefault(); this.openHotkeys(); }
+        });
     },
 
     SPEED_KEY: 'pq_speed_v1',
@@ -783,7 +967,25 @@ const TacticsHUD = {
         const turbo = this.isTurbo();
         btn.classList.toggle('turbo', turbo);
         btn.textContent = turbo ? '⚡ 1.5×' : '⚡ 1×';
-        btn.title = turbo ? 'Turbo Card Cinema (1.5× speed). Click to return to 1×.' : 'Standard Card Cinema (1×). Click for snappy 1.5× Turbo animations.';
+        btn.title = turbo ? 'Turbo Card Cinema (1.5× speed · Shortcut: S). Click to return to 1×.' : 'Standard Card Cinema (1× · Shortcut: S). Click for snappy 1.5× Turbo animations.';
+
+        let helpBtn = hud.querySelector('.th-help-btn');
+        if (!helpBtn) {
+            helpBtn = document.createElement('button');
+            helpBtn.type = 'button';
+            helpBtn.className = 'th-help-btn';
+            helpBtn.textContent = '?';
+            helpBtn.setAttribute('aria-label', 'Combat keyboard shortcuts');
+            helpBtn.title = 'Combat Controls & Hotkey Cheat-Sheet (Shortcut: ?)';
+            helpBtn.onclick = () => this.openHotkeys();
+            btn.after(helpBtn);
+        }
+        const intentEl = document.getElementById('en-intent');
+        if (intentEl && !intentEl.dataset.thClickable) {
+            intentEl.dataset.thClickable = '1';
+            intentEl.style.cursor = 'pointer';
+            intentEl.title = 'Click (or press I) to inspect full Enemy Move Cycle & Counter-Strategy!';
+        }
     },
 
     // Boss & Enemy Phase Threshold Notch on #enemy-box .hp-bar-wrap

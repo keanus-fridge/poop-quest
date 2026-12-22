@@ -19693,6 +19693,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   overlay.classList.remove('active');
                   overlay.classList.remove('boss-victory');
                   
+                  if (S._gauntlet && typeof Progression !== 'undefined') {
+                      Progression.advanceGauntlet();
+                      return;
+                  }
                   const zoneId = S._fightZoneId;
                   const isBoss = S.enemy.isBoss;
                   if (isBoss) {

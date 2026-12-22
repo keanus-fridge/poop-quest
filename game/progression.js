@@ -101,6 +101,8 @@ const Progression = {
     read() {
         try {
             const raw = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || '{}');
+            const rec = raw.records && typeof raw.records === 'object' ? raw.records : {};
+            const kills = rec.kills && typeof rec.kills === 'object' ? rec.kills : {};
             return {
                 xp: Math.max(0, Math.floor(Number(raw.xp) || 0)),
                 wins: Math.max(0, Math.floor(Number(raw.wins) || 0)),
@@ -109,10 +111,26 @@ const Progression = {
                 skin: this.SKINS[raw.skin] ? raw.skin : 'veteran',
                 limitStyle: raw.limitStyle === 'veteran_overkill' ? 'veteran_overkill' : 'paw_slam',
                 easterFound: !!raw.easterFound,
-                classicCards: !!raw.classicCards
+                classicCards: !!raw.classicCards,
+                records: {
+                    runs: Math.max(0, Math.floor(Number(rec.runs) || 0)),
+                    hardWins: Math.max(0, Math.floor(Number(rec.hardWins) || 0)),
+                    totalKills: Math.max(0, Math.floor(Number(rec.totalKills) || 0)),
+                    totalParries: Math.max(0, Math.floor(Number(rec.totalParries) || 0)),
+                    flawlessFights: Math.max(0, Math.floor(Number(rec.flawlessFights) || 0)),
+                    sRanks: Math.max(0, Math.floor(Number(rec.sRanks) || 0)),
+                    bestAvgPct: Math.max(0, Math.min(100, Math.floor(Number(rec.bestAvgPct) || 0))),
+                    gauntletBest: Math.max(0, Math.min(3, Math.floor(Number(rec.gauntletBest) || 0))),
+                    gauntletClears: Math.max(0, Math.floor(Number(rec.gauntletClears) || 0)),
+                    kills: Object.fromEntries(Object.entries(kills).map(([k, v]) => [k, Math.max(0, Math.floor(Number(v) || 0))]))
+                }
             };
         } catch {
-            return { xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam', easterFound: false, classicCards: false };
+            return {
+                xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam',
+                easterFound: false, classicCards: false,
+                records: { runs: 0, hardWins: 0, totalKills: 0, totalParries: 0, flawlessFights: 0, sRanks: 0, bestAvgPct: 0, gauntletBest: 0, gauntletClears: 0, kills: {} }
+            };
         }
     },
 
@@ -416,6 +434,19 @@ const Progression = {
     syncFightHud() {
         const hud = document.querySelector('#s-fight .f-hud');
         if (!hud) return;
+        let gPill = hud.querySelector('.pg-gauntlet-hud');
+        if (S.screen === 'fight' && S._gauntlet && S.enemy && S.enemy.hp > 0) {
+            if (!gPill) {
+                gPill = document.createElement('span');
+                gPill.className = 'pg-gauntlet-hud';
+                const turnEl = document.getElementById('hud-turn');
+                if (turnEl) turnEl.before(gPill); else hud.prepend(gPill);
+            }
+            gPill.textContent = `☠️ GAUNTLET · WAVE ${S._gauntlet.wave + 1}/3`;
+            gPill.title = '3-Boss Endgame Gauntlet: Cat Ninja → Goldie the Unflushable → The Mega Cat (+8 HP heal between waves, +150 XP & +3 Royal Seals on clear!)';
+        } else {
+            gPill?.remove();
+        }
         let pill = hud.querySelector('.pg-skin-hud');
         if (S.screen !== 'fight' || S._spin || S._finished || !S.enemy || S.enemy.hp <= 0) {
             pill?.remove();
@@ -744,7 +775,49 @@ const Progression = {
                 `</article>`;
         }).join('');
 
-        const bodyHtml = tab === 'wings' ? renderWings() : tab === 'arsenal' ? renderArsenal() : renderSkins();
+        const renderRecords = () => {
+            const r = d.records;
+            const trophies = [
+                { icon: '🐱', name: 'Cat Ninja Slayer', ok: (r.kills['Cat Ninja'] || 0) > 0 },
+                { icon: '🐟', name: 'Koi Palace Conqueror', ok: d.bossKills.includes('Goldie the Unflushable') || (r.kills['Goldie the Unflushable'] || 0) > 0 },
+                { icon: '◉', name: 'Ninth Stall Silencer', ok: d.bossKills.includes('The Hush') || (r.kills['The Hush'] || 0) > 0 },
+                { icon: '👑', name: 'Porcelain Monarch', ok: d.wins > 0 || d.bossKills.includes('The Mega Cat') },
+                { icon: '🔥', name: 'Pro Hard Legend', ok: r.hardWins > 0 },
+                { icon: '☠️', name: 'Gauntlet Champion', ok: r.gauntletClears > 0 }
+            ];
+            const topKills = Object.entries(r.kills).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
+            const killsHtml = topKills.length
+                ? topKills.map(([name, cnt]) => `<div class="pg-kill-row"><span>${name}</span><b>${cnt} slain</b></div>`).join('')
+                : `<p class="pg-card-desc" style="opacity:.8">Win fights in Campaign or Boss Gauntlet to populate your lifetime kill ledger!</p>`;
+
+            return `<div class="pg-rec-wrap">` +
+                `<div class="pg-gauntlet-card">` +
+                `<div class="pg-gauntlet-copy">` +
+                `<small>☠️ ENDGAME ARENA · 3-BOSS BACK-TO-BACK CHALLENGE</small>` +
+                `<strong>Boss Gauntlet: Cat Ninja → Goldie → The Mega Cat</strong>` +
+                `<p>Enter with your equipped Hero Skin, top 2 allies, and a Veteran battle deck (+8 HP heal between waves). Clearing all 3 bosses awards <b>+150 Veteran XP</b>, <b>+3 Royal Seals</b> &amp; the Gauntlet Crown! Best: <b>Wave ${r.gauntletBest}/3</b> (${r.gauntletClears} clear${r.gauntletClears === 1 ? '' : 's'}).</p>` +
+                `</div>` +
+                `<div class="pg-gauntlet-btns">` +
+                `<button type="button" class="pg-btn" onclick="Progression.startGauntlet('chill')">⚔️ Launch Normal Gauntlet</button>` +
+                `<button type="button" class="pg-btn pg-btn-hard" onclick="Progression.startGauntlet('panic')">🔥 Pro Hard Gauntlet</button>` +
+                `</div></div>` +
+                `<div class="pg-kpi-grid">` +
+                `<div class="pg-kpi"><strong>${r.runs}</strong><small>Runs Logged</small></div>` +
+                `<div class="pg-kpi"><strong>${d.wins}</strong><small>Throne Wins (${r.hardWins} Hard)</small></div>` +
+                `<div class="pg-kpi"><strong>${r.bestAvgPct ? r.bestAvgPct + '%' : '—'}</strong><small>Best Efficiency</small></div>` +
+                `<div class="pg-kpi"><strong>${r.totalKills}</strong><small>Foes Defeated</small></div>` +
+                `<div class="pg-kpi"><strong>${r.totalParries}</strong><small>Riposte Parries</small></div>` +
+                `<div class="pg-kpi"><strong>${r.sRanks}</strong><small>S / S+ Fights (${r.flawlessFights} Flawless)</small></div>` +
+                `</div>` +
+                `<div class="pg-rec-cols">` +
+                `<div class="pg-rec-box"><h4>🏆 Boss &amp; Endgame Trophies</h4><div class="pg-trophy-grid">` +
+                trophies.map(t => `<span class="pg-trophy${t.ok ? ' earned' : ''}">${t.icon} ${t.name}</span>`).join('') +
+                `</div></div>` +
+                `<div class="pg-rec-box"><h4>💀 Lifetime Kill Log</h4><div class="pg-kill-list">${killsHtml}</div></div>` +
+                `</div></div>`;
+        };
+
+        const bodyHtml = tab === 'wings' ? renderWings() : tab === 'arsenal' ? renderArsenal() : tab === 'records' ? renderRecords() : renderSkins();
         G.popShow('🏆 Veteran’s Vault & Armory',
             `<section class="pg-vault">` +
             `<div class="pg-xp-head">` +
@@ -756,19 +829,131 @@ const Progression = {
             `<button type="button" class="pg-tab${tab === 'skins' ? ' active' : ''}" onclick="Progression.openVault('skins')">🎭 Hero Skins (5)</button>` +
             `<button type="button" class="pg-tab${tab === 'wings' ? ' active' : ''}" onclick="Progression.openVault('wings')">🐾 Mercs &amp; House Wings (4)</button>` +
             `<button type="button" class="pg-tab${tab === 'arsenal' ? ' active' : ''}" onclick="Progression.openVault('arsenal')">🃏 Cards, Charms &amp; Summons (9)</button>` +
+            `<button type="button" class="pg-tab${tab === 'records' ? ' active' : ''}" onclick="Progression.openVault('records')">☠️ Gauntlet &amp; Records</button>` +
             `</div>` +
-            `<div class="pg-grid${tab !== 'arsenal' ? ' pg-grid-2' : ''}">${bodyHtml}</div>` +
+            (tab === 'records' ? bodyHtml : `<div class="pg-grid${tab !== 'arsenal' ? ' pg-grid-2' : ''}">${bodyHtml}</div>`) +
             `</section>`, null, 'Close');
         this.syncTitleButton();
     },
 
-    // Award Veteran XP on combat victories & run completion
+    // ── 3-BOSS ENDGAME GAUNTLET MODE (Cat Ninja → Goldie → The Mega Cat) ──
+    startGauntlet(difficulty = 'chill') {
+        document.getElementById('game-popover')?.hidePopover?.();
+        const d = this.read();
+        S = newState();
+        window.S = S;
+        const throneMeta = readThroneMeta();
+        S._throneLevels = throneMeta.levels;
+        S.difficulty = difficulty === 'panic' ? 'panic' : 'chill';
+        Legacy.begin(throneMeta);
+        S.trial = 0;
+        S.foods = ['Taco', 'Salad'];
+        S.lifestyles = [0, 3];
+        const compIds = [];
+        if (this.isUnlocked('companion', 'iron_boar', d) && COMPANIONS.iron_boar) compIds.push('iron_boar');
+        if (this.isUnlocked('companion', 'plague_crow', d) && COMPANIONS.plague_crow) compIds.push('plague_crow');
+        ['star_fox', 'moss_rabbit'].forEach(id => { if (compIds.length < 2 && COMPANIONS[id]) compIds.push(id); });
+        S.companions = compIds.slice(0, 2).map(id => COMPANIONS[id]).filter(Boolean);
+        S._partyChosen = true;
+        S.heroClass = 'Gauntlet Veteran';
+        S.dietaryArchetype = { name: '⚔️ Gauntlet Fury', tag: 'IRON GRIT', desc: 'Forged for back-to-back boss battles (+1 STR, +4 opening Block)' };
+        S.hero.maxHp = 26;
+        S.hero.hp = 26;
+        S._weaponChoices = Journey.weapons('Veteran', S.dietaryArchetype);
+        const w = S._weaponChoices[0];
+        S.weapon = w.id;
+        const baseDeck = ['basic_punch', 'guard_up', 'guard_up', 'hot_sauce', 'precision', 'overclock', 'fiber_shield', 'visual_analysis'];
+        const unlockedBonus = this.unlockedCards(d).slice(0, 2);
+        const partyCards = S.companions.map(c => c.starterCard).filter(Boolean);
+        S.deck = [...baseDeck, ...unlockedBonus, ...partyCards].filter(cid => !!CARDS[cid]).map(cid => mkInst(cid));
+        G.shuffle(S.deck);
+        S._gauntlet = { wave: 0, total: 3, difficulty: S.difficulty };
+        G.applyHeroWeaponArt();
+        this.launchGauntletWave(0);
+        SFX.play?.('click');
+        return true;
+    },
+
+    launchGauntletWave(wave) {
+        if (!S._gauntlet) return false;
+        S._gauntlet.wave = wave;
+        S._finished = false;
+        S.deck.push(...(S.hand || []), ...(S.discard || []));
+        S.hand = [];
+        S.discard = [];
+        G.shuffle(S.deck);
+        if (wave > 0) {
+            const heal = Math.min(8, Math.max(0, S.hero.maxHp - S.hero.hp));
+            S.hero.hp += heal;
+            S.stress = Math.max(0, (S.stress || 0) - 4);
+        }
+        if (wave === 0) {
+            S.mapCurrent = 'n0';
+            S._corridorIsElite = true;
+            S._corridorEnemy = ENEMIES.find(e => e.name === 'Cat Ninja') || ENEMIES[0];
+            G.startFight(false, 'gauntlet-w1');
+        } else if (wave === 1) {
+            S.mapCurrent = 'n14';
+            S._corridorIsElite = false;
+            S._corridorEnemy = Palace.lord;
+            G.startFight(false, 'gauntlet-w2');
+        } else {
+            S.mapCurrent = 'n9';
+            S._corridorIsElite = false;
+            S._corridorEnemy = null;
+            G.startFight(true, 'gauntlet-w3');
+        }
+        G.addLog(`☠️ BOSS GAUNTLET — Wave ${wave + 1}/3: ${S.enemy?.name || 'Boss'}!`, 'sys');
+        this.syncFightHud();
+        return true;
+    },
+
+    advanceGauntlet() {
+        if (!S._gauntlet) return false;
+        const clearedWave = S._gauntlet.wave + 1;
+        const d = this.read();
+        if (clearedWave > d.records.gauntletBest) {
+            d.records.gauntletBest = clearedWave;
+            this.write(d);
+        }
+        if (clearedWave < 3) {
+            this.launchGauntletWave(clearedWave);
+            return true;
+        }
+        // All 3 Gauntlet Bosses Conquered!
+        const next = this.read();
+        next.records.gauntletBest = 3;
+        next.records.gauntletClears++;
+        this.write(next);
+        G.earnRoyalSeals?.(3);
+        S._royalSealsEarned = (S._royalSealsEarned || 0) + 3;
+        const award = this.awardXp(150, '3-Boss Gauntlet Crown');
+        S._runVeteranXp = (S._runVeteranXp || 0) + 150;
+        if (award.newly.length) S._runNewUnlocks = [...(S._runNewUnlocks || []), ...award.newly.map(u => u.name)];
+        G.calcResult('boss_win');
+        return true;
+    },
+
+    // Award Veteran XP & log Career Records on combat victories
     onFightWon(enemy, lootCont) {
         if (S._spin || !enemy) return;
         const gain = enemy.isBoss ? (S.difficulty === 'panic' ? 200 : 120)
             : (enemy.name === 'Goldie the Unflushable' || enemy.name === 'The Hush' || enemy.rival) ? 60
             : enemy.isElite ? 45 : 25;
         const res = this.awardXp(gain, enemy.name, { win: !!enemy.isBoss, boss: enemy.isBoss || enemy.isElite || enemy.rival ? enemy.name : null });
+        // Update Career Kill Log & Fight Mastery Stats
+        const d = this.read();
+        d.records.totalKills++;
+        if (enemy.name) d.records.kills[enemy.name] = (d.records.kills[enemy.name] || 0) + 1;
+        if (enemy.isBoss && S.difficulty === 'panic') d.records.hardWins++;
+        if (typeof TacticsHUD !== 'undefined' && TacticsHUD.stats?.lastGrade) {
+            const g = TacticsHUD.stats.lastGrade;
+            if (g === 'S+' || g === 'S') d.records.sRanks++;
+            if (TacticsHUD.fight && Math.max(0, TacticsHUD.fight.startHp - (S.hero?.hp || 0)) === 0) d.records.flawlessFights++;
+            d.records.totalParries += TacticsHUD.fight?.parries || 0;
+        }
+        this.write(d);
+
         S._runVeteranXp = (S._runVeteranXp || 0) + gain;
         S._runNewUnlocks = [...(S._runNewUnlocks || []), ...res.newly.map(u => u.name)];
         if (res.newly.length && lootCont) {
@@ -797,6 +982,16 @@ const Progression = {
         if (!statsEl) return;
         statsEl.parentElement?.querySelector('.pg-run-xp')?.remove();
         const d = this.read();
+        if (!S._careerRunRecorded) {
+            S._careerRunRecorded = true;
+            d.records.runs++;
+            const rt = S._runTactics;
+            if (rt && rt.fights > 0) {
+                const avg = Math.round(rt.pctSum / rt.fights);
+                if (avg > d.records.bestAvgPct) d.records.bestAvgPct = avg;
+            }
+            this.write(d);
+        }
         const gained = S._runVeteranXp || 0;
         const unlocked = [...new Set(S._runNewUnlocks || [])];
         const pct = Math.min(100, Math.round((d.xp / 480) * 100));
@@ -804,7 +999,7 @@ const Progression = {
         box.className = 'pg-run-xp';
         box.innerHTML =
             `<div class="pg-xp-row"><span>⭐ Veteran Progression · +${gained} XP This Run (${d.xp} Total)</span>` +
-            `<button type="button" class="pg-btn" onclick="Progression.openVault()">🏆 Open Vault</button></div>` +
+            `<button type="button" class="pg-btn" onclick="Progression.openVault('records')">🏆 Vault &amp; Records</button></div>` +
             `<div class="pg-xp-track"><div class="pg-xp-fill" style="width:${pct}%"></div></div>` +
             (unlocked.length ? `<div class="pg-run-xp-new">🎉 NEWLY UNLOCKED: ${unlocked.join(' · ')}</div>` : '');
         statsEl.before(box);
@@ -814,9 +1009,11 @@ const Progression = {
             rb.type = 'button';
             rb.id = 'btn-pg-rematch';
             rb.className = 'btn-gold';
-            rb.textContent = '⚔️ Instant Rematch';
-            rb.title = 'Jump straight back to Floor 1 with your same loadout, Difficulty & latest Throne Perks!';
-            rb.onclick = () => this.rematch();
+            rb.textContent = S._gauntlet ? '☠️ Rematch Boss Gauntlet' : '⚔️ Instant Rematch';
+            rb.title = S._gauntlet
+                ? 'Jump straight back into Wave 1 of the 3-Boss Gauntlet!'
+                : 'Jump straight back to Floor 1 with your same loadout, Difficulty & latest Throne Perks!';
+            rb.onclick = () => S._gauntlet ? this.startGauntlet(S._gauntlet.difficulty) : this.rematch();
             btns.prepend(rb);
         }
         this.syncTitleButton();
