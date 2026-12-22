@@ -3,8 +3,7 @@
    LIMITED FIELD SUPPLIES (POTIONS & PHOENIX PLUNGERS)
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* Battlefield Ally Mini HP Plate */
-#battle-party .battle-ally { position: relative; }
+/* Battlefield Ally Mini HP Plate (keep native positioning of #battle-party .battle-ally!) */
 #battle-party .battle-ally.ps-ko {
  filter: grayscale(1) brightness(.52);
  opacity: .52;
