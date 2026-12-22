@@ -463,11 +463,125 @@ const TacticsHUD = {
         }
     },
 
+    // Smart End-Turn Safety Guardrail (non-blocking visual cue preventing Pro Hard misclicks!)
+    syncEndTurn() {
+        const btn = document.getElementById('btn-end-turn');
+        if (!btn) return;
+        if (S.screen !== 'fight' || S._turnEnding || S._ultimateAnimating || S._finished || !S.enemy || S.enemy.hp <= 0) {
+            delete btn.dataset.warn;
+            btn.textContent = 'END TURN ↵';
+            return;
+        }
+        const strike = G.enemyStrike(G.nextEnemyMove());
+        const lethal = !!(strike && (strike.damage >= S.hero.hp || (strike.damage > 0 && S.stress >= 15)));
+        const crownReady = typeof Crown !== 'undefined' && !!Crown.pair();
+        const reqCharge = S.bristolStance === 'log' ? 3 : 4;
+        const limitReady = !S.pounceUsedThisTurn && (S.pounceCharge || 0) >= reqCharge;
+        const playableLeft = (S.energy || 0) > 0 && Array.isArray(S.hand) && S.hand.some(inst => {
+            const c = cardDataForInstance(inst);
+            return c && G.handCost(inst, c) <= S.energy;
+        });
+
+        const setWarn = (warn, sub, tip) => {
+            btn.dataset.warn = warn;
+            btn.innerHTML = `<span class="th-end-main">END TURN</span><span class="th-end-sub">${sub}</span>`;
+            btn.title = tip;
+        };
+        if (lethal) {
+            setWarn('lethal', '⚠ LETHAL', 'Warning: ending turn now risks lethal damage! Check Block, Parry, Tag-In, or Limits.');
+        } else if (crownReady) {
+            setWarn('overdrive', '★ FUSION', 'Crown Fusion is FREE this turn (press D)!');
+        } else if (limitReady) {
+            setWarn('overdrive', '★ LIMIT', 'A Limit Break is charged and FREE this turn (press U or P/Q/W/R)!');
+        } else if (playableLeft) {
+            setWarn('energy', `⚡${S.energy} LEFT`, `You still have ${S.energy} Energy and playable cards in hand.`);
+        } else {
+            delete btn.dataset.warn;
+            btn.textContent = 'END TURN ↵';
+            btn.title = 'End your turn (Enter)';
+        }
+    },
+
+    // Map Header Full-Deck Inspector Button + Live Run Efficiency Badge
+    syncMap() {
+        const tools = document.querySelector('#s-map .route-tools');
+        if (!tools) return;
+        const allCards = [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])];
+        let deckBtn = document.getElementById('map-deck-btn');
+        if (!deckBtn) {
+            deckBtn = document.createElement('button');
+            deckBtn.type = 'button';
+            deckBtn.id = 'map-deck-btn';
+            deckBtn.className = 'map-bestiary';
+            deckBtn.setAttribute('aria-haspopup', 'dialog');
+            deckBtn.setAttribute('aria-controls', 'game-popover');
+            deckBtn.onclick = () => this.openDeckModal();
+            tools.prepend(deckBtn);
+        }
+        deckBtn.textContent = `Deck (${allCards.length})`;
+
+        let rankChip = document.getElementById('map-rank-chip');
+        const rt = S._runTactics;
+        if (rt && rt.fights > 0) {
+            const avg = Math.round(rt.pctSum / rt.fights);
+            const { rank, ink } = this.rankFromPct(avg);
+            if (!rankChip) {
+                rankChip = document.createElement('span');
+                rankChip.id = 'map-rank-chip';
+                rankChip.className = 'th-live-rank';
+                tools.prepend(rankChip);
+            }
+            rankChip.style.setProperty('--th-ink', ink);
+            rankChip.title = `Run Tactical Average: ${avg}% across ${rt.fights} fight${rt.fights === 1 ? '' : 's'} (${rt.sRanks} S-Rank, ${rt.parries} Parries)`;
+            rankChip.innerHTML = `<b>${rank}</b><span>${avg}% AVG</span>`;
+        } else {
+            rankChip?.remove();
+        }
+    },
+
+    openDeckModal() {
+        const all = [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])];
+        const order = { attack: 0, block: 1, skill: 2, power: 3 };
+        const sorted = all.slice().sort((a, b) => {
+            const ca = cardDataForInstance(a), cb = cardDataForInstance(b);
+            return (order[ca?.type] ?? 9) - (order[cb?.type] ?? 9) || (ca?.cost ?? 0) - (cb?.cost ?? 0) || (ca?.name || '').localeCompare(cb?.name || '');
+        });
+        const counts = { attack: 0, block: 0, skill: 0, power: 0 };
+        sorted.forEach(inst => { const t = cardDataForInstance(inst)?.type; if (t in counts) counts[t]++; });
+        const rows = sorted.map(inst => {
+            const c = cardDataForInstance(inst);
+            if (!c) return '';
+            const up = inst.upgraded || inst.boonInfused;
+            return `<div class="th-deck-item${up ? ' upgraded' : ''}">` +
+                `<span class="th-deck-art">${Folio.art(inst.cid)}</span>` +
+                `<span class="th-deck-copy"><strong>${c.name}${up ? ' ★' : ''}</strong>` +
+                `<small>${c.cost}⚡ · ${c.type.toUpperCase()}</small>` +
+                `<em>${c.desc || ''}</em></span></div>`;
+        }).join('');
+        G.popShow(`Run Deck · ${sorted.length} Cards`,
+            `<section class="th-deck-modal">` +
+            `<div class="th-deck-summary"><span>⚔ ${counts.attack} Attack</span><span>🛡 ${counts.block} Block</span><span>✦ ${counts.skill} Skill</span><span>⚡ ${counts.power} Power</span></div>` +
+            `<div class="th-deck-grid">${rows}</div></section>`, null, 'Close');
+    },
+
+    bindMapHover() {
+        if (this._mapBound) return;
+        this._mapBound = true;
+        document.addEventListener('pointerover', (e) => {
+            const node = e.target?.closest?.('#map-nodes .map-node:not(:disabled)');
+            if (!node || node === this._lastMapNode) return;
+            this._lastMapNode = node;
+            SFX.cardHover?.();
+        }, { passive: true });
+    },
+
     sync() {
         this.scanHand();
         this.syncNextMove();
         this.syncClutchTags();
         this.syncLiveRank();
+        this.syncEndTurn();
     }
 };
 window.TacticsHUD = TacticsHUD;
+TacticsHUD.bindMapHover();

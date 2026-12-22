@@ -16334,9 +16334,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const enemyRisk = S.enemyAttackBonus ? ` &nbsp;·&nbsp; Enemy ATK +${S.enemyAttackBonus}` : '';
                 const ascension = Math.max(0, Number(S.ascensionLevel) || 0);
                 const ascensionRisk = S.difficulty==='panic' ? ' &nbsp;·&nbsp; <span class="map-pressure" title="Holy Shit, What Did I Do?">High pressure</span>' : ascension ? ` &nbsp;·&nbsp; <span style="color:#d7b3ff" title="${ASCENSION_RULES[ascension].detail}">♜ ASC ${ascension}</span>` : '';
+                const stressFmt = Number(S.stress || 0).toFixed(1).replace(/\.0$/, '');
                 document.getElementById('map-status').innerHTML =
-                    `${progressLabel} &nbsp;|&nbsp; HP ${S.hero.hp}/${S.hero.maxHp} &nbsp;·&nbsp; Stress ${S.stress}${enemyRisk}${ascensionRisk} &nbsp;·&nbsp; <span style="color:var(--gold)">${S.atp || 0} ATP</span>`;
+                    `${progressLabel} &nbsp;|&nbsp; HP ${S.hero.hp}/${S.hero.maxHp} &nbsp;·&nbsp; Stress ${stressFmt}${enemyRisk}${ascensionRisk} &nbsp;·&nbsp; <span style="color:var(--gold)">${S.atp || 0} ATP</span>`;
                 document.getElementById('map-status').insertAdjacentHTML('beforeend', ` &nbsp;·&nbsp; <span style="color:#f0d386" title="Permanent currency for the Royal Throne Workshop">👑 ${readThroneMeta().seals} Seals</span>`);
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.syncMap();
                 // Keep the entire fork in view. Let the player inspect one branch at a time.
                 const route = id => MAP_DEF.find(n => n.id===id);
                 const preferred = S.mapCleared.some(id=>id!=='n11'&&id!=='n14') ? available.reduce((best,id)=>
