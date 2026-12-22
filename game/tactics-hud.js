@@ -265,18 +265,72 @@ const TacticsHUD = {
     onResult() {
         const statsEl = document.getElementById('res-stats');
         if (!statsEl) return;
-        statsEl.parentElement?.querySelector('.th-run-report')?.remove();
+        const parent = statsEl.parentElement;
+        parent?.querySelector('.th-run-report')?.remove();
+        parent?.querySelector('.th-autopsy')?.remove();
+
         const rt = S._runTactics;
-        if (!rt || !rt.fights) return;
-        const avg = Math.round(rt.pctSum / rt.fights);
-        const { rank, ink } = this.rankFromPct(avg);
-        const card = document.createElement('div');
-        card.className = 'th-grade-banner th-run-report';
-        card.style.setProperty('--th-ink', ink);
-        card.innerHTML = `<span class="th-grade-seal" aria-hidden="true">${rank}</span>` +
-            `<span class="th-grade-meta"><strong>Run Tactical Mastery · ${avg}% Avg</strong>` +
-            `<small>${rt.fights} fight${rt.fights === 1 ? '' : 's'} · ${rt.sRanks} S-Rank · ${rt.flawless} Flawless · ${rt.parries} Parries</small></span>`;
-        statsEl.before(card);
+        if (rt && rt.fights > 0) {
+            const avg = Math.round(rt.pctSum / rt.fights);
+            const { rank, ink } = this.rankFromPct(avg);
+            const card = document.createElement('div');
+            card.className = 'th-grade-banner th-run-report';
+            card.style.setProperty('--th-ink', ink);
+            card.innerHTML = `<span class="th-grade-seal" aria-hidden="true">${rank}</span>` +
+                `<span class="th-grade-meta"><strong>Run Tactical Mastery · ${avg}% Avg</strong>` +
+                `<small>${rt.fights} fight${rt.fights === 1 ? '' : 's'} · ${rt.sRanks} S-Rank · ${rt.flawless} Flawless · ${rt.parries} Parries</small></span>`;
+            statsEl.before(card);
+        }
+
+        const mode = S.result?.mode;
+        if (mode === 'constipation' || mode === 'accident') {
+            const info = S._defeatInfo || {
+                enemyName: S.enemy?.name || 'The Gut Dungeon',
+                turn: S.turn || 1,
+                mode,
+                enemyHpLeft: Math.max(0, S.enemy?.hp || 0),
+                enemyMaxHp: S.enemy?.maxHp || 0,
+                unusedTagIn: false,
+                unusedLimit: false
+            };
+            const f = this.fight || { wastedEnergy: 0, parries: 0 };
+            const tips = {
+                'Cat Ninja': 'Play a Block card on Turn 1 to Parry Twin Plunger Slash and steal Moonpaw, or stack attacks + Tag-In to burst him down before Turn 2 Moonfall.',
+                'Goldie the Unflushable': 'Hold your Duel and build Limit charge for Turn 2—fire Crown Fusion to transform The Great Flush into a free +4 HP Royal Pardon!',
+                'The Mega Cat': 'Save Block and Limit Breaks for Phase II (70% HP on Pro Hard) when Feline Fury triggers, and watch the NEXT → intent preview every turn.',
+                'Cistern Warden': 'Time Guard against Faultline Slam and bring Debuffs or multi-hits to crack its fortified opening Armor.',
+                'Sump Leviathan': 'Riptide strips thin shields—over-block or anchor your guard on heavy turns and punish recovery turns.',
+                'The Hush': 'Never waste Energy in the Ninth Stall; pair Companion Tag-Ins with Limit Breaks before Eclipse closes in.',
+                _accident: 'Stress hit 15/15! Mix Fiber/Calm cards, stay near Sacred Log stance, or unlock Heated Throne in the Workshop to cut passive Stress.'
+            };
+            const tip = mode === 'accident'
+                ? tips._accident
+                : (tips[info.enemyName] || 'Check the NEXT → enemy intent preview, play Block to trigger Riposte Parries on heavy hits, and spend Royal Seals in the Throne Workshop between runs.');
+            const chips = [];
+            if (info.enemyMaxHp > 0) chips.push(`<span>Foe HP left: ${info.enemyHpLeft}/${info.enemyMaxHp}</span>`);
+            chips.push(`<span>${f.parries || 0} Parries · ${f.wastedEnergy || 0} Wasted Energy</span>`);
+            if (info.unusedTagIn) chips.push(`<span class="warn">⚠ Free Companion Tag-In unused</span>`);
+            if (info.unusedLimit) chips.push(`<span class="warn">⚠ Charged Limit Break unused</span>`);
+
+            const meta = typeof readThroneMeta === 'function' ? readThroneMeta() : { seals: 0, levels: {} };
+            const canUpgrade = typeof THRONE_UPGRADES !== 'undefined' && THRONE_UPGRADES.some(u => {
+                const lv = Number(meta.levels?.[u.id]) || 0;
+                return lv < u.max && (u.costs?.[lv] ?? 99) <= (meta.seals || 0);
+            });
+            const diffLbl = (S.result?.difficulty || S.difficulty) === 'panic' ? 'PRO HARD' : 'NORMAL';
+            const box = document.createElement('section');
+            box.className = 'th-autopsy';
+            box.setAttribute('aria-label', 'Tactical defeat autopsy');
+            box.innerHTML =
+                `<div class="th-autopsy-head">` +
+                `<span>☠ Tactical Autopsy · ${mode === 'accident' ? 'Stress Overflow' : `Felled by ${info.enemyName}`} (Turn ${info.turn})</span>` +
+                `<span class="th-autopsy-mode">${diffLbl}</span>` +
+                `</div>` +
+                `<div class="th-autopsy-chips">${chips.join('')}</div>` +
+                `<p class="th-autopsy-tip">💡 ${tip}</p>` +
+                (canUpgrade ? `<button type="button" class="th-autopsy-cta" onclick="G.openThroneWorkshop()">👑 Spend ${meta.seals} Royal Seal${meta.seals === 1 ? '' : 's'} in Throne Workshop →</button>` : '');
+            statsEl.before(box);
+        }
     },
 
     // Universal Next-Turn Enemy Intent Peek (gives players 1-turn tactical foresight on Normal & Pro Hard!)
@@ -547,35 +601,156 @@ const TacticsHUD = {
             return (order[ca?.type] ?? 9) - (order[cb?.type] ?? 9) || (ca?.cost ?? 0) - (cb?.cost ?? 0) || (ca?.name || '').localeCompare(cb?.name || '');
         });
         const counts = { attack: 0, block: 0, skill: 0, power: 0 };
-        sorted.forEach(inst => { const t = cardDataForInstance(inst)?.type; if (t in counts) counts[t]++; });
+        let costSum = 0;
+        sorted.forEach(inst => {
+            const c = cardDataForInstance(inst);
+            if (c?.type in counts) counts[c.type]++;
+            costSum += Number(c?.cost) || 0;
+        });
+        const avgCost = sorted.length ? (costSum / sorted.length).toFixed(2) : '0.00';
         const rows = sorted.map(inst => {
             const c = cardDataForInstance(inst);
             if (!c) return '';
             const up = inst.upgraded || inst.boonInfused;
-            return `<div class="th-deck-item${up ? ' upgraded' : ''}">` +
+            const mBadge = c.masteryLevel === 2 ? ' · ✦ II' : c.masteryLevel === 1 ? ' · ✦ I' : '';
+            return `<div class="th-deck-item${up ? ' upgraded' : ''}" data-type="${c.type}">` +
                 `<span class="th-deck-art">${Folio.art(inst.cid)}</span>` +
                 `<span class="th-deck-copy"><strong>${c.name}${up ? ' ★' : ''}</strong>` +
-                `<small>${c.cost}⚡ · ${c.type.toUpperCase()}</small>` +
+                `<small>${c.cost}⚡ · ${c.type.toUpperCase()}${mBadge}</small>` +
                 `<em>${c.desc || ''}</em></span></div>`;
         }).join('');
         G.popShow(`Run Deck · ${sorted.length} Cards`,
             `<section class="th-deck-modal">` +
-            `<div class="th-deck-summary"><span>⚔ ${counts.attack} Attack</span><span>🛡 ${counts.block} Block</span><span>✦ ${counts.skill} Skill</span><span>⚡ ${counts.power} Power</span></div>` +
+            `<div class="th-deck-summary" role="tablist" aria-label="Filter deck by card type">` +
+            `<button type="button" class="th-deck-filter active" data-filter="all" onclick="TacticsHUD.filterDeckModal('all',this)">All (${sorted.length})</button>` +
+            `<button type="button" class="th-deck-filter" data-filter="attack" onclick="TacticsHUD.filterDeckModal('attack',this)">⚔ ${counts.attack} Attack</button>` +
+            `<button type="button" class="th-deck-filter" data-filter="block" onclick="TacticsHUD.filterDeckModal('block',this)">🛡 ${counts.block} Block</button>` +
+            `<button type="button" class="th-deck-filter" data-filter="skill" onclick="TacticsHUD.filterDeckModal('skill',this)">✦ ${counts.skill} Skill</button>` +
+            `<button type="button" class="th-deck-filter" data-filter="power" onclick="TacticsHUD.filterDeckModal('power',this)">⚡ ${counts.power} Power</button>` +
+            `<span class="th-deck-avg">⚡ ${avgCost} AVG</span>` +
+            `</div>` +
             `<div class="th-deck-grid">${rows}</div></section>`, null, 'Close');
     },
 
-    bindMapHover() {
-        if (this._mapBound) return;
-        this._mapBound = true;
+    filterDeckModal(type, btn) {
+        const modal = document.querySelector('#game-popover .th-deck-modal');
+        if (!modal) return;
+        modal.querySelectorAll('.th-deck-filter').forEach(b => b.classList.toggle('active', b === btn || b.dataset.filter === type));
+        modal.querySelectorAll('.th-deck-item').forEach(item => {
+            item.hidden = type !== 'all' && item.dataset.type !== type;
+        });
+        SFX.cardHover?.();
+    },
+
+    clearPreview() {
+        document.querySelector('#s-fight .f-arena .th-forecast')?.remove();
+    },
+
+    previewCard(cardEl) {
+        this.clearPreview();
+        if (!cardEl || cardEl.classList.contains('unafford')) return;
+        if (S.screen !== 'fight' || S._turnEnding || S._ultimateAnimating || S._finished || !S.enemy || S.enemy.hp <= 0) return;
+        if (typeof Folio === 'undefined' || !Array.isArray(S.hand)) return;
+        const arena = document.querySelector('#s-fight .f-arena');
+        if (!arena) return;
+
+        const cidAttr = cardEl.dataset.cardId;
+        let inst = S.hand.find(x => String(x.id) === String(cidAttr));
+        if (!inst) {
+            const idx = [...(cardEl.parentElement?.children || [])].indexOf(cardEl);
+            inst = S.hand[idx];
+        }
+        if (!inst) return;
+        const card = cardDataForInstance(inst);
+        if (!card) return;
+        const cost = G.handCost(inst, card);
+        if (cost > S.energy) return;
+
+        let p;
+        try { p = Folio.predict(inst, card, cost); } catch { return; }
+        if (!p) return;
+
+        const parts = [];
+        let tone = 'utility';
+        const dmgR = p.range('damage');
+        const shdR = p.range('shield');
+        const blkR = p.range('block');
+        const healR = p.range('heal');
+        const energyGain = p.energy - (S.energy - cost);
+
+        if (p.rolls.every(r => r.down)) {
+            tone = 'lethal';
+            parts.push(`⚔ −${dmgR} HP → ☠ LETHAL FINISH`);
+        } else {
+            if (dmgR !== '0') { tone = 'attack'; parts.push(`⚔ −${dmgR} HP`); }
+            if (shdR !== '0') { if (tone === 'utility') tone = 'attack'; parts.push(`🛡 −${shdR} ARMOR`); }
+            if (blkR !== '0') {
+                if (p.rolls.every(r => r.parry)) {
+                    tone = 'parry';
+                    parts.push(`🛡 +${blkR} BLOCK → ★ FULL PARRY`);
+                } else {
+                    if (tone === 'utility') tone = 'block';
+                    parts.push(`🛡 +${blkR} BLOCK${p.incoming > 0 ? ` · ${p.incoming} DMG LEFT` : ''}`);
+                }
+            }
+            if (healR !== '0' && !healR.startsWith('-')) parts.push(`💚 +${healR} HP`);
+            if (energyGain > 0) parts.push(`⚡ +${energyGain} ENERGY`);
+            if (!parts.length) parts.push(`✦ ${card.name}`);
+        }
+        if (p.bond) parts.push('★ BOND');
+        if (p.accident) { tone = 'danger'; parts.push('⚠ STRESS OVERFLOW'); }
+
+        const pill = document.createElement('div');
+        pill.className = 'th-forecast';
+        pill.dataset.tone = tone;
+        pill.setAttribute('aria-hidden', 'true');
+        pill.textContent = parts.join('  ·  ');
+        arena.append(pill);
+    },
+
+    bindInteractions() {
+        if (this._bound) return;
+        this._bound = true;
+        let lastHoverSfx = 0;
         document.addEventListener('pointerover', (e) => {
             const node = e.target?.closest?.('#map-nodes .map-node:not(:disabled)');
-            if (!node || node === this._lastMapNode) return;
-            this._lastMapNode = node;
-            SFX.cardHover?.();
+            if (node && node !== this._lastMapNode) {
+                this._lastMapNode = node;
+                SFX.cardHover?.();
+                return;
+            }
+            const card = e.target?.closest?.('#hand-area .card');
+            if (card && card !== this._lastHandCard) {
+                this._lastHandCard = card;
+                if (!card.classList.contains('unafford')) {
+                    const now = performance.now();
+                    if (now - lastHoverSfx > 80) { lastHoverSfx = now; SFX.cardHover?.(); }
+                    this.previewCard(card);
+                } else {
+                    this.clearPreview();
+                }
+            }
         }, { passive: true });
+
+        document.addEventListener('pointerout', (e) => {
+            const card = e.target?.closest?.('#hand-area .card');
+            if (card && !card.contains(e.relatedTarget)) {
+                if (this._lastHandCard === card) this._lastHandCard = null;
+                this.clearPreview();
+            }
+        }, { passive: true });
+
+        document.addEventListener('focusin', (e) => {
+            const card = e.target?.closest?.('#hand-area .card');
+            if (card) this.previewCard(card);
+        });
+        document.addEventListener('focusout', (e) => {
+            if (e.target?.closest?.('#hand-area .card')) this.clearPreview();
+        });
     },
 
     sync() {
+        this.clearPreview();
         this.scanHand();
         this.syncNextMove();
         this.syncClutchTags();
@@ -584,4 +759,4 @@ const TacticsHUD = {
     }
 };
 window.TacticsHUD = TacticsHUD;
-TacticsHUD.bindMapHover();
+TacticsHUD.bindInteractions();

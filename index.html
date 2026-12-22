@@ -19618,6 +19618,17 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     difficulty:S.difficulty, trial:S.trial, ascensionScoreBonus,
                     ascensionUnlocked: readThroneMeta().unlockedAscension,
                 };
+                if (mode === 'constipation' || mode === 'accident') {
+                    S._defeatInfo = {
+                        enemyName: S.enemy?.name || 'The Gut Dungeon',
+                        turn: S.turn || 1,
+                        mode,
+                        enemyHpLeft: Math.max(0, S.enemy?.hp || 0),
+                        enemyMaxHp: S.enemy?.maxHp || 0,
+                        unusedTagIn: !S._tagUsed && (S.companions || []).length > 0,
+                        unusedLimit: !S.pounceUsedThisTurn && (S.pounceCharge || 0) >= (S.bristolStance === 'log' ? 3 : 4)
+                    };
+                }
                 Legacy.collect(tier);
                 G.showResult();
                 if (mode === 'boss_win' && !S._homecomingShown) {
