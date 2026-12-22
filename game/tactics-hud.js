@@ -352,10 +352,9 @@ const TacticsHUD = {
             return;
         }
         const foe = S.enemy;
-        const phases = foe.isBoss ? (foe.phaseTwo ? null : null) : foe.phases;
-        // Predict next turn's move via a read-only enemy clone with phaseIdx + 1 (and berserked=true if current turn already triggers the half-HP move!)
+        // Predict next turn's move via a read-only enemy clone with phaseIdx + 1 (clear one-turn jam/rebound flags!)
         const halfTriggeredNow = !foe.berserked && !foe.isBoss && (foe.bell || foe.hp <= foe.maxHp / 2);
-        const clone = { ...foe, phaseIdx: (foe.phaseIdx || 0) + (halfTriggeredNow ? 0 : 1), bell: false, berserked: foe.berserked || halfTriggeredNow };
+        const clone = { ...foe, phaseIdx: (foe.phaseIdx || 0) + (halfTriggeredNow ? 0 : 1), bell: false, jammed: false, rebound: false, berserked: foe.berserked || halfTriggeredNow };
         let next = null;
         try { next = G.nextEnemyMove(foe.hp, clone); } catch { next = null; }
         if (!next) { pill?.remove(); return; }
@@ -481,12 +480,12 @@ const TacticsHUD = {
                 rowsHtml += `<div class="th-dossier-sep">⚡ Phase II Enraged Rotation (Triggers at ≤ ${thresh}% HP)</div>`;
                 rowsHtml += BOSS_ENRAGED_PHASES.map(m => this.formatPhaseRow(m, clone, 'phase2')).join('');
             }
-        } else if (typeof Palace !== 'undefined' && Palace.inside(foe) && Array.isArray(Palace.lord?.phases)) {
-            const pList = Palace.lord.phases;
-            const curIdx = Math.max(0, (S.turn || 1) - 1) % pList.length;
+        } else if (typeof Palace !== 'undefined' && Palace.inside(foe) && Array.isArray(foe.phases || Palace.lord?.phases)) {
+            const pList = foe.phases || Palace.lord.phases;
+            const curIdx = (foe.phaseIdx || 0) % pList.length;
             const nextIdx = (curIdx + 1) % pList.length;
             rowsHtml += pList.map((m, i) => this.formatPhaseRow(m, clone, i === curIdx ? 'now' : i === nextIdx ? 'next' : '')).join('');
-            rowsHtml += `<div class="th-dossier-sep">👑 Crown Fusion Pardon: Fire Crown Fusion on The Great Flush to turn it into +4 HP!</div>`;
+            rowsHtml += `<div class="th-dossier-sep">${foe.phaseTwo ? '⚡ PHASE II ACTIVE: Crowned Leviathan (+12 Block, +2 STR, Imperial moves!)' : '⚡ Phase II @ ≤50% HP: Crowned Leviathan (+12 Block, +2 STR, +2 dmg moves) · Crown Fusion pardons Great Flush!'}</div>`;
         } else if (Array.isArray(foe.phases) && foe.phases.length && !foe.rival && foe.name !== Duel?.guardian?.name) {
             const curIdx = (foe.phaseIdx || 0) % foe.phases.length;
             const nextIdx = ((foe.phaseIdx || 0) + 1) % foe.phases.length;
@@ -564,7 +563,7 @@ const TacticsHUD = {
         const bond = typeof Legacy !== 'undefined' ? Legacy.bond() : null;
         const arch = S.dietaryArchetype || { name: 'Standard Digestion', tag: 'BALANCED', desc: 'Neutral rhythm' };
         const charms = (S.charms || []).map(id => typeof RUN_CHARMS !== 'undefined' && RUN_CHARMS[id] ? `<li><b>${RUN_CHARMS[id].name}</b> — ${RUN_CHARMS[id].desc}</li>` : '').filter(Boolean);
-        const boons = (S.boons || []).map(id => typeof RIFT_BOONS !== 'undefined' && RIFT_BOONS[id] ? `<li><b>${RIFT_BOONS[id].name}</b> — ${RIFT_BOONS[id].desc}</li>` : '').filter(Boolean);
+        const boons = (S.boons || []).map(id => typeof RUN_BOONS !== 'undefined' && RUN_BOONS[id] ? `<li><b>${RUN_BOONS[id].name}</b> — ${RUN_BOONS[id].desc}</li>` : '').filter(Boolean);
         const activeMuts = typeof Progression !== 'undefined' && Progression.activeMutators ? Progression.activeMutators() : [];
         const mutHtml = activeMuts.length
             ? `<p class="th-dossier-tip" style="border-left-color:#c888ff">${S._customMutators?.length ? '🧪 Sandbox Mutators' : '📅 Daily Mutator'}: ${activeMuts.map(m => `<b>${m.em} ${m.name}</b> — ${m.desc}`).join(' · ')}</p>`
@@ -615,7 +614,7 @@ const TacticsHUD = {
             { id: 'pebble', range: 'Type 1–2', name: 'Compacted Pebble (ROCK FORM)', desc: 'All Block cards grant +50% Block. Paw-Slam adds Stun / heavy armor crush. Ideal for surviving multi-hit boss turns.' },
             { id: 'log', range: 'Type 3–4', name: 'Sacred Log (ZEN FORM)', desc: 'Draw +1 extra card every turn & Paw-Slam triggers at just 3 cards played instead of 4. Highest all-around efficiency.' },
             { id: 'spasm', range: 'Type 5–6', name: 'Soft Spasm (SURGE FORM)', desc: '1-cost Attack cards cost 0 Energy! Extreme burst combo potential, at the risk of +Stress buildup.' },
-            { id: 'liquid', range: 'Type 7', name: 'Liquid Purge (OVERDRIVE)', desc: 'Volatile overdrive blasts with high bonus damage — watch Stress closely so you don’t hit 15/15 Accident!' }
+            { id: 'deluge', range: 'Type 7', name: 'Liquid Purge (OVERDRIVE)', desc: 'Volatile overdrive blasts with high bonus damage — watch Stress closely so you don’t hit 15/15 Accident!' }
         ];
         const html = rows.map(r =>
             `<div class="th-dossier-row" data-tone="${r.id === cur ? 'now' : 'util'}">` +
@@ -640,10 +639,8 @@ const TacticsHUD = {
             const inst = mkInst(ally.starterCard);
             const card = cardDataForInstance(inst);
             if (!card) return;
-            const cost = G.handCost(inst, card);
-            if (cost > S.energy) return;
             try {
-                const p = Folio.predict(inst, card, cost);
+                const p = Folio.predict(inst, card, 0);
                 if (p && (p.rolls.every(r => r.down) || p.rolls.every(r => r.parry))) {
                     btn.classList.add('th-clutch');
                 }
@@ -767,7 +764,7 @@ const TacticsHUD = {
                 healBtn.querySelector('strong')?.insertAdjacentHTML('beforeend', '<span class="th-shop-tag th-shop-warn">⚠ LOW HP</span>');
             }
             const fuseBtn = list.querySelector('button[data-tab="fuse"]:not(:disabled)');
-            if (fuseBtn && typeof Monty !== 'undefined' && Monty.fusions?.().some(f => !f.missing.length) && !fuseBtn.querySelector('.th-shop-tag')) {
+            if (fuseBtn && typeof Shop !== 'undefined' && Shop.fusions?.().some(f => !f.missing.length) && !fuseBtn.querySelector('.th-shop-tag')) {
                 fuseBtn.querySelector('strong')?.insertAdjacentHTML('beforeend', '<span class="th-shop-tag th-shop-go">★ READY</span>');
             }
         }
@@ -779,11 +776,13 @@ const TacticsHUD = {
         if (!btn) return;
         if (S.screen !== 'fight' || S._turnEnding || S._ultimateAnimating || S._finished || !S.enemy || S.enemy.hp <= 0) {
             delete btn.dataset.warn;
-            btn.textContent = 'END TURN ↵';
+            if (!S._turnEnding) btn.textContent = 'END TURN ↵';
             return;
         }
         const strike = G.enemyStrike(G.nextEnemyMove());
-        const lethal = !!(strike && (strike.damage >= S.hero.hp || (strike.damage > 0 && S.stress >= 15)));
+        const targetAlly = typeof PartySurvival !== 'undefined' ? PartySurvival.currentTarget() : null;
+        const heroLethal = !targetAlly && !!(strike && (strike.damage >= S.hero.hp || (strike.damage > 0 && S.stress >= 15)));
+        const allyLethal = !!targetAlly && !!(strike && strike.damage >= targetAlly.hp);
         const crownReady = typeof Crown !== 'undefined' && !!Crown.pair();
         const reqCharge = S.bristolStance === 'log' ? 3 : 4;
         const limitReady = !S.pounceUsedThisTurn && (S.pounceCharge || 0) >= reqCharge;
@@ -797,8 +796,10 @@ const TacticsHUD = {
             btn.innerHTML = `<span class="th-end-main">END TURN</span><span class="th-end-sub">${sub}</span>`;
             btn.title = tip;
         };
-        if (lethal) {
-            setWarn('lethal', '⚠ LETHAL', 'Warning: ending turn now risks lethal damage! Check Block, Parry, Tag-In, or Limits.');
+        if (heroLethal) {
+            setWarn('lethal', '⚠ LETHAL', 'Warning: ending turn now risks lethal damage! Check Block, Parry, Supplies (E), Tag-In, or Limits.');
+        } else if (allyLethal) {
+            setWarn('lethal', `⚠ ${targetAlly.name.toUpperCase()} KO`, `Warning: ${targetAlly.name} will be knocked out! Play Block or use an Aegis Flask / Potion (E).`);
         } else if (crownReady) {
             setWarn('overdrive', '★ FUSION', 'Crown Fusion is FREE this turn (press D)!');
         } else if (limitReady) {
@@ -1125,10 +1126,12 @@ const TacticsHUD = {
             pct = Math.round((typeof Regent !== 'undefined' ? Regent.threshold() : 0.55) * 100);
             label = `⚡${pct}% FURY`;
             isBoss = true;
-        } else if (typeof PartySurvival !== 'undefined' && PartySurvival.isTwoPhaseFoe(foe) && !foe.phaseTwo) {
-            pct = Math.round(PartySurvival.phaseThreshold(foe) * 100);
-            label = `⚡${pct}% PHASE II`;
-            isBoss = true;
+        } else if (typeof PartySurvival !== 'undefined' && PartySurvival.isTwoPhaseFoe(foe)) {
+            if (!foe.phaseTwo) {
+                pct = Math.round(PartySurvival.phaseThreshold(foe) * 100);
+                label = `⚡${pct}% PHASE II`;
+                isBoss = true;
+            }
         } else if (!foe.isBoss && !foe.berserked && Array.isArray(foe.phases) && foe.phases.length && !(typeof Palace !== 'undefined' && Palace.inside(foe)) && foe.name !== Duel?.guardian?.name) {
             pct = 50;
             label = '🔥50%';

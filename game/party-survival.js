@@ -22,8 +22,9 @@ const PartySurvival = {
     ensure(state = typeof S !== 'undefined' ? S : null) {
         if (!state) return;
         if (!state.supplies || typeof state.supplies !== 'object') {
-            state.supplies = { potion: 2, phoenix: 1 };
+            state.supplies = { potion: 2, phoenix: 1, aegis: 1, espresso: 0 };
         }
+        if (typeof FieldKit !== 'undefined') FieldKit.ensure(state);
         if (!state.allyVitals || typeof state.allyVitals !== 'object') {
             state.allyVitals = {};
         }
@@ -61,6 +62,7 @@ const PartySurvival = {
 
     totalSupplies(state = S) {
         this.ensure(state);
+        if (typeof FieldKit !== 'undefined') return FieldKit.totalSupplies(state);
         return (state?.supplies?.potion || 0) + (state?.supplies?.phoenix || 0);
     },
 
@@ -92,6 +94,7 @@ const PartySurvival = {
         if (Math.random() < allyChance) {
             const pick = alive[Math.floor(Math.random() * alive.length)];
             state._enemyTargetId = pick.id;
+            SFX.allyTargeted?.();
             return pick.id;
         }
         state._enemyTargetId = 'hero';
@@ -135,7 +138,7 @@ const PartySurvival = {
             const name = ally?.name || allyId;
             G.addLog(`☠️ ${name} was KNOCKED OUT! Use a Phoenix Plunger or Rest Nook to revive!`, 'dmg');
             G.spawnFloatingText?.('hero-box', `☠️ ${name.toUpperCase()} KO!`, 'ft-damage');
-            SFX.play?.('heroHurt', 0.72);
+            (SFX.allyKo ? SFX.allyKo() : SFX.play?.('heroHurt', 0.72));
             // Switch target back to hero cleanly
             state._enemyTargetId = 'hero';
         }
@@ -212,14 +215,19 @@ const PartySurvival = {
         G.addLog(`🔥 ${foe.name} enters ${title}! (+${bonusBlk} Block, +${bonusStr} STR!)`, 'dmg');
         G.spawnFloatingText?.('enemy-box', `⚡ ${title}`, 'ft-damage');
         SFX.setIntensity?.(1);
-        SFX.play?.('bossRoar', 0.72);
-        if (typeof CombatAnim !== 'undefined' && typeof CombatAnim.bossPhase2 === 'function') {
-            CombatAnim.bossPhase2(title, quip);
+        if (typeof BossPhases !== 'undefined') {
+            BossPhases.trigger(foe);
+        } else {
+            (SFX.bossPhase2Awaken ? SFX.bossPhase2Awaken() : SFX.phaseShift?.());
+            if (typeof CombatAnim !== 'undefined' && typeof CombatAnim.phaseShift === 'function') {
+                CombatAnim.phaseShift(title, quip);
+            }
         }
         if (typeof TacticsHUD !== 'undefined') {
             TacticsHUD.banter('lowHp');
             TacticsHUD.sync();
         }
+        G.refreshVitals?.();
         G.syncEnemyIntent?.();
         return true;
     },
@@ -228,6 +236,7 @@ const PartySurvival = {
     openSupplies() {
         this.ensure(S);
         if (S.screen !== 'fight' && S.screen !== 'map') return false;
+        if (S.screen === 'fight' && (S._turnEnding || S._ultimateAnimating || S._finished)) return false;
         const sup = S.supplies;
         const heroInjured = S.hero.hp < S.hero.maxHp;
 
@@ -259,10 +268,13 @@ const PartySurvival = {
         G.popShow('🎒 Field Supplies & Party Triage',
             `<section class="ps-sup-modal">` +
             `<div class="ps-sup-banner">` +
-            `<span>🧪 <b>Gut Potions: ${sup.potion}</b> (+7 HP to any living member)</span>` +
-            `<span>🔥 <b>Phoenix Plungers: ${sup.phoenix}</b> (Revive KO’d ally at 50% HP)</span>` +
+            `<span>🧪 <b>Gut Potions: ${sup.potion}</b> (+7 HP)</span>` +
+            `<span>🔥 <b>Phoenix Plungers: ${sup.phoenix}</b> (Revive 50%)</span>` +
+            `<span>🛡 <b>Aegis Flasks: ${sup.aegis || 0}</b> (+10 Blk)</span>` +
+            `<span>⚡ <b>Espresso: ${sup.espresso || 0}</b> (+2⚡ Draw 1)</span>` +
             `</div>` +
-            `<p style="margin:0;color:#d6cbb8;font-size:11.5px">No free healing between fights! Spend supplies wisely (0 Energy in combat) or restock at Monty’s Shop &amp; Treasure caches.</p>` +
+            `<p style="margin:0;color:#d6cbb8;font-size:11.5px">No free healing between fights! Spend supplies wisely (0 Energy in combat) or restock at Monty’s Shop &amp; Supply Caches.</p>` +
+            `${typeof FieldKit !== 'undefined' ? FieldKit.combatGearHtml(S) : ''}` +
             `<div class="ps-sup-list">${memberRows.join('')}</div>` +
             `</section>`, null, S.screen === 'map' ? 'Back to Map' : 'Back to Fight');
         SFX.play?.('click');
@@ -271,6 +283,7 @@ const PartySurvival = {
 
     useSupply(kind, targetId) {
         this.ensure(S);
+        if (S.screen === 'fight' && (S._turnEnding || S._ultimateAnimating || S._finished)) return false;
         const sup = S.supplies;
         if (!sup || (sup[kind] || 0) <= 0) return false;
         if (targetId === 'hero') {
@@ -281,6 +294,7 @@ const PartySurvival = {
             sup[kind]--;
             G.addLog(`🎒 Used ${kind === 'potion' ? 'Gut Potion' : 'Phoenix Plunger'} on Hero: +${gain} HP!`, 'heal');
             G.spawnFloatingText?.('hero-box', `+${gain} HP`, 'ft-heal');
+            if (kind === 'phoenix') SFX.phoenixRevive?.(); else SFX.potionDrink?.();
         } else {
             const v = this.vital(targetId);
             const ally = (S.companions || []).find(c => c.id === targetId);
@@ -293,6 +307,7 @@ const PartySurvival = {
                 sup.phoenix--;
                 G.addLog(`🔥 Phoenix Plunger REVIVED ${ally.name} at ${v.hp}/${v.maxHp} HP!`, 'heal');
                 G.spawnFloatingText?.('hero-box', `🔥 ${ally.name} REVIVED!`, 'ft-heal');
+                SFX.phoenixRevive?.();
             } else if (kind === 'potion' && !v.ko && v.hp < v.maxHp) {
                 const gain = Math.min(7, v.maxHp - v.hp);
                 v.hp += gain;
@@ -300,11 +315,12 @@ const PartySurvival = {
                 sup.potion--;
                 G.addLog(`🧪 Gut Potion healed ${ally.name} for +${gain} HP (${v.hp}/${v.maxHp})!`, 'heal');
                 G.spawnFloatingText?.('hero-box', `🧪 ${ally.name} +${gain}`, 'ft-heal');
+                SFX.potionDrink?.();
             } else {
                 return false;
             }
         }
-        SFX.play?.('heal');
+        if (S.screen === 'fight' && typeof FieldKit !== 'undefined') FieldKit.fx(kind, targetId);
         if (S.screen === 'fight') G.updateFightUI?.();
         if (S.screen === 'map') G.buildMap?.();
         this.syncUI();
@@ -381,14 +397,17 @@ const PartySurvival = {
             }
         });
 
-        // 3. Append Target indicator onto #en-intent when an Ally is targeted
+        // 3. Replace any stale Target indicator onto #en-intent cleanly
         const intent = document.getElementById('en-intent');
-        if (intent && S.screen === 'fight' && S.enemy?.hp > 0 && target && !S._finished) {
-            const tag = ` · 🎯 ${target.name.toUpperCase()}`;
-            if (!intent.textContent.includes('🎯')) {
-                intent.textContent = intent.textContent + tag;
+        if (intent && S.screen === 'fight') {
+            const baseIntent = intent.textContent.replace(/\s*·\s*🎯\s*[^·]+$/u, '');
+            if (S.enemy?.hp > 0 && target && !S._finished) {
+                intent.textContent = `${baseIntent} · 🎯 ${target.name.toUpperCase()}`;
+            } else if (intent.textContent !== baseIntent) {
+                intent.textContent = baseIntent;
             }
         }
+        if (typeof BossPhases !== 'undefined') BossPhases.sync();
 
         // 4. Mount/Sync Combat Supplies Button in #s-fight .f-hud
         const hud = document.querySelector('#s-fight .f-hud');
@@ -436,9 +455,10 @@ const PartySurvival = {
                     const v = this.vital(c.id);
                     return v?.ko ? `<b style="color:#ff848c">${c.name} ☠️KO</b>` : `${c.name} ${v?.hp ?? 0}/${v?.maxHp ?? 0}`;
                 });
-                status.insertAdjacentHTML('beforeend', ` &nbsp;·&nbsp; <span class="ps-map-party">🐾 ${parts.join(' · ')}</span>`);
+                status.insertAdjacentHTML('beforeend', `<span class="ps-map-party"> &nbsp;·&nbsp; 🐾 ${parts.join(' · ')}</span>`);
             }
         }
+        if (typeof FieldKit !== 'undefined') FieldKit.syncHud(S);
     },
 
     bindHotkeys() {
@@ -447,7 +467,8 @@ const PartySurvival = {
         document.addEventListener('keydown', (e) => {
             if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
             if (document.getElementById('game-popover')?.matches(':popover-open')) return;
-            if (S.screen === 'fight' && !S._spin && !S._ultimateAnimating && e.code === 'KeyE') {
+            if (document.querySelector('dialog[open]')) return;
+            if ((S.screen === 'fight' || S.screen === 'map') && !S._spin && !S._ultimateAnimating && !S._turnEnding && e.code === 'KeyE') {
                 if (document.getElementById('victory-overlay')?.classList.contains('active')) return;
                 e.preventDefault();
                 this.openSupplies();

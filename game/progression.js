@@ -294,8 +294,9 @@ const Progression = {
         if (c.mutator.id === 'monarchs_tax') {
             S.atp = (S.atp || 0) + 100;
             S._runPuzzleKey = true;
-            const charmPool = Object.keys(RUN_CHARMS || {});
-            if (charmPool.length) S.charms = [charmPool[0]];
+            const locked = this.lockedCharms();
+            const charmPool = Object.keys(RUN_CHARMS || {}).filter(id => !locked.has(id));
+            if (charmPool.length) S.charms = [charmPool[Math.abs(c.key.charCodeAt(c.key.length - 1)) % charmPool.length]];
         }
         G.applyHeroWeaponArt();
         G.showMap();
@@ -491,13 +492,14 @@ const Progression = {
             S.pounceCharge = Math.min(4, (S.pounceCharge || 0) + 1);
             G.addLog('🪠 Grim Plunger: +1 starting Limit charge!', 'sys');
         }
-        // New Unlockable Companion Start-of-Fight Passives
-        if ((S.companions || []).some(c => c.id === 'iron_boar')) {
+        // New Unlockable Companion Start-of-Fight Passives (skip if KO'd!)
+        const isKo = (id) => typeof PartySurvival !== 'undefined' && PartySurvival.isKo(id);
+        if ((S.companions || []).some(c => c.id === 'iron_boar') && !isKo('iron_boar')) {
             S.block += 3;
             S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 1;
             G.addLog('🐗 Grit (Gutter Brawler): +3 opening Block & +1 Strength!', 'sys');
         }
-        if ((S.companions || []).some(c => c.id === 'plague_crow') && S.enemy) {
+        if ((S.companions || []).some(c => c.id === 'plague_crow') && !isKo('plague_crow') && S.enemy) {
             S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 2);
             G.addLog('🐦‍⬛ Vex (Plague Alchemist): Inflicts 2 opening Poison!', 'sys');
         }
@@ -526,10 +528,11 @@ const Progression = {
 
     onTurnStart() {
         if (S._spin) return;
+        const isKo = (id) => typeof PartySurvival !== 'undefined' && PartySurvival.isKo(id);
         S._alchSkillRefunded = false;
         S._corsairCritReady = S._activeSkinId === 'corsair';
-        S._boarVulnReady = (S.companions || []).some(c => c.id === 'iron_boar');
-        S._crowDrawReady = (S.companions || []).some(c => c.id === 'plague_crow');
+        S._boarVulnReady = (S.companions || []).some(c => c.id === 'iron_boar') && !isKo('iron_boar');
+        S._crowDrawReady = (S.companions || []).some(c => c.id === 'plague_crow') && !isKo('plague_crow');
         if (this.hasMutator('scoville_overdrive') && S.turn > 1) {
             S.stress = Math.min(15, Math.round(((S.stress || 0) + 0.5) * 10) / 10);
         }
@@ -667,7 +670,7 @@ const Progression = {
             if (S._gauntlet) {
                 gPill.classList.remove('is-daily');
                 gPill.textContent = `☠️ GAUNTLET · WAVE ${S._gauntlet.wave + 1}/3`;
-                gPill.title = '3-Boss Endgame Gauntlet: Cat Ninja → Goldie the Unflushable → The Mega Cat (+8 HP heal between waves, +150 XP & +3 Royal Seals on clear!)';
+                gPill.title = '3-Boss Endgame Gauntlet: Cat Ninja → Goldie the Unflushable → The Mega Cat (+1 🧪 Gut Potion between waves, +150 XP & +3 Royal Seals on clear!)';
             } else if (S._customMutators?.length) {
                 gPill.classList.add('is-daily');
                 gPill.textContent = `🧪 SANDBOX · ${activeMuts.map(m => m.em).join('')} (+${activeMuts.length * 25}% XP)`;
@@ -1064,7 +1067,7 @@ const Progression = {
                 `<div class="pg-gauntlet-copy">` +
                 `<small>☠️ ENDGAME ARENA · 3-BOSS BACK-TO-BACK CHALLENGE</small>` +
                 `<strong>Boss Gauntlet: Cat Ninja → Goldie → The Mega Cat</strong>` +
-                `<p>Enter with your equipped Hero Skin, top 2 allies, and a Veteran battle deck (+8 HP heal between waves). Clearing all 3 bosses awards <b>+150 Veteran XP</b>, <b>+3 Royal Seals</b> &amp; the Gauntlet Crown! Best: <b>Wave ${r.gauntletBest}/3</b> (${r.gauntletClears} clear${r.gauntletClears === 1 ? '' : 's'}).</p>` +
+                `<p>Enter with your equipped Hero Skin, top 2 allies, and a Veteran battle deck (+1 🧪 Gut Potion between waves — no free auto-heal!). Clearing all 3 bosses awards <b>+150 Veteran XP</b>, <b>+3 Royal Seals</b> &amp; the Gauntlet Crown! Best: <b>Wave ${r.gauntletBest}/3</b> (${r.gauntletClears} clear${r.gauntletClears === 1 ? '' : 's'}).</p>` +
                 `</div>` +
                 `<div class="pg-gauntlet-btns">` +
                 `<button type="button" class="pg-btn" onclick="Progression.startGauntlet('chill')">⚔️ Launch Normal Gauntlet</button>` +
@@ -1277,6 +1280,19 @@ const Progression = {
             }
         }
 
+        // Elite / Optional Boss Supply Crate Drop (Aegis Flask or Espresso Shot!)
+        if (!enemy.isBoss && (enemy.isElite || enemy.rival || enemy.name === 'Goldie the Unflushable' || enemy.name === 'The Hush') && typeof FieldKit !== 'undefined') {
+            const crateLbl = FieldKit.grantBossCrate(S);
+            if (crateLbl) {
+                G.addLog(`🎁 Boss Supply Crate: ${crateLbl}!`, 'heal');
+                if (lootCont) {
+                    const cb = document.createElement('div');
+                    cb.className = 'pg-victory-unlock';
+                    cb.innerHTML = `<span>🎁 BOSS SUPPLY CRATE: <b>${crateLbl}</b> packed in your Field Belt!</span>`;
+                    lootCont.prepend(cb);
+                }
+            }
+        }
         S._runVeteranXp = (S._runVeteranXp || 0) + gain;
         S._runNewUnlocks = [...(S._runNewUnlocks || []), ...res.newly.map(u => u.name)];
         if (res.newly.length && lootCont) {
@@ -1327,17 +1343,20 @@ const Progression = {
             (unlocked.length ? `<div class="pg-run-xp-new">🎉 NEWLY UNLOCKED: ${unlocked.join(' · ')}</div>` : '');
         statsEl.before(box);
         const btns = document.querySelector('#s-result .res-btns');
-        if (btns && !document.getElementById('btn-pg-rematch')) {
-            const rb = document.createElement('button');
-            rb.type = 'button';
-            rb.id = 'btn-pg-rematch';
-            rb.className = 'btn-gold';
+        if (btns) {
+            let rb = document.getElementById('btn-pg-rematch');
+            if (!rb) {
+                rb = document.createElement('button');
+                rb.type = 'button';
+                rb.id = 'btn-pg-rematch';
+                rb.className = 'btn-gold';
+                btns.prepend(rb);
+            }
             rb.textContent = S._gauntlet ? '☠️ Rematch Boss Gauntlet' : '⚔️ Instant Rematch';
             rb.title = S._gauntlet
                 ? 'Jump straight back into Wave 1 of the 3-Boss Gauntlet!'
                 : 'Jump straight back to Floor 1 with your same loadout, Difficulty & latest Throne Perks!';
             rb.onclick = () => S._gauntlet ? this.startGauntlet(S._gauntlet.difficulty) : this.rematch();
-            btns.prepend(rb);
         }
         this.syncTitleButton();
     },

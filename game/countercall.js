@@ -145,11 +145,13 @@ const Countercall = {
             <b>+${RIPOSTE_DAMAGE} damage on your next Attack card hit this turn.</b>
             <em>“I brought a plunger to a sword fight.”</em><kbd>Esc</kbd></button>`;
         const cards=this.offer.party.map((ally,i)=>{
+            const ko=typeof PartySurvival!=='undefined'&&PartySurvival.isKo(ally);
             const move=this.specials[ally.id],v=move.inspect();
-            return `<button type="button" data-ally="${ally.id}" style="--tint:${ally.accent};--stage:${this.backdrop(move.back)}" ${v.off?'disabled':''}>
+            const off=ko||v.off;
+            return `<button type="button" data-ally="${ally.id}" style="--tint:${ally.accent};--stage:${this.backdrop(move.back)}" ${off?'disabled':''}>
               <span class="cc-art"><i class="companion-frame-layer companion-frame-${ally.id}"></i></span>
               <small>${ally.name}  /  Assist</small><strong>${move.name}</strong>
-              <b class="${v.warn?'cc-danger':''}">${v.text}</b>
+              <b class="${ko||v.warn?'cc-danger':''}">${ko?'☠️ Knocked Out — Revive to assist':v.text}</b>
               <em>“${move.quote}”</em><kbd>${i+1}</kbd></button>`;
         });
         d.id='counter-call';
@@ -190,7 +192,7 @@ const Countercall = {
         const o=this.offer;
         if(!o||!this.dialog?.open)return;
         const ally=o.party[slot];
-        if(!this.available()||Director.busy()||S.turn!==o.turn||S.enemy!==o.enemy||!ally||ally!==S.companions[slot]){
+        if(!this.available()||Director.busy()||S.turn!==o.turn||S.enemy!==o.enemy||!ally||ally!==S.companions[slot]||(typeof PartySurvival!=='undefined'&&PartySurvival.isKo(ally))){
             this.close();return;
         }
         const move=this.specials[ally.id],v=move.inspect();

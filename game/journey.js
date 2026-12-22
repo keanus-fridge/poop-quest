@@ -58,6 +58,7 @@ const Journey = {
             afflictions: S.afflictions, heroMasteries: S.heroMasteries, heroClass: S.heroClass,
             members: S.companions.map(c => c.id), weapon: S.weapon, diet: S.dietaryArchetype.tag,
             difficulty:S.difficulty, victories:S.victories, trial:S.trial, heirloom:S.heirloom, visits:S.visits, throne: S._throneLevels, applied: !!S._throneApplied, extraLife: !!S._lastPly,
+            supplies: S.supplies || null, allyVitals: S.allyVitals || null, puzzleKey: !!S._runPuzzleKey,
             rift: S._riftEventChoices?.n2 || [],
             room: corridor ? {
                 name: S._corridorIsBoss ? 'The Mega Cat' : S._corridorEnemy.name, x: charX,
@@ -118,7 +119,8 @@ const Journey = {
             });
         }
         check(ids.size && Number.isSafeInteger(v.nextId) && range(v.nextId) && s.hand.length <= 10);
-        s.foods = choices(v.foods, FOOD_LIST, 3);
+        const allFoods = [...FOOD_LIST, 'Ghost Jerky', 'Bone Broth', 'Sludge Espresso', 'Midnight Moonshine'];
+        s.foods = choices(v.foods, allFoods, 3);
         s.lifestyles = choices(v.lifestyles, EVENTS.map((_,i)=>i), EVENTS.length);
         s.afflictions = choices(v.afflictions, ['Chronic Pooper','Gut Ache','Dorito Craving','Hallucinations']);
         s.heroMasteries = choices(v.heroMasteries, [...RUN_MASTERY_OPTIONS, ...PARTY_MASTERY_OPTIONS].map(m=>m.id));
@@ -129,8 +131,11 @@ const Journey = {
         s._partyChosen = true;
         check(typeof v.heroClass === 'string' && /^[A-Za-z ]{1,40}$/.test(v.heroClass));
         s.heroClass = v.heroClass;
-        check(['COMBUSTION','COMPACTED BULK','ZEN HARMONY','SURGE SPEED','ROCK SOLID','BALANCED'].includes(v.diet));
+        check(typeof v.diet === 'string' && v.diet.length <= 32);
         s.dietaryArchetype = {tag:v.diet};
+        if (v.supplies && typeof v.supplies === 'object') s.supplies = { ...v.supplies };
+        if (v.allyVitals && typeof v.allyVitals === 'object') s.allyVitals = JSON.parse(JSON.stringify(v.allyVitals));
+        if (v.puzzleKey === true) s._runPuzzleKey = true;
         s._weaponChoices = this.weapons(s.heroClass, s.dietaryArchetype);
         if (v.weapon === 'w_secret') s._weaponChoices[2] = this.golden(s.dietaryArchetype);
         check(s._weaponChoices.some(w=>w.id === v.weapon));

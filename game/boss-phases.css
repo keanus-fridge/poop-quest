@@ -1,0 +1,447 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POOP QUEST: SACRED FLUSH — VETERAN'S CUT
+   AAA TWO-PHASE BOSS AWAKENINGS: BESPOKE ARENA AURAS, JRPG CUT-IN OVERLAY
+   & PERSISTENT PHASE II ENRAGED BADGE
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. BESPOKE PHASE II ARENA PROFILES (NEVER CLASH WITH .f-arena::before LOW-HP PULSE!) ── */
+#s-fight .f-arena[class*="bp-p2-"] {
+ --bp-ink: #ff5258;
+ --bp-ink2: #ffd468;
+ transition: box-shadow .45s ease;
+}
+
+/* Bespoke ambient aura layer on ::after (sits cleanly under Low-HP ::before z:61 & banter z:76) */
+#s-fight .f-arena[class*="bp-p2-"]::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ z-index: 60;
+ border-radius: inherit;
+}
+
+/* Goldie the Unflushable — Crowned Leviathan (Golden Tidal Aura) */
+#s-fight .f-arena.bp-p2-goldie {
+ --bp-ink: #ffd058;
+ --bp-ink2: #38e8ff;
+}
+#s-fight .f-arena.bp-p2-goldie::after {
+ background:
+  radial-gradient(ellipse 68% 44% at 74% 38%, rgba(255, 208, 88, .22), transparent 68%),
+  radial-gradient(ellipse 84% 40% at 50% 96%, rgba(56, 232, 255, .24), transparent 72%),
+  linear-gradient(180deg, rgba(255, 208, 88, .12), transparent 28%, transparent 72%, rgba(56, 232, 255, .14));
+ box-shadow:
+  inset 0 0 46px 6px rgba(255, 208, 88, .30),
+  inset 0 -18px 42px rgba(56, 232, 255, .26);
+ animation: bpGoldieTide 3.6s ease-in-out infinite;
+}
+
+/* The Hush — Abyssal Curtain (Violet Eclipse Aura) */
+#s-fight .f-arena.bp-p2-hush {
+ --bp-ink: #c884ff;
+ --bp-ink2: #ff5890;
+}
+#s-fight .f-arena.bp-p2-hush::after {
+ background:
+  radial-gradient(ellipse 56% 52% at 74% 42%, rgba(200, 132, 255, .24), transparent 66%),
+  radial-gradient(ellipse 72% 48% at 24% 26%, rgba(255, 88, 144, .14), transparent 68%),
+  linear-gradient(90deg, rgba(16, 6, 30, .46), transparent 24%, transparent 76%, rgba(22, 6, 34, .48));
+ box-shadow:
+  inset 0 0 60px 10px rgba(154, 72, 235, .36),
+  inset 0 0 24px rgba(255, 88, 144, .22);
+ animation: bpHushEclipse 4.2s ease-in-out infinite;
+}
+
+/* Steam Court Rivals — Overboiled Rival (Scalding Steam-Amber Aura) */
+#s-fight .f-arena.bp-p2-steam {
+ --bp-ink: #ff8c42;
+ --bp-ink2: #6ef0ff;
+}
+#s-fight .f-arena.bp-p2-steam::after {
+ background:
+  radial-gradient(ellipse 76% 42% at 72% 84%, rgba(255, 140, 66, .24), transparent 70%),
+  radial-gradient(ellipse 68% 44% at 46% 14%, rgba(110, 240, 255, .18), transparent 66%),
+  repeating-linear-gradient(-16deg, rgba(110, 240, 255, .045) 0 18px, transparent 18px 54px);
+ box-shadow:
+  inset 0 0 48px 6px rgba(255, 140, 66, .30),
+  inset 0 14px 36px rgba(110, 240, 255, .20);
+ animation: bpSteamBoil 2.9s ease-in-out infinite;
+}
+
+/* Floor 3 Elites & Midnight Line — Guardian Overdrive (Crimson-Gold Overdrive Aura) */
+#s-fight .f-arena.bp-p2-elite {
+ --bp-ink: #ff5258;
+ --bp-ink2: #ffd468;
+}
+#s-fight .f-arena.bp-p2-elite::after {
+ background:
+  radial-gradient(ellipse 64% 48% at 74% 44%, rgba(255, 82, 88, .24), transparent 66%),
+  radial-gradient(ellipse 52% 38% at 74% 20%, rgba(255, 212, 104, .18), transparent 64%);
+ box-shadow:
+  inset 0 0 52px 8px rgba(255, 62, 74, .34),
+  inset 0 0 20px rgba(255, 212, 104, .22);
+ animation: bpEliteOverdrive 2.6s ease-in-out infinite;
+}
+
+/* The Mega Cat — Feline Fury (Royal Crimson-Gold Aura) */
+#s-fight .f-arena.bp-p2-mega {
+ --bp-ink: #ff4252;
+ --bp-ink2: #ffe066;
+}
+#s-fight .f-arena.bp-p2-mega::after {
+ background:
+  radial-gradient(ellipse 70% 52% at 74% 40%, rgba(255, 66, 82, .28), transparent 66%),
+  radial-gradient(ellipse 56% 40% at 74% 16%, rgba(255, 224, 102, .22), transparent 62%),
+  linear-gradient(180deg, rgba(255, 224, 102, .10), transparent 26%, transparent 74%, rgba(255, 48, 66, .20));
+ box-shadow:
+  inset 0 0 64px 10px rgba(255, 44, 66, .40),
+  inset 0 0 26px rgba(255, 224, 102, .26);
+ animation: bpMegaFury 2.3s ease-in-out infinite;
+}
+
+/* Stage sigil & enemy plate accent harmonic tie-in */
+#s-fight .f-arena[class*="bp-p2-"] .f-stage-sigil {
+ opacity: .48;
+ filter: drop-shadow(0 0 16px var(--bp-ink));
+}
+#s-fight .f-arena[class*="bp-p2-"] #enemy-box {
+ border-color: color-mix(in srgb, var(--bp-ink) 74%, #fff);
+ box-shadow:
+  inset 0 1px 0 rgba(255, 255, 255, .08),
+  0 22px 42px rgba(0, 0, 0, .42),
+  0 0 32px color-mix(in srgb, var(--bp-ink) 36%, transparent),
+  0 0 14px color-mix(in srgb, var(--bp-ink2) 24%, transparent);
+}
+#s-fight .f-arena[class*="bp-p2-"] #enemy-sprite-wrap {
+ background: radial-gradient(ellipse 66% 52% at 50% 62%, color-mix(in srgb, var(--bp-ink) 22%, transparent), color-mix(in srgb, var(--bp-ink2) 10%, transparent) 52%, transparent 74%);
+}
+#s-fight .f-arena[class*="bp-p2-"] #enemy-box .hp-bar {
+ box-shadow: 0 0 12px color-mix(in srgb, var(--bp-ink) 68%, transparent);
+}
+
+@keyframes bpGoldieTide {
+ 0%, 100% { opacity: .68; }
+ 50% { opacity: 1; }
+}
+@keyframes bpHushEclipse {
+ 0%, 100% { opacity: .72; }
+ 50% { opacity: 1; }
+}
+@keyframes bpSteamBoil {
+ 0%, 100% { opacity: .66; }
+ 45% { opacity: 1; }
+ 70% { opacity: .78; }
+}
+@keyframes bpEliteOverdrive {
+ 0%, 100% { opacity: .68; }
+ 50% { opacity: .98; }
+}
+@keyframes bpMegaFury {
+ 0%, 100% { opacity: .74; }
+ 38% { opacity: 1; }
+ 65% { opacity: .82; }
+}
+
+/* ── 2. PERSISTENT GLOWING PHASE II BADGE NEXT TO #en-name ── */
+#enemy-box .fbox-top:has(.bp-enraged-badge) {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+}
+#enemy-box .fbox-top .bp-enraged-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 3px;
+ flex-shrink: 0;
+ margin-left: 6px;
+ margin-right: auto;
+ padding: 2px 8px;
+ border-radius: 999px;
+ font: 900 9.5px/1.2 'JetBrains Mono', Consolas, monospace;
+ letter-spacing: .09em;
+ text-transform: uppercase;
+ white-space: nowrap;
+ color: #fff8e4;
+ background: linear-gradient(
+  135deg,
+  color-mix(in srgb, var(--bp-ink, #ff5258) 46%, #140814),
+  color-mix(in srgb, var(--bp-ink2, #ffd468) 28%, #1a0c1c)
+ );
+ border: 1px solid color-mix(in srgb, var(--bp-ink, #ff5258) 84%, #fff);
+ box-shadow:
+  0 0 12px color-mix(in srgb, var(--bp-ink, #ff5258) 65%, transparent),
+  inset 0 1px 0 rgba(255, 255, 255, .28);
+ text-shadow: 0 1px 4px rgba(0, 0, 0, .92);
+ pointer-events: auto;
+ cursor: help;
+ animation: bpBadgePulse 1.8s ease-in-out infinite;
+}
+@keyframes bpBadgePulse {
+ 0%, 100% {
+  filter: brightness(1);
+  box-shadow:
+   0 0 10px color-mix(in srgb, var(--bp-ink, #ff5258) 54%, transparent),
+   inset 0 1px 0 rgba(255, 255, 255, .24);
+ }
+ 50% {
+  filter: brightness(1.18);
+  box-shadow:
+   0 0 18px color-mix(in srgb, var(--bp-ink, #ff5258) 85%, transparent),
+   0 0 8px color-mix(in srgb, var(--bp-ink2, #ffd468) 55%, transparent),
+   inset 0 1px 0 rgba(255, 255, 255, .42);
+ }
+}
+
+/* ── 3. FULL-ARENA 2.2s JRPG PHASE II AWAKENING CUT-IN OVERLAY ── */
+#s-fight .f-arena .bp-awakening {
+ position: absolute;
+ inset: 0;
+ z-index: 120;
+ pointer-events: none;
+ overflow: hidden;
+ display: grid;
+ place-items: center;
+ isolation: isolate;
+ animation: bpAwakeEnvelope 2.2s linear forwards;
+}
+
+/* Impact screen flash */
+.bp-awakening .bp-aw-flash {
+ position: absolute;
+ inset: 0;
+ background: radial-gradient(
+  ellipse 78% 68% at 52% 48%,
+  rgba(255, 250, 232, .92) 0%,
+  color-mix(in srgb, var(--bp-ink, #ff5258) 72%, transparent) 34%,
+  color-mix(in srgb, var(--bp-ink2, #ffd468) 38%, rgba(8, 6, 16, .82)) 70%,
+  rgba(6, 5, 14, .88) 100%
+ );
+ animation: bpAwakeFlash .55s cubic-bezier(.16, .84, .24, 1) forwards;
+}
+
+/* Darkened dramatic vignette backdrop behind cut-in ribbon */
+.bp-awakening .bp-aw-veil {
+ position: absolute;
+ inset: 0;
+ background: radial-gradient(
+  ellipse 85% 65% at 50% 50%,
+  color-mix(in srgb, var(--bp-ink, #ff5258) 16%, rgba(8, 6, 18, .66)),
+  rgba(5, 4, 12, .84) 76%
+ );
+ animation: bpAwakeVeil 2.2s ease-out forwards;
+}
+
+/* Glowing JRPG speed-line streaks */
+.bp-awakening .bp-aw-speed {
+ position: absolute;
+ inset: -8%;
+ overflow: hidden;
+ transform: skewY(-2.4deg);
+}
+.bp-awakening .bp-aw-speed i {
+ position: absolute;
+ left: -32%;
+ height: 2px;
+ border-radius: 999px;
+ background: linear-gradient(
+  90deg,
+  transparent 0%,
+  color-mix(in srgb, var(--bp-ink2, #ffd468) 85%, #fff) 42%,
+  #fffaf0 74%,
+  color-mix(in srgb, var(--bp-ink, #ff5258) 92%, #fff) 88%,
+  transparent 100%
+ );
+ box-shadow:
+  0 0 12px var(--bp-ink, #ff5258),
+  0 0 22px var(--bp-ink2, #ffd468);
+ opacity: 0;
+ animation: bpSpeedStreak .78s cubic-bezier(.14, .86, .24, 1) var(--bp-d, 0ms) infinite;
+}
+
+/* Sacred geometric crest behind banner */
+.bp-awakening .bp-aw-crest {
+ position: absolute;
+ left: 50%;
+ top: 50%;
+ width: min(360px, 56vmin);
+ aspect-ratio: 1;
+ border-radius: 50%;
+ border: 1.5px solid color-mix(in srgb, var(--bp-ink, #ff5258) 76%, #fff);
+ background: radial-gradient(
+  circle,
+  color-mix(in srgb, var(--bp-ink, #ff5258) 28%, transparent) 0%,
+  color-mix(in srgb, var(--bp-ink2, #ffd468) 10%, transparent) 46%,
+  transparent 70%
+ );
+ box-shadow:
+  0 0 42px color-mix(in srgb, var(--bp-ink, #ff5258) 44%, transparent),
+  inset 0 0 36px color-mix(in srgb, var(--bp-ink2, #ffd468) 28%, transparent);
+ transform: translate(-50%, -50%) scale(.35);
+ animation: bpAwakeCrest 2.2s cubic-bezier(.16, .88, .24, 1) forwards;
+}
+.bp-awakening .bp-aw-crest::before,
+.bp-awakening .bp-aw-crest::after {
+ content: "";
+ position: absolute;
+ inset: 12%;
+ border-radius: 50%;
+ border: 1px dashed color-mix(in srgb, var(--bp-ink2, #ffd468) 78%, #fff);
+}
+.bp-awakening .bp-aw-crest::after {
+ inset: 24%;
+ border-radius: 8px;
+ border-style: solid;
+ border-color: color-mix(in srgb, var(--bp-ink, #ff5258) 84%, #fff);
+ transform: rotate(45deg);
+}
+
+/* Main dramatic JRPG cut-in ribbon */
+.bp-awakening .bp-aw-ribbon {
+ position: relative;
+ z-index: 3;
+ width: min(92%, 780px);
+ padding: clamp(14px, 2.4vh, 22px) clamp(20px, 4vw, 44px);
+ text-align: center;
+ background: linear-gradient(
+  100deg,
+  transparent 0%,
+  rgba(10, 7, 20, .86) 14%,
+  color-mix(in srgb, var(--bp-ink, #ff5258) 18%, rgba(16, 10, 26, .96)) 50%,
+  rgba(10, 7, 20, .86) 86%,
+  transparent 100%
+ );
+ box-shadow:
+  0 16px 52px rgba(0, 0, 0, .72),
+  0 0 38px color-mix(in srgb, var(--bp-ink, #ff5258) 32%, transparent);
+ animation: bpAwakeRibbon 2.2s cubic-bezier(.16, .9, .24, 1) forwards;
+}
+.bp-awakening .bp-aw-ribbon::before,
+.bp-awakening .bp-aw-ribbon::after {
+ content: "";
+ position: absolute;
+ left: 4%;
+ right: 4%;
+ height: 2px;
+ background: linear-gradient(
+  90deg,
+  transparent 0%,
+  var(--bp-ink2, #ffd468) 18%,
+  var(--bp-ink, #ff5258) 42%,
+  #fff8e0 50%,
+  var(--bp-ink, #ff5258) 58%,
+  var(--bp-ink2, #ffd468) 82%,
+  transparent 100%
+ );
+ box-shadow: 0 0 14px var(--bp-ink, #ff5258);
+}
+.bp-awakening .bp-aw-ribbon::before { top: 0; }
+.bp-awakening .bp-aw-ribbon::after { bottom: 0; }
+
+.bp-awakening .bp-aw-boss {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ margin-bottom: 5px;
+ padding: 2px 12px;
+ border-radius: 999px;
+ font: 800 clamp(10px, .95vw, 12px)/1.25 'JetBrains Mono', Consolas, monospace;
+ letter-spacing: .22em;
+ text-transform: uppercase;
+ color: color-mix(in srgb, var(--bp-ink2, #ffd468) 86%, #fff);
+ background: rgba(0, 0, 0, .42);
+ border: 1px solid color-mix(in srgb, var(--bp-ink2, #ffd468) 54%, transparent);
+ text-shadow: 0 1px 6px rgba(0, 0, 0, .95);
+}
+
+.bp-awakening .bp-aw-title {
+ margin: 2px 0 6px;
+ font: 900 clamp(19px, 2.55vw, 34px)/1.08 'Cinzel', Georgia, serif;
+ letter-spacing: .09em;
+ text-transform: uppercase;
+ color: #fff8e2;
+ text-shadow:
+  0 2px 0 #160710,
+  0 -1px 0 #160710,
+  0 4px 18px rgba(0, 0, 0, .92),
+  0 0 22px var(--bp-ink, #ff5258),
+  0 0 38px color-mix(in srgb, var(--bp-ink2, #ffd468) 65%, transparent);
+}
+
+.bp-awakening .bp-aw-quote {
+ display: block;
+ margin: 0 auto;
+ max-width: 52ch;
+ font: 700 clamp(12px, 1.15vw, 15.5px)/1.35 Georgia, serif;
+ font-style: italic;
+ color: #f8eed8;
+ text-shadow: 0 2px 8px rgba(0, 0, 0, .96);
+ quotes: none;
+}
+
+@keyframes bpAwakeEnvelope {
+ 0% { opacity: 0; }
+ 7% { opacity: 1; }
+ 84% { opacity: 1; }
+ 100% { opacity: 0; }
+}
+@keyframes bpAwakeFlash {
+ 0% { opacity: .95; transform: scale(1.08); }
+ 28% { opacity: .62; transform: scale(1); }
+ 100% { opacity: 0; transform: scale(1.02); }
+}
+@keyframes bpAwakeVeil {
+ 0% { opacity: 0; }
+ 10% { opacity: 1; }
+ 80% { opacity: .92; }
+ 100% { opacity: 0; }
+}
+@keyframes bpAwakeCrest {
+ 0% { opacity: 0; transform: translate(-50%, -50%) scale(.28) rotate(-32deg); }
+ 16% { opacity: .94; transform: translate(-50%, -50%) scale(1.08) rotate(8deg); }
+ 78% { opacity: .68; transform: translate(-50%, -50%) scale(1.0) rotate(22deg); }
+ 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.26) rotate(42deg); }
+}
+@keyframes bpAwakeRibbon {
+ 0% { opacity: 0; transform: translateX(-16%) skewX(-8deg) scale(.94); }
+ 13% { opacity: 1; transform: translateX(0) skewX(0deg) scale(1.03); }
+ 22% { opacity: 1; transform: translateX(0) skewX(0deg) scale(1); }
+ 82% { opacity: 1; transform: translateX(0) skewX(0deg) scale(1); }
+ 100% { opacity: 0; transform: translateX(12%) skewX(4deg) scale(.98); }
+}
+@keyframes bpSpeedStreak {
+ 0% { opacity: 0; transform: translateX(0) scaleX(.55); }
+ 22% { opacity: .92; }
+ 75% { opacity: .78; }
+ 100% { opacity: 0; transform: translateX(165%) scaleX(1.25); }
+}
+
+/* ── 4. RESPONSIVE TUNING ── */
+@media (max-width: 640px) {
+ #enemy-box .fbox-top .bp-enraged-badge {
+  font-size: 8.5px;
+  padding: 1px 6px;
+  margin-left: 4px;
+ }
+ .bp-awakening .bp-aw-ribbon {
+  width: 96%;
+  padding: 11px 14px;
+ }
+ .bp-awakening .bp-aw-title {
+  font-size: clamp(16px, 4.8vw, 22px);
+ }
+ .bp-awakening .bp-aw-quote {
+  font-size: 11.5px;
+ }
+}
+
+/* ── 5. FULL REDUCED-MOTION SUPPORT ── */
+html.user-reduced-motion #s-fight .f-arena[class*="bp-p2-"]::after,
+html.user-reduced-motion #enemy-box .fbox-top .bp-enraged-badge {
+ animation: none !important;
+}
+html.user-reduced-motion #s-fight .f-arena .bp-awakening {
+ display: none !important;
+ animation: none !important;
+}

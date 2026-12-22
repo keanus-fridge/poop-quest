@@ -13191,6 +13191,10 @@
     <script src="game/progression.js"></script>
     <link rel="stylesheet" href="game/party-survival.css">
     <script src="game/party-survival.js"></script>
+    <link rel="stylesheet" href="game/boss-phases.css">
+    <script src="game/boss-phases.js"></script>
+    <link rel="stylesheet" href="game/field-kit.css">
+    <script src="game/field-kit.js"></script>
 </head>
 
 <body>
@@ -14122,7 +14126,7 @@
         const COMPANIONS = {
             cat_basic: { id: 'cat_basic', name: 'Stray Cat', em: '🐈', role: 'Moonblade Vanguard', buffDesc: '+2 Block at the start of each turn', gearName: 'Moonplunger Edge', gearDesc: 'The first hit you deal each turn gains +2 damage.', starterCard: 'moonblade_crescent', passive: 'block', applyBuff: s => { s.block += 2; }, ultimateName: 'NINE-LIVES CATACLYSM', ultimateShort: 'NINE CLAWS', ultimateSub: 'Ninefold moonclaw barrage', ultimateStyle: 'ult-claw', ultimateMode: 'claws', accent: '#b8f0a2' },
             star_fox: { id: 'star_fox', name: 'Solara', em: '🦊', role: 'Astral Starcaller', buffDesc: 'Draw 1 extra card each turn', gearName: 'Astral Flush Lever', gearDesc: 'The first skill each turn grants +2 Block.', starterCard: 'astral_starfall', passive: 'draw', ultimateName: 'ORBITAL STARFALL', ultimateShort: 'STARFALL', ultimateSub: 'Three comets. One point of impact.', ultimateStyle: 'ult-star', ultimateMode: 'meteor', accent: '#c8a5ff' },
-            moss_rabbit: { id: 'moss_rabbit', name: 'Bramble', em: '🐇', role: 'Verdant Warden', buffDesc: 'Restore 2 HP at the start of each turn', gearName: 'Three-Ply Tower Shield', gearDesc: 'The first Block card each turn restores 2 HP, or grants +2 Block at full health.', starterCard: 'verdant_rootwall', passive: 'heal', ultimateName: 'VERDANT GENESIS', ultimateShort: 'GENESIS', ultimateSub: 'The whole party blooms again', ultimateStyle: 'ult-bloom', ultimateMode: 'bloom', accent: '#8ff0b3' },
+            moss_rabbit: { id: 'moss_rabbit', name: 'Bramble', em: '🐇', role: 'Verdant Warden', buffDesc: '+3 Block at the start of each turn (Toilet-Seat Shield)', gearName: 'Three-Ply Tower Shield', gearDesc: 'The first Block card each turn restores 2 HP, or grants +2 Block at full health.', starterCard: 'verdant_rootwall', passive: 'heal', ultimateName: 'VERDANT GENESIS', ultimateShort: 'GENESIS', ultimateSub: 'The whole party blooms again', ultimateStyle: 'ult-bloom', ultimateMode: 'bloom', accent: '#8ff0b3' },
             storm_owl: { id: 'storm_owl', name: 'Volt', em: '🦉', role: 'Stormwing Artillerist', buffDesc: 'Gain 1 Energy on even-numbered turns', gearName: 'Bidet Arc Cannon', gearDesc: 'The first attack card each turn applies 1 Weak.', starterCard: 'bidet_arc_cannon', passive: 'energy', ultimateName: 'THUNDER GOD ENGINE', ultimateShort: 'THUNDER GOD', ultimateSub: 'Five bolts split the sky', ultimateStyle: 'ult-storm', ultimateMode: 'storm', accent: '#91dcff' },
             paper_mouse: { id: 'paper_mouse', name: 'Pip', em: '🐭', role: 'Porcelain Tidekeeper', buffDesc: '+2 Block; scrub 1 Poison and clear Dizzy/Tummy Knot each turn', gearName: 'Ruby Scrub Wand', gearDesc: 'Scrubbing any affliction also grants +2 Block.', starterCard: 'sanctified_spin', passive: 'purify', applyBuff: s => { s.block += 2; }, ultimateName: 'SANCTIFIED SPIN CYCLE', ultimateShort: 'SPIN CYCLE', ultimateSub: 'A sparkling reset for the whole party', ultimateStyle: 'ult-purify', ultimateMode: 'purify', ultimateGlyph: '✧', accent: '#7ee9df' },
             iron_boar: { id: 'iron_boar', name: 'Grit', em: '🐗', role: 'Gutter Brawler', buffDesc: '+3 Opening Block & +1 Strength at fight start', gearName: 'Spiked Brass Knuckles', gearDesc: 'Your first Attack each turn applies 1 Vulnerable.', starterCard: 'gutter_knuckle', passive: 'brawler', ultimateName: 'IRON WRECKING BALL', ultimateShort: 'WRECKING BALL', ultimateSub: 'Three haymakers + 8 Riot Block', ultimateStyle: 'ult-claw', ultimateMode: 'brawler', accent: '#ff8a48', unlockReq: '120 XP or 1 Win' },
@@ -16634,7 +16638,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     return false;
                 }
                 S.mapCleared.push(nodeId);
-                try { SFX.loot(); } catch (e) { }
+                try { if (choice === 'smith' && SFX.campfireSmith) SFX.campfireSmith(); else SFX.loot(); } catch (e) { }
                 G.buildMap();
                 const body = document.getElementById('pop-body');
                 if (body) body.innerHTML = `<div class="rest-choice-result">${result}</div><small style="color:var(--mu);">Your route continues when you are ready.</small>`;
@@ -17322,6 +17326,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             // ── FIGHT ──
             startFight(isBoss, zoneId) {
                 document.getElementById('roll-scout')?.remove();
+                if (typeof BossPhases !== 'undefined') BossPhases.clear();
+                if (typeof FieldKit !== 'undefined') FieldKit.clear();
                 S._bookDrawn=null;
                 G.applyHeroWeaponArt();
                 S._fightZoneId = zoneId;
@@ -17759,11 +17765,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             stageBattleParty() {
                 const stage = document.getElementById('battle-party');
                 document.querySelectorAll('#s-fight .party-spell, .tag-transfer, .folio-flight, #s-fight .combat-readouts').forEach(el => el.remove());
-                stage.innerHTML = S.companions.slice(0, 2).map(c =>
-                    `<span class="battle-ally companion-art-animated" id="battle-${c.id}" data-companion="${c.id}" style="--party-accent:${c.accent}">
+                stage.innerHTML = S.companions.slice(0, 2).map(c => {
+                    const koCls = typeof PartySurvival !== 'undefined' && PartySurvival.isKo(c) ? ' ps-ko' : '';
+                    return `<span class="battle-ally companion-art-animated${koCls}" id="battle-${c.id}" data-companion="${c.id}" style="--party-accent:${c.accent}">
                         <i class="companion-frame-layer companion-frame-${c.id}"></i>
-                    </span>`
-                ).join('');
+                    </span>`;
+                }).join('');
                 document.getElementById('hand-area').replaceChildren();
             },
             handCost(inst, card, state=S) {
@@ -18451,7 +18458,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     case 'str2press3': G.playSpriteAnim('hero', 'heal'); S.hero.buffs.strength += 2; S.stress += 3; G.addLog(`${card.name}: +2 Str, +3 Stress`, 'sys'); G.spawnFloatingText('hero-box', `+2 Str`, 'ft-heal'); G.spawnFloatingText('hero-box', `+3 😨`, 'ft-damage'); break;
                     case 'block_slam': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val + (S.block || 0)); G.dealDmg(dmg, card); G.updateBristol(-0.5); G.addLog(`${card.name}: ${dealt()} slam damage!`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); break;
                     case 'shift_bristol': G.playSpriteAnim('hero', 'heal'); G.updateBristol(1.4); G.drawCards(2); G.addLog(`${card.name}: Shifted Bristol +1.4, Drew 2!`, 'heal'); G.spawnFloatingText('hero-box', `+2 Cards`, 'ft-heal'); break;
-                    case 'flora_heal': G.playSpriteAnim('hero', 'heal'); S.hero.hp = Math.min(S.hero.hp + 4, S.hero.maxHp); S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 2; G.updateBristol(-0.4); G.addLog(`${card.name}: +${recovered()} HP, +2 Strength!`, 'heal'); G.spawnFloatingText('hero-box', `+4 HP +2 STR`, 'ft-heal'); break;
+                    case 'flora_heal': { G.playSpriteAnim('hero', 'heal'); const pre = S.hero.hp; S.hero.hp = Math.min(S.hero.hp + 4, S.hero.maxHp); const over = 4 - (S.hero.hp - pre); if (over > 0 && !ctx.preview && typeof PartySurvival !== 'undefined') PartySurvival.applyOverflowHeal(over); S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 2; G.updateBristol(-0.4); G.addLog(`${card.name}: +${recovered()} HP, +2 Strength!`, 'heal'); G.spawnFloatingText('hero-box', `+4 HP +2 STR`, 'ft-heal'); break; }
                     case 'scoville_hit': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); G.updateBristol(1.2); S.stress = Math.min(15, S.stress + 1); G.addLog(`${card.name}: ${dealt()} burn damage, +1 Stress!`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); break;
                     case 'zen_align': G.playSpriteAnim('hero', 'heal'); { const wasZen = S.bristolStance === 'log'; S.bristol = 4.0; G.updateBristol(0); if (wasZen) { S.energy = Math.min(S.maxEnergy + 1, S.energy + 1); G.addLog('✨ Zen Alignment: +1 Energy!', 'sys'); G.spawnFloatingText('hero-box', `+1 NRG`, 'ft-heal'); } else { G.addLog('✨ Zen Alignment: Bristol centered to 4.0!', 'sys'); } } break;
                     case 'counterstep': {
@@ -18722,6 +18729,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 let summary = next ? 'No direct hit' : 'No strike';
                 let risk = 'neutral';
                 let detail = next ? label : 'Poison defeats the enemy before its move.';
+                const targetAlly = typeof PartySurvival !== 'undefined' ? PartySurvival.currentTarget() : null;
                 if (strike) {
                     const { perHit, hits, charge, stripped, blocked, damage } = strike;
                     label = label.split(' — ')[0] + (hits > 1 ? ' — ' + perHit + ' × ' + hits : ' — ' + perHit + ' dmg');
@@ -18730,13 +18738,23 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     if (next.dizzy && damage) label += ' + DIZZY';
                     if (next.strip) label += S._blockAnchored ? ' · ANCHORED' : ' · strips ' + next.strip + ' Block';
                     risk = damage ? 'exposed' : 'guarded';
-                    summary = damage ? damage + ' dmg incoming' : 'Fully blocked';
-                    if (!damage && blocked > 0 && S.playedGuard) summary = 'Fully blocked · Riposte';
-                    if (damage && (damage >= S.hero.hp || S.stress >= 15)) {
-                        risk = 'critical';
-                        summary = S.stress >= 15 ? 'Accident risk' : S._lastPly ? 'Last Ply will trigger' : 'Lethal hit';
+                    if (targetAlly) {
+                        const allyHp = PartySurvival.vital(targetAlly.id)?.hp ?? 0;
+                        summary = damage ? `🎯 ${targetAlly.name} · ${damage} dmg` : 'Fully blocked';
+                        if (damage && damage >= allyHp) {
+                            risk = 'critical';
+                            summary = `☠️ ${targetAlly.name} KO risk`;
+                        }
+                        detail = `Targeting ${targetAlly.name} (${allyHp} HP). ` + (stripped ? stripped + ' Block stripped. ' : '') + blocked + ' damage blocked. ' + damage + ' damage reaches ' + targetAlly.name + '.';
+                    } else {
+                        summary = damage ? damage + ' dmg incoming' : 'Fully blocked';
+                        if (!damage && blocked > 0 && S.playedGuard) summary = 'Fully blocked · Riposte';
+                        if (damage && (damage >= S.hero.hp || S.stress >= 15)) {
+                            risk = 'critical';
+                            summary = S.stress >= 15 ? 'Accident risk' : S._lastPly ? 'Last Ply will trigger' : 'Lethal hit';
+                        }
+                        detail = (stripped ? stripped + ' Block stripped. ' : '') + blocked + ' damage blocked. ' + damage + ' attack damage gets through.';
                     }
-                    detail = (stripped ? stripped + ' Block stripped. ' : '') + blocked + ' damage blocked. ' + damage + ' attack damage gets through.';
                 }
                 intent.textContent = label;
                 intent.className = 'fbox-tag ' + (next?.cls || 'int-def') + (next?.lesson?' signature':'');
@@ -18744,7 +18762,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 document.getElementById('dc-life').classList.toggle('dc-warn', risk==='critical');
                 badge.dataset.risk = risk;
                 badge.title = detail;
-                const atRisk = Math.min(S.hero.hp, strike?.damage || 0);
+                const atRisk = targetAlly ? 0 : Math.min(S.hero.hp, strike?.damage || 0);
                 bar.style.setProperty('--hp-at-risk', (S.hero.hp > 0 ? 100 * atRisk / S.hero.hp : 0) + '%');
                 if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
             },
@@ -18759,6 +18777,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const sphincterBanner = document.getElementById('sphincter-banner');
                 if (sphincterBanner) sphincterBanner.style.display = S.stress >= 15 ? 'block' : 'none';
                 Regent.mount();
+                if (typeof BossPhases !== 'undefined') BossPhases.trigger(S.enemy);
                 G.syncEnemyIntent();
                 return true;
             },
@@ -19070,9 +19089,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         if (S.enemy.hp <= 0) { G.enemyDefeated(); return; }
                     }
                     if (S.enemy.buffs && S.enemy.buffs.vuln > 0) S.enemy.buffs.vuln--;
+                    S.enemy.block = 0;
                     G.checkBossPhaseTransition();
                     G.syncEnemyIntent();
-                    S.enemy.block = 0;
 
                     const phase = G.nextEnemyMove(S.enemy.hp);
                     if (phase.interrupted) S.enemy.interrupted = false;
@@ -19499,6 +19518,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             triggerPartyGear(id, message, action = 'support',ctx=Folio.live()) {
                 const {S,G}=ctx;
                 if (!(S.companions || []).some(companion => companion.id === id)) return false;
+                if (typeof PartySurvival !== 'undefined' && PartySurvival.isKo(id, S)) return false;
                 S._partyGearTriggered = S._partyGearTriggered || {};
                 if (S._partyGearTriggered[id]) return false;
                 S._partyGearTriggered[id] = true;
@@ -19973,9 +19993,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         button.appendChild(glyph);
                     }
                     const charge = Math.max(0, Math.min(reqCharge, S.pounceCharge || 0));
-                    const locked = generalLock || charge < reqCharge;
+                    const isKo = typeof PartySurvival !== 'undefined' && (isDuo
+                        ? (S.companions || []).slice(0, 2).some(c => PartySurvival.isKo(c.id))
+                        : PartySurvival.isKo(ally.id));
+                    const locked = generalLock || isKo || charge < reqCharge;
                     button.disabled = locked;
                     button.classList.toggle('ready', !locked);
+                    button.classList.toggle('ps-ko', isKo);
                     let track = button.querySelector('.limit-track');
                     if (!track) {
                         track = document.createElement('span');
@@ -19983,19 +20007,25 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         track.setAttribute('aria-hidden', 'true');
                         button.appendChild(track);
                     }
-                    const lit = S.pounceUsedThisTurn || S._turnEnding ? 0 : charge;
+                    const lit = S.pounceUsedThisTurn || S._turnEnding || isKo ? 0 : charge;
                     track.innerHTML = Array.from({ length: reqCharge }, (_, i) => i < lit ? '<i class="charged"></i>' : '<i></i>').join('');
                     const status = button.querySelector('small');
-                    if (status) status.textContent = S.pounceUsedThisTurn
-                        ? `${isDuo ? 'Duo Limit' : ally.name} · Spent this turn`
-                        : `${isDuo ? ally.ultimateName : ally.name} · ${locked ? charge + '/' + reqCharge : 'READY'}`;
-                    button.setAttribute('aria-label', S.pounceUsedThisTurn
-                        ? `${isDuo ? 'Duo Limit Break' : ally.name + ' ultimate ' + ally.ultimateName}, spent until next turn`
-                        : `${isDuo ? 'Duo Limit Break ' : ally.name + ' ultimate '}${ally.ultimateName}, charge ${charge} of ${reqCharge}${charge >= reqCharge ? ', ready' : ''}`);
+                    if (status) status.textContent = isKo
+                        ? `${isDuo ? 'Duo Limit' : ally.name} · ☠️ KO`
+                        : S.pounceUsedThisTurn
+                            ? `${isDuo ? 'Duo Limit' : ally.name} · Spent this turn`
+                            : `${isDuo ? ally.ultimateName : ally.name} · ${locked ? charge + '/' + reqCharge : 'READY'}`;
+                    button.setAttribute('aria-label', isKo
+                        ? `${isDuo ? 'Duo Limit Break' : ally.name + ' ultimate ' + ally.ultimateName}, knocked out`
+                        : S.pounceUsedThisTurn
+                            ? `${isDuo ? 'Duo Limit Break' : ally.name + ' ultimate ' + ally.ultimateName}, spent until next turn`
+                            : `${isDuo ? 'Duo Limit Break ' : ally.name + ' ultimate '}${ally.ultimateName}, charge ${charge} of ${reqCharge}${charge >= reqCharge ? ', ready' : ''}`);
                     const detail=Director.limitDetails(ally);
-                    button.title = S.pounceUsedThisTurn
-                        ? 'One limit per turn. Build charge again next turn.'
-                        : key+'  ·  '+ally.ultimateName+'   /   '+detail+'   /   '+reqCharge+' cards in a turn';
+                    button.title = isKo
+                        ? `${isDuo ? 'An ally' : ally.name} is Knocked Out — revive with a Phoenix Plunger or Rest Nook.`
+                        : S.pounceUsedThisTurn
+                            ? 'One limit per turn. Build charge again next turn.'
+                            : key+'  ·  '+ally.ultimateName+'   /   '+detail+'   /   '+reqCharge+' cards in a turn';
                     if(isDuo)button.title+='   /   '+Legacy.describe()+(S._bondUsed?' Already triggered.':'');
                     button.setAttribute('aria-description', button.title);
                 });

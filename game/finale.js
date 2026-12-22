@@ -123,8 +123,9 @@ const Finale={
     },
     row(p){
         const a=this.predict(p),e=a.after.enemy;
+        const ko=typeof PartySurvival!=='undefined'&&p?.ids?.some(id=>PartySurvival.isKo(id));
         const ready=this.ready(p),remaining=p.cost-(S.pounceCharge||0);
-        const status=S.pounceUsedThisTurn?'Spent':ready?'Cast':remaining+' more card'+(remaining===1?'':'s');
+        const status=ko?'☠️ KO':S.pounceUsedThisTurn?'Spent':ready?'Cast':remaining+' more card'+(remaining===1?'':'s');
         const payout=this.gifts(a.extra);
         const numbers=[a.damage&&a.damage+' damage',a.shield&&a.shield+' blocked',...payout].filter(Boolean);
         const next=a.down?'Knockout':a.incoming?'Take '+a.incoming+' HP':a.guarded?'Fully guarded':'No direct hit';

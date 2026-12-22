@@ -1444,6 +1444,193 @@ const Soundscape = {
         });
     },
 
+    // ── PART IV–X BESPOKE FF9-STYLE LAYERED FOLEY SFX ─────────────────────────
+    _canPlaySfx() {
+        if (!this.ctx && this.sfx) this.initGraph(this.sfx);
+        if (!this.ctx || this.ctx.state === 'closed' || !this.sfxBus || !this.sfxEnabled) return false;
+        if (this.sfx && Number.isFinite(this.sfx.masterVol) && this.sfx.masterVol <= 0) return false;
+        return true;
+    },
+
+    // 1. Deep medieval brass chord swell + low timpani boom + resonant golden porcelain gong shimmer
+    bossPhase2Awaken() {
+        if (!this._canPlaySfx()) return;
+        this.stats.sfxPlayed++;
+        // Low kettle-drum timpani boom + felt mallet body
+        this.osc({ type: 'sine', from: 118, to: 32, dur: 0.72, vol: 0.5, attack: 0.006 });
+        this.osc({ type: 'triangle', from: 176, to: 65, dur: 0.36, vol: 0.17, attack: 0.008, filterHz: 320 });
+        this.noise({ dur: 0.24, vol: 0.24, type: 'lowpass', fromHz: 780, toHz: 180, pink: true });
+        // Deep noble C-minor medieval brass chord swell (warm low-passed triangles + fundamental sines)
+        const brassChord = [65.41, 98.0, 130.81, 155.56, 196.0];
+        brassChord.forEach((hz, i) => {
+            this.osc({
+                type: 'triangle',
+                from: hz * 0.986,
+                to: hz,
+                dur: 1.28,
+                vol: i < 2 ? 0.14 : 0.105,
+                delay: 0.04 + i * 0.028,
+                attack: 0.24,
+                filterHz: 760 + i * 110,
+                q: 0.9
+            });
+            this.osc({
+                type: 'sine',
+                from: hz,
+                to: hz * 1.002,
+                dur: 1.18,
+                vol: 0.065,
+                delay: 0.06 + i * 0.025,
+                attack: 0.22
+            });
+        });
+        // Resonant golden porcelain gong shimmer + airy chapel wash
+        this.modalPing(
+            [[392.0, 0.45], [587.33, 0.34], [932.33, 0.25], [1480.0, 0.19], [2217.46, 0.13], [3135.96, 0.08]],
+            0.1,
+            1.22,
+            0.19
+        );
+        this.modalPing(
+            [[1567.98, 0.42], [2349.32, 0.28], [3520.0, 0.15]],
+            0.22,
+            0.92,
+            0.11
+        );
+        this.noise({ dur: 0.7, vol: 0.14, delay: 0.12, type: 'bandpass', fromHz: 620, toHz: 2600, q: 1.2, attack: 0.22, pink: true });
+    },
+
+    // 2. Tense metallic crosshair double-ping chime when an enemy locks onto an ally
+    allyTargeted() {
+        if (!this._canPlaySfx()) return;
+        this.stats.sfxPlayed++;
+        // First reticle snap + crisp steel ping
+        this.noise({ dur: 0.018, vol: 0.12, type: 'bandpass', fromHz: 2900, q: 4.0 });
+        this.modalPing([[1318.51, 0.54], [2637.02, 0.28], [3951.07, 0.12]], 0.002, 0.19, 0.14);
+        // Second tighter tension lock-in ping + subtle ominous pulse
+        this.noise({ dur: 0.016, vol: 0.13, delay: 0.105, type: 'bandpass', fromHz: 3500, q: 4.5 });
+        this.modalPing([[1567.98, 0.54], [2349.32, 0.24], [3135.96, 0.21], [4434.92, 0.08]], 0.105, 0.34, 0.16);
+        this.osc({ type: 'sine', from: 185.0, to: 146.83, dur: 0.22, vol: 0.11, delay: 0.105, attack: 0.008 });
+    },
+
+    // 3. Dramatic somber descending harp/bell toll when a companion is knocked out
+    allyKo() {
+        if (!this._canPlaySfx()) return;
+        this.stats.sfxPlayed++;
+        // Somber stone-chapel funeral bell toll + warm low cello sigh
+        this.modalPing([[220.0, 0.52], [261.63, 0.24], [440.0, 0.32], [659.25, 0.16], [1046.5, 0.08]], 0.0, 1.32, 0.23);
+        this.osc({ type: 'sine', from: 110.0, to: 82.41, dur: 0.92, vol: 0.23, attack: 0.03 });
+        // Weeping descending medieval harp notes (E5 -> D5 -> C5 -> A4 -> E4)
+        const lament = [659.25, 587.33, 523.25, 440.0, 329.63];
+        lament.forEach((hz, i) => {
+            const at = 0.08 + i * 0.125;
+            const dur = i === lament.length - 1 ? 0.85 : 0.44;
+            this.osc({ type: 'sine', from: hz, to: hz * 0.992, dur, vol: 0.105 - i * 0.008, delay: at, attack: 0.007 });
+            this.osc({ type: 'triangle', from: hz * 2, to: hz * 1.985, dur: 0.22, vol: 0.032, delay: at, attack: 0.005, filterHz: 1450 });
+        });
+        this.noise({ dur: 0.62, vol: 0.08, delay: 0.12, type: 'bandpass', fromHz: 950, toHz: 320, q: 1.4, attack: 0.12, pink: true });
+    },
+
+    // 4. Iconic shimmering ascending FF9 Phoenix Down harp arpeggio + warm airy pad lift
+    phoenixRevive() {
+        if (!this._canPlaySfx()) return;
+        this.stats.sfxPlayed++;
+        // Warm golden Dmaj9 airy pad lift
+        [146.83, 220.0, 369.99, 440.0].forEach((hz, i) => {
+            this.osc({ type: 'triangle', from: hz * 0.995, to: hz, dur: 1.32, vol: 0.075, delay: i * 0.035, attack: 0.26, filterHz: 1450 });
+            this.osc({ type: 'sine', from: hz, to: hz * 1.003, dur: 1.25, vol: 0.065, delay: 0.02 + i * 0.035, attack: 0.24 });
+        });
+        // Rising golden feather breeze
+        this.noise({ dur: 0.7, vol: 0.11, delay: 0.04, type: 'bandpass', fromHz: 480, toHz: 3400, q: 1.5, attack: 0.24, pink: true });
+        // Shimmering ascending FF9 harp glissando + upper celesta sparkles
+        const arp = [293.66, 369.99, 440.0, 554.37, 587.33, 739.99, 880.0, 1174.66, 1479.98];
+        arp.forEach((hz, i) => {
+            const at = 0.04 + i * 0.068;
+            this.osc({ type: 'sine', from: hz, to: hz * 1.003, dur: 0.68 + i * 0.04, vol: 0.105 - i * 0.004, delay: at, attack: 0.006 });
+            if (i >= 4) {
+                this.osc({ type: 'sine', from: hz * 2, to: hz * 2.004, dur: 0.44, vol: 0.034, delay: at + 0.012, attack: 0.005 });
+            }
+        });
+        // Celestial golden bell bloom at apex
+        this.modalPing([[1174.66, 0.45], [1760.0, 0.3], [2349.32, 0.19]], 0.64, 0.84, 0.13);
+    },
+
+    // 5. Tactile bubbly glass glug followed by a gentle restorative chime sparkle
+    potionDrink() {
+        if (!this._canPlaySfx()) return;
+        this.stats.sfxPlayed++;
+        // Soft cork pop + delicate glass vial clink
+        this.osc({ type: 'sine', from: 240, to: 520, dur: 0.045, vol: 0.14, attack: 0.004 });
+        this.modalPing([[2240, 0.5], [3580, 0.28]], 0.015, 0.12, 0.09);
+        // Three tactile bubbly liquid glugs + effervescent pops
+        this.liquidGlug(270, 0.07, 0.2);
+        this.liquidGlug(340, 0.18, 0.22);
+        this.liquidGlug(310, 0.29, 0.18);
+        this.osc({ type: 'sine', from: 560, to: 1120, dur: 0.038, vol: 0.075, delay: 0.24 });
+        this.osc({ type: 'sine', from: 740, to: 1420, dur: 0.038, vol: 0.07, delay: 0.34 });
+        // Gentle restorative celesta sparkle
+        [659.25, 783.99, 1046.5, 1318.51].forEach((hz, i) => {
+            this.osc({ type: 'sine', from: hz, to: hz * 1.003, dur: 0.42 + (i === 3 ? 0.2 : 0), vol: 0.095, delay: 0.36 + i * 0.055, attack: 0.007 });
+        });
+    },
+
+    // 6. Crystalline glass-and-steel ward resonance chime (+10 Emergency Block)
+    aegisFlask() {
+        if (!this._canPlaySfx()) return;
+        this.stats.sfxPlayed++;
+        // Crystalline flask snap + quick ward elixir swirl
+        this.modalPing([[2480, 0.5], [3720, 0.3], [5240, 0.15]], 0.0, 0.18, 0.13);
+        this.liquidGlug(360, 0.04, 0.14);
+        // Solid forged steel ward lock thump
+        this.osc({ type: 'sine', from: 162, to: 68, dur: 0.18, vol: 0.3, delay: 0.11 });
+        this.noise({ dur: 0.09, vol: 0.14, delay: 0.11, type: 'bandpass', fromHz: 1400, toHz: 2800, q: 2.0, pink: true });
+        // Resonant glass-and-steel protective ward chime + crystalline halo
+        this.modalPing([[587.33, 0.48], [880.0, 0.36], [1174.66, 0.28], [1760.0, 0.2], [2637.02, 0.12]], 0.12, 0.78, 0.18);
+        [1174.66, 1760.0, 2349.32].forEach((hz, i) => {
+            this.osc({ type: 'sine', from: hz, to: hz * 1.002, dur: 0.56, vol: 0.075, delay: 0.18 + i * 0.045, attack: 0.008 });
+        });
+    },
+
+    // 7. Crisp zippy arpeggio + subtle steam-hiss burst (+2 Energy & Draw 1)
+    espressoShot() {
+        if (!this._canPlaySfx()) return;
+        this.stats.sfxPlayed++;
+        // Ceramic demitasse clink + crisp espresso steam-wand hiss burst
+        this.modalPing([[2080, 0.5], [3320, 0.28]], 0.0, 0.11, 0.11);
+        this.noise({ dur: 0.22, vol: 0.14, delay: 0.02, type: 'bandpass', fromHz: 2400, toHz: 4800, q: 1.8, attack: 0.025, pink: true });
+        // Zippy energizing ascending arpeggio
+        const zip = [523.25, 659.25, 783.99, 987.77, 1318.51, 1567.98];
+        zip.forEach((hz, i) => {
+            const at = 0.06 + i * 0.036;
+            this.osc({ type: 'sine', from: hz, to: hz * 1.004, dur: i === zip.length - 1 ? 0.38 : 0.16, vol: 0.095, delay: at, attack: 0.004 });
+            if (i >= 4) {
+                this.osc({ type: 'triangle', from: hz * 1.5, to: hz * 1.5, dur: 0.22, vol: 0.036, delay: at, attack: 0.004, filterHz: 2600 });
+            }
+        });
+        // Crisp card-draw parchment flick accent
+        this.noise({ dur: 0.06, vol: 0.09, delay: 0.24, type: 'bandpass', fromHz: 1800, toHz: 3400, q: 1.8, pink: true });
+    },
+
+    // 8. Metallic anvil hammer ring + bright harmonic quench hiss (Rest Nook Card Smith ★)
+    campfireSmith() {
+        if (!this._canPlaySfx()) return;
+        this.stats.sfxPlayed++;
+        // Strike 1: quick forge setting tap
+        this.osc({ type: 'sine', from: 190, to: 78, dur: 0.09, vol: 0.22 });
+        this.modalPing([[1396.91, 0.48], [2180.0, 0.34], [3480.0, 0.2]], 0.002, 0.24, 0.15);
+        // Strike 2: decisive master hammer strike + singing iron anvil ring
+        this.osc({ type: 'sine', from: 155, to: 58, dur: 0.16, vol: 0.34, delay: 0.15 });
+        this.noise({ dur: 0.035, vol: 0.18, delay: 0.15, type: 'highpass', fromHz: 3200 });
+        this.modalPing([[1174.66, 0.52], [1760.0, 0.36], [2793.83, 0.24], [4186.0, 0.14]], 0.152, 0.82, 0.22);
+        // Bright harmonic quench hiss + hot water bubble
+        this.noise({ dur: 0.52, vol: 0.19, delay: 0.34, type: 'bandpass', fromHz: 4200, toHz: 1600, q: 1.1, attack: 0.025, pink: true });
+        this.liquidGlug(380, 0.38, 0.12);
+        // Triumphant ★ forge upgrade harmonic shimmer
+        [880.0, 1174.66, 1760.0].forEach((hz, i) => {
+            this.osc({ type: 'sine', from: hz, to: hz * 1.003, dur: 0.48 + (i === 2 ? 0.22 : 0), vol: 0.085, delay: 0.42 + i * 0.055, attack: 0.008 });
+        });
+    },
+
     resolveFightMode() {
         try {
             if (typeof S === 'undefined') return 'fight';
@@ -1508,6 +1695,14 @@ const Soundscape = {
         sfxObj.victoryFanfare = function (rank) { engine.victoryFanfare(rank); };
         sfxObj.shopCoin = function () { engine.shopCoin(); };
         sfxObj.overdriveSwell = function (kind) { engine.overdriveSwell(kind); };
+        sfxObj.bossPhase2Awaken = function () { engine.bossPhase2Awaken(); };
+        sfxObj.allyTargeted = function () { engine.allyTargeted(); };
+        sfxObj.allyKo = function () { engine.allyKo(); };
+        sfxObj.phoenixRevive = function () { engine.phoenixRevive(); };
+        sfxObj.potionDrink = function () { engine.potionDrink(); };
+        sfxObj.aegisFlask = function () { engine.aegisFlask(); };
+        sfxObj.espressoShot = function () { engine.espressoShot(); };
+        sfxObj.campfireSmith = function () { engine.campfireSmith(); };
         sfxObj.audioStats = function () {
             return {
                 mode: engine.mode,
