@@ -1,0 +1,459 @@
+// ═══════════════════════════════════════════════════════════════════════
+// POOP QUEST: VETERAN'S CUT — TACTICAL PARTY SURVIVAL, ALLY TARGETING,
+// PERSISTENT HP (NO AUTO-HEAL), LIMITED HEAL/REVIVE SUPPLIES &
+// UNIVERSAL TWO-PHASE BOSS AWAKENINGS!
+// ═══════════════════════════════════════════════════════════════════════
+const PartySurvival = {
+    MAX_HP: {
+        moss_rabbit: 20,
+        iron_boar: 22,
+        star_fox: 15,
+        cat_basic: 16,
+        paper_mouse: 15,
+        storm_owl: 13,
+        plague_crow: 14
+    },
+
+    RARE_HEAL_IDS: new Set(['warmth', 'comfort', 'liquid_courage', 'probiotic_bloom', 'verdant_rootwall', 'sanctified_spin']),
+    HEAL_SPECIALS: new Set(['morale', 'combo', 'lcourage', 'flora_heal', 'signature_spin']),
+    COMMON_BLOCK_IDS: new Set(['guard_up', 'fiber_shield', 'tidal_anchor', 'mirror_mitt', 'cistern_counter', 'iron_headbutt', 'gutter_knuckle', 'surf_duck', 'rain_check']),
+
+    // Ensure persistent companion HP & finite supply belt exist on S (never auto-heals!)
+    ensure(state = typeof S !== 'undefined' ? S : null) {
+        if (!state) return;
+        if (!state.supplies || typeof state.supplies !== 'object') {
+            state.supplies = { potion: 2, phoenix: 1 };
+        }
+        if (!state.allyVitals || typeof state.allyVitals !== 'object') {
+            state.allyVitals = {};
+        }
+        if (Array.isArray(state.companions)) {
+            state.companions.forEach(c => {
+                if (!c || !c.id) return;
+                const baseMax = this.MAX_HP[c.id] || 15;
+                if (!state.allyVitals[c.id]) {
+                    state.allyVitals[c.id] = { hp: baseMax, maxHp: baseMax, ko: false };
+                }
+                const v = state.allyVitals[c.id];
+                c.maxHp = v.maxHp;
+                c.hp = v.hp;
+                c.ko = !!v.ko || v.hp <= 0;
+            });
+        }
+    },
+
+    vital(allyId, state = S) {
+        this.ensure(state);
+        return state?.allyVitals?.[allyId] || null;
+    },
+
+    isKo(allyOrId, state = S) {
+        const id = typeof allyOrId === 'string' ? allyOrId : allyOrId?.id;
+        if (!id || state?._spin) return false;
+        const v = this.vital(id, state);
+        return !!(v && (v.ko || v.hp <= 0));
+    },
+
+    livingAllies(state = S) {
+        this.ensure(state);
+        return (state?.companions || []).filter(c => c && !this.isKo(c.id, state));
+    },
+
+    totalSupplies(state = S) {
+        this.ensure(state);
+        return (state?.supplies?.potion || 0) + (state?.supplies?.phoenix || 0);
+    },
+
+    // Roll who the enemy targets on this attack turn (Hero or any living Ally!)
+    rollTarget(state = S) {
+        this.ensure(state);
+        if (!state || state._spin || !state.enemy || state.enemy.hp <= 0) {
+            if (state) state._enemyTargetId = 'hero';
+            return 'hero';
+        }
+        // Keep Goldie Turn 1 targeting Hero so Crown Fusion / Royal Pardon opener always aligns cleanly
+        if (typeof Palace !== 'undefined' && Palace.inside(state.enemy) && state.turn <= 1) {
+            state._enemyTargetId = 'hero';
+            return 'hero';
+        }
+        const alive = this.livingAllies(state);
+        if (!alive.length) {
+            state._enemyTargetId = 'hero';
+            return 'hero';
+        }
+        const phase = G.nextEnemyMove(state.enemy.hp, state.enemy);
+        const strike = G.enemyStrike(phase, state);
+        if (!strike) {
+            state._enemyTargetId = 'hero';
+            return 'hero';
+        }
+        // ~45% chance on Turn 1+, ~55% in Phase II / Elites to lock onto a living Ally!
+        const allyChance = (state.enemy.phaseTwo || state.enemy.isElite) ? 0.55 : 0.45;
+        if (Math.random() < allyChance) {
+            const pick = alive[Math.floor(Math.random() * alive.length)];
+            state._enemyTargetId = pick.id;
+            return pick.id;
+        }
+        state._enemyTargetId = 'hero';
+        return 'hero';
+    },
+
+    setTarget(id, state = S) {
+        this.ensure(state);
+        if (!state) return 'hero';
+        if (id && id !== 'hero' && this.livingAllies(state).some(c => c.id === id)) {
+            state._enemyTargetId = id;
+        } else {
+            state._enemyTargetId = 'hero';
+        }
+        this.syncUI();
+        return state._enemyTargetId;
+    },
+
+    // Returns the targeted living Ally object { id, name, hp, maxHp, ko }, or null if targeting Hero
+    currentTarget(state = S) {
+        this.ensure(state);
+        if (!state || state._spin || !state._enemyTargetId || state._enemyTargetId === 'hero') return null;
+        const ally = (state.companions || []).find(c => c.id === state._enemyTargetId);
+        if (!ally || this.isKo(ally.id, state)) {
+            state._enemyTargetId = 'hero';
+            return null;
+        }
+        return ally;
+    },
+
+    // Apply unblocked damage to the targeted ally (called by Counterplay.turn on hit beats)
+    setAllyHp(allyId, newHp, state = S) {
+        const v = this.vital(allyId, state);
+        if (!v) return;
+        const wasAlive = !v.ko && v.hp > 0;
+        v.hp = Math.max(0, Math.min(v.maxHp, Math.round(newHp)));
+        v.ko = v.hp <= 0;
+        const ally = (state.companions || []).find(c => c.id === allyId);
+        if (ally) { ally.hp = v.hp; ally.ko = v.ko; }
+        if (wasAlive && v.ko) {
+            const name = ally?.name || allyId;
+            G.addLog(`☠️ ${name} was KNOCKED OUT! Use a Phoenix Plunger or Rest Nook to revive!`, 'dmg');
+            G.spawnFloatingText?.('hero-box', `☠️ ${name.toUpperCase()} KO!`, 'ft-damage');
+            SFX.play?.('heroHurt', 0.72);
+            // Switch target back to hero cleanly
+            state._enemyTargetId = 'hero';
+        }
+        this.syncUI();
+    },
+
+    // Overflow healing from rare heal cards goes to most-wounded living ally!
+    applyOverflowHeal(excess, state = S) {
+        if (!excess || excess <= 0 || state?._spin) return 0;
+        const injured = this.livingAllies(state)
+            .map(c => ({ c, v: this.vital(c.id, state) }))
+            .filter(x => x.v && x.v.hp < x.v.maxHp)
+            .sort((a, b) => (a.v.hp / a.v.maxHp) - (b.v.hp / b.v.maxHp));
+        if (!injured.length) return 0;
+        const { c, v } = injured[0];
+        const gain = Math.min(excess, v.maxHp - v.hp);
+        v.hp += gain;
+        c.hp = v.hp;
+        G.addLog(`💚 Overflow Heal restored ${c.name} +${gain} HP (${v.hp}/${v.maxHp})!`, 'heal');
+        G.spawnFloatingText?.('hero-box', `💚 ${c.name} +${gain}`, 'ft-heal');
+        this.syncUI();
+        return gain;
+    },
+
+    // ── UNIVERSAL TWO-PHASE BOSS AWAKENING (ALL Major Bosses & Elites!) ──
+    isTwoPhaseFoe(foe = S?.enemy) {
+        if (!foe || S?._spin) return false;
+        if (foe.isBoss) return true;
+        if (foe.isElite || foe.rival) return true;
+        if (typeof Palace !== 'undefined' && Palace.inside(foe)) return true;
+        if (typeof Duel !== 'undefined' && Duel.guardian && foe.name === Duel.guardian.name) return true;
+        if (typeof Legacy !== 'undefined' && Array.isArray(Legacy.foes) && Legacy.foes.some(f => f.name === foe.name)) return true;
+        return false;
+    },
+
+    phaseThreshold(foe = S?.enemy) {
+        if (!foe) return 0.5;
+        if (foe.isBoss) return typeof Regent !== 'undefined' ? Regent.threshold() : 0.55;
+        return 0.5;
+    },
+
+    checkBossPhase(foe = S?.enemy) {
+        if (!foe || foe.isBoss || foe.phaseTwo || foe.hp <= 0 || !this.isTwoPhaseFoe(foe)) return false;
+        const thresh = this.phaseThreshold(foe);
+        if (foe.hp > foe.maxHp * thresh) return false;
+
+        foe.phaseTwo = true;
+        foe.buffs = foe.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+        const isGoldie = typeof Palace !== 'undefined' && Palace.inside(foe);
+        const isHush = typeof Duel !== 'undefined' && Duel.guardian && foe.name === Duel.guardian.name;
+        const bonusBlk = isGoldie || isHush ? 12 : 10;
+        const bonusStr = S.difficulty === 'panic' ? 3 : 2;
+        foe.block = (foe.block || 0) + bonusBlk;
+        foe.buffs.strength = (foe.buffs.strength || 0) + bonusStr;
+
+        // Upgrade phase move names / intensity for Goldie & Elites
+        if (isGoldie && Array.isArray(foe.phases)) {
+            foe.phases = foe.phases.map(p => ({
+                ...p,
+                val: (p.val || 0) + 2,
+                lbl: p.lbl.startsWith('Imperial ') ? p.lbl : `Imperial ${p.lbl}`
+            }));
+        }
+
+        const title = isGoldie ? 'PHASE II · CROWNED LEVIATHAN'
+            : isHush ? 'PHASE II · ABYSSAL CURTAIN'
+            : foe.rival ? 'PHASE II · OVERBOILED RIVAL'
+            : 'PHASE II · GUARDIAN OVERDRIVE';
+        const quip = isGoldie ? 'You cracked my golden scales—now face the FULL ROYAL TIDE!!'
+            : isHush ? 'The Ninth Stall seals shut. Silence intensifies!'
+            : 'Enough holding back—PHASE II BEGINS!!';
+
+        document.getElementById('s-fight')?.classList.add('boss-enraged');
+        G.addLog(`🔥 ${foe.name} enters ${title}! (+${bonusBlk} Block, +${bonusStr} STR!)`, 'dmg');
+        G.spawnFloatingText?.('enemy-box', `⚡ ${title}`, 'ft-damage');
+        SFX.setIntensity?.(1);
+        SFX.play?.('bossRoar', 0.72);
+        if (typeof CombatAnim !== 'undefined' && typeof CombatAnim.bossPhase2 === 'function') {
+            CombatAnim.bossPhase2(title, quip);
+        }
+        if (typeof TacticsHUD !== 'undefined') {
+            TacticsHUD.banter('lowHp');
+            TacticsHUD.sync();
+        }
+        G.syncEnemyIntent?.();
+        return true;
+    },
+
+    // ── LIMITED HEAL / REVIVE FIELD SUPPLIES MODAL (Combat + Map!) ──
+    openSupplies() {
+        this.ensure(S);
+        if (S.screen !== 'fight' && S.screen !== 'map') return false;
+        const sup = S.supplies;
+        const heroInjured = S.hero.hp < S.hero.maxHp;
+
+        const memberRows = [
+            `<div class="ps-sup-row">` +
+            `<div class="ps-sup-info"><strong>🗡 Hero (You)</strong><small>HP ${S.hero.hp} / ${S.hero.maxHp}${heroInjured ? '' : ' · FULL'}</small></div>` +
+            `<div class="ps-sup-btns">` +
+            `<button type="button" class="pg-btn" ${sup.potion > 0 && heroInjured ? '' : 'disabled'} onclick="PartySurvival.useSupply('potion','hero')">🧪 Potion (+7 HP)</button>` +
+            `<button type="button" class="pg-btn" ${sup.phoenix > 0 && heroInjured ? '' : 'disabled'} onclick="PartySurvival.useSupply('phoenix','hero')">🔥 Phoenix (+4 HP)</button>` +
+            `</div></div>`
+        ];
+
+        (S.companions || []).forEach(c => {
+            const v = this.vital(c.id);
+            if (!v) return;
+            const ko = v.ko || v.hp <= 0;
+            const hurt = !ko && v.hp < v.maxHp;
+            memberRows.push(
+                `<div class="ps-sup-row${ko ? ' is-ko' : ''}">` +
+                `<div class="ps-sup-info"><strong>${ko ? '☠️' : '🐾'} ${c.name}</strong><small>${ko ? `KNOCKED OUT (0 / ${v.maxHp})` : `HP ${v.hp} / ${v.maxHp}${hurt ? '' : ' · FULL'}`}</small></div>` +
+                `<div class="ps-sup-btns">` +
+                (ko
+                    ? `<button type="button" class="pg-btn ps-btn-revive" ${sup.phoenix > 0 ? '' : 'disabled'} onclick="PartySurvival.useSupply('phoenix','${c.id}')">🔥 Revive (${Math.ceil(v.maxHp * 0.5)} HP)</button>`
+                    : `<button type="button" class="pg-btn" ${sup.potion > 0 && hurt ? '' : 'disabled'} onclick="PartySurvival.useSupply('potion','${c.id}')">🧪 Potion (+7 HP)</button>`) +
+                `</div></div>`
+            );
+        });
+
+        G.popShow('🎒 Field Supplies & Party Triage',
+            `<section class="ps-sup-modal">` +
+            `<div class="ps-sup-banner">` +
+            `<span>🧪 <b>Gut Potions: ${sup.potion}</b> (+7 HP to any living member)</span>` +
+            `<span>🔥 <b>Phoenix Plungers: ${sup.phoenix}</b> (Revive KO’d ally at 50% HP)</span>` +
+            `</div>` +
+            `<p style="margin:0;color:#d6cbb8;font-size:11.5px">No free healing between fights! Spend supplies wisely (0 Energy in combat) or restock at Monty’s Shop &amp; Treasure caches.</p>` +
+            `<div class="ps-sup-list">${memberRows.join('')}</div>` +
+            `</section>`, null, S.screen === 'map' ? 'Back to Map' : 'Back to Fight');
+        SFX.play?.('click');
+        return true;
+    },
+
+    useSupply(kind, targetId) {
+        this.ensure(S);
+        const sup = S.supplies;
+        if (!sup || (sup[kind] || 0) <= 0) return false;
+        if (targetId === 'hero') {
+            if (S.hero.hp >= S.hero.maxHp) return false;
+            const amount = kind === 'potion' ? 7 : 4;
+            const gain = Math.min(amount, S.hero.maxHp - S.hero.hp);
+            S.hero.hp += gain;
+            sup[kind]--;
+            G.addLog(`🎒 Used ${kind === 'potion' ? 'Gut Potion' : 'Phoenix Plunger'} on Hero: +${gain} HP!`, 'heal');
+            G.spawnFloatingText?.('hero-box', `+${gain} HP`, 'ft-heal');
+        } else {
+            const v = this.vital(targetId);
+            const ally = (S.companions || []).find(c => c.id === targetId);
+            if (!v || !ally) return false;
+            if (kind === 'phoenix' && (v.ko || v.hp <= 0)) {
+                v.ko = false;
+                v.hp = Math.max(1, Math.ceil(v.maxHp * 0.5));
+                ally.ko = false;
+                ally.hp = v.hp;
+                sup.phoenix--;
+                G.addLog(`🔥 Phoenix Plunger REVIVED ${ally.name} at ${v.hp}/${v.maxHp} HP!`, 'heal');
+                G.spawnFloatingText?.('hero-box', `🔥 ${ally.name} REVIVED!`, 'ft-heal');
+            } else if (kind === 'potion' && !v.ko && v.hp < v.maxHp) {
+                const gain = Math.min(7, v.maxHp - v.hp);
+                v.hp += gain;
+                ally.hp = v.hp;
+                sup.potion--;
+                G.addLog(`🧪 Gut Potion healed ${ally.name} for +${gain} HP (${v.hp}/${v.maxHp})!`, 'heal');
+                G.spawnFloatingText?.('hero-box', `🧪 ${ally.name} +${gain}`, 'ft-heal');
+            } else {
+                return false;
+            }
+        }
+        SFX.play?.('heal');
+        if (S.screen === 'fight') G.updateFightUI?.();
+        if (S.screen === 'map') G.buildMap?.();
+        this.syncUI();
+        this.openSupplies();
+        return true;
+    },
+
+    // Patch & Revive whole squad (used by Rest Nook & Monty's Shop)
+    reviveAndPatchParty(healAmount = 6) {
+        this.ensure(S);
+        let revived = 0, healed = 0;
+        (S.companions || []).forEach(c => {
+            const v = this.vital(c.id);
+            if (!v) return;
+            if (v.ko || v.hp <= 0) {
+                v.ko = false;
+                v.hp = Math.max(1, Math.ceil(v.maxHp * 0.5));
+                c.ko = false; c.hp = v.hp;
+                revived++;
+            } else if (v.hp < v.maxHp) {
+                const gain = Math.min(healAmount, v.maxHp - v.hp);
+                v.hp += gain;
+                c.hp = v.hp;
+                healed += gain;
+            }
+        });
+        this.syncUI();
+        return { revived, healed };
+    },
+
+    // ── LIVE UI SYNC (Battlefield Ally HP Bars, Target Reticle, Supplies Pill & Map Summary) ──
+    syncUI() {
+        if (typeof S === 'undefined' || !S) return;
+        this.ensure(S);
+        const target = this.currentTarget(S);
+        const targetId = target?.id || null;
+
+        // 1. Update Battlefield Ally Sprites (#battle-party .battle-ally)
+        (S.companions || []).forEach(c => {
+            const v = this.vital(c.id);
+            if (!v) return;
+            const pct = Math.max(0, Math.min(100, Math.round((v.hp / Math.max(1, v.maxHp)) * 100)));
+            const ko = v.ko || v.hp <= 0;
+            const targeted = !ko && targetId === c.id && S.screen === 'fight' && !S._finished && S.enemy?.hp > 0;
+
+            const actor = document.getElementById('battle-' + c.id);
+            if (actor) {
+                actor.classList.toggle('ps-ko', ko);
+                actor.classList.toggle('ps-targeted', targeted);
+                let plate = actor.querySelector('.ps-ally-hp');
+                if (!plate) {
+                    plate = document.createElement('div');
+                    plate.className = 'ps-ally-hp';
+                    actor.append(plate);
+                }
+                plate.dataset.low = pct <= 35 ? '1' : '0';
+                plate.innerHTML = (targeted ? `<span class="ps-tgt-tag">🎯 TARGET</span>` : '') +
+                    `<div class="ps-hp-track"><i style="width:${pct}%"></i></div>` +
+                    `<small>${ko ? '☠️ KO' : `${c.name} ${v.hp}/${v.maxHp}`}</small>`;
+            }
+
+            // 2. Update Companion Tag-In Chip (#hero-companions [data-companion=...])
+            const chip = document.querySelector(`#hero-companions .tag-button[data-companion="${c.id}"]`);
+            if (chip) {
+                chip.classList.toggle('ps-chip-ko', ko);
+                chip.classList.toggle('ps-chip-targeted', targeted);
+                let hpSpan = chip.querySelector('.ps-chip-hp');
+                if (!hpSpan) {
+                    hpSpan = document.createElement('em');
+                    hpSpan.className = 'ps-chip-hp';
+                    chip.append(hpSpan);
+                }
+                hpSpan.textContent = ko ? '☠️ KO' : (targeted ? `🎯 ${v.hp}/${v.maxHp}` : `♥ ${v.hp}/${v.maxHp}`);
+            }
+        });
+
+        // 3. Append Target indicator onto #en-intent when an Ally is targeted
+        const intent = document.getElementById('en-intent');
+        if (intent && S.screen === 'fight' && S.enemy?.hp > 0 && target && !S._finished) {
+            const tag = ` · 🎯 ${target.name.toUpperCase()}`;
+            if (!intent.textContent.includes('🎯')) {
+                intent.textContent = intent.textContent + tag;
+            }
+        }
+
+        // 4. Mount/Sync Combat Supplies Button in #s-fight .f-hud
+        const hud = document.querySelector('#s-fight .f-hud');
+        if (hud) {
+            let sBtn = hud.querySelector('.ps-sup-btn');
+            if (S.screen === 'fight' && !S._spin && S.enemy && S.enemy.hp > 0) {
+                if (!sBtn) {
+                    sBtn = document.createElement('button');
+                    sBtn.type = 'button';
+                    sBtn.className = 'ps-sup-btn';
+                    sBtn.onclick = () => this.openSupplies();
+                    const speedBtn = hud.querySelector('.th-speed-btn') || hud.querySelector('.combat-settings-btn');
+                    if (speedBtn) speedBtn.before(sBtn); else hud.append(sBtn);
+                }
+                const cnt = this.totalSupplies();
+                const hasKo = (S.companions || []).some(c => this.isKo(c.id));
+                sBtn.classList.toggle('ps-alert', hasKo && (S.supplies.phoenix || 0) > 0);
+                sBtn.textContent = `🎒 ${S.supplies.potion}🧪 ${S.supplies.phoenix}🔥`;
+                sBtn.title = `Field Supplies (Shortcut: E) — ${S.supplies.potion} Gut Potions (+7 HP) & ${S.supplies.phoenix} Phoenix Plungers (Revive). Click to heal or revive!`;
+                if (cnt === 0) sBtn.classList.add('empty'); else sBtn.classList.remove('empty');
+            } else {
+                sBtn?.remove();
+            }
+        }
+
+        // 5. Mount/Sync Map Supplies Button & Party HP readout in #s-map
+        const tools = document.querySelector('#s-map .route-tools');
+        if (tools && S.screen === 'map') {
+            let mapSup = document.getElementById('map-supplies-btn');
+            if (!mapSup) {
+                mapSup = document.createElement('button');
+                mapSup.type = 'button';
+                mapSup.id = 'map-supplies-btn';
+                mapSup.className = 'map-bestiary';
+                mapSup.onclick = () => this.openSupplies();
+                tools.prepend(mapSup);
+            }
+            mapSup.textContent = `🎒 Supplies (${S.supplies.potion}🧪 ${S.supplies.phoenix}🔥)`;
+            mapSup.title = 'Use limited Gut Potions or Phoenix Plungers between fights (no free auto-healing!).';
+
+            const status = document.getElementById('map-status');
+            if (status && (S.companions || []).length) {
+                status.querySelector('.ps-map-party')?.remove();
+                const parts = S.companions.map(c => {
+                    const v = this.vital(c.id);
+                    return v?.ko ? `<b style="color:#ff848c">${c.name} ☠️KO</b>` : `${c.name} ${v?.hp ?? 0}/${v?.maxHp ?? 0}`;
+                });
+                status.insertAdjacentHTML('beforeend', ` &nbsp;·&nbsp; <span class="ps-map-party">🐾 ${parts.join(' · ')}</span>`);
+            }
+        }
+    },
+
+    bindHotkeys() {
+        if (this._bound) return;
+        this._bound = true;
+        document.addEventListener('keydown', (e) => {
+            if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (document.getElementById('game-popover')?.matches(':popover-open')) return;
+            if (S.screen === 'fight' && !S._spin && !S._ultimateAnimating && e.code === 'KeyE') {
+                if (document.getElementById('victory-overlay')?.classList.contains('active')) return;
+                e.preventDefault();
+                this.openSupplies();
+            }
+        });
+    }
+};
+window.PartySurvival = PartySurvival;
+PartySurvival.bindHotkeys();

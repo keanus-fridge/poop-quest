@@ -117,7 +117,10 @@ const Finale={
         return [hits.length>1&&hits.length+' hits',damage&&damage+' damage',
             guard&&guard+' blocked',...this.gifts(extra)].filter(Boolean).join('  ·  ')||'No damage';
     },
-    ready(p){return !S.pounceUsedThisTurn&&(S.pounceCharge||0)>=p.cost},
+    ready(p){
+        if(typeof PartySurvival!=='undefined'&&p?.ids?.some(id=>PartySurvival.isKo(id)))return false;
+        return !S.pounceUsedThisTurn&&(S.pounceCharge||0)>=p.cost;
+    },
     row(p){
         const a=this.predict(p),e=a.after.enemy;
         const ready=this.ready(p),remaining=p.cost-(S.pounceCharge||0);

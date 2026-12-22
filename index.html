@@ -13189,6 +13189,8 @@
     <script src="game/tactics-hud.js"></script>
     <link rel="stylesheet" href="game/progression.css">
     <script src="game/progression.js"></script>
+    <link rel="stylesheet" href="game/party-survival.css">
+    <script src="game/party-survival.js"></script>
 </head>
 
 <body>
@@ -14074,14 +14076,14 @@
         // Map definition: three themed route regions, then the Sacred Flush boss floor.
         const MAP_DEF = [
             { id: 'n0', type: 'fight', em: '⚔', label: 'FIGHT', desc: 'First descent · Choose a challenger', detail: 'Pick Cat Ninja or one of two guests drawn by your meal. Win on turn one or parry for a special card offer. Earn 10–29 ATP.', floor: 1, slot: 0 },
-            { id: 'n1', type: 'treasure', em: '💰', label: 'LOOT', desc: '+2 HP · −2 Stress · +25 ATP', detail: 'Safe recovery: restore 2 HP, remove 2 Stress, and gain 25 ATP.', floor: 1, slot: 1 },
+            { id: 'n1', type: 'treasure', em: '💰', label: 'LOOT', desc: '+25 ATP · −2 Stress · +1 Potion', detail: 'Field supply cache: gain +25 ATP, remove 2 Stress, +1 Gut Potion supply & a Charm (no free auto-heal!).', floor: 1, slot: 1 },
             { id: 'n2', type: 'event', em: '🌀', label: 'RIFT', desc: 'Choose 1 of 3 run-changing offers', detail: 'Enter a porcelain pocket dimension and choose one of three bathroom-themed run rewards. The draft stays the same if you step away.', floor: 1, slot: 2 },
             { id: 'n3', type: 'fight', em: '⚔', label: 'FIGHT', desc: 'Large Intestine · cistern threats', detail: 'Large Intestine encounter: newer regional threats, a card reward, and 10–29 ATP. Enemy damage can cost HP.', floor: 2, slot: 0 },
             { id: 'n4', type: 'shop', em: '🛒', label: 'SHOP', desc: 'Heal · charms · card fusion', detail: 'Spend 20 ATP to heal 5 HP, 30 to remove 2 Stress, 35 to purge a card, 40 for a charm, 45 to fuse a pair, or 50 for +5 Max HP.', floor: 2, slot: 1 },
             { id: 'n5', type: 'rest', em: '🧻', label: 'REST', desc: 'Heal · Calm · Smith ★ · +1 STR', detail: 'A porcelain campfire nook: recover 8 HP, clear 5 Stress, Smith/Polish a card ★ for free, or Train for +1 permanent Strength.', floor: 2, slot: 2 },
             { id: 'n6', type: 'elite', em: '✦', label: 'ELITE', desc: 'Gurgleworks · enhanced guardian', detail: 'The Gurgleworks elite has +24 HP and +2 attack, then pays +15 ATP, an extra Royal Seal, and a three-choice Rift Boon draft.', floor: 3, slot: 0 },
             { id: 'n7', type: 'shop', em: '🛒', label: 'SHOP', desc: 'Recover or tune your build', detail: 'Spend ATP to heal, clear Stress, purge or fuse a card, claim a charm, or gain Max HP before the final stretch.', floor: 3, slot: 1 },
-            { id: 'n8', type: 'treasure', em: '💎', label: 'CACHE', desc: '+2 HP · −2 Stress · +25 ATP', detail: 'A safe cache before the throne: restore 2 HP, remove 2 Stress, and gain 25 ATP.', floor: 3, slot: 2 },
+            { id: 'n8', type: 'treasure', em: '💎', label: 'CACHE', desc: '+25 ATP · −2 Stress · +1 Potion', detail: 'A supply cache before the throne: gain +25 ATP, remove 2 Stress, +1 Gut Potion supply & a Charm.', floor: 3, slot: 2 },
             { id: 'n9', type: 'boss', em: '☠', label: 'BOSS', desc: 'Final battle', detail: 'Defeat The Mega Cat to finish the run.', floor: 4, slot: 0 },
             { id:'n11', type:'fight', label:'Steam Court', floor:1, slot:3 },
             { id:'n14', type:'fight', label:'Koi Palace', floor:1, slot:3 },
@@ -16570,6 +16572,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (smithable.length > 0) {
                     choices.push(`<button type="button" class="pop-btn rest-choice rest-smith" onclick="G.openRestSmith('${nodeId}')"><span>⚒️ <strong>Porcelain Anvil — Smith a Card ★</strong><small>Free permanent upgrade (+2 dmg / +2 Block) on any of ${smithable.length} eligible cards.</small></span></button>`);
                 }
+                if (typeof PartySurvival !== 'undefined' && (S.companions || []).some(c => { const v = PartySurvival.vital(c.id); return v && (v.ko || v.hp < v.maxHp); })) {
+                    choices.push(`<button type="button" class="pop-btn rest-choice rest-triage" onclick="G.takeRest('${nodeId}', 'triage')"><span>🩹 <strong>Field Triage — Revive &amp; Patch Allies</strong><small>Revive any KO’d allies at 50% HP and restore +6 HP to wounded companions.</small></span></button>`);
+                }
                 choices.push(`<button type="button" class="pop-btn rest-choice rest-train" onclick="G.takeRest('${nodeId}', 'train')"><span>🏋️ <strong>Shadowbox the Cistern</strong><small>Gain +1 permanent Strength for the rest of this run.</small></span></button>`);
                 if (missingHp === 0 && stress === 0) {
                     choices.push(`<button type="button" class="pop-btn rest-choice" onclick="G.takeRest('${nodeId}', 'gift')"><span>👑 <strong>Accept the royal paper crown</strong><small>Gain 15 ATP while fully recovered.</small></span></button>`);
@@ -16619,6 +16624,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 } else if (choice === 'train') {
                     S.hero.str = (S.hero.str || 0) + 1;
                     result = `🏋️ Knuckles taped, stance sharpened. <strong>+1 Permanent Strength</strong> (now ${S.hero.str} STR)!`;
+                } else if (choice === 'triage' && typeof PartySurvival !== 'undefined') {
+                    const res = PartySurvival.reviveAndPatchParty(6);
+                    result = `🩹 Squad patched up! <strong>${res.revived ? `${res.revived} Ally Revived` : ''}${res.revived && res.healed ? ' · ' : ''}${res.healed ? `+${res.healed} Total Ally HP` : ''}</strong>`;
                 } else if (choice === 'gift' && S.hero.hp >= S.hero.maxHp && (S.stress || 0) <= 0) {
                     S.atp = (S.atp || 0) + 15;
                     result = '👑 The attendants award a paper crown for impeccable form. <strong>+15 ATP.</strong>';
@@ -16635,8 +16643,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             },
             doTreasure(nodeId) {
                 S.stress = Math.max(0, S.stress - 2);
-                S.hero.hp = Math.min(S.hero.hp + 2, S.hero.maxHp);
                 S.atp = (S.atp || 0) + 25;
+                if (typeof PartySurvival !== 'undefined') {
+                    PartySurvival.ensure(S);
+                    S.supplies.potion = (S.supplies.potion || 0) + 1;
+                }
                 const lockedCharms = typeof Progression !== 'undefined' ? Progression.lockedCharms() : new Set();
                 const unownedCharms = Object.keys(RUN_CHARMS).filter(id => !(S.charms || []).includes(id) && !lockedCharms.has(id));
                 const charmId = unownedCharms.length ? unownedCharms[Math.floor(Math.random() * unownedCharms.length)] : null;
@@ -16645,8 +16656,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     S.charms.push(charmId);
                 }
                 S.mapCleared.push(nodeId);
-                G.popShow('💰 Treasure Found!',
-                    `<span style="color:var(--green)">+2 HP · −2 Stress · +25 ATP</span><br>` +
+                G.popShow('💰 Supply Cache Found!',
+                    `<span style="color:var(--green)">+25 ATP · −2 Stress · +1 🧪 Gut Potion</span><br>` +
                     (charm ? `<br><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px;">${charm.icon ? `<img class="run-charm-icon" src="${charm.icon}" style="width:28px;height:28px;">` : `<span style="font-size:1.4rem;">${charm.em}</span>`}<b style="color:var(--gold);font-size:1.05rem;">${charm.name}</b></div><small style="color:rgba(239,226,203,0.9)">${charm.desc}</small><br>` : '') +
                     `<br><small style="color:var(--mu)">Your gut thanks you.</small>`,
                     () => G.buildMap(), 'Continue', true);
@@ -17530,6 +17541,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._turnEnding = false;
                 S._heroWeakTickedThisTurn = false;
                 if (typeof Progression !== 'undefined') Progression.onTurnStart();
+                if (typeof PartySurvival !== 'undefined') { PartySurvival.ensure(S); PartySurvival.rollTarget(S); }
                 S.block = 0;
                 if (S.turn === 1 && !S._spin) {
                     if (typeof Progression !== 'undefined') Progression.onFightStart();
@@ -17608,6 +17620,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const triggeredParty = [];
                 if (S.companions && S.companions.length) {
                     S.companions.forEach(c => {
+                        if (typeof PartySurvival !== 'undefined' && PartySurvival.isKo(c)) return;
                         const blockBefore = S.block;
                         if (c.applyBuff) c.applyBuff(S);
                         if (c.passive === 'block') {
@@ -17621,18 +17634,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             S._partyDrawBonus += 1;
                             G.addLog(`${c.em} ${c.name}: +1 card from the party.`, 'sys');
                             triggeredParty.push(c.id);
-                        } else if (c.passive === 'heal' && S.hero.hp < S.hero.maxHp) {
-                            const healed = Math.min(2, S.hero.maxHp - S.hero.hp);
-                            S.hero.hp += healed;
-                            const rescue=document.getElementById('dc-rescue');
-                            if(rescue && healed) {
-                                rescue.querySelector('span').textContent = 'Revived with '+rescue.dataset.hp+' HP  ·  '+c.name+' +'+healed;
-                            }
-                            G.spawnFloatingText('hero-box', '+'+healed+' HP', 'ft-heal');
-                            if (healed > 0) {
-                                G.addLog(`${c.em} ${c.name}: restored ${healed} HP.`, 'heal');
-                                triggeredParty.push(c.id);
-                            }
+                        } else if (c.passive === 'heal') {
+                            // Bramble's Toilet-Seat Lid Shield grants +3 Block/turn (no free passive auto-heal!)
+                            S.block += 3;
+                            G.spawnFloatingText('hero-box', '+3 BLOCK 🛡', 'ft-block');
+                            G.addLog(`${c.em} ${c.name}: +3 Block with the Toilet-Seat Shield!`, 'blk');
+                            triggeredParty.push(c.id);
                         } else if (c.passive === 'purify') {
                             const scrubbed = [];
                             if (S.hero.buffs.poison > 0) { S.hero.buffs.poison--; scrubbed.push('1 Poison'); }
@@ -17767,6 +17774,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             },
             tagOption(ally) {
                 if (!ally || S._tagUsedBy) return null;
+                if (typeof PartySurvival !== 'undefined' && PartySurvival.isKo(ally)) return null;
                 for (const pile of [S.hand, S.deck, S.discard]) {
                     const inst = pile.find(item => item.cid === ally.starterCard);
                     if (inst) return { pile, inst, full: pile !== S.hand && S.hand.length >= 10 };
@@ -17777,7 +17785,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const option = G.tagOption(ally);
                 const key = slot === 0 ? 'Z' : 'X';
                 const card = option ? cardDataForInstance(option.inst) : CARDS[ally.starterCard];
-                const reason = S._tagUsedBy ? 'Tag In spent this fight' : !option ? 'Signature removed' :
+                const ko = typeof PartySurvival !== 'undefined' && PartySurvival.isKo(ally);
+                const reason = ko ? '☠️ Knocked Out' : S._tagUsedBy ? 'Tag In spent this fight' : !option ? 'Signature removed' :
                     option.full ? 'Make room in hand' : '';
                 const active = option && !option.full && S.enemy?.hp > 0 && !S._turnEnding && !S._ultimateAnimating;
                 const action = option?.pile === S.hand ? 'Make the signature in hand free' : 'Draw this signature free';
@@ -18430,11 +18439,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     case 'weaken': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.enemyWeaken = 2; G.addLog(`${card.name}: ${dealt()} damage + Slowdown`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); G.spawnFloatingText('enemy-box', `WEAKENED`, 'ft-damage'); break;
                     case 'vibe_scan': S.vibeScanned = 2; G.addLog(`${card.name}: VIBE SCANNED!`, 'sys'); G.spawnFloatingText('enemy-box', `SCANNED`, 'ft-heal'); break;
                     case 'press+2': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.stress = Math.min(S.stress + 2, 15); G.addLog(`${card.name}: ${dealt()} damage, +2 Stress`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); G.spawnFloatingText('hero-box', `+2 Stress`, 'ft-damage'); break;
-                    case 'morale': G.playSpriteAnim('hero', 'heal'); S.hero.hp = Math.min(S.hero.hp + card.val, S.hero.maxHp); G.spawnFloatingText('+' + card.val, window.innerWidth * 0.4, window.innerHeight * 0.45, '#4ade80'); G.addLog(`${card.name}: +${recovered()} HP`, 'heal'); G.spawnFloatingText('hero-box', `+${card.val} HP`, 'ft-heal'); break;
-                    case 'combo': G.playSpriteAnim('hero', 'block'); S.block += defBlk(3); S.hero.hp = Math.min(S.hero.hp + 3, S.hero.maxHp); G.spawnFloatingText('+' + defBlk(3) + ' BLK', window.innerWidth * 0.4, window.innerHeight * 0.4, '#7ab8ff'); G.addLog(`${card.name}: +${defBlk(3)} Blk, +${recovered()} HP`, 'blk'); G.spawnFloatingText('hero-box', `+${defBlk(3)} 🛡`, 'ft-block'); G.spawnFloatingText('hero-box', `+3 HP`, 'ft-heal'); break;
+                    case 'morale': { G.playSpriteAnim('hero', 'heal'); const pre = S.hero.hp; S.hero.hp = Math.min(S.hero.hp + card.val, S.hero.maxHp); const over = card.val - (S.hero.hp - pre); if (over > 0 && !ctx.preview && typeof PartySurvival !== 'undefined') PartySurvival.applyOverflowHeal(over); G.spawnFloatingText('+' + card.val, window.innerWidth * 0.4, window.innerHeight * 0.45, '#4ade80'); G.addLog(`${card.name}: +${recovered()} HP`, 'heal'); G.spawnFloatingText('hero-box', `+${card.val} HP`, 'ft-heal'); break; }
+                    case 'combo': { G.playSpriteAnim('hero', 'block'); S.block += defBlk(3); const pre = S.hero.hp; S.hero.hp = Math.min(S.hero.hp + 3, S.hero.maxHp); const over = 3 - (S.hero.hp - pre); if (over > 0 && !ctx.preview && typeof PartySurvival !== 'undefined') PartySurvival.applyOverflowHeal(over); G.spawnFloatingText('+' + defBlk(3) + ' BLK', window.innerWidth * 0.4, window.innerHeight * 0.4, '#7ab8ff'); G.addLog(`${card.name}: +${defBlk(3)} Blk, +${recovered()} HP`, 'blk'); G.spawnFloatingText('hero-box', `+${defBlk(3)} 🛡`, 'ft-block'); G.spawnFloatingText('hero-box', `+3 HP`, 'ft-heal'); break; }
                     case 'draw': G.playSpriteAnim('hero', 'heal'); G.drawCards(card.val); G.addLog(`${card.name}: Draw ${card.val}`, 'sys'); G.spawnFloatingText('hero-box', `+${card.val} Draw`, 'ft-heal'); break;
                     case 'miss30': G.playSpriteAnim('hero', 'attack'); if (random() < .3) { S._cardImpact.missed = true; G.spawnFloatText('MISS', window.innerWidth * 0.6, window.innerHeight * 0.35, '#a1a1aa'); G.addLog(`${card.name} missed!`, 'sys'); } else { dmg = def(card.val); G.dealDmg(dmg, card); G.addLog(`${card.name}: ${dealt()} dmg`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); } break;
-                    case 'lcourage': G.playSpriteAnim('hero', 'attack'); dmg = def(8); G.dealDmg(dmg, card); G.playSpriteAnim('hero', 'heal'); S.hero.hp = Math.min(S.hero.hp + 4, S.hero.maxHp); G.spawnFloatingText('+4 HP', window.innerWidth * 0.4, window.innerHeight * 0.45, '#4ade80'); G.addLog(`${card.name}: ${dealt()} damage, +${recovered()} HP`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); G.spawnFloatingText('hero-box', `+4 HP`, 'ft-heal'); break;
+                    case 'lcourage': { G.playSpriteAnim('hero', 'attack'); dmg = def(8); G.dealDmg(dmg, card); G.playSpriteAnim('hero', 'heal'); const pre = S.hero.hp; S.hero.hp = Math.min(S.hero.hp + 4, S.hero.maxHp); const over = 4 - (S.hero.hp - pre); if (over > 0 && !ctx.preview && typeof PartySurvival !== 'undefined') PartySurvival.applyOverflowHeal(over); G.spawnFloatingText('+4 HP', window.innerWidth * 0.4, window.innerHeight * 0.45, '#4ade80'); G.addLog(`${card.name}: ${dealt()} damage, +${recovered()} HP`, 'dmg'); G.spawnFloatingText('enemy-box', `-${dmg}`, 'ft-damage'); G.spawnFloatingText('hero-box', `+4 HP`, 'ft-heal'); break; }
                     case 'poison3': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.enemy.buffs.poison += 3; G.addLog(`${card.name}: ${dealt()} dmg, +3 Poison`, 'dmg'); G.spawnFloatingText('enemy-box', `+3 Poison`, 'ft-damage'); break;
                     case 'weak2': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.enemy.buffs.weak += 2; G.addLog(`${card.name}: ${dealt()} dmg, +2 Weak`, 'dmg'); G.spawnFloatingText('enemy-box', `+2 Weak`, 'ft-damage'); break;
                     case 'vuln2': G.playSpriteAnim('hero', 'attack'); dmg = def(card.val); G.dealDmg(dmg, card); S.enemy.buffs.vuln += 2; G.addLog(`${card.name}: ${dealt()} dmg, +2 Vuln`, 'dmg'); G.spawnFloatingText('enemy-box', `+2 Vuln`, 'ft-damage'); break;
@@ -18737,8 +18746,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 badge.title = detail;
                 const atRisk = Math.min(S.hero.hp, strike?.damage || 0);
                 bar.style.setProperty('--hp-at-risk', (S.hero.hp > 0 ? 100 * atRisk / S.hero.hp : 0) + '%');
+                if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
             },
             checkBossPhaseTransition() {
+                if (typeof PartySurvival !== 'undefined' && S.enemy && !S.enemy.isBoss && PartySurvival.checkBossPhase(S.enemy)) {
+                    return true;
+                }
                 const furyThreshold = Regent.threshold();
                 if (!S.enemy?.isBoss || S.enemy.phaseTwo || S.enemy.hp <= 0 || S.enemy.hp > S.enemy.maxHp * furyThreshold) return false;
                 S.enemy.phaseTwo = true;
@@ -19372,9 +19385,31 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const fallback = Object.keys(CARDS).filter(cid => CARDS[cid].school==null && !CARDS[cid].fusionOnly && !CARDS[cid].partyOnly && !locked.has(cid) && !['basic_punch', 'guard_up'].includes(cid));
                 const source = pool.length >= count ? pool : fallback;
                 const choices = S.enemy.lessonWon && Dojo.lesson() && count>0 ? [Dojo.lesson()] : [];
+                // Weighted draft: Healing cards are RARE (0.25x), Blocking cards are COMMON (1.85x)!
+                const cardWeight = (cid) => {
+                    const c = CARDS[cid];
+                    if (!c) return 1;
+                    if (typeof PartySurvival !== 'undefined' && (PartySurvival.RARE_HEAL_IDS.has(cid) || PartySurvival.HEAL_SPECIALS.has(c.sp))) return 0.25;
+                    if (c.type === 'block' || (typeof PartySurvival !== 'undefined' && PartySurvival.COMMON_BLOCK_IDS.has(cid))) return 1.85;
+                    return 1.0;
+                };
+                const pickWeighted = (list) => {
+                    const avail = list.filter(cid => !choices.includes(cid));
+                    if (!avail.length) return null;
+                    const total = avail.reduce((s, cid) => s + cardWeight(cid), 0);
+                    let r = Math.random() * total;
+                    for (const cid of avail) { r -= cardWeight(cid); if (r <= 0) return cid; }
+                    return avail[avail.length - 1];
+                };
+                // Guarantee at least 1 Blocking option when drafting 3 cards
+                if (count >= 3 && !choices.some(cid => CARDS[cid]?.type === 'block')) {
+                    const blocks = source.filter(cid => !choices.includes(cid) && (CARDS[cid]?.type === 'block' || (typeof PartySurvival !== 'undefined' && PartySurvival.COMMON_BLOCK_IDS.has(cid))));
+                    if (blocks.length) choices.push(blocks[Math.floor(Math.random() * blocks.length)]);
+                }
                 while (choices.length < count && source.length) {
-                    const cid = source[Math.floor(Math.random() * source.length)];
-                    if (!choices.includes(cid)) choices.push(cid);
+                    const cid = pickWeighted(source);
+                    if (!cid) break;
+                    choices.push(cid);
                 }
                 return choices;
             },
@@ -21064,24 +21099,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             G.popShow(title, body, cb, okLabel, true);
         }
 
-        // Replace doTreasure alert with Popover
-        const _origTreasure = G.doTreasure.bind(G);
-        G.doTreasure = function (nodeId) {
-            S.stress = Math.max(0, S.stress - 2);
-            S.hero.hp = Math.min(S.hero.hp + 2, S.hero.maxHp);
-            S.atp = (S.atp || 0) + 25;
-            S.mapCleared.push(nodeId);
-            try { SFX.loot(); } catch (e) { }
-            const unownedCharms = Object.keys(RUN_CHARMS).filter(id => !(S.charms || []).includes(id));
-            const charmId = unownedCharms.length ? unownedCharms[Math.floor(Math.random() * unownedCharms.length)] : null;
-            const charm = charmId ? RUN_CHARMS[charmId] : null;
-            if (charmId) {
-                S.charms.push(charmId);
-            }
-            _popShow('💰 Treasure Found!', `<b>-2 Stress</b> &nbsp;|&nbsp; <b>+2 HP</b> &nbsp;|&nbsp; <b style="color:var(--gold)">+25 ATP</b><br>` +
-                (charm ? `<br><b style="color:var(--gold)">Relic Discovered: ${charm.em} ${charm.name}</b><br><small style="color:rgba(239,226,203,0.8)">${charm.desc}</small><br>` : '') +
-                `<br><em>The chest groans open… something glitters within.</em>`, 'Claim Loot', () => G.buildMap());
-        };
+        // Replace legacy doTreasure monkey-patch: primary G.doTreasure already uses Popover + Potion supplies + Spire charm locks!
 
         // ── BULLETPROOF START BUTTON ──
         (() => {

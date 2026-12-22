@@ -1,7 +1,7 @@
 // The Gut Shop. Quotes and purchases come from the same live list. Only
 // existing card instances are spent, including when a deck has duplicates.
 const Shop = {
-    prices:{heal:20,stress:30,maxhp:50,charm:40,fuse:45,purge:35,reroll:15},
+    prices:{heal:25,potion:25,phoenix:45,triage:40,stress:30,maxhp:50,charm:40,fuse:45,purge:35,reroll:15},
     all(){return [...S.deck,...S.hand,...S.discard]},
     availableCharms(exclude=''){
         const locked=typeof Progression!=='undefined'?Progression.lockedCharms():new Set();
@@ -10,8 +10,12 @@ const Shop = {
     stock(){
         const coin=this.prices, charm=RUN_CHARMS[this.charm], count=this.fusions().filter(f=>!f.missing.length).length;
         const canReroll=this.availableCharms(this.charm).length>0;
+        const needsTriage=typeof PartySurvival!=='undefined'&&(S.companions||[]).some(c=>{const v=PartySurvival.vital(c.id);return v&&(v.ko||v.hp<v.maxHp)});
         return [
-            ['heal','Gut Restore','probiotic_flask',coin.heal,'Heal up to 5 HP',S.hero.hp>=S.hero.maxHp?'Full health':''],
+            ['heal','Gut Restore','probiotic_flask',coin.heal,'Heal Hero up to 5 HP',S.hero.hp>=S.hero.maxHp?'Full health':''],
+            ['potion','🧪 Gut Potion','probiotic_flask',coin.potion,'Add +1 Potion (+7 HP to Hero or Ally, usable in fight)',''],
+            ['phoenix','🔥 Phoenix Plunger','celestial_flush',coin.phoenix,'Add +1 Phoenix Plunger (Revive KO’d Ally at 50% HP)',''],
+            ...(needsTriage?[['triage','🩹 Squad Triage','moonwash_bloom',coin.triage,'Revive KO’d Allies (50% HP) & heal living Allies +6 HP','']]:[]),
             ['stress','Meditation','moonwash_bloom',coin.stress,'Wash away 2 Stress',S.stress<=0?'At peace':''],
             ['maxhp','Iron Stomach','three_ply_bastion',coin.maxhp,'Gain 5 max HP and heal 5',''],
             ['purge','Colon Cleanse','clean_sweep',coin.purge,'Remove one card',''],
@@ -147,6 +151,17 @@ const Shop = {
         }else if(kind==='heal'){
             const gain=Math.min(5,S.hero.maxHp-S.hero.hp);
             S.hero.hp+=gain;receipt='Restored '+gain+' HP.';
+        }else if(kind==='potion'){
+            if(typeof PartySurvival!=='undefined')PartySurvival.ensure(S);
+            S.supplies.potion=(S.supplies.potion||0)+1;
+            receipt='+1 Gut Potion packed (now '+S.supplies.potion+').';
+        }else if(kind==='phoenix'){
+            if(typeof PartySurvival!=='undefined')PartySurvival.ensure(S);
+            S.supplies.phoenix=(S.supplies.phoenix||0)+1;
+            receipt='+1 Phoenix Plunger packed (now '+S.supplies.phoenix+').';
+        }else if(kind==='triage'&&typeof PartySurvival!=='undefined'){
+            const res=PartySurvival.reviveAndPatchParty(6);
+            receipt='Squad patched! '+(res.revived?res.revived+' revived · ':'')+(res.healed?'+'+res.healed+' Ally HP':'Done.');
         }else if(kind==='maxhp'){
             S.hero.maxHp+=5;S.hero.hp+=5;receipt='Max HP increased to '+S.hero.maxHp+'.';
         }else if(kind==='stress'){

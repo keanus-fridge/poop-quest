@@ -538,7 +538,7 @@ const TacticsHUD = {
             ]},
             { title: 'Tactical Intel & Speed', keys: [
                 ['I / A', 'Enemy Move Dossier · Your Hero Arsenal & Build'],
-                ['S', 'Toggle Turbo Combat Speed (1× / 1.5×)'],
+                ['E / S', 'Field Supplies (Heal/Revive) · Turbo Speed (1×/1.5×)'],
                 ['T / L / G', 'Turn Plan · Battle Log · Field Guide Scout'],
                 ['? / Esc', 'Open this Hotkey Sheet · Close any modal']
             ]}
@@ -692,9 +692,11 @@ const TacticsHUD = {
             else if (card.sp === 'vibe_scan' || card.sp === 'vuln2' || card.sp === 'slow') syn = 'Pro Debuff';
 
             const owned = ownedCounts[cid] || 0;
+            const isRareHeal = typeof PartySurvival !== 'undefined' && (PartySurvival.RARE_HEAL_IDS.has(cid) || PartySurvival.HEAL_SPECIALS.has(card.sp));
             const row = document.createElement('div');
             row.className = 'th-syn-row';
             row.innerHTML = `<span class="th-role-tag">${role}</span>` +
+                (isRareHeal ? `<span class="th-rare-heal">✦ RARE HEAL</span>` : '') +
                 (owned > 0 ? `<span class="th-owned-tag" title="You already carry ${owned} cop${owned === 1 ? 'y' : 'ies'} in your deck">×${owned} OWNED</span>` : `<span class="th-new-tag">NEW</span>`) +
                 (syn ? `<span class="th-syn-badge" title="Combos with ${syn}">★ ${syn}</span>` : '');
             btn.append(row);
@@ -860,6 +862,7 @@ const TacticsHUD = {
         } else {
             rankChip?.remove();
         }
+        if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
     },
 
     openDeckModal() {
@@ -1122,6 +1125,10 @@ const TacticsHUD = {
             pct = Math.round((typeof Regent !== 'undefined' ? Regent.threshold() : 0.55) * 100);
             label = `⚡${pct}% FURY`;
             isBoss = true;
+        } else if (typeof PartySurvival !== 'undefined' && PartySurvival.isTwoPhaseFoe(foe) && !foe.phaseTwo) {
+            pct = Math.round(PartySurvival.phaseThreshold(foe) * 100);
+            label = `⚡${pct}% PHASE II`;
+            isBoss = true;
         } else if (!foe.isBoss && !foe.berserked && Array.isArray(foe.phases) && foe.phases.length && !(typeof Palace !== 'undefined' && Palace.inside(foe)) && foe.name !== Duel?.guardian?.name) {
             pct = 50;
             label = '🔥50%';
@@ -1145,6 +1152,7 @@ const TacticsHUD = {
         this.syncSpeedBtn();
         this.syncEndTurn();
         if (typeof Progression !== 'undefined') Progression.syncFightHud();
+        if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
     }
 };
 window.TacticsHUD = TacticsHUD;

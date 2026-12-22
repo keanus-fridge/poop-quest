@@ -1168,9 +1168,11 @@ const Progression = {
         S.discard = [];
         G.shuffle(S.deck);
         if (wave > 0) {
-            const heal = Math.min(8, Math.max(0, S.hero.maxHp - S.hero.hp));
-            S.hero.hp += heal;
-            S.stress = Math.max(0, (S.stress || 0) - 4);
+            if (typeof PartySurvival !== 'undefined') {
+                PartySurvival.ensure(S);
+                S.supplies.potion = (S.supplies.potion || 0) + 1;
+            }
+            S.stress = Math.max(0, (S.stress || 0) - 3);
         }
         if (wave === 0) {
             S.mapCurrent = 'n0';
@@ -1267,7 +1269,7 @@ const Progression = {
                 if (lootCont && S._gauntlet.wave < 2) {
                     const gb = document.createElement('div');
                     gb.className = 'pg-victory-unlock pg-gauntlet-inter';
-                    gb.innerHTML = `<span>☠️ GAUNTLET WAVE ${S._gauntlet.wave + 1}/3 CLEARED · <b>+8 HP &amp; −4 Stress</b> recovery before next boss!</span>`;
+                    gb.innerHTML = `<span>☠️ GAUNTLET WAVE ${S._gauntlet.wave + 1}/3 CLEARED · <b>+1 🧪 Gut Potion</b> added to Supplies (no free auto-heal!)</span>`;
                     lootCont.prepend(gb);
                 }
             } else {

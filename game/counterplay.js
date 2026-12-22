@@ -30,14 +30,17 @@ const Counterplay = {
     turn(phase,strike,form,done){
         this.clear();
         const reduced=Director.reduced();
-        const beats=this.breakdown(strike,S.block,S.hero.hp);
+        const targetAlly=typeof PartySurvival!=='undefined'?PartySurvival.currentTarget():null;
+        const startHp=targetAlly?targetAlly.hp:S.hero.hp;
+        const beats=this.breakdown(strike,S.block,startHp);
         const record=HitReview.begin({side:'enemy',name:phase.lbl.split(' — ')[0],
             spell:HitReview.spell(form),row:S.enemy.isBoss?1:2});
         const box=document.getElementById('hero-box');
         const fight=document.getElementById('s-fight');
+        const targetWrap=targetAlly?(document.getElementById('battle-'+targetAlly.id)||document.getElementById('hero-sprite-wrap')):document.getElementById('hero-sprite-wrap');
         const scene=this.scene={
-            foe:S.enemy,hero:S.hero,turn:S.turn,beats,form,box,strip:fight.querySelector('.dc-cast-strip'),
-            wrap:document.getElementById('hero-sprite-wrap'),bar:document.getElementById('hero-hp-bar'),
+            foe:S.enemy,hero:S.hero,targetAlly,turn:S.turn,beats,form,box,strip:fight.querySelector('.dc-cast-strip'),
+            wrap:targetWrap,bar:document.getElementById('hero-hp-bar'),
             effects:[],animations:[],timers:[],reduced
         };
         const gap=reduced?0:form==='moon-dive'?157:form==='regal-rocket'?191:206;
@@ -64,7 +67,11 @@ const Counterplay = {
             later(impact+gap*i,()=>{
                 const hit=beats[i];
                 S.block=hit.block;
-                S.hero.hp=hit.hp;
+                if(targetAlly){
+                    PartySurvival.setAllyHp(targetAlly.id,hit.hp);
+                }else{
+                    S.hero.hp=hit.hp;
+                }
                 G.refreshVitals();
                 document.getElementById('chip-blk').textContent='🛡 '+S.block;
                 if(!reduced&&!Director.reduced()&&!lethal)this.contact(scene,hit,i);
