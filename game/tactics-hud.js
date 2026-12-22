@@ -139,11 +139,11 @@ const TacticsHUD = {
 
     onParry() {
         if (this.fight) this.fight.parries++;
-        if (S._dailyMutator === 'iron_counter' && S.hero) {
+        if (typeof Progression !== 'undefined' && Progression.hasMutator?.('iron_counter') && S.hero) {
             const heal = Math.min(3, Math.max(0, S.hero.maxHp - S.hero.hp));
             if (heal) S.hero.hp += heal;
             S.pounceCharge = Math.min(4, (S.pounceCharge || 0) + 1);
-            G.addLog(`🛡 Daily Iron Counter: Parry restored +${heal} HP & +1 Limit Charge!`, 'heal');
+            G.addLog(`🛡 Iron Counter Mutator: Parry restored +${heal} HP & +1 Limit Charge!`, 'heal');
         }
         this.banter('parry');
     },
@@ -565,7 +565,10 @@ const TacticsHUD = {
         const arch = S.dietaryArchetype || { name: 'Standard Digestion', tag: 'BALANCED', desc: 'Neutral rhythm' };
         const charms = (S.charms || []).map(id => typeof RUN_CHARMS !== 'undefined' && RUN_CHARMS[id] ? `<li><b>${RUN_CHARMS[id].name}</b> — ${RUN_CHARMS[id].desc}</li>` : '').filter(Boolean);
         const boons = (S.boons || []).map(id => typeof RIFT_BOONS !== 'undefined' && RIFT_BOONS[id] ? `<li><b>${RIFT_BOONS[id].name}</b> — ${RIFT_BOONS[id].desc}</li>` : '').filter(Boolean);
-        const dailyMut = S._dailyMutator && typeof Progression !== 'undefined' ? Progression.DAILY_MUTATORS.find(m => m.id === S._dailyMutator) : null;
+        const activeMuts = typeof Progression !== 'undefined' && Progression.activeMutators ? Progression.activeMutators() : [];
+        const mutHtml = activeMuts.length
+            ? `<p class="th-dossier-tip" style="border-left-color:#c888ff">${S._customMutators?.length ? '🧪 Sandbox Mutators' : '📅 Daily Mutator'}: ${activeMuts.map(m => `<b>${m.em} ${m.name}</b> — ${m.desc}`).join(' · ')}</p>`
+            : '';
         const allCards = [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])];
         const avgCost = allCards.length ? (allCards.reduce((sum, inst) => sum + (Number(cardDataForInstance(inst)?.cost) || 0), 0) / allCards.length).toFixed(2) : '0.00';
 
@@ -584,7 +587,7 @@ const TacticsHUD = {
             `<span>Lv.${S.heroLevel || 1}</span><span>💰 ${S.atp || 0} ATP</span>` +
             `</div>` +
             `<small>Skin Passive: <b>${skin.perk}</b></small>` +
-            (dailyMut ? `<p class="th-dossier-tip" style="border-left-color:#c888ff">📅 Daily Mutator · <b>${dailyMut.em} ${dailyMut.name}</b>: ${dailyMut.desc}</p>` : '') +
+            mutHtml +
             `</div></div>` +
             `<div class="th-ars-grid">` +
             `<div class="th-ars-box"><h4>🗡 Weapon &amp; Archetype</h4>` +

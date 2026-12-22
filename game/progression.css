@@ -285,6 +285,31 @@
 .pg-btn.pg-btn-daily {
  background: linear-gradient(135deg, #5a2290, #9a44d8); color: #fff8ff; border-color: #e4b8ff;
 }
+.pg-sandbox-card {
+ display: grid; gap: 9px; padding: 12px 14px; border-radius: 12px;
+ background: linear-gradient(135deg, rgba(14, 38, 44, .95), rgba(14, 18, 34, .95));
+ border: 1.5px solid rgba(98, 232, 206, .58);
+ box-shadow: 0 8px 22px rgba(0, 0, 0, .5);
+}
+.pg-sandbox-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pg-sandbox-head small { display: block; font: 900 10px/1.2 Consolas, monospace; letter-spacing: .1em; color: #84f8dc; text-transform: uppercase; }
+.pg-sandbox-head strong { font: 800 14px/1.2 Georgia, serif; color: #fff4d8; }
+.pg-sandbox-diff { display: flex; gap: 5px; }
+.pg-mut-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pg-mut-chip {
+ padding: 5px 10px; border-radius: 999px; cursor: pointer;
+ font: 800 10.5px/1.2 Consolas, monospace; letter-spacing: .04em;
+ background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .2); color: #d6cec0;
+}
+.pg-mut-chip.on {
+ background: linear-gradient(135deg, #125848, #1fa082); border-color: #9afce4; color: #eafffa;
+ box-shadow: 0 0 12px rgba(96, 240, 204, .34);
+}
+.pg-sandbox-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.pg-sandbox-foot small { flex: 1 1 320px; font: 500 11px/1.35 system-ui, sans-serif; color: #d6dfd8; }
+.pg-btn.pg-btn-sandbox {
+ background: linear-gradient(135deg, #126252, #26b492); color: #051c16; border-color: #a6ffea;
+}
 
 /* Vault Records & Boss Gauntlet Dashboard */
 .pg-rec-wrap { display: grid; gap: 10px; }

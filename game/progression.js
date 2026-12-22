@@ -182,6 +182,86 @@ const Progression = {
         return { key, skinId, skin: this.SKINS[skinId], mutator, allies, foods, difficulty, clearedToday };
     },
 
+    hasMutator(id, state = typeof S !== 'undefined' ? S : null) {
+        if (!state || state._spin) return false;
+        return state._dailyMutator === id || (Array.isArray(state._customMutators) && state._customMutators.includes(id));
+    },
+
+    activeMutators(state = typeof S !== 'undefined' ? S : null) {
+        if (!state || state._spin) return [];
+        const ids = new Set();
+        if (state._dailyMutator) ids.add(state._dailyMutator);
+        if (Array.isArray(state._customMutators)) state._customMutators.forEach(m => ids.add(m));
+        return this.DAILY_MUTATORS.filter(m => ids.has(m.id));
+    },
+
+    _customDraft: { mutators: ['glass_plunger', 'hyper_tempo'], difficulty: 'chill' },
+
+    toggleCustomMutator(id) {
+        const list = this._customDraft.mutators;
+        const idx = list.indexOf(id);
+        if (idx >= 0) list.splice(idx, 1); else list.push(id);
+        SFX.play?.('click');
+        this.openVault('records');
+    },
+
+    setCustomDiff(diff) {
+        this._customDraft.difficulty = diff === 'panic' ? 'panic' : 'chill';
+        SFX.play?.('click');
+        this.openVault('records');
+    },
+
+    startCustomSandbox() {
+        const chosen = this._customDraft.mutators.filter(id => this.DAILY_MUTATORS.some(m => m.id === id));
+        if (!chosen.length) return false;
+        document.getElementById('game-popover')?.hidePopover?.();
+        document.getElementById('pq-homecoming')?.close?.();
+        const d = this.read();
+        S = newState();
+        window.S = S;
+        const throneMeta = readThroneMeta();
+        S._throneLevels = throneMeta.levels;
+        S.difficulty = this._customDraft.difficulty === 'panic' ? 'panic' : 'chill';
+        Legacy.begin(throneMeta);
+        S.trial = 0;
+        S.foods = ['Taco', 'Salad'];
+        S.lifestyles = [0, 3];
+        const compIds = [];
+        if (this.isUnlocked('companion', 'iron_boar', d) && COMPANIONS.iron_boar) compIds.push('iron_boar');
+        if (this.isUnlocked('companion', 'plague_crow', d) && COMPANIONS.plague_crow) compIds.push('plague_crow');
+        ['star_fox', 'moss_rabbit'].forEach(id => { if (compIds.length < 2 && COMPANIONS[id]) compIds.push(id); });
+        S.companions = compIds.slice(0, 2).map(id => COMPANIONS[id]).filter(Boolean);
+        S._partyChosen = true;
+        S.heroClass = 'Sandbox Veteran';
+        S._customMutators = chosen.slice();
+        const bonusPct = chosen.length * 25;
+        S.dietaryArchetype = {
+            name: `🧪 Sandbox (${chosen.length} Mutator${chosen.length === 1 ? '' : 's'})`,
+            tag: `+${bonusPct}% XP`,
+            desc: chosen.map(id => this.DAILY_MUTATORS.find(m => m.id === id)?.name).filter(Boolean).join(' + ')
+        };
+        S._weaponChoices = Journey.weapons('Veteran', S.dietaryArchetype);
+        const w = S._weaponChoices[0];
+        S.weapon = w.id;
+        const foodCards = S.foods.flatMap(f => FOOD_CARDS[f] || []);
+        const partyCards = S.companions.map(comp => comp.starterCard).filter(Boolean);
+        S.deck = [...w.cards, ...foodCards, ...partyCards].filter(cid => !!CARDS[cid]).map(cid => mkInst(cid));
+        G.shuffle(S.deck);
+        S.lifestyles.forEach(l => EVENTS[l]?.apply?.(S));
+        if (chosen.includes('hyper_tempo')) S.maxDraw = (S.maxDraw || 4) + 1;
+        if (chosen.includes('monarchs_tax')) {
+            S.atp = (S.atp || 0) + 100;
+            S._runPuzzleKey = true;
+            const locked = this.lockedCharms(d);
+            const charmPool = Object.keys(RUN_CHARMS || {}).filter(id => !locked.has(id));
+            if (charmPool.length) S.charms = [charmPool[Math.floor(Math.random() * charmPool.length)]];
+        }
+        G.applyHeroWeaponArt();
+        G.showMap();
+        SFX.play?.('click');
+        return true;
+    },
+
     startDailyContract() {
         document.getElementById('game-popover')?.hidePopover?.();
         document.getElementById('pq-homecoming')?.close?.();
@@ -421,8 +501,8 @@ const Progression = {
             S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 2);
             G.addLog('🐦‍⬛ Vex (Plague Alchemist): Inflicts 2 opening Poison!', 'sys');
         }
-        // Daily Veteran Contract Mutator Fight Hooks
-        if (S._dailyMutator === 'glass_plunger') {
+        // Daily / Custom Sandbox Mutator Fight Hooks
+        if (this.hasMutator('glass_plunger')) {
             if (!S._dailyGlassHpApplied) {
                 S._dailyGlassHpApplied = true;
                 S.hero.maxHp = Math.max(10, S.hero.maxHp - 4);
@@ -430,15 +510,17 @@ const Progression = {
             }
             S.hero.buffs.strength = (S.hero.buffs.strength || 0) + 3;
             S.energy = (S.energy || 0) + 1;
-            G.addLog('🩸 Daily Glass Plunger: +3 STR & +1 Turn-1 Energy (−4 Max HP)!', 'sys');
-        } else if (S._dailyMutator === 'iron_counter' && S.enemy) {
+            G.addLog('🩸 Glass Plunger Mutator: +3 STR & +1 Turn-1 Energy (−4 Max HP)!', 'sys');
+        }
+        if (this.hasMutator('iron_counter') && S.enemy) {
             S.enemy.block = (S.enemy.block || 0) + 6;
-            G.addLog('🛡 Daily Iron Counter: Enemy +6 Block · Parries heal +3 HP & +1 Limit!', 'sys');
-        } else if (S._dailyMutator === 'hyper_tempo' && S.enemy) {
+            G.addLog('🛡 Iron Counter Mutator: Enemy +6 Block · Parries heal +3 HP & +1 Limit!', 'sys');
+        }
+        if (this.hasMutator('hyper_tempo') && S.enemy) {
             const extra = Math.round(S.enemy.maxHp * 0.25);
             S.enemy.maxHp += extra;
             S.enemy.hp += extra;
-            G.addLog('⚡ Daily Hyper Tempo: +1 Draw & 0-cost cards +2 Block (Enemy +25% HP)!', 'sys');
+            G.addLog('⚡ Hyper Tempo Mutator: +1 Draw & 0-cost cards +2 Block (Enemy +25% HP)!', 'sys');
         }
     },
 
@@ -448,7 +530,7 @@ const Progression = {
         S._corsairCritReady = S._activeSkinId === 'corsair';
         S._boarVulnReady = (S.companions || []).some(c => c.id === 'iron_boar');
         S._crowDrawReady = (S.companions || []).some(c => c.id === 'plague_crow');
-        if (S._dailyMutator === 'scoville_overdrive' && S.turn > 1) {
+        if (this.hasMutator('scoville_overdrive') && S.turn > 1) {
             S.stress = Math.min(15, Math.round(((S.stress || 0) + 0.5) * 10) / 10);
         }
     },
@@ -456,9 +538,9 @@ const Progression = {
     onAfterCard(card, ctx = Folio.live()) {
         const st = ctx.S;
         if (st._spin) return;
-        if (st._dailyMutator === 'hyper_tempo' && Number(card.cost) === 0) {
+        if (this.hasMutator('hyper_tempo', st) && Number(card.cost) === 0) {
             st.block = (st.block || 0) + 2;
-            if (!ctx.preview) ctx.G.addLog('⚡ Daily Hyper Tempo: 0-cost card granted +2 Block!', 'blk');
+            if (!ctx.preview) ctx.G.addLog('⚡ Hyper Tempo Mutator: 0-cost card granted +2 Block!', 'blk');
         }
         // Wasteland Alchemist: 1st Skill/turn refunds +1 Energy
         if (st._activeSkinId === 'alchemist' && !st._alchSkillRefunded && card.type === 'skill') {
@@ -521,8 +603,12 @@ const Progression = {
         const unlocked = keys >= 2;
         const status = document.getElementById('map-status');
         if (status && !status.querySelector('.pg-map-keys')) {
-            const mut = S._dailyMutator ? this.DAILY_MUTATORS.find(m => m.id === S._dailyMutator) : null;
-            const dailyChip = mut ? ` &nbsp;·&nbsp; <span class="pg-map-daily" title="${mut.desc}">📅 ${mut.em} ${mut.name}</span>` : '';
+            const muts = this.activeMutators();
+            const dailyChip = muts.length
+                ? (S._customMutators?.length
+                    ? ` &nbsp;·&nbsp; <span class="pg-map-daily" title="${muts.map(m => m.em + ' ' + m.name + ': ' + m.desc).join(' | ')}">🧪 ${muts.map(m => m.em).join('')} Sandbox (+${muts.length * 25}% XP)</span>`
+                    : ` &nbsp;·&nbsp; <span class="pg-map-daily" title="${muts[0].desc}">📅 ${muts[0].em} ${muts[0].name}</span>`)
+                : '';
             status.insertAdjacentHTML('beforeend',
                 ` &nbsp;·&nbsp; <button type="button" class="pg-map-keys pg-map-keys-btn" onclick="Progression.openKeyTracker()" style="color:${unlocked ? '#8cf8be' : '#ff9da6'}" title="Click to inspect all Throne Key sources for unsealing The Mega Cat!">🔑 Keys ${Math.min(keys, 2)}/2</button>${dailyChip}`);
         }
@@ -570,7 +656,8 @@ const Progression = {
         const hud = document.querySelector('#s-fight .f-hud');
         if (!hud) return;
         let gPill = hud.querySelector('.pg-gauntlet-hud');
-        if (S.screen === 'fight' && (S._gauntlet || S._dailyMutator) && S.enemy && S.enemy.hp > 0) {
+        const activeMuts = this.activeMutators();
+        if (S.screen === 'fight' && (S._gauntlet || activeMuts.length) && S.enemy && S.enemy.hp > 0) {
             if (!gPill) {
                 gPill = document.createElement('span');
                 gPill.className = 'pg-gauntlet-hud';
@@ -581,8 +668,12 @@ const Progression = {
                 gPill.classList.remove('is-daily');
                 gPill.textContent = `☠️ GAUNTLET · WAVE ${S._gauntlet.wave + 1}/3`;
                 gPill.title = '3-Boss Endgame Gauntlet: Cat Ninja → Goldie the Unflushable → The Mega Cat (+8 HP heal between waves, +150 XP & +3 Royal Seals on clear!)';
+            } else if (S._customMutators?.length) {
+                gPill.classList.add('is-daily');
+                gPill.textContent = `🧪 SANDBOX · ${activeMuts.map(m => m.em).join('')} (+${activeMuts.length * 25}% XP)`;
+                gPill.title = activeMuts.map(m => `${m.em} ${m.name}: ${m.desc}`).join('\n');
             } else {
-                const mut = this.DAILY_MUTATORS.find(m => m.id === S._dailyMutator);
+                const mut = activeMuts[0];
                 gPill.classList.add('is-daily');
                 gPill.textContent = `📅 DAILY · ${mut ? mut.em + ' ' + mut.name : 'CONTRACT'}`;
                 gPill.title = mut ? `Daily Veteran Contract (${S._dailyContract}): ${mut.desc}` : 'Daily Veteran Contract';
@@ -982,6 +1073,21 @@ const Progression = {
                 `<button type="button" class="pg-btn" onclick="Progression.startGauntlet('chill')">⚔️ Launch Normal Gauntlet</button>` +
                 `<button type="button" class="pg-btn pg-btn-hard" onclick="Progression.startGauntlet('panic')">🔥 Pro Hard Gauntlet</button>` +
                 `</div></div>` +
+                `<div class="pg-sandbox-card">` +
+                `<div class="pg-sandbox-head"><div><small>🧪 CUSTOM MUTATOR LAB · STACK MODIFIERS FOR +25% XP EACH</small><strong>Build Your Own Multi-Mutator Run (+${this._customDraft.mutators.length * 25}% Bonus Veteran XP)</strong></div>` +
+                `<div class="pg-sandbox-diff">` +
+                `<button type="button" class="pg-tab${this._customDraft.difficulty === 'chill' ? ' active' : ''}" onclick="Progression.setCustomDiff('chill')">Normal</button>` +
+                `<button type="button" class="pg-tab${this._customDraft.difficulty === 'panic' ? ' active' : ''}" onclick="Progression.setCustomDiff('panic')">Pro Hard</button>` +
+                `</div></div>` +
+                `<div class="pg-mut-chips">` +
+                this.DAILY_MUTATORS.map(m => {
+                    const on = this._customDraft.mutators.includes(m.id);
+                    return `<button type="button" class="pg-mut-chip${on ? ' on' : ''}" title="${m.desc}" onclick="Progression.toggleCustomMutator('${m.id}')">${on ? '✓ ' : ''}${m.em} ${m.name}</button>`;
+                }).join('') +
+                `</div>` +
+                `<div class="pg-sandbox-foot"><small>${this._customDraft.mutators.length ? this._customDraft.mutators.map(id => this.DAILY_MUTATORS.find(m => m.id === id)?.desc).filter(Boolean).join(' · ') : 'Pick at least 1 mutator above to launch a Custom Sandbox run!'}</small>` +
+                `<button type="button" class="pg-btn pg-btn-sandbox" ${this._customDraft.mutators.length ? '' : 'disabled'} onclick="Progression.startCustomSandbox()">🧪 Launch Sandbox (+${this._customDraft.mutators.length * 25}% XP) →</button></div>` +
+                `</div>` +
                 `<div class="pg-kpi-grid">` +
                 `<div class="pg-kpi"><strong>${r.runs}</strong><small>Runs Logged</small></div>` +
                 `<div class="pg-kpi"><strong>${d.wins}</strong><small>Throne Wins (${r.hardWins} Hard)</small></div>` +
@@ -1119,9 +1225,11 @@ const Progression = {
     // Award Veteran XP & log Career Records on combat victories
     onFightWon(enemy, lootCont) {
         if (S._spin || !enemy) return;
-        const gain = enemy.isBoss ? (S.difficulty === 'panic' ? 200 : 120)
+        const baseGain = enemy.isBoss ? (S.difficulty === 'panic' ? 200 : 120)
             : (enemy.name === 'Goldie the Unflushable' || enemy.name === 'The Hush' || enemy.rival) ? 60
             : enemy.isElite ? 45 : 25;
+        const mutMult = S._customMutators?.length ? (1 + S._customMutators.length * 0.25) : 1;
+        const gain = Math.round(baseGain * mutMult);
         const res = this.awardXp(gain, enemy.name, { win: !!enemy.isBoss, boss: enemy.isBoss || enemy.isElite || enemy.rival ? enemy.name : null });
         // Update Career Kill Log & Fight Mastery Stats
         const d = this.read();
