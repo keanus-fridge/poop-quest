@@ -199,6 +199,20 @@ const Progression = {
             S._skinRunApplied = true;
             if (skin.id === 'alchemist') { S.hero.int = (S.hero.int || 0) + 2; }
             if (skin.id === 'corsair') { S.hero.maxHp = Math.max(8, S.hero.maxHp - 2); S.hero.hp = Math.min(S.hero.hp, S.hero.maxHp); }
+            if (S.dietaryArchetype?.tag === 'IRON GRIT') {
+                S.hero.str = (S.hero.str || 0) + 1;
+            }
+            if (S.dietaryArchetype?.tag === 'TOXIC TEMPO') {
+                S.hero.int = (S.hero.int || 0) + 1;
+            }
+        }
+        if (S.dietaryArchetype?.tag === 'IRON GRIT') {
+            S.block += 4;
+            G.addLog('🔥 Smokehouse Brawler: +4 opening Block!', 'blk');
+        }
+        if (S.dietaryArchetype?.tag === 'TOXIC TEMPO') {
+            S.energy = (S.energy || 0) + 1;
+            G.addLog('☣️ Moonshine Alchemist: +1 Turn-1 Energy!', 'heal');
         }
         if (skin.id === 'ronin') {
             S.block += 3;
@@ -298,7 +312,7 @@ const Progression = {
         const status = document.getElementById('map-status');
         if (status && !status.querySelector('.pg-map-keys')) {
             status.insertAdjacentHTML('beforeend',
-                ` &nbsp;·&nbsp; <span class="pg-map-keys" style="color:${unlocked ? '#8cf8be' : '#ff9da6'}" title="Earn 2 Throne Keys from Elites, Koi Palace, Steam Court, Ninth Stall, or Tactical Trials to unseal The Mega Cat!">🔑 Keys ${Math.min(keys, 2)}/2</span>`);
+                ` &nbsp;·&nbsp; <button type="button" class="pg-map-keys pg-map-keys-btn" onclick="Progression.openKeyTracker()" style="color:${unlocked ? '#8cf8be' : '#ff9da6'}" title="Click to inspect all Throne Key sources for unsealing The Mega Cat!">🔑 Keys ${Math.min(keys, 2)}/2</button>`);
         }
         const bossNode = document.getElementById('mnode-n9');
         if (bossNode) {
@@ -308,7 +322,7 @@ const Progression = {
             badge.textContent = unlocked ? '🔓 UNSEALED' : `🔐 ${keys}/2 KEYS`;
             bossNode.append(badge);
             if (!unlocked) {
-                bossNode.title = `Mega Cat Sealed (${keys}/2 Throne Keys). Clear Elites, Koi Palace, Steam Court, Ninth Stall, or Map Tactical Trials to earn keys!`;
+                bossNode.title = `Mega Cat Sealed (${keys}/2 Throne Keys). Click Keys ${keys}/2 or clear Elites, Koi Palace, Steam Court, Ninth Stall, or Map Tactical Trials!`;
             }
         }
         const tools = document.querySelector('#s-map .route-tools');
@@ -338,6 +352,64 @@ const Progression = {
             }
             vaultBtn.textContent = `🏆 Vault (${this.read().xp} XP)`;
         }
+    },
+
+    syncFightHud() {
+        const hud = document.querySelector('#s-fight .f-hud');
+        if (!hud) return;
+        let pill = hud.querySelector('.pg-skin-hud');
+        if (S.screen !== 'fight' || S._spin || S._finished || !S.enemy || S.enemy.hp <= 0) {
+            pill?.remove();
+            return;
+        }
+        const id = S._activeSkinId || this.activeSkin().id;
+        if (id === 'veteran') { pill?.remove(); return; }
+        if (!pill) {
+            pill = document.createElement('span');
+            pill.className = 'pg-skin-hud';
+            const rankEl = hud.querySelector('.th-live-rank') || document.getElementById('hud-turn');
+            if (rankEl) rankEl.after(pill); else hud.append(pill);
+        }
+        let label = '', ink = '#ff9c54', spent = false, tip = '';
+        if (id === 'ronin') {
+            label = '⛩ RONIN · PIERCE 3'; ink = '#ff6860';
+            tip = 'Iron Ronin Shogun: +3 opening Block every fight & all Attacks pierce 3 Enemy Block.';
+        } else if (id === 'alchemist') {
+            spent = !!S._alchSkillRefunded;
+            label = spent ? '🧪 ALCH · +1⚡ USED' : '🧪 ALCH · SKILL +1⚡';
+            ink = '#78ff62';
+            tip = 'Wasteland Alchemist: +2 INT, +3 Spice/Poison dmg & 1st Skill each turn refunds +1 Energy.';
+        } else if (id === 'corsair') {
+            spent = !S._corsairCritReady;
+            label = spent ? '☠ CORSAIR · CRIT USED' : '☠ CORSAIR · +5 CRIT';
+            ink = '#b872ff';
+            tip = 'Void Corsair: +1 Turn-1 Energy & 1st Attack each turn deals +5 bonus Crit damage.';
+        }
+        pill.style.setProperty('--pg-ink', ink);
+        pill.classList.toggle('spent', spent);
+        pill.textContent = label;
+        pill.title = tip;
+    },
+
+    openKeyTracker() {
+        const cleared = S.mapCleared || [];
+        const keys = this.throneKeys();
+        const sources = [
+            { name: '✦ Gurgleworks Elite (Floor 3)', done: cleared.includes('n6') },
+            { name: '🐟 Koi Palace — Goldie the Unflushable', done: cleared.includes('n14') },
+            { name: '♨️ Steam Court — Optional Duel Rival', done: cleared.includes('n11') },
+            { name: '◉ Ninth Stall — The Hush', done: cleared.includes('n10') },
+            { name: '🧩 Dungeon Tactical Trials (Map Puzzle)', done: !!S._runPuzzleKey }
+        ];
+        const rows = sources.map(s =>
+            `<div class="pg-key-row${s.done ? ' done' : ''}"><span>${s.name}</span><b>${s.done ? '✓ KEY EARNED' : '○ +1 KEY'}</b></div>`
+        ).join('');
+        G.popShow(`🔑 Royal Throne Keys · ${Math.min(keys, 2)} / 2`,
+            `<section class="pg-keys-modal">` +
+            `<p style="margin:0;color:#dfd4be;font-size:.86rem">${keys >= 2 ? 'The Royal Throne is <b>UNSEALED</b>! Advance to Floor 4 to challenge The Mega Cat.' : 'Earn any <b>2 Throne Keys</b> from major encounters or Map Tactical Trials to break the seal on The Mega Cat’s throne!'}</p>` +
+            rows +
+            (!S._runPuzzleKey ? `<button type="button" class="pg-btn" onclick="Progression.openMapTrials()">🧩 Enter Map Tactical Trials (+1 Key) →</button>` : '') +
+            `</section>`, null, 'Back to Map');
     },
 
     // ── IN-RUN TACTICAL PUZZLE SHRINE (Embedded inside Map Exploration!) ──

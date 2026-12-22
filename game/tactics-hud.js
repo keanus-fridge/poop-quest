@@ -756,6 +756,7 @@ const TacticsHUD = {
         this.syncClutchTags();
         this.syncLiveRank();
         this.syncEndTurn();
+        if (typeof Progression !== 'undefined') Progression.syncFightHud();
     }
 };
 window.TacticsHUD = TacticsHUD;

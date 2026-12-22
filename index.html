@@ -13804,7 +13804,8 @@
             if (tile) return `<span class="card-art art-${tile.sheet}" aria-hidden="true" style="background-position:${tile.x}% ${tile.y}%"></span>`;
             const spec = typeof CardProps !== 'undefined' ? CardProps.cards?.[cid] : null;
             if (spec?.svg) {
-                return `<span class="folio-panel pg-svg-card" aria-hidden="true" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,${spec.ink || '#ff9c54'}44,#0b1320 82%);padding:4px">${spec.svg.replace('<svg ', '<svg style="width:76%;height:76%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.75))" ')}</span>`;
+                const ink = spec.ink || '#ff9c54';
+                return `<span class="folio-panel pg-svg-card" aria-hidden="true" style="display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 38%,${ink}58 0%,#1a1628 56%,#090c14 100%);box-shadow:inset 0 0 18px rgba(0,0,0,.8),inset 0 0 0 1px ${ink}44;padding:4px">${spec.svg.replace('<svg ', `<svg style="width:74%;height:74%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.85)) drop-shadow(0 0 10px ${ink}66)" `)}</span>`;
             }
             return '';
         }
@@ -14524,6 +14525,10 @@
             Ramen: '🍜',
             Chocolate: '🍫',
             Alcohol: '🍷',
+            'Ghost Jerky': '🥩',
+            'Bone Broth': '🍖',
+            'Sludge Espresso': '☣️',
+            'Midnight Moonshine': '🥃',
         };
         const HOUSE_ACTION_ASSET = {
             'Watch TV': HOUSE_PROP.tv,
@@ -15962,9 +15967,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const hasFiber = S.foods.some(f => f.includes('Salad') || f.includes('Ramen'));
                 const hasBulk = S.foods.some(f => f.includes('Burger') || f.includes('Pizza'));
                 const hasPrecision = S.foods.some(f => f.includes('Sushi') || f.includes('Chocolate'));
+                const hasSmokehouse = S.foods.some(f => f === 'Ghost Jerky' || f === 'Bone Broth');
+                const hasBrewLab = S.foods.some(f => f === 'Sludge Espresso' || f === 'Midnight Moonshine');
 
                 let arch = { name: '⚖️ Standard Digestion', tag: 'BALANCED', desc: 'Neutral peristaltic rhythm' };
-                if (hasSpicy && hasBulk) arch = { name: '🔥 Volatile Fermentation', tag: 'COMBUSTION', desc: 'High burn & motility; Spasm triggers early' };
+                if (hasSmokehouse) arch = { name: '🔥 Smokehouse Brawler', tag: 'IRON GRIT', desc: '+1 Starting STR · +4 Opening Block every fight' };
+                else if (hasBrewLab) arch = { name: '☣️ Moonshine Alchemist', tag: 'TOXIC TEMPO', desc: '+1 Starting INT · +1 Energy on Turn 1 every fight' };
+                else if (hasSpicy && hasBulk) arch = { name: '🔥 Volatile Fermentation', tag: 'COMBUSTION', desc: 'High burn & motility; Spasm triggers early' };
                 else if (hasFiber && hasBulk) arch = { name: '🥦 Colonic Carapace', tag: 'COMPACTED BULK', desc: '+50% Block; Slam attacks empower' };
                 else if (hasFiber && hasPrecision) arch = { name: '🧘 Sacred Equilibrium', tag: 'ZEN HARMONY', desc: 'Locks Bristol at 4.0; +1 permanent Draw' };
                 else if (hasSpicy) arch = { name: '⚡ Hyper-Motility', tag: 'SURGE SPEED', desc: 'Rapid cycling; 1-cost attacks free in Spasm' };
