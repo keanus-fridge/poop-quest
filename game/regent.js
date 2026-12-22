@@ -4,7 +4,7 @@ const Regent = {
     hp:144,
     bonus:5,
     jets:4,
-    threshold(){return (S.difficulty==='panic'||(S.ascensionLevel||0)>=5)?.65:.5},
+    threshold(){return (S.difficulty==='panic'||(S.ascensionLevel||0)>=5)?.70:.55},
     returnDamage:12,
     attack(phase,foe=S.enemy) {
         if(!foe.jammed || !G.enemyStrike(phase))return phase;

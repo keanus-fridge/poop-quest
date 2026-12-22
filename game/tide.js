@@ -15,8 +15,8 @@ const Tide = {
             b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
         }
         rail.querySelector('p').textContent=mode==='panic'
-            ?'Play 3+ cards without a Block card and foes get +3 per hit. Stress rises faster. Fury at 65%. Score +50%.'
-            :'Normal Stress and damage. The king loses his temper at 50% HP.';
+            ?'PRO MODE (90–95% efficiency) · Foes +70% HP, +4 ATK & opening armor. 3+ cards without Block adds +4/hit. +0.60 Stress/turn. Fury at 70%. +100% score & bonus Royal Seals.'
+            :'Tactical Standard · Foes +30% HP & +2 ATK (scales deeper). Read cards, block & chain combos or die on fight 1. Earn Royal Seals to unlock Throne perks & Nightmare Trials.';
     },
     choose(mode){
         if(!Object.hasOwn(this.modes,mode)||S.screen!=='title')return;
@@ -34,7 +34,7 @@ const Tide = {
     // The trigger is a card count, never an energy count. The same guard flag
     // controls parries. Passive Block from a weapon does not arm a parry.
     extra(state=S){
-        return state.difficulty==='panic' && !state.playedGuard && state.cardsPlayedThisTurn>=3 ? 3 : 0;
+        return state.difficulty==='panic' && !state.playedGuard && state.cardsPlayedThisTurn>=3 ? 4 : 0;
     },
     risk(){
         const badge=document.getElementById('ascension-fight-badge');
@@ -49,8 +49,8 @@ const Tide = {
         const change=badge.dataset.heat!==heat;
         badge.classList.add('pressure','active');
         badge.dataset.heat=heat;
-        badge.title='Holy Shit, What Did I Do? · Play a Block card or stop at two cards to avoid +3 damage per hit this turn. Passive Block alone won’t do it.';
-        badge.textContent=S.playedGuard?'Guard · Safe':hot?'Pressure · +3 / hit':heat==='warn'?'3rd card · Block or +3 / hit':'3+ cards · Play Block';
+        badge.title='PRO HARD · Foes +70% HP, +4 ATK & opening armor. Play a Block card or stop at two cards to avoid +4 damage per hit this turn.';
+        badge.textContent=S.playedGuard?'PRO · Guard Safe':hot?'PRO · +4 / hit!':heat==='warn'?'3rd card · Block or +4/hit':'PRO HARD · Play Block';
         if(change&&hot&&!S._turnEnding&&S.enemy.hp>0){
             Director.tone(173,104,.14,.08,0,'triangle');
             Director.tone(139,91,.18,.065,.09,'triangle');

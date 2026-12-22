@@ -86,7 +86,11 @@ const Legacy = {
     // The title still has two modes. A winning player can opt into extra rules
     // for either one, without changing a run already in progress.
     trials:[
-        ['Standard',0,0,0],['Overtime',20,1,25],['Double Shift',35,2,50]
+        ['Standard',0,0,0],
+        ['Overtime',25,1,30],
+        ['Double Shift',45,2,60],
+        ['Royal Audit',70,3,90],
+        ['Sacred Nightmare',100,5,150]
     ],
     items:[
         ['Leave empty','No heirloom'],
@@ -95,9 +99,10 @@ const Legacy = {
         ['Basilisk Soap','Start every fight with 4 Poison on the enemy']
     ],
     rewards:[
-        'Porcelain Buckler   ·   Overtime   ·   Midnight Local',
-        'Second Wind   ·   Double Shift   ·   Royal Express',
-        'Basilisk Soap   ·   The Golden Plunger   ·   Royal armor'
+        'Porcelain Buckler   ·   Overtime Trial   ·   Midnight Local',
+        'Second Wind   ·   Double Shift Trial   ·   Royal Express',
+        'Basilisk Soap   ·   Royal Audit Trial   ·   The Golden Plunger',
+        'Sacred Nightmare Trial (+100% HP, +5 ATK, +150% Score)'
     ],
     begin(meta){
         S.victories=meta.wins;S.trial=0;S.heirloom=Math.min(3,meta.wins);
@@ -129,7 +134,7 @@ const Legacy = {
         const paint=animate=>{
             const i=S[key], t=options[i];
             const icon=item?['loot/seal','loot/three_ply_bastion','loot/geyser_dynamo','loot/probiotic_flask'][i]:
-                ['loot/xp','inspector-rest','duchess-rest'][i];
+                ['loot/xp','inspector-rest','duchess-rest','warden-rest','dc-royal'][i]||'loot/xp';
             art.style.backgroundImage="url('assets/sprites/"+icon+".webp')";
             name.textContent=t[0];
             detail.textContent=item?t[1]:i?'+'+t[1]+'% enemy HP   ·   +'+t[2]+' ATK   ·   +'+t[3]+'% score':Tide.modes[S.difficulty]+'   ·   No extra modifiers';
