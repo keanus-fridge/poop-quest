@@ -877,6 +877,19 @@ const Progression = {
         const skin = this.activeSkin(data);
         skinBtn.textContent = `🎭 ${skin.name.split(' ')[0]}`;
         skinBtn.title = `Active Hero Skin: ${skin.name} — ${skin.perk}. Click to open Vault & swap skins!`;
+
+        let contractBtn = document.getElementById('pg-house-contracts-btn');
+        if (!contractBtn) {
+            contractBtn = document.createElement('button');
+            contractBtn.type = 'button';
+            contractBtn.id = 'pg-house-contracts-btn';
+            contractBtn.className = 'rq-btn pg-skin-btn';
+            contractBtn.onclick = () => this.openVault('records');
+            bar.append(contractBtn);
+        }
+        const daily = this.todayContract();
+        contractBtn.textContent = daily.clearedToday ? '☠️ Contracts' : '📅 Contracts';
+        contractBtn.title = 'In-game Run Contracts: Daily Veteran Contract, 3-Boss Gauntlet & Custom Mutator Sandbox!';
         this.applySkinVisuals();
     },
 
@@ -915,7 +928,7 @@ const Progression = {
         this.openHouseWing(wingId);
     },
 
-    // ── TITLE SCREEN VAULT & DAILY/GAUNTLET QUICK-LAUNCH BUTTONS ──
+    // ── TITLE SCREEN VAULT BUTTON (Zero side-challenges on Title — everything lives inside the main run!) ──
     mountTitleButton() {
         const btns = document.querySelector('#s-title .t-btns');
         if (!btns || document.getElementById('btn-spire-vault')) return;
@@ -928,15 +941,6 @@ const Progression = {
         btn.onclick = () => this.openVault('skins');
         const throneBtn = btns.querySelector('.throne-title-button');
         if (throneBtn) throneBtn.after(btn); else btns.append(btn);
-
-        const gBtn = document.createElement('button');
-        gBtn.type = 'button';
-        gBtn.id = 'btn-spire-modes';
-        gBtn.className = 'btn-ghost';
-        gBtn.setAttribute('aria-haspopup', 'dialog');
-        gBtn.setAttribute('aria-controls', 'game-popover');
-        gBtn.onclick = () => this.openVault('records');
-        btn.after(gBtn);
         this.syncTitleButton();
     },
 
@@ -946,13 +950,6 @@ const Progression = {
         if (btn) {
             const unlocked = this.UNLOCKS.filter(u => this.isUnlocked(u.kind, u.target, d)).length;
             btn.innerHTML = `🏆 VAULT &amp; SKINS <span>${unlocked}/${this.UNLOCKS.length} · ${d.xp} XP</span>`;
-        }
-        const gBtn = document.getElementById('btn-spire-modes');
-        if (gBtn) {
-            const daily = this.todayContract();
-            gBtn.innerHTML = daily.clearedToday
-                ? `☠️ GAUNTLET &amp; DAILY <span>Best W${d.records.gauntletBest}/3 · ✓ Daily</span>`
-                : `📅 DAILY &amp; GAUNTLET <span>${daily.mutator.em} +200 XP BOUNTY</span>`;
         }
     },
 

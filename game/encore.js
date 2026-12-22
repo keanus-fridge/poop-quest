@@ -84,13 +84,7 @@ const Encore={
             img.decode().catch(()=>{});
             return img;
         });
-        const ticket=document.createElement('button');
-        ticket.type='button';
-        ticket.id='encore-ticket';
-        ticket.setAttribute('aria-haspopup','dialog');
-        ticket.innerHTML='<i aria-hidden="true"></i><span><b>Grand Finale</b><small>10 party trials  ›</small></span>';
-        document.getElementById('s-title').append(ticket);
-        ticket.onclick=()=>{if(S.screen==='title'&&!G._enteringHouse)this.open(this.next(-1)??0)};
+        // Grand Finale party trials live inside the main Dungeon Map Exploration Tree (no side-challenges on the Title Screen).
         const params=new URLSearchParams(location.search);
         const id=Number(params.get('finale'));
         if(!params.has('spin')&&S.screen==='title'&&Number.isInteger(id)&&id>=1&&id<=this.acts.length)this.open(id-1);

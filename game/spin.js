@@ -31,13 +31,7 @@ const Spin={
     job(i){return i>=Overture.first?Overture.shows[i-Overture.first]:i>=3?Encore.acts[i-3]:this.jobs[i]},
     bill(i){return i>=Overture.first?'Double Feature   /   One turn':(i>=3?'Grand Finale':'Laundry Night')+'   /   '+this.job(i).title},
     mount(){
-        const button=document.createElement('button');
-        button.type='button';
-        button.id='wash-ticket';
-        button.setAttribute('aria-haspopup','dialog');
-        button.innerHTML='<i aria-hidden="true"></i><span><b>Laundry Night</b><small>3 one-turn puzzles  ›</small></span>';
-        document.getElementById('s-title').append(button);
-        button.onclick=()=>{if(S.screen==='title'&&!G._enteringHouse)this.open(0)};
+        // Trials live inside the main Dungeon Map Exploration Tree (no side-challenges on the Title Screen).
         const panel=document.createElement('dialog');
         panel.id='wash-board';
         panel.setAttribute('aria-labelledby','wash-name');
