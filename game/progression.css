@@ -364,5 +364,18 @@
 .rest-choice.rest-smith { border-color: rgba(255, 212, 112, .65)!important; }
 .rest-choice.rest-train { border-color: rgba(255, 118, 102, .58)!important; }
 
+/* Secret Easter Egg: Classic 2026 Cute Squad Override (Locked until Easter Egg found!) */
+html.pg-classic-squad .companion-art-star_fox { background-image: url('../assets/sprites/easter_classic_star_fox.webp') !important; }
+html.pg-classic-squad .companion-frame-star_fox { background-image: url('../assets/sprites/easter_classic_star_fox_frames.webp') !important; }
+html.pg-classic-squad .companion-art-moss_rabbit { background-image: url('../assets/sprites/easter_classic_moss_rabbit.webp') !important; }
+html.pg-classic-squad .companion-frame-moss_rabbit { background-image: url('../assets/sprites/easter_classic_moss_rabbit_frames.webp') !important; }
+html.pg-classic-squad .companion-art-cat_basic { background-image: url('../assets/sprites/easter_classic_cat_basic.webp') !important; }
+html.pg-classic-squad .companion-frame-cat_basic { background-image: url('../assets/sprites/easter_classic_cat_basic_frames.webp') !important; }
+html.pg-classic-squad .companion-art-storm_owl { background-image: url('../assets/sprites/easter_classic_storm_owl.webp') !important; }
+html.pg-classic-squad .companion-frame-storm_owl { background-image: url('../assets/sprites/easter_classic_storm_owl_frames.webp') !important; }
+html.pg-classic-squad .companion-art-paper_mouse { background-image: url('../assets/sprites/easter_classic_paper_mouse.webp') !important; }
+html.pg-classic-squad .companion-frame-paper_mouse { background-image: url('../assets/sprites/easter_classic_paper_mouse_frames.webp') !important; }
+
+
 
 

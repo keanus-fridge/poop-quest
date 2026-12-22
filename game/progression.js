@@ -112,6 +112,7 @@ const Progression = {
                 limitStyle: raw.limitStyle === 'veteran_overkill' ? 'veteran_overkill' : 'paw_slam',
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
+                classicSquad: !!raw.classicSquad,
                 records: {
                     runs: Math.max(0, Math.floor(Number(rec.runs) || 0)),
                     hardWins: Math.max(0, Math.floor(Number(rec.hardWins) || 0)),
@@ -130,7 +131,7 @@ const Progression = {
         } catch {
             return {
                 xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam',
-                easterFound: false, classicCards: false,
+                easterFound: false, classicCards: false, classicSquad: false,
                 records: { runs: 0, hardWins: 0, totalKills: 0, totalParries: 0, flawlessFights: 0, sRanks: 0, bestAvgPct: 0, gauntletBest: 0, gauntletClears: 0, dailyClears: 0, lastDailyDate: '', kills: {} }
             };
         }
@@ -304,6 +305,20 @@ const Progression = {
         return true;
     },
 
+    useClassicSquad(data = this.read()) {
+        return !!data.classicSquad && this.isUnlocked('skin', 'easter_storybook', data);
+    },
+
+    toggleClassicSquad() {
+        const d = this.read();
+        if (!this.isUnlocked('skin', 'easter_storybook', d)) return false;
+        d.classicSquad = !d.classicSquad;
+        this.write(d);
+        this.applySkinVisuals();
+        SFX.play?.('click');
+        return true;
+    },
+
     toggleLimitStyle() {
         const d = this.read();
         if (!this.isUnlocked('limit', 'veteran_overkill', d)) return false;
@@ -345,6 +360,7 @@ const Progression = {
         if (typeof FIGHT_BOX_ART !== 'undefined' && FIGHT_BOX_ART.hero) {
             FIGHT_BOX_ART.hero.art = skin.portrait;
         }
+        document.documentElement.classList.toggle('pg-classic-squad', this.useClassicSquad());
     },
 
     // Combat Hooks for Gameplay-Altering Skins & Unlockable Charms / Companions
@@ -872,12 +888,21 @@ const Progression = {
             });
             const easterOk = this.isUnlocked('skin', 'easter_storybook', d);
             const ccOn = easterOk && !!d.classicCards;
+            const csOn = easterOk && !!d.classicSquad;
             skinCards.push(
                 `<article class="pg-card pg-easter${easterOk ? '' : ' locked'}${ccOn ? ' equipped' : ''}">` +
                 `<div class="pg-card-copy"><strong>${easterOk ? '🃏 Classic 2026 Card Art' : '??? · Classic Card Templates'}</strong><small class="pg-easter-tag">🎀 SECRET EASTER EGG</small></div>` +
                 `<p class="pg-card-desc">${easterOk ? 'Swap all 24 Veteran character cards back to the original 2026 storybook card illustrations anytime.' : 'Unlock the Secret Easter Egg (tap SACRED FLUSH 5× or clear 3 Map Trials) to toggle the original 2026 card templates.'}</p>` +
                 `<div class="pg-card-perk">${ccOn ? 'Active: Classic 2026 Storybook Card Folio' : 'Default: Gritty Veteran Dark-Fantasy Card Folio'}</div>` +
                 `<button type="button" class="pg-btn${ccOn ? ' is-on' : ''}" ${easterOk ? '' : 'disabled'} onclick="if(Progression.toggleClassicCards())Progression.openVault('skins')">${!easterOk ? '🔒 Secret Easter Egg' : ccOn ? '✓ Classic Cards ON (Click for Veteran)' : 'Enable Classic 2026 Cards'}</button>` +
+                `</article>`
+            );
+            skinCards.push(
+                `<article class="pg-card pg-easter${easterOk ? '' : ' locked'}${csOn ? ' equipped' : ''}">` +
+                `<div class="pg-card-copy"><strong>${easterOk ? '🐾 Classic 2026 Cute Squad' : '??? · Classic 2026 Companion Art'}</strong><small class="pg-easter-tag">🎀 SECRET EASTER EGG</small></div>` +
+                `<p class="pg-card-desc">${easterOk ? 'Swap all 5 original companions (Solara, Bramble, Stray Cat, Volt &amp; Pip) back to their adorable 2026 storybook alpha sprites.' : 'Unlock the Secret Easter Egg (tap SACRED FLUSH 5× or clear 3 Map Trials) to toggle the original 2026 cute companion art.'}</p>` +
+                `<div class="pg-card-perk">${csOn ? 'Active: Classic 2026 Cute Companion Sprites' : 'Default: 7/7 Gritty Veteran Dark-Fantasy Squad'}</div>` +
+                `<button type="button" class="pg-btn${csOn ? ' is-on' : ''}" ${easterOk ? '' : 'disabled'} onclick="if(Progression.toggleClassicSquad())Progression.openVault('skins')">${!easterOk ? '🔒 Secret Easter Egg' : csOn ? '✓ Classic Squad ON (Click for Veteran)' : 'Enable Classic 2026 Squad'}</button>` +
                 `</article>`
             );
             return skinCards.join('');
