@@ -16,7 +16,8 @@ const HitReview={
         const actor=ENEMIES.find(e=>e.name===foe.name);
         const sheet=foe.isBoss?'assets/sprites/'+(foe.phaseTwo?'regent':'dc-king')+'.webp':actor?.sheet;
         const cols=foe.isBoss?4:(actor?.sheetFrames||6);
-        const weapon=(Tide.gear(S.weapon)||Journey.weapons()[0]).visualSheet;
+        const gear=(Tide.gear(S.weapon)||Journey.weapons()[0]);
+        const weapon=typeof Progression!=='undefined'?Progression.heroSheet(gear):gear.visualSheet;
         return (hits=[],miss=false)=>{
             if(foe!==S.enemy||S.turn!==turn||S.screen!=='fight'||!sheet)return;
             const now=this.snapshot();

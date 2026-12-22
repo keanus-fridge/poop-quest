@@ -14898,12 +14898,15 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     moss_rabbit: 'assets/sprites/companion_moss_rabbit_warden_frames.webp',
                     storm_owl: 'assets/sprites/companion_storm_owl_artillerist_frames.webp',
                     paper_mouse: 'assets/sprites/companion_paper_mouse_tidekeeper_frames.webp',
+                    iron_boar: 'assets/sprites/companion_iron_boar_frames.webp',
+                    plague_crow: 'assets/sprites/companion_plague_crow_frames.webp',
                 };
-                const hero = [{
-                    title: 'The Flush Knight', kicker: 'HERO · RUSTY PLUNGER',
-                    detail: 'Six-frame idle, walk, attack, and support poses for the lead adventurer.',
-                    asset: 'assets/sprites/hero_cat_adventurer_frames.webp', accent: '#ffae78', sheet: true,
-                }];
+                const hero = [
+                    { title: 'Scarred Veteran', kicker: 'HERO · EYE-PATCH BRAWLER', detail: 'Battle-scarred default hero with spiked pauldron & brass-studded battle plunger.', asset: 'assets/sprites/hero_cat_veteran_frames.webp', accent: '#ffae78', sheet: true },
+                    { title: 'Iron Ronin Shogun', kicker: 'HERO SKIN · ARMOR BREAKER', detail: 'Cracked crimson samurai lacquer armor & crescent kabuto polearm.', asset: 'assets/sprites/hero_skin_ronin_frames.webp', accent: '#ff6e68', sheet: true },
+                    { title: 'Wasteland Alchemist', kicker: 'HERO SKIN · SPICE & VENOM', detail: 'Cracked green goggles, volatile flasks & pressurized chemical flamethrower.', asset: 'assets/sprites/hero_skin_alchemist_frames.webp', accent: '#8cff64', sheet: true },
+                    { title: 'Void Corsair', kicker: 'HERO SKIN · GLASS CANNON', detail: 'Midnight-armored dark-fantasy mercenary wielding a violet lightning halberd.', asset: 'assets/sprites/hero_skin_corsair_frames.webp', accent: '#c084ff', sheet: true },
+                ];
                 const party = Object.values(COMPANIONS).map(companion => ({
                     title: companion.name, kicker: companion.role,
                     detail: companion.gearName + ' · ' + companion.gearDesc,
@@ -15815,7 +15818,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
             lineupArt(allies, weapon) {
                 const allyArt = allies.map(c => `<span class="companion-art-animated"><i class="companion-frame-layer companion-frame-${c.id}"></i></span>`);
-                const sheet = weapon?.visualSheet || 'assets/sprites/hero_cat_adventurer_frames.webp';
+                const sheet = typeof Progression !== 'undefined' ? Progression.heroSheet(weapon) : (weapon?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
                 allyArt.splice(1, 0, `<span class="lineup-lead" style="background-image:url('${sheet}')"></span>`);
                 return allyArt.join('');
             },
@@ -16261,8 +16264,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             applyHeroWeaponArt() {
                 const weapon = (S._weaponChoices || []).find(item => item.id === S.weapon);
                 const skin = typeof Progression !== 'undefined' ? Progression.activeSkin() : null;
-                const sheet = skin ? skin.sheet : (weapon?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
-                const glow = skin ? skin.glow : (weapon?.visualGlow || 'rgba(255, 94, 82, .58)');
+                const sheet = typeof Progression !== 'undefined' ? Progression.heroSheet(weapon) : (weapon?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
+                const glow = (skin && skin.id !== 'veteran') ? skin.glow : (weapon?.visualGlow || 'rgba(255, 94, 82, .58)');
                 ['hero-fight-sprite', 'hero-sprite'].forEach(id => {
                     const sprite = document.getElementById(id);
                     if (!sprite) return;
@@ -16271,7 +16274,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     sprite.dataset.weaponVisual = weapon?.id || 'w_b1';
                     if (skin) sprite.dataset.heroSkin = skin.id;
                 });
-                if (typeof Progression !== 'undefined') Progression.applySkinVisuals();
+                if (typeof Progression !== 'undefined') Progression.applySkinVisuals(weapon);
             },
 
             pickWeapon(idx) {

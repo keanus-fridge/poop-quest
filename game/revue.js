@@ -43,7 +43,9 @@ const Revue = {
         moonblade_crescent:'claw lob',astral_starfall:'star dive',verdant_rootwall:'leaf garden',
         bidet_arc_cannon:'storm jab',sanctified_spin:'wash halo',
         punch_pass:'paper stamp',rain_check:'ward umbrella',
-        moon_paw:'claw dash',pocket_toot:'fume lob',mirror_mitt:'ward counter',surf_duck:'wave skim'
+        moon_paw:'claw dash',pocket_toot:'fume lob',mirror_mitt:'ward counter',surf_duck:'wave skim',
+        shiv_barrage:'claw triple',iron_headbutt:'brass dive',volatile_brew:'acid lob',
+        blood_oath:'roar rise',gutter_knuckle:'punch jab',plague_flask:'toxin lob'
     },
     preload(){
         this.assets ||= new Map();
@@ -286,7 +288,7 @@ const Revue = {
 // The reveal, the crossing and the result are separate beats. The count on
 // screen comes from resolved hits, so a knockout ends a volley early.
 Object.assign(Revue,{
-    schools:{cat_basic:'claw',star_fox:'star',storm_owl:'storm',moss_rabbit:'leaf',paper_mouse:'wash'},
+    schools:{cat_basic:'claw',star_fox:'star',storm_owl:'storm',moss_rabbit:'leaf',paper_mouse:'wash',iron_boar:'punch',plague_crow:'toxin'},
     clear(root){
         root?.querySelectorAll('.rv-stage').forEach(n=>n.remove());
         root?.classList.remove('rv-strike');
@@ -310,7 +312,8 @@ Object.assign(Revue,{
             img.style.cssText=FieldGuide.sheet(foe);
         }else{
             const gear=Tide.gear(S.weapon)||Journey.weapons()[0];
-            img.style.cssText="background-image:url('"+gear.visualSheet+"');background-size:600% 400%";
+            const heroSheet=typeof Progression!=='undefined'?Progression.heroSheet(gear):gear.visualSheet;
+            img.style.cssText="background-image:url('"+heroSheet+"');background-size:600% 400%";
         }
         actor.append(img);
         stage.append(actor);

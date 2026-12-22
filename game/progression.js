@@ -132,6 +132,13 @@ const Progression = {
         return this.SKINS[id] || this.SKINS.veteran;
     },
 
+    // Single source of truth for hero sprite sheet across Combat, Cutscenes, Replays, Countercall & Lineups
+    heroSheet(weapon) {
+        const skin = this.activeSkin();
+        if (skin && skin.id !== 'veteran') return skin.sheet;
+        return weapon?.visualSheet || skin?.sheet || 'assets/sprites/hero_cat_veteran_frames.webp';
+    },
+
     equipSkin(skinId) {
         const d = this.read();
         if (!this.SKINS[skinId] || !this.isUnlocked('skin', skinId, d)) return false;
@@ -166,17 +173,19 @@ const Progression = {
         return { xpGained: amount, totalXp: next.xp, newly, reason };
     },
 
-    // Apply equipped skin sprite sheet to House, Corridor, Combat & Hero Portrait!
-    applySkinVisuals() {
+    // Apply equipped skin (or badass weapon sheet on default veteran) to House, Corridor, Combat & Portrait!
+    applySkinVisuals(weapon) {
         const skin = this.activeSkin();
-        const url = `url('${skin.sheet}')`;
+        const activeWeapon = weapon || (typeof S !== 'undefined' ? (S._weaponChoices || []).find(w => w.id === S.weapon) : null);
+        const sheet = this.heroSheet(activeWeapon);
+        const url = `url('${sheet}')`;
         const hsPlayer = document.getElementById('hs-player');
-        if (hsPlayer) hsPlayer.style.backgroundImage = url;
+        if (hsPlayer) hsPlayer.style.backgroundImage = `url('${skin.sheet}')`;
         ['hero-fight-sprite', 'hero-sprite'].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             el.style.setProperty('--hero-sheet-image', url);
-            el.style.setProperty('--hero-weapon-glow', skin.glow);
+            el.style.setProperty('--hero-weapon-glow', skin.id !== 'veteran' ? skin.glow : (activeWeapon?.visualGlow || skin.glow));
             el.dataset.heroSkin = skin.id;
         });
         if (typeof FIGHT_BOX_ART !== 'undefined' && FIGHT_BOX_ART.hero) {

@@ -287,7 +287,11 @@ const Finale={
         scene.casters=actors.map((id,i)=>{
             const actor=document.createElement('i');
             actor.className='fn-player'+(id?' companion-frame-'+id:'');
-            if(!id)actor.style.backgroundImage="url('"+(Tide.gear(S.weapon)||Journey.weapons()[0]).visualSheet+"')";
+            if(!id){
+                const gear = Tide.gear(S.weapon) || Journey.weapons()[0];
+                const hSheet = typeof Progression !== 'undefined' ? Progression.heroSheet(gear) : gear.visualSheet;
+                actor.style.backgroundImage = "url('" + hSheet + "')";
+            }
             actor.style.left=(p.duo?15.5+i*14:22)+'%';
             actor.style.top=(p.duo?44+i*9:48)+'%';
             actor.style.width=p.duo?'min(23vw,34vh)':'min(29vw,40vh)';

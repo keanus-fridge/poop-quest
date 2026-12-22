@@ -68,6 +68,33 @@ const Countercall = {
                 for(const key of cure)S.hero.buffs[key]=0;
                 G.spawnFloatingText('hero-box','SQUEAKY CLEAN','ft-heal');
             }
+        },
+        iron_boar:{
+            name:'Manhole Counter',back:'moon-dojo',quote:'Hit my shield again. I dare ya.',
+            inspect(){
+                const strip=Math.min(S.enemy.block,8);
+                return {strip,text:'Gain 6 Block, +1 Strength'+(strip?' & shatter '+strip+' enemy Block.':' & +1 Vulnerable.')};
+            },
+            apply({strip}){
+                S.block+=6;
+                S.hero.buffs.strength=(S.hero.buffs.strength||0)+1;
+                if(strip){S.enemy.block-=strip;G.spawnFloatingText('enemy-box','−'+strip+' ARMOR','ft-damage');}
+                else if(S.enemy.hp>0){S.enemy.buffs.vuln=(S.enemy.buffs.vuln||0)+1;G.spawnFloatingText('enemy-box','+1 VULN','ft-damage');}
+                G.spawnFloatingText('hero-box','+6 BLK · +1 STR','ft-block');
+            }
+        },
+        plague_crow:{
+            name:'Venom Dose',back:'bg_astral_cistern',quote:'Breathe deep. No charge for the consultation.',
+            inspect(){
+                return {text:'Inflict 4 Poison & 1 Weak on the enemy.'};
+            },
+            apply(){
+                if(S.enemy.hp>0){
+                    S.enemy.buffs.poison=Math.min(12,(S.enemy.buffs.poison||0)+4);
+                    S.enemy.buffs.weak=(S.enemy.buffs.weak||0)+1;
+                    G.spawnFloatingText('enemy-box','+4 POISON · +1 WEAK','ft-damage');
+                }
+            }
         }
     },
     backdrop(name){
@@ -111,8 +138,9 @@ const Countercall = {
         this.dialog=d;
         this.offer={turn:S.turn,enemy:S.enemy,party:S.companions.slice(0,2)};
         const gear=Tide.gear(S.weapon)||Journey.weapons()[0];
+        const heroSheet = typeof Progression !== 'undefined' ? Progression.heroSheet(gear) : gear.visualSheet;
         const keep=`<button type="button" class="cc-keep" style="--tint:#ffd791;--stage:${this.backdrop('moon-dojo')}">
-            <span class="cc-art"><i class="companion-frame-layer" style="background-image:url('${gear.visualSheet}')"></i></span>
+            <span class="cc-art"><i class="companion-frame-layer" style="background-image:url('${heroSheet}')"></i></span>
             <small>Hero  /  Default</small><strong>Keep Riposte</strong>
             <b>+${RIPOSTE_DAMAGE} damage on your next Attack card hit this turn.</b>
             <em>“I brought a plunger to a sword fight.”</em><kbd>Esc</kbd></button>`;
