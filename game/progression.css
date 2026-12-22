@@ -240,4 +240,10 @@
 .pg-map-keys-btn {
  background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline dotted;
 }
+.pg-card.pg-easter {
+ border-color: rgba(255, 146, 212, .52);
+ background: linear-gradient(155deg, rgba(36, 16, 42, .95), rgba(14, 14, 28, .95));
+}
+.pg-card.pg-easter.locked .pg-portrait img { filter: brightness(.12) contrast(1.4); }
+.pg-easter-tag { color: #ff9ee0!important; }
 

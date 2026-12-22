@@ -44,6 +44,16 @@ const Progression = {
             glow: 'rgba(182, 108, 255, .68)',
             lore: 'Midnight-furred dark-fantasy mercenary wielding a violet lightning halberd from the Ninth Stall.',
             perk: '+1 Energy on Turn 1 · 1st Attack/turn deals +5 bonus dmg · −2 Max HP'
+        },
+        easter_storybook: {
+            id: 'easter_storybook', name: 'Storybook Kitten', tag: '🎀 SECRET EASTER EGG · CLASSIC 2026',
+            easter: true,
+            reqXp: 600, reqWins: 99, reqPuzzles: 3, reqLabel: 'Secret: Clear 3 Map Trials or tap SACRED FLUSH 5×',
+            sheet: 'assets/sprites/hero_skin_easter_kitten_frames.webp',
+            portrait: 'assets/sprites/hero_skin_easter_kitten_portrait.webp',
+            glow: 'rgba(255, 152, 214, .72)',
+            lore: 'The forbidden original children’s-book kitten from the 2026 alpha build. Too adorable to be legal in the Gut Dimension.',
+            perk: '🎀 Too Cute to Hit: +2 Max HP · +2 Turn-1 Block · +20% Bonus ATP every win'
         }
     },
 
@@ -63,7 +73,8 @@ const Progression = {
         { id: 'card_blood_oath', kind: 'card', target: 'blood_oath', name: 'Veteran’s Grit', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: '0⚡ Skill · Pay 2 HP to gain +2 Energy and Draw 2 cards.' },
         { id: 'skin_corsair', kind: 'skin', target: 'corsair', name: 'Void Corsair', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Hero Skin · +1 Turn-1 Energy & +5 dmg on 1st Attack/turn (−2 Max HP).' },
         { id: 'limit_overkill', kind: 'limit', target: 'veteran_overkill', name: 'Veteran Overkill Limit', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Upgrades Paw-Slam into a 26 true-damage + 6 Block + 1 Vulnerable finisher!' },
-        { id: 'charm_skull_plunger', kind: 'charm', target: 'skull_plunger', name: 'Grim Plunger', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Trinket · Winning any fight restores +4 HP and grants +1 Limit Charge next fight.' }
+        { id: 'charm_skull_plunger', kind: 'charm', target: 'skull_plunger', name: 'Grim Plunger', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Trinket · Winning any fight restores +4 HP and grants +1 Limit Charge next fight.' },
+        { id: 'skin_easter_storybook', kind: 'skin', target: 'easter_storybook', easter: true, name: 'Storybook Kitten (Easter Egg)', reqXp: 600, reqWins: 99, reqPuzzles: 3, reqLabel: 'Clear 3 Map Trials or tap Title Logo 5×', desc: 'Secret Classic Skin · +2 Max HP, +2 Turn-1 Block & +20% Bonus ATP every win!' }
     ],
 
     WINGS: {
@@ -96,10 +107,11 @@ const Progression = {
                 bossKills: Array.isArray(raw.bossKills) ? [...new Set(raw.bossKills)] : [],
                 puzzlesCleared: Array.isArray(raw.puzzlesCleared) ? [...new Set(raw.puzzlesCleared.map(Number))] : [],
                 skin: this.SKINS[raw.skin] ? raw.skin : 'veteran',
-                limitStyle: raw.limitStyle === 'veteran_overkill' ? 'veteran_overkill' : 'paw_slam'
+                limitStyle: raw.limitStyle === 'veteran_overkill' ? 'veteran_overkill' : 'paw_slam',
+                easterFound: !!raw.easterFound
             };
         } catch {
-            return { xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam' };
+            return { xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam', easterFound: false };
         }
     },
 
@@ -112,7 +124,24 @@ const Progression = {
         if (kind === 'skin' && target === 'veteran') return true;
         const item = this.UNLOCKS.find(u => u.kind === kind && u.target === target);
         if (!item) return true;
+        if (item.easter) {
+            return !!data.easterFound || (data.puzzlesCleared?.length || 0) >= (item.reqPuzzles || 3) || data.xp >= item.reqXp;
+        }
         return data.xp >= item.reqXp || data.wins >= item.reqWins;
+    },
+
+    unlockEasterEgg() {
+        const d = this.read();
+        if (d.easterFound) return false;
+        d.easterFound = true;
+        this.write(d);
+        this.syncTitleButton();
+        SFX.victoryFanfare?.('S+');
+        G.popShow('🎀 Secret Easter Egg Unlocked!',
+            `<div class="pg-trials-banner" style="border-color:#ff9ee0;background:linear-gradient(135deg,rgba(56,18,62,.95),rgba(20,16,38,.95))">` +
+            `You unearthed the forbidden <b>Storybook Kitten (Classic 2026)</b> skin! Equip it anytime in the <b>Veteran’s Vault</b> for <b>+2 Max HP, +2 Turn-1 Block &amp; +20% Bonus ATP</b>!</div>`,
+            null, 'Nice!');
+        return true;
     },
 
     unlockedCards(data = this.read()) {
@@ -208,12 +237,17 @@ const Progression = {
             S._skinRunApplied = true;
             if (skin.id === 'alchemist') { S.hero.int = (S.hero.int || 0) + 2; }
             if (skin.id === 'corsair') { S.hero.maxHp = Math.max(8, S.hero.maxHp - 2); S.hero.hp = Math.min(S.hero.hp, S.hero.maxHp); }
+            if (skin.id === 'easter_storybook') { S.hero.maxHp += 2; S.hero.hp += 2; }
             if (S.dietaryArchetype?.tag === 'IRON GRIT') {
                 S.hero.str = (S.hero.str || 0) + 1;
             }
             if (S.dietaryArchetype?.tag === 'TOXIC TEMPO') {
                 S.hero.int = (S.hero.int || 0) + 1;
             }
+        }
+        if (skin.id === 'easter_storybook') {
+            S.block += 2;
+            G.addLog('🎀 Storybook Kitten (Easter Egg): +2 opening Block & +20% ATP!', 'heal');
         }
         if (S.dietaryArchetype?.tag === 'IRON GRIT') {
             S.block += 4;
@@ -393,6 +427,10 @@ const Progression = {
             label = spent ? '☠ CORSAIR · CRIT USED' : '☠ CORSAIR · +5 CRIT';
             ink = '#b872ff';
             tip = 'Void Corsair: +1 Turn-1 Energy & 1st Attack each turn deals +5 bonus Crit damage.';
+        } else if (id === 'easter_storybook') {
+            label = '🎀 CLASSIC · +20% ATP';
+            ink = '#ff9ee0';
+            tip = 'Secret Easter Egg Skin (Storybook Kitten): +2 Max HP, +2 Turn-1 Block & +20% Bonus ATP every win!';
         }
         pill.style.setProperty('--pg-ink', ink);
         pill.classList.toggle('spent', spent);
@@ -631,11 +669,12 @@ const Progression = {
         const renderSkins = () => Object.values(this.SKINS).map(skin => {
             const ok = this.isUnlocked('skin', skin.id, d);
             const eq = d.skin === skin.id;
-            return `<article class="pg-card${ok ? '' : ' locked'}${eq ? ' equipped' : ''}">` +
-                `<div class="pg-card-top"><span class="pg-portrait"><img src="${skin.portrait}" alt="${skin.name}"></span>` +
-                `<div class="pg-card-copy"><strong>${skin.name}</strong><small>${skin.tag}</small></div></div>` +
-                `<p class="pg-card-desc">${skin.lore}</p>` +
-                `<div class="pg-card-perk">${skin.perk}</div>` +
+            const hidden = !!skin.easter && !ok;
+            return `<article class="pg-card${skin.easter ? ' pg-easter' : ''}${ok ? '' : ' locked'}${eq ? ' equipped' : ''}">` +
+                `<div class="pg-card-top"><span class="pg-portrait"><img src="${skin.portrait}" alt="${hidden ? 'Secret Easter Egg' : skin.name}"></span>` +
+                `<div class="pg-card-copy"><strong>${hidden ? '??? · Secret Easter Egg' : skin.name}</strong><small class="${skin.easter ? 'pg-easter-tag' : ''}">${hidden ? '🎀 CLASSIC ARCHIVE' : skin.tag}</small></div></div>` +
+                `<p class="pg-card-desc">${hidden ? 'An ancient, dangerously adorable relic from the 2026 alpha build. Rumor says tapping the Title logo 5 times—or clearing 3 Map Trials—wakes it up.' : skin.lore}</p>` +
+                `<div class="pg-card-perk">${hidden ? '??? · Unlocks classic skin + bonus ATP perk' : skin.perk}</div>` +
                 `<button type="button" class="pg-btn${eq ? ' is-on' : ''}" ${!ok || eq ? 'disabled' : ''} onclick="if(Progression.equipSkin('${skin.id}'))Progression.openVault('skins')">${eq ? '✓ Equipped' : ok ? 'Equip Skin' : `🔒 ${skin.reqLabel}`}</button>` +
                 `</article>`;
         }).join('');
@@ -685,7 +724,7 @@ const Progression = {
             `<small style="color:#d6cbb8;font-size:11px">${nextLocked ? `Next milestone: <b>${nextLocked.name}</b> (${nextLocked.reqLabel}) — earn XP from fights, bosses, and Map Trials!` : 'All Veteran milestones unlocked! Every skin, mercenary, wing, card, charm & summon is yours.'}</small>` +
             `</div>` +
             `<div class="pg-tabs" role="tablist">` +
-            `<button type="button" class="pg-tab${tab === 'skins' ? ' active' : ''}" onclick="Progression.openVault('skins')">🎭 Hero Skins (4)</button>` +
+            `<button type="button" class="pg-tab${tab === 'skins' ? ' active' : ''}" onclick="Progression.openVault('skins')">🎭 Hero Skins (5)</button>` +
             `<button type="button" class="pg-tab${tab === 'wings' ? ' active' : ''}" onclick="Progression.openVault('wings')">🐾 Mercs &amp; House Wings (4)</button>` +
             `<button type="button" class="pg-tab${tab === 'arsenal' ? ' active' : ''}" onclick="Progression.openVault('arsenal')">🃏 Cards, Charms &amp; Summons (9)</button>` +
             `</div>` +
@@ -703,6 +742,11 @@ const Progression = {
         const res = this.awardXp(gain, enemy.name, { win: !!enemy.isBoss, boss: enemy.isBoss || enemy.isElite || enemy.rival ? enemy.name : null });
         S._runVeteranXp = (S._runVeteranXp || 0) + gain;
         S._runNewUnlocks = [...(S._runNewUnlocks || []), ...res.newly.map(u => u.name)];
+        if (S._activeSkinId === 'easter_storybook') {
+            const extraAtp = 5;
+            S.atp = (S.atp || 0) + extraAtp;
+            G.addLog(`🎀 Storybook Kitten Easter Egg: +${extraAtp} bonus ATP!`, 'heal');
+        }
         if (S.charms?.includes('skull_plunger')) {
             const heal = Math.min(4, Math.max(0, S.hero.maxHp - S.hero.hp));
             if (heal) S.hero.hp += heal;
@@ -729,10 +773,28 @@ const Progression = {
             (unlocked.length ? `<div class="pg-run-xp-new">🎉 NEWLY UNLOCKED: ${unlocked.join(' · ')}</div>` : '');
         statsEl.before(box);
         this.syncTitleButton();
+    },
+
+    bindTitleEasterEgg() {
+        const logo = document.querySelector('#s-title .t-main');
+        if (!logo || logo.dataset.pgEasterBound) return;
+        logo.dataset.pgEasterBound = '1';
+        let taps = 0;
+        logo.style.cursor = 'pointer';
+        logo.addEventListener('click', () => {
+            taps++;
+            if (taps >= 5) {
+                taps = 0;
+                this.unlockEasterEgg();
+            } else {
+                SFX.cardHover?.();
+            }
+        });
     }
 };
 window.Progression = Progression;
 document.addEventListener('DOMContentLoaded', () => {
     Progression.mountTitleButton();
     Progression.applySkinVisuals();
+    Progression.bindTitleEasterEgg();
 });
