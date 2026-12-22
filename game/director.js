@@ -1,7 +1,7 @@
 // Cinematic direction stays separate from the run, deck and checkpoint data.
 const Director = {
     reduced() {
-        return document.documentElement.classList.contains('user-reduced-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        return document.documentElement.classList.contains('user-reduced-motion');
     },
     tone(from, to, length, volume=.09, delay=0, type='sine') {
         const c = SFX.ctx;
@@ -27,16 +27,24 @@ const Director = {
     screen(name) {
         Playbook.close();
         Counterplay.clear();
+        CombatAnim.clear();
         Countercall.reset();
         this.hideCard();
         document.getElementById('dc-rescue')?.remove();
-        this.music(name==='result' ? .16 : .55);
+        this.music(name==='result' ? .28 : name==='title' ? .34 : .55);
+        SFX.setIntensity?.(0);
+        if (name==='title') SFX.setMusicMode('title');
         if (name==='house') SFX.setMusicMode('house');
-        if (name==='corridor') SFX.setMusicMode(S._corridorRegion);
-        if (['map','fight','breach'].includes(name)) SFX.setMusicMode('dungeon');
-        if (name==='map') this.tone(330,495,.38,.07);
-        if (name==='fight') { this.queueList=[];document.getElementById('s-fight').classList.remove('dc-dark','dc-sealed'); }
-        if (name==='title') this.music(.24);
+        if (name==='map') { SFX.setMusicMode('map'); this.tone(330,495,.38,.07); }
+        if (name==='corridor') SFX.setMusicMode(window.Soundscape ? Soundscape.resolveCorridorMode() : S._corridorRegion);
+        if (name==='breach') { SFX.setMusicMode('boss'); SFX.setIntensity?.(1); }
+        if (name==='fight') {
+            this.queueList=[];
+            document.getElementById('s-fight').classList.remove('dc-dark','dc-sealed');
+            SFX.setMusicMode(window.Soundscape ? Soundscape.resolveFightMode() : 'fight');
+        }
+        if (name==='result') SFX.setMusicMode('victory');
+        if (typeof Ambiance !== 'undefined') Ambiance.mount(name);
     },
     passage(done) {
         const stage = document.createElement('div'), reduce = this.reduced();
@@ -87,7 +95,7 @@ const Director = {
         this.tone(S._corridorIsBoss ? 88 : 165,51,.7,.14,0,'triangle');
         const tell = document.getElementById('corr-status');
         const line = tell.textContent, warned=ent.name;
-        tell.textContent = S._corridorIsBoss ? 'The pipes are playing a fanfare.' : Legacy.line(S.mapCurrent) ? S._corridorEnemy.intro : S.mapCurrent==='n11' ? 'Three knocks on a porcelain door. Someone pulls the plug.' : S.mapCurrent==='n10' ? 'Even the dripping stops.' : ent.name===Dojo.pip.name?'Somebody in the pipes is tuning a tuba.':'Claws on tile. Something ahead has heard you.';
+        tell.textContent = S._corridorIsBoss ? 'The pipes are playing a fanfare.' : Legacy.line(S.mapCurrent) ? S._corridorEnemy.intro : S.mapCurrent==='n14' ? 'Lanterns sway over wet teal stone. A tiny helmet rises from the mist.' : S.mapCurrent==='n11' ? 'Three knocks on a porcelain door. Someone pulls the plug.' : S.mapCurrent==='n10' ? 'Even the dripping stops.' : ent.name===Dojo.pip.name?'Somebody in the pipes is tuning a tuba.':'Claws on tile. Something ahead has heard you.';
         if(ent.name===Dojo.pip.name){
             [196,246,294].forEach((hz,i)=>this.tone(hz*.9,hz,.21,.08,i*.13,'triangle'));
         }
@@ -187,6 +195,8 @@ Object.assign(Director, {
         end.textContent=S._turnEnding?'Resolving…':'End turn   ↵';
         if(first) {this.music(0);this.tone(146,32,1.52,.23);this.tone(147,39,1.6,.15)}
         else if(!dark && !S._ultimateAnimating) this.music(.55);
+        const intense = !!(S.enemy?.phaseTwo || S.enemy?.berserked || (S.enemy?.hp > 0 && S.enemy.hp / Math.max(1, S.enemy.maxHp) <= 0.35));
+        SFX.setIntensity?.(intense ? 1 : 0);
         const hand=S.hand.some(c=>G.handCost(c,cardDataForInstance(c))<=S.energy);
         const play=hand?'Play a card  ·  1–9 / 0':ready?'Fuse or revive  ·  D':'End turn  ·  Enter';
         const tag=!S._tagUsedBy && S.companions?.some(c=>G.tagOption(c)?.full===false);
@@ -195,12 +205,16 @@ Object.assign(Director, {
         const choices=['P',...S.companions.map((_,i)=>['Q','W'][i])];
         if(S.pounceCharge>=4 && S.companions.length===2) choices.push('R');
         const limitCue='U  Compare Limits   ·   '+choices.join(' / ')+(S.pounceCharge===3 && hand && S.companions.length===2?'   ·   One more card for Duo':'');
-        end.classList.toggle('dc-next',!hand&&!ready&&!charged&&!tag&&!S._turnEnding&&!S._ultimateAnimating);
+        const fusion=Crown.pair();
+        end.classList.toggle('dc-next',!fusion&&!hand&&!ready&&!charged&&!tag&&!S._turnEnding&&!S._ultimateAnimating);
         const valveHint=S.enemy.isBoss && !S._turnEnding && !S._ultimateAnimating && Regent.hint();
         const lessonHint=Dojo.cue();
+        const palaceHint=Palace.cue(charged,ready);
         if(S._ultimateAnimating) this.cue(S.duel.used&&dark?'Counter summon':'Limit break');
         else if(S._turnEnding) this.cue(sealed&&eclipse?'No attack   ·   Eclipse sealed':S.enemy.name+' acts');
+        else if(fusion)this.cue('D  Crown Fusion   ·   '+fusion.spirit.name+'   ·   Free this turn');
         else if(S._spin) this.cue(Spin.cue());
+        else if(palaceHint) this.cue(palaceHint);
         else if(sealed) this.cue('Eclipse sealed   /   '+(charged?limitCue:play));
         else if(dark && ready) this.cue('Final Eclipse   /   D to fuse and interrupt');
         else if(dark && !S.duel.used) this.cue('Play '+(2-S.duel.echoes.length)+' more   /   Fuse before ending your turn');
@@ -223,6 +237,7 @@ Object.assign(Director, {
     stance(name,desc){
         const meter=document.getElementById('bristol-gauge');
         this.tone(330,523,.38,.16);
+        if (typeof CombatAnim !== 'undefined') CombatAnim.stanceShift(S.bristolStance, name, desc);
         clearTimeout(this.bristolTimer);
         meter.dataset.change=name.split('·').pop().trim()+'   /   '+desc;
         meter.classList.add('dc-shift');
@@ -238,10 +253,11 @@ Object.assign(Director, {
         const wrap=el.parentElement;
         this.stepAnim?.cancel();
         this.frameAnim?.cancel();
-        this.tone(240,420,.14,.08);
-        if(this.reduced())return contact;
+        if(!window.Soundscape?.installed)this.tone(240,420,.14,.08);
+        if(this.reduced()){SFX.combatStage?.(CombatAnim.style(inst,card,plan),inst,card,plan);return contact;}
         Revue.flight(inst,plan);
         if(card.school===0)Dojo.step(true);
+        if(CombatAnim.stage(inst,card,plan))return contact;
         if(!caster){
             const row=isAttack?'66.66667%':'100%';
             const reach=melee ? Math.max(0,(foe.getBoundingClientRect().left-el.getBoundingClientRect().right)*.6) : isAttack ? 35 : 0;
@@ -270,7 +286,7 @@ Object.assign(Director, {
         const critical=amount>=16;
         if(amount<=0){if(blocked)SFX.play('block',.46);return;}
         SFX.play('hit',heavy?.7:.44);
-        this.tone(heavy?128:212,heavy?38:77,heavy?.33:.19,.19,0,'triangle');
+        if(!window.Soundscape?.installed)this.tone(heavy?128:212,heavy?38:77,heavy?.33:.19,.19,0,'triangle');
         G.playSpriteAnim('enemy','hit');
         if(this.reduced()) return;
         const distance=heavy?34:14;
@@ -301,6 +317,7 @@ Object.assign(Director, {
         const el=document.getElementById('hero-fight-sprite'),r=el.getBoundingClientRect();
         this.sparks(r.right-12,r.top+r.height*.5,true,'#80ffe5');
         [784,1175,1568].forEach((f,i)=>this.tone(f,f,.54,.11,.025*i));
+        if(typeof CombatAnim!=='undefined')CombatAnim.parry();
         if(!this.reduced()) el.animate([{filter:'brightness(1.7) drop-shadow(0 0 15px #8affed)'},{filter:'none'}],{duration:330});
     }
 });
@@ -322,6 +339,7 @@ Object.assign(Director, {
         n12:['One train per run','Midnight Local','Beat Inspector Rinse to go straight to the last Gut Shop.','Tickets, please. Yes, even for the little one.'],
         n13:['One train per run','Royal Express','Beat Duchess Downpour for a direct line to the Ninth Stall.','Eight arms. Eight faucets. Eight hundred miles of wet upholstery.'],
         n11:['Optional duel', 'The Steam Court', 'Choose one of three rivals. Win a keepsake for this run.', 'Hot water. Cold revenge. No refunds.'],
+        n14:['Optional boss', 'Koi Palace', 'Challenge Goldie the Unflushable. Win the Royal Fishbowl (+1 starting Limit).', 'You told the kids I went to a farm. I bought the farm.'],
         n10:['Optional elite', 'The Hush', 'Interrupt Final Eclipse with a fusion. Win a second life for the throne.', 'The ninth stall is occupied. No one remembers building it.']
     },
     preview(id) {
@@ -440,10 +458,10 @@ Object.assign(Director,{
         strip.style.setProperty('--cast-sheet',`url('${new URL(sheet,document.baseURI).href}')`);
         strip.style.setProperty('--cast-cols',cols*100+'%');
         strip.style.setProperty('--cast-at',pose);
-        const protectedHit=reflect || phase.type==='silence' || phase.type==='jam' || strike?.damage===0;
+        const protectedHit=reflect || phase.type==='pardon' || phase.type==='silence' || phase.type==='jam' || strike?.damage===0;
         strip.style.setProperty('--cast-color',protectedHit?'#79f8d7':r?.tint||'#ffb274');
-        const skill=phase.type==='silence'?'Out of puff':phase.rebound?'Thronefall':phase.type==='jam'?'Waterlogged':reflect ? r.phases[0].lbl : phase.lbl.split(' — ')[0];
-        const line=support?support.line:phase.type==='silence'?'Three notes silenced   ·   No damage':phase.rebound?'Cold + Block   ·   Rebound ready':phase.type==='jam'?phase.stopped.lbl.split(' — ')[0]+' cancelled':
+        const skill=phase.type==='pardon'?'Royal Pardon':phase.type==='silence'?'Out of puff':phase.rebound?'Thronefall':phase.type==='jam'?'Waterlogged':reflect ? r.phases[0].lbl : phase.lbl.split(' — ')[0];
+        const line=support?support.line:phase.type==='pardon'?'Crown Fusion answered   ·   Heal up to '+phase.val+' HP':phase.type==='silence'?'Three notes silenced   ·   No damage':phase.rebound?'Cold + Block   ·   Rebound ready':phase.type==='jam'?phase.stopped.lbl.split(' — ')[0]+' cancelled':
             phase.type==='pump'?'+'+phase.val+' Block   ·   Thronefall next':
             reflect?'Return to sender   ·   '+r.counter+' damage':!strike?Tide.statusLine(phase):[
             strike.hits>1?strike.hits+' hits':'',

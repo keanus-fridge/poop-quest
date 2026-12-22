@@ -1,0 +1,148 @@
+/* Per-card JRPG combat choreography layers — strictly pointer-events:none */
+#s-fight .f-arena {position:relative;overflow:hidden}
+#s-fight .cb-fx {position:absolute;pointer-events:none}
+
+/* JRPG skill callout banner */
+#s-fight .cb-banner {
+ left:50%;top:16%;z-index:72;display:inline-flex;align-items:center;gap:10px;
+ padding:5px 16px 5px 8px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--cb-ink,#ffd580) 78%,#ffffff);
+ background:linear-gradient(105deg,#0c1020f0,#191326ea 58%,color-mix(in srgb,var(--cb-ink,#ffd580) 22%,#0e1220));
+ box-shadow:0 8px 26px #000b,0 0 18px color-mix(in srgb,var(--cb-ink,#ffd580) 36%,transparent);
+}
+#s-fight .cb-ban-art {
+ display:grid;place-items:center;width:clamp(30px,4.2vh,44px);height:clamp(30px,4.2vh,44px);
+ border-radius:50%;overflow:hidden;border:1px solid color-mix(in srgb,var(--cb-ink,#ffd580) 65%,#fff);
+ background:#0b101d;flex:none;
+}
+#s-fight .cb-ban-art .card-art {width:100%;height:100%;object-fit:cover}
+#s-fight .cb-ban-copy {display:grid;gap:1px;text-align:left;padding-right:4px}
+#s-fight .cb-ban-copy small {
+ font:700 clamp(9px,.72vw,12px)/1.1 Consolas,monospace;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--cb-ink,#ffe29a);text-shadow:0 1px 3px #000;
+}
+#s-fight .cb-ban-copy b {
+ font:800 clamp(14px,1.22vw,21px)/1.12 Georgia,serif;color:#fff7e4;
+ text-shadow:0 2px 5px #000;white-space:nowrap;
+}
+
+/* Colored ambient arena spotlight */
+#s-fight .cb-spotlight {
+ inset:0;z-index:1;mix-blend-mode:screen;
+ background:radial-gradient(circle at var(--cb-x,50%) var(--cb-y,50%),color-mix(in srgb,var(--cb-ink,#ffd580) 44%,transparent) 0%,transparent 52%);
+}
+
+/* Hero / companion motion afterimages */
+#s-fight .cb-ghost {
+ z-index:4;background-repeat:no-repeat;image-rendering:auto;
+ filter:drop-shadow(0 0 10px var(--cb-ink,#ffd580)) saturate(1.4) brightness(1.3);
+ mix-blend-mode:screen;
+}
+
+/* Anime / JRPG dash speed lines */
+#s-fight .cb-speed {inset:0;z-index:6;overflow:hidden}
+#s-fight .cb-speed i {
+ position:absolute;left:10%;height:2.5px;border-radius:99px;
+ background:linear-gradient(90deg,transparent,var(--cb-ink,#ffe29a) 55%,#ffffff 85%,transparent);
+ box-shadow:0 0 8px var(--cb-ink,#ffe29a);
+}
+
+/* Impact slash ribbon, expanding shockwave ring, starburst, sparks */
+#s-fight .cb-slash {
+ z-index:66;
+ filter:drop-shadow(0 0 10px var(--cb-ink,#ffe29a)) drop-shadow(0 0 22px color-mix(in srgb,var(--cb-ink,#ffe29a) 68%,transparent));
+}
+#s-fight .cb-slash svg {width:100%;height:100%;display:block}
+
+#s-fight .cb-ring {
+ z-index:62;border-radius:50%;
+ border:3.5px solid var(--cb-ink,#ffe29a);
+ box-shadow:0 0 14px var(--cb-ink,#ffe29a),inset 0 0 14px color-mix(in srgb,var(--cb-ink,#ffe29a) 55%,transparent);
+}
+#s-fight .cb-ring-flat {border-width:4.5px;z-index:5}
+
+#s-fight .cb-burst {
+ z-index:64;border-radius:50%;mix-blend-mode:screen;
+ background:radial-gradient(circle,#ffffff 0%,var(--cb-ink,#ffe29a) 34%,transparent 70%);
+}
+#s-fight .cb-streak {
+ z-index:68;width:28px;height:3.5px;border-radius:99px;transform-origin:0 50%;
+ background:linear-gradient(90deg,#ffffff,var(--cb-ink,#ffe29a) 65%,transparent);
+ box-shadow:0 0 8px var(--cb-ink,#ffe29a);
+}
+
+/* Defensive shield dome, ritual light pillar, tactical scan reticle */
+#s-fight .cb-dome {
+ z-index:62;
+ filter:drop-shadow(0 0 14px var(--cb-ink,#7ce4ff));
+}
+#s-fight .cb-dome svg {width:100%;height:100%;display:block}
+
+#s-fight .cb-pillar {
+ z-index:5;mix-blend-mode:screen;
+ background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--cb-ink,#96ffd8) 46%,transparent) 32%,#ffffffa8 50%,color-mix(in srgb,var(--cb-ink,#96ffd8) 46%,transparent) 68%,transparent);
+ mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 84%,transparent 100%);
+}
+
+#s-fight .cb-reticle {
+ z-index:66;
+ filter:drop-shadow(0 0 10px var(--cb-ink,#e1a3ff));
+}
+#s-fight .cb-reticle svg {width:100%;height:100%;display:block}
+
+/* Enemy threat banner, crimson hurt vignette, parry & phase callouts, KO flash, combo badge */
+#s-fight .cb-enemy-banner {
+ top:15%;padding:6px 18px;
+ border-color:color-mix(in srgb,var(--cb-ink,#ff6868) 82%,#fff);
+ background:linear-gradient(105deg,#240a14f2,#140914ee 56%,color-mix(in srgb,var(--cb-ink,#ff6868) 26%,#1a0810));
+ box-shadow:0 8px 28px #000c,0 0 22px color-mix(in srgb,var(--cb-ink,#ff6868) 44%,transparent);
+}
+#s-fight .cb-enemy-banner .cb-ban-copy {text-align:center;padding:0 4px}
+#s-fight .cb-enemy-banner .cb-ban-copy small {color:color-mix(in srgb,var(--cb-ink,#ff7868) 78%,#ffe4d6)}
+
+#s-fight .cb-vignette {
+ inset:0;z-index:60;
+ background:radial-gradient(ellipse at center,transparent 46%,color-mix(in srgb,var(--cb-ink,#ff3c46) 52%,transparent) 100%);
+}
+
+#s-fight .cb-callout {
+ left:50%;top:28%;z-index:76;padding:7px 22px;border-radius:999px;
+ border:1.5px solid color-mix(in srgb,var(--cb-ink,#80ffe5) 86%,#fff);
+ background:linear-gradient(105deg,#081522f2,#121c2ff0 55%,color-mix(in srgb,var(--cb-ink,#80ffe5) 26%,#09131e));
+ box-shadow:0 10px 30px #000c,0 0 26px color-mix(in srgb,var(--cb-ink,#80ffe5) 55%,transparent);
+ text-align:center;
+}
+#s-fight .cb-callout small {
+ display:block;font:800 clamp(9px,.76vw,12px)/1.1 Consolas,monospace;
+ letter-spacing:.18em;text-transform:uppercase;color:var(--cb-ink,#80ffe5);
+}
+#s-fight .cb-callout strong {
+ display:block;font:900 clamp(17px,1.58vw,27px)/1.1 Georgia,serif;
+ letter-spacing:.04em;color:#fff9ea;text-shadow:0 2px 8px #000;white-space:nowrap;
+}
+
+#s-fight .cb-ko-flash {
+ inset:0;z-index:74;mix-blend-mode:screen;
+ background:radial-gradient(circle at var(--cb-x,70%) var(--cb-y,50%),#ffffffd8 0%,color-mix(in srgb,var(--cb-ink,#ffd972) 64%,transparent) 32%,transparent 72%);
+}
+
+#s-fight .cb-combo {
+ right:22px;top:15%;z-index:71;padding:5px 14px;border-radius:10px;
+ border:1px solid color-mix(in srgb,var(--cb-ink,#ffd578) 76%,#fff);
+ background:linear-gradient(115deg,#121024ec,#231736e6);
+ box-shadow:0 6px 20px #000a,0 0 16px color-mix(in srgb,var(--cb-ink,#ffd578) 38%,transparent);
+ text-align:right;
+}
+#s-fight .cb-combo b {
+ display:block;font:900 clamp(15px,1.38vw,23px)/1.05 Georgia,serif;
+ color:var(--cb-ink,#ffe28a);text-shadow:0 2px 5px #000;white-space:nowrap;
+}
+#s-fight .cb-combo small {
+ display:block;font:700 clamp(9px,.68vw,11px)/1.15 Consolas,monospace;
+ letter-spacing:.14em;text-transform:uppercase;color:#f4ead4;
+}
+
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
+ #s-fight .cb-fx {display:none!important}
+}
+html.user-reduced-motion #s-fight .cb-fx {display:none!important}

@@ -31,7 +31,7 @@
 #wash-board .encore-stage .wash-hand>span{flex:0 1 22%}
 #wash-board .encore-stage .wash-goal{font-size:1.11em}
 #wash-board .encore-stage .wash-sky em{font-size:1.07em}
-@media(prefers-reduced-motion:no-preference){
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
  html:not(.user-reduced-motion) #wash-board .en-pair i{animation:wash-breath 2s steps(1,end) infinite}
  html:not(.user-reduced-motion) #wash-board .en-pair i+i{animation-delay:-.76s}
  html:not(.user-reduced-motion) #encore-ticket i{animation:en-beat 3s steps(1,end) infinite}

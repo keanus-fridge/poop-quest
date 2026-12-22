@@ -43,7 +43,7 @@
 #victory-overlay .reward-wrap .lesson-title span {color:#9df2d4}
 #victory-overlay .lesson-card .card-art {width:clamp(42px,8.4vh,93px);filter:drop-shadow(0 3px 6px #0e001c88)}
 @keyframes dojo-animate {from{background-position-x:0}to{background-position-x:100%}}
-@media(prefers-reduced-motion:no-preference){
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
  html:not(.user-reduced-motion) #victory-overlay .lesson-card .card-art.art-dojo,
  html:not(.user-reduced-motion) #s-fight #hand-area .card:is(:hover,:focus-visible) .card-art.art-dojo,
  html:not(.user-reduced-motion) #battle-biome.lesson-won .art-dojo {animation:dojo-animate .72s steps(4,jump-none) infinite alternate}
@@ -61,7 +61,7 @@
 #pip-score .card-art {width:clamp(25px,4.7vh,54px);filter:drop-shadow(0 0 4px #f4d94c68)}
 #pip-score .card-art.muted {filter:grayscale(1);opacity:.28;transform:scale(.7)}
 #pip-score[data-notes="0"] {border-color:#95edc5;color:#95edc5}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) #pip-score .art-dojo {transition:opacity .24s,transform .28s}
  html:not(.user-reduced-motion) #pip-score .art-dojo:not(.muted) {animation:dojo-animate .8s steps(4,jump-none) infinite alternate}
  #pip-score .art-dojo:nth-child(2){animation-delay:-.21s!important}
@@ -93,12 +93,12 @@
 #guest-list kbd {font:700 .95em Consolas,monospace;color:#ffe4a8}
 #guest-list small {display:block;margin-top:.18em;color:#a9dfd5;font:600 max(11px,.77em)/1.2 'Segoe UI',sans-serif}
 #guest-list .card-art {width:2.1em;margin-left:auto}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) #guest-list button:is(:hover,:focus-visible) .art-dojo {animation:dojo-animate .8s steps(4,jump-none) infinite alternate}
 }
 
 /* The third pose releases each volley. Its muzzle flash meets the first projectile. */
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) #s-fight.guest-stage #enemy-fight-sprite.enemy-sheet-four.enemy-frame-attack[class*="enemy-cast-school-"] {
    animation:guest-salvo .72s steps(1,end) 1 both!important;
  }

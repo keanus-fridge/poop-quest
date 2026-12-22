@@ -82,11 +82,11 @@
 #duel-table .cw-list em{color:#a7f4df;font:600 .91em/1.1 'Segoe UI',sans-serif}
 #duel-table .cw-back{margin-right:auto;background:#202237;padding:.55em .9em;border-radius:6px;border:1px solid #b39472}
 /* Disable the base popover's focus transitions as well as sprite loops. */
-@media (prefers-reduced-motion:reduce){
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */{
  #game-popover:has(#duel-table) button{transition:none!important}
 }
 html.user-reduced-motion #game-popover:has(#duel-table) button{transition:none!important}
-@media (prefers-reduced-motion:no-preference){
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
  html:not(.user-reduced-motion) #duel-table :is(.cw-roost,.legend-choice:enabled:is(:hover,:focus-visible)) .cw-portrait{animation:cw-idle 2s steps(1,end) infinite}
 }
 /* The film, the three offerings and the painted spell hit. */

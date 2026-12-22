@@ -43,6 +43,9 @@ const HitReview={
         }else if(type==='jam'){
             note='Cold water cancelled '+phase.stopped.lbl.split(' — ')[0];
             spell='splash';
+        }else if(type==='pardon'){
+            note='Crown Fusion answered. Goldie heals instead of striking.';
+            spell='koigift';
         }else if(type==='pump'){
             note='Tank full. Thronefall is next.';
             spell='ward';
@@ -109,7 +112,7 @@ const HitReview={
         }
         function schedule(){
             auto.textContent='Pause';
-            timer=setTimeout(advance,moves[index].legend?2160:1650);
+            timer=setTimeout(advance,moves[index].legend||moves[index].crown?2160:1650);
         }
         function watch(){
             if(timer)return stop(true);
@@ -171,6 +174,9 @@ const HitReview={
             if(entry.limit&&current&&hit===n-1){
                 const gift=Finale.gifts(entry.extra).join(' · ');
                 if(gift)stats.insertAdjacentHTML('beforeend','<b>'+gift+'</b>');
+            }
+            if(entry.crown&&current&&hit===n-1&&entry.now.party.hp!==entry.then.party.hp){
+                stats.insertAdjacentHTML('beforeend',change('Party HP',entry.then.party.hp,entry.now.party.hp));
             }
             if(entry.legend&&current&&entry.portrait){
                 stats.insertAdjacentHTML('beforeend',change('Returned',CARDS[entry.portrait].name,CARDS[entry.portrait].name));
@@ -235,8 +241,8 @@ const HitReview={
             floor.append(n);
             return n;
         };
-        const legend=entry.legend&&entry.legend!=='revive';
-        const actor=legend?unit('party','assets/sprites/'+Cistern.sheet(entry.legend)+'.webp',4):
+        const legend=entry.crown||entry.legend&&entry.legend!=='revive';
+        const actor=legend?unit('party','assets/sprites/'+(entry.crown?'coronet-'+entry.crown:Cistern.sheet(entry.legend))+'.webp',4):
             unit('party',entry.weapon,6,entry.ally);
         const partner=entry.actors?.[1]?unit('party',entry.weapon,6,entry.actors[1]):null;
         if(partner){
@@ -254,7 +260,9 @@ const HitReview={
         const effect=document.createElement('i');
         effect.className='hr-spell';
         floor.append(effect);
-        const spell=hit?.bonus?'prism':entry.spell;
+        const cast=entry.crown?entry.spell:entry.legend&&({dragon:'tidejaw',hex:'decree',revive:'seraph',
+            phoenix:entry.spell==='firebird'?'firefall':entry.spell})[entry.legend];
+        const spell=hit?.bonus?'prism':cast||entry.spell;
         const school=spell?.startsWith('school-');
         if(school){
             effect.style.backgroundImage="url('assets/sprites/dojo-arts.webp')";
@@ -265,7 +273,7 @@ const HitReview={
             Revue.glyph(effect,paint);
             if(incoming)effect.style.scale=Revue.art[paint][2]?'1 1':'-1 1';
         }
-        if(entry.limit)effect.style.height='66%';
+        if(entry.limit||cast)effect.style.height='66%';
         const self=entry.support&&!hit&&!legend&&!entry.limit,dir=incoming?-1:1;
         const start=incoming?78:22,end=self?start+dir*11:100-start;
         if(reduced){
@@ -317,6 +325,19 @@ const HitReview={
             {offset:.75,left:end+'%',opacity:1,translate:'-50% -50%',transform:'scale(1)'},
             {left:end+'%',opacity:0,translate:'-50% -50%',transform:'scale(1.11)'}
         ],{duration:1030,delay:260,fill:'both'});
+        if(entry.limit||cast){
+            const glow=entry.crown?Object.values(Crown.cast).find(g=>g.id===entry.crown)?.burst:entry.limit?Cinema.colors[Number(spell.slice(6))]:
+                ({tidejaw:'breaker',decree:'astral',seraph:'lotus',firefall:'nova',quill:'lotus',aegis:'astral'})[cast];
+            if(glow){
+                const flare=Revue.glyph(document.createElement('i'),glow);
+                flare.className='hr-spell';
+                Object.assign(flare.style,{left:end+'%',height:'82%',mixBlendMode:'screen'});
+                floor.append(flare);
+                Revue.poses(flare,580,1030,.89);
+                flare.animate([{opacity:0,scale:.45},{offset:.4,opacity:1,scale:1},{opacity:0,scale:1.16}],
+                    {duration:580,delay:1030,fill:'both'});
+            }
+        }
         if(entry.portrait){
             const gift=document.createElement('span');
             gift.className='hr-gift';

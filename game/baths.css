@@ -112,7 +112,7 @@
 .bath-prize strong{font:700 1.3em/1.1 Georgia,serif;color:#ffdc95}
 .bath-prize .bath-icon{width:3em}
 #victory-overlay.bath-victory {background:linear-gradient(#170f22ac,#110b1af5),url('../assets/steam-court.webp') center / cover}
-@media (prefers-reduced-motion:reduce){.bath-actor,.court-rival:is(:hover,:focus-visible) .bath-actor {animation:none!important;scale:1;transition:none}}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */{.bath-actor,.court-rival:is(:hover,:focus-visible) .bath-actor {animation:none!important;scale:1;transition:none}}
 html.user-reduced-motion .bath-actor {animation:none!important;transition:none}
 
 

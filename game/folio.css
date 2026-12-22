@@ -35,7 +35,7 @@
  to {opacity:1;translate:0 0;scale:1}
 }
 html.user-reduced-motion #s-fight #hand-area .card.card-entering {animation:none}
-@media (prefers-reduced-motion:reduce) {#s-fight #hand-area .card.card-entering {animation:none}}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {#s-fight #hand-area .card.card-entering {animation:none}}
 #s-fight #hand-area .card-content-wrap .card-marks .card-bond-badge {
  width:auto;height:auto;min-width:1em;line-height:1.12;padding-inline:3px;margin:0;
  background:#381860e8;color:#fadbff}
@@ -72,7 +72,7 @@ html.user-reduced-motion #s-fight #hand-area .card.card-entering {animation:none
 #s-fight #hand-area .card .card-foil {display:none}
 #s-fight #hand-area .card:not(.unafford):is(:hover,:focus-visible) {
  border-color:#ffe1a0;box-shadow:0 4px 14px #0008,0 0 10px #ffcf6575}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) #hand-area .folio-panel i {transition:scale .34s cubic-bezier(.22,.6,.35,1)}
  html:not(.user-reduced-motion) #hand-area .card:is(:focus-visible,:hover) .folio-panel i {scale:1.074}
 }

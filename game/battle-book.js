@@ -116,7 +116,7 @@ const BattleBook = {
             book.querySelector('.bb-rows').append(panel);
         }
         G.popShow(foe.name+' · Battle log',book.outerHTML,back,
-            puzzle?'Back to puzzle':victory?'Back to rewards':'Return to battle',!!back);
+            puzzle?(Spin.job(S._spin.i)?.festival?'Back to show':'Back to puzzle'):victory?'Back to rewards':'Return to battle',!!back);
         const active=document.getElementById('battle-book');
         const watch=HitReview.bind(active);
         if(encore&&watch)requestAnimationFrame(()=>{

@@ -64,11 +64,11 @@
 #wash-board .wash-no-save{color:#becbd9;letter-spacing:.03em;text-align:center;font-size:.83em}
 #s-fight.wash-attempt #btn-flush{background:linear-gradient(#452e42,#25192b);border:1px solid #dea764;color:#ffe3a7;text-shadow:none}
 @keyframes wash-breath{0%,100%{background-position-x:0%}24%,72%{background-position-x:20%}48%{background-position-x:40%}}
-@media(prefers-reduced-motion:reduce){
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */{
  #wash-board,#wash-board *,#wash-board *::before,#wash-board *::after,#s-title #wash-ticket,
  #battle-book button,#victory-overlay #victory-encore{animation:none!important;transition:none!important}
 }
-@media(prefers-reduced-motion:no-preference){
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
  html:not(.user-reduced-motion) :is(#wash-ticket i,#wash-board .wash-phoenix,#wash-board .wash-hush){
   animation:cw-idle 2s steps(1,end) infinite}
  html:not(.user-reduced-motion) #wash-board .wash-actor:not(.wash-hush,.wash-phoenix){animation:wash-breath 1.9s steps(1,end) infinite}

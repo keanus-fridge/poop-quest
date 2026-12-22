@@ -21,6 +21,7 @@ const Counterplay = {
         s.timers.forEach(clearTimeout);
         s.effects.forEach(el=>el.remove());
         s.animations.forEach(a=>a.cancel());
+        if(typeof CombatAnim!=='undefined'&&CombatAnim.enemyAnim){try{CombatAnim.enemyAnim.cancel()}catch{}CombatAnim.enemyAnim=null}
         document.getElementById('s-fight').classList.remove('cp-incoming');
         s.strip?.remove();
     },
@@ -54,6 +55,7 @@ const Counterplay = {
             impact=form==='moon-dive'?Dojo.step():G.playSpriteAnim('enemy','attack',form,strike.hits)||360;
         }finally{this.interval=0}
         const settle=reduced?0:form==='thronefall'?355:form==='moon-dive'?340:beats.length>1?365:289;
+        if(typeof CombatAnim!=='undefined')CombatAnim.enemyStage(phase,strike,form,impact,impact+gap*(beats.length-1)+settle);
         const first=reduced?beats.length-1:0;
         // Never repeat the final callback or spend the ward twice, including
         // when the first contact is lethal and Last Ply is equipped.
@@ -96,6 +98,7 @@ const Counterplay = {
         s.cells=[...tray.children];
     },
     contact(s,b,i){
+        if(typeof CombatAnim!=='undefined')CombatAnim.enemyHit(s,b,i);
         const last=i===s.beats.length-1;
         const cell=s.cells?.[i];
         if(cell){
@@ -147,6 +150,7 @@ Object.assign(Counterplay,{
             S._turnEnding&&!S._finished&&S.hero.hp>0&&S.enemy.hp>0;
         const contact=reduced?45:phase.type==='charge'?735:620;
         const {paint,pitch}=support;
+        if(typeof CombatAnim!=='undefined')CombatAnim.enemySupport(phase,support);
         const record=HitReview.begin({side:'enemy',name:phase.lbl.split(' — ')[0],spell:paint,support:true,note:support.line});
         if(!reduced){
             fight.classList.add('cp-incoming');

@@ -1,0 +1,36 @@
+/* Living biome atmosphere canvas + non-blocking turn ribbon */
+#s-fight .f-arena .amb-canvas,
+#s-corridor #corr-viewport .amb-canvas {
+ position:absolute;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:2;display:block;
+}
+
+/* Crisp JRPG turn-start ribbon (auto-cleans after 780ms, strictly non-blocking) */
+#s-fight .amb-turn {
+ position:absolute;left:50%;top:12%;z-index:70;pointer-events:none;
+ display:inline-flex;align-items:center;gap:10px;
+ padding:5px 20px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--amb-ink,#ffe29a) 74%,#fff);
+ background:linear-gradient(100deg,#090f1ee8,#161327e8 56%,color-mix(in srgb,var(--amb-ink,#ffe29a) 22%,#0c1120));
+ box-shadow:0 8px 24px #000b,0 0 18px color-mix(in srgb,var(--amb-ink,#ffe29a) 34%,transparent);
+}
+#s-fight .amb-turn::before,
+#s-fight .amb-turn::after {
+ content:'';width:18px;height:1.5px;border-radius:99px;
+ background:linear-gradient(90deg,transparent,var(--amb-ink,#ffe29a));
+}
+#s-fight .amb-turn::after {transform:scaleX(-1)}
+#s-fight .amb-turn b {
+ font:800 clamp(12px,1.02vw,16px)/1.1 Georgia,serif;letter-spacing:.12em;
+ text-transform:uppercase;color:#fff7e2;text-shadow:0 1px 4px #000;white-space:nowrap;
+}
+#s-fight .amb-turn small {
+ font:700 clamp(9px,.72vw,11px)/1.1 Consolas,monospace;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--amb-ink,#ffe29a);white-space:nowrap;
+}
+
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
+ .amb-canvas,.amb-turn {display:none!important}
+}
+html.user-reduced-motion .amb-canvas,
+html.user-reduced-motion .amb-turn {display:none!important}

@@ -43,7 +43,7 @@
 #playbook .pb-stamp span {font:650 .83em/1.16 'Segoe UI',sans-serif}
 #playbook.pb-stamped .margot-wings {background-position-y:100%;animation:margot-read .94s steps(6,jump-none) 1 both}
 html.user-reduced-motion #playbook .margot-wings {animation:none!important}
-@media (prefers-reduced-motion:reduce) {#playbook .margot-wings{animation:none!important}}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {#playbook .margot-wings{animation:none!important}}
 #playbook .pb-fuel strong {font:700 2em/1.1 Georgia,serif;color:var(--teal)}
 #playbook .pb-fuel strong::before {content:'✦';font-size:.77em;margin-right:.23em}
 #playbook button {
@@ -130,7 +130,7 @@ html.user-reduced-motion #playbook .margot-wings {animation:none!important}
 #playbook #pb-help {margin-right:auto;min-width:0;text-wrap:pretty;color:#e5dbe4;font-size:.97em;line-height:1.24}
 #playbook footer .pb-play {background:linear-gradient(#ffebae,#d79b45);color:#271c1d;
  border-color:#ffe3a3;font-weight:800;text-shadow:none;min-width:13.6em}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) #playbook[open]{animation:pb-open .24s cubic-bezier(.16,.76,.35,1) both}
  html:not(.user-reduced-motion) #playbook .pb-option {transition:translate .18s ease,filter .18s ease}
  html:not(.user-reduced-motion) #playbook .pb-option:is(:hover,:focus-visible):enabled {translate:0 -4px}

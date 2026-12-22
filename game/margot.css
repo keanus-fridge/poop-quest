@@ -74,7 +74,7 @@
 #game-popover:has(#roll-library) #pop-ok:is(:hover,:focus-visible){background:#503450;color:white}
 html.user-reduced-motion :is(#roll-scout .margot-wings,#roll-library .margot-wings,#roll-scout .roll-sign,#roll-library .roll-option) {
  animation:none!important;transition:none!important;translate:none!important}
-@media (prefers-reduced-motion:reduce) {
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
  #roll-scout .margot-wings,#roll-library .margot-wings,#roll-scout .roll-sign,#roll-library .roll-option {
   animation:none!important;transition:none!important;translate:none!important}
 }

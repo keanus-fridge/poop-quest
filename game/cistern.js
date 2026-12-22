@@ -55,7 +55,7 @@ const Cistern={
         const title=guide?'The Cistern Duel':reversal&&S.enemy.phaseIdx%3===1?'Interrupt Final Eclipse':'Time to d-d-d-drain!';
         const sub=guide?'Play two cards to start a Duel. Your echoes last for this fight.':
             reversal?'Any summon seals Final Eclipse. A plain revival leaves it armed.':
-            'One Duel per fight   ·   No Energy cost   ·   Your Limit stays available';
+            'One free Duel per fight. Use a Limit this turn too, then press D for Crown Fusion.';
         G.popShow(title,`<section id="duel-table" class="${guide?'cw-guide':''}">
             <div class="cw-main">
             <p class="duel-intro">${sub}</p>

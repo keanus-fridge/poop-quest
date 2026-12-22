@@ -111,7 +111,8 @@ const Encore={
     },
     sheets(job){
         const rows=['hero',...job.pair,job.pair.join('|')].map(k=>Finale.score[k]);
-        const urls=new Set();
+        const urls=new Set(['assets/sprites/applause-spells.webp']);
+        for(const id of ['hero',...job.pair])urls.add('assets/vow-'+Cinema.portraits[id][0]+'.webp');
         for(const [row,world] of rows){
             urls.add('assets/'+world+'.webp');
             urls.add('assets/sprites/'+Revue.art['finale'+row][0]+'.webp');
@@ -156,6 +157,7 @@ const Encore={
                 won?'':'<details><summary>Show a solution</summary><p>'+job.order+'</p></details>'}
             <footer>
             <button type="button" data-start>${prompt}  ›</button>
+            ${mode==='preview'?'<button type="button" data-overture title="Start with a full Limit and three Duel echoes">Double Feature</button>':''}
             ${moves?'<button type="button" data-encore>Watch turn</button>':''}
             ${paused||won?'<button type="button" data-again>Retry</button>':''}
             ${paused||done?'<button type="button" data-list>All acts</button>':''}
@@ -174,6 +176,7 @@ const Encore={
         bind('[data-again]',()=>Spin.start(i+3));
         bind('[data-list]',()=>this.open(i));
         bind('[data-leave]',()=>Spin.leave());
+        bind('[data-overture]',()=>Overture.open(i));
         bind('[data-encore]',()=>{
             panel.close();
             const restore=()=>this.open(i,mode,result);

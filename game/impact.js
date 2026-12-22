@@ -123,6 +123,7 @@ const Impact = {
         const last=i===scene.sequence.length-1;
         this.count(scene,hit,i);
         Director.impact(hit.damage,hit.blocked,card);
+        CombatAnim.hit(scene,hit,i);
         const tone=hit.bonus?'prism':plan.spell;
         const color=this.colors[tone]||'#fff3bd';
         if(hit.blocked){
@@ -140,7 +141,7 @@ const Impact = {
             }
         }
         this.flash(scene,wrap,hit.damage?color:'#93deff',last?316:148,hit.damage?1.09:1.28);
-        if(scene.sequence.length>1){
+        if(scene.sequence.length>1 && !window.Soundscape?.installed){
             const note=247*Math.pow(2,i*4/12);
             Director.tone(note,note*1.45,last?.24:.12,.054,.03,'triangle');
         }

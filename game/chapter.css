@@ -109,7 +109,7 @@
 #s-corridor.ninth-stall .corr-hdr-title, #battle-biome.danger { color:#ffab99; }
 .last-ply-prize { color:#e4fffa; background:#0c1525d4; text-align:center; padding:10px; border:1px solid #98e3cf7a; border-radius:8px; font:700 .8rem Inter,sans-serif; }
 .last-ply-prize strong { display:block; font-size:1rem; color:#98ffde; }
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
     html:not(.user-reduced-motion) #s-map .available :is(.route-art,.hush-token) { animation:float-route 2.45s ease-in-out infinite alternate; }
     html:not(.user-reduced-motion) #s-map .available:nth-child(2) .route-art { animation-delay:-1.3s; }
 }
@@ -185,7 +185,7 @@
     .revive-pile { padding:6px; }
     #duel-notice { font-size:.7rem; }
 }
-@media (prefers-reduced-motion:reduce) {
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
     #s-corridor .moving .companion-frame-layer { animation:none !important; background-position:0 0 !important; }
 }
 html.user-reduced-motion #s-corridor .moving .companion-frame-layer { animation:none !important; background-position:0 0 !important; }

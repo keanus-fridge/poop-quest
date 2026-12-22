@@ -1,0 +1,72 @@
+/* Double Feature shares the selectable cast and controls with Grand Finale. */
+#wash-board [data-overture]{background:linear-gradient(112deg,#183642,#151b33);border-color:#67c6c6;color:#befaf9}
+#wash-board .ov-show .wash-body{gap:.7em}
+#wash-board .ov-show .wash-sky strong{font-size:2.33em;letter-spacing:-.036em}
+#wash-board .ov-company{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;
+ padding:.1em 0 .45em;background:linear-gradient(90deg,transparent,#11263f88,#31213a86,transparent);
+ border-block:1px solid #e8ba6e40}
+#wash-board .ov-company span{display:grid;justify-items:center;align-content:center;color:#ffdea8}
+#wash-board .ov-company i{width:min(7em,12vh);aspect-ratio:1;display:block;background:0 0/400% 300% no-repeat;
+ filter:drop-shadow(0 3px 6px #030414bf)}
+#wash-board .ov-company b{font:650 .96em/1.26 Georgia,serif}
+#wash-board .ov-rule{font-size:.94em;color:#9be2e2}
+#wash-board .ov-show footer button:not([data-start]){padding-inline:.72em}
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
+ html:not(.user-reduced-motion) #wash-board .ov-company i{animation:cw-idle 2.7s steps(1,end) infinite}
+ html:not(.user-reduced-motion) #wash-board .ov-company span:nth-child(2) i{animation-delay:-.87s}
+ html:not(.user-reduced-motion) #wash-board .ov-company span:nth-child(3) i{animation-delay:-1.64s}
+}
+
+#wash-board button[data-program]{font-size:1em;color:var(--ice);background:#12313b;border-color:#78cdb499;padding:.4em .78em}
+#wash-board .ov-index{background:linear-gradient(110deg,#0b1427f4,#160f27ef),url('../assets/three-ply-archive.webp') center / cover;padding:1.55em 1.8em 2em}
+#wash-board .ov-index h2{margin-bottom:.22em}
+#wash-board .ov-index p{color:#d8e6f4}
+#wash-board .ov-pieces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8em;margin-top:1.15em}
+#wash-board .ov-pieces h3{margin:0 0 .58em;color:var(--gold);font:700 1.23em Georgia,serif}
+#wash-board .ov-pieces button{width:100%;margin-top:.4em;padding:.35em;display:flex;align-items:center;gap:.45em;
+ min-height:4.7em;text-align:left;background:#121c30e8;border-color:#887da259}
+#wash-board .ov-pieces button:is(:hover,:focus-visible){background:#2c2342}
+#wash-board .ov-pieces button.ov-seen{background:#102e36;border-color:#5cc7bc80}
+#wash-board .ov-pieces i{width:3.34em;flex:none;aspect-ratio:1;background-repeat:no-repeat;background-position-x:80%}
+#wash-board .ov-pieces b{display:block;color:#ffebbe;font:700 1.04em/1.1 Georgia,serif;text-transform:capitalize}
+#wash-board .ov-pieces small{display:block;color:#c5d6e8;margin-top:.34em;line-height:1.21;letter-spacing:0;font-weight:550}
+#wash-board .ov-pieces em{color:var(--ice);font-style:normal;margin-left:auto}
+@media (max-aspect-ratio:3/2){
+ #wash-board .ov-pieces{gap:.52em;font-size:.95em}
+ #wash-board .ov-pieces i{width:2.7em}
+}
+
+/* The portrait window is smaller than one third of the original painting.
+   Its width controls both dimensions. Never stretch a painted frame. */
+.ov-veil{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:hidden;
+ background:linear-gradient(#03071c59,#02061aed 41%,#01031477 64%,#06081413)}
+.ov-panel{position:absolute;top:39%;left:50%;width:105vw;height:min(20.8vw,35vh);
+ translate:-50% -50%;overflow:hidden;rotate:-2.1deg;background:#080b1b;
+ box-shadow:0 6px 24px #020413a8}
+.ov-panel.ov-high,.ov-panel.ov-low{height:min(19.2vw,29vh);top:37%}
+.ov-panel.ov-high{translate:-50% -100%}
+.ov-panel.ov-low{translate:-50% 0}
+.ov-panel img{position:absolute;left:50%;top:50%;width:100%;height:auto;max-width:none;max-height:none;display:block}
+.ov-panel::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,transparent 5%,#fffadd 35%,#fff 48%,#fff9b8 72%,transparent 100%) 0 0/100% 2px no-repeat,
+ linear-gradient(90deg,transparent 0%,#ffe48e 32%,#fff 61%,#fffadd 76%,transparent 100%) 0 100%/100% 2px no-repeat;
+ box-shadow:inset 0 2px 6px #fff3ae66,inset 0 -2px 6px #feffdb66}
+.ov-panel i{position:absolute;inset:0;transform:skewX(-26deg);
+ background:linear-gradient(90deg,transparent 33%,#fff5ce18 45%,#fffdee59 50%,#ffed971c 51%,transparent 62%)}
+.ov-cell{position:absolute;display:block;aspect-ratio:1;background-repeat:no-repeat;pointer-events:none}
+.ov-magic{z-index:2;filter:drop-shadow(0 3px 4px #0418359e) drop-shadow(0 0 9px color-mix(in srgb,var(--accent) 42%,transparent))}
+.ov-bloom,.ov-shard{z-index:3;mix-blend-mode:screen}
+.ov-wake{z-index:1;mix-blend-mode:screen}
+.ov-ribbon{z-index:1;filter:drop-shadow(0 2px 4px #020417a8)}
+.duel-cast.animated.revive .summon-text{z-index:6}
+.duel-cast.animated.revive .ov-magic{mix-blend-mode:screen}
+.duel-cast.animated.rv-summon:not(.cw-show) .rv-legend{animation:ov-arrive 4.65s ease-in-out both}
+.ov-spray{position:absolute;top:50%;left:50%;width:min(46vw,61vh);aspect-ratio:1;
+ transform:translate(-50%,-50%);animation:ov-arrive 4.65s ease-in-out both;pointer-events:none}
+.ov-spray i{position:absolute;display:block;left:86%;top:58%;width:48%;aspect-ratio:1;background-repeat:no-repeat;
+ filter:drop-shadow(0 0 5px #439cfb95)}
+@keyframes ov-arrive{
+ 0%,26%{translate:0 0}42%{translate:-25vw -1vh}56%{translate:-22vw 1vh}
+ 67%{translate:-25vw 0}78%{translate:-23.5vw -1.6vh}94%,100%{translate:-25vw 0}
+}
+.duel-cast.animated.rv-summon:not(.cw-show) .summon-art::before{animation-delay:1.9s}

@@ -58,6 +58,7 @@ const Duel = {
         document.getElementById('duel-label').textContent = label;
         btn.title = used ? 'One duel per battle' : flame ? 'Cinderwing is ready. Revive a card with a bonus, or choose another summon. [D]' :
             'Play two cards to fuse or revive. Collect an Attack, Block and Skill for Cinderwing. [D]';
+        Crown.decorate(btn,Crown.pair());
         if (S.enemy.name === this.guardian.name) {
             const sealed = S.enemy.interrupted;
             const eclipse = S.enemy.phaseIdx % 3 === 1;
@@ -72,6 +73,7 @@ const Duel = {
     },
     open(guide=false) {
         if(!guide && Director.queue('duel','duel')) return;
+        if(!guide&&Crown.pair())return Crown.open();
         if (guide ? S.screen!=='map' : !this.available()) return;
         if(document.getElementById('game-popover').matches(':popover-open'))return;
         Director.hideCard();
@@ -144,6 +146,7 @@ const Duel = {
         if(plan.anchor)state._blockAnchored=true;
         state.energy+=plan.energy;
         if(plan.seal&&state.enemy.hp>0)state.enemy.interrupted=true;
+        if(plan.pardon&&state.enemy.hp>0)state.enemy.pardoned=true;
     },
     strike(plan,i,ctx=Folio.live()){
         const e=ctx.S.enemy,hp=e.hp;
@@ -194,7 +197,7 @@ const Duel = {
         if (document.getElementById('game-popover').matches(':popover-open')) G.popOk();
         const layout = document.querySelector('#s-fight .f-layout');
         const scene = document.createElement('div');
-        const motion = !(G.settings?.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const motion = !Director.reduced();
         const wait = ms=>new Promise(resolve=>setTimeout(resolve,ms));
         scene.className = 'duel-cast ' + kind + (motion ? ' animated' : '');
         scene.setAttribute('role','status');
@@ -213,18 +216,28 @@ const Duel = {
             scene.querySelector('.summon-text span').textContent = 'Break the silence';
             scene.insertAdjacentHTML('beforeend','<div class="dc-rift"></div>');
         }
+        const ocColor = kind==='dragon'?'#58e8ff':kind==='phoenix'?'#ff9642':kind==='hex'?'#ff6470':'#ffe284';
         try {
-            if(fire||revive)Laundry.cast(scene,plan,motion);
-            else Revue.summon(scene,kind);
+            const stage=fire||revive?Laundry.cast(scene,plan,motion):Revue.summon(scene,kind);
+            if(motion){
+                OverdriveCinema?.mount(scene,{
+                    label:fire?'TRINITY SUMMON':revive?'CARD REVIVAL':reversal?'COUNTER SUMMON':'ANCIENT SUMMON',
+                    sub:title.toUpperCase(),
+                    color:ocColor,
+                    color2:kind==='dragon'?'#ffffff':'#ffe89a',
+                    kind
+                });
+            }
             if(reversal){
                 Director.music(0);
                 Director.tone(80,53,.54,.24);
                 Director.tone(330,1320,.58,.13,.23);
             } else SFX.play('ultimateCharge', .72);
-            if (motion) await wait(fire?2320:revive?1070:1995);
+            if (stage) await Cinema.summon(stage,plan,0);
             if(S.enemy!==enemy||S.screen!=='fight'||S._finished)return false;
             scene.classList.add('landed');
             SFX.play('ultimateImpact', .8);
+            if(motion) OverdriveCinema?.burst(scene,ocColor,true,0.55,0.46);
             if(reversal){
                 document.getElementById('s-fight').classList.remove('dc-dark');
                 Director.sparks(innerWidth*.52,innerHeight*.28,true,'#daffff');
@@ -238,12 +251,21 @@ const Duel = {
                 S._revivedCard=plan.returnCard.id;
                 S.hand.push(plan.returnCard);
             }
-            if(!revive&&!plan.shots)Revue.hit();
+            if(stage&&!plan.shots){
+                if(!revive)Revue.hit();
+                Cinema.land(stage,plan,true);
+                OverdriveCinema?.burst(scene,ocColor,true,0.5,0.45);
+            }
             for(let i=0;i<plan.shots&&enemy.hp>0;i++){
-                if(i&&motion)await wait(220);
+                if(i&&stage)await Cinema.summon(stage,plan,i);
                 if(S.enemy!==enemy||S.screen!=='fight'||S._finished)return false;
                 hits.push(this.strike(plan,i));
-                Revue.hit();
+                const isLast=i===plan.shots-1||!enemy.hp;
+                if(stage){
+                    Revue.hit();
+                    Cinema.land(stage,plan,isLast);
+                }
+                if(motion) OverdriveCinema?.burst(scene,ocColor,isLast,0.72,0.48);
                 scene.querySelector('.summon-text span').textContent=`${i+1} / ${plan.shots} · ${hits.reduce((v,h)=>v+h.damage,0)} damage`;
             }
             this.support(plan,S);
@@ -253,8 +275,9 @@ const Duel = {
             scene.querySelector('.summon-text span').textContent=result;
             if(fire&&motion)Laundry.deliver(scene,plan);
             G.addLog(title+' · '+result,plan.shots?'dmg':'heal');
-            if(motion)await wait(fire?1780:revive?1040:plan.hex?1420:1170);
+            if(motion)await wait(fire?2240:revive?1780:plan.hex?2120:1740);
         } finally {
+            OverdriveCinema?.clear(scene);
             Revue.clear(scene);
             scene.remove();
             layout.inert = false;

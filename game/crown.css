@@ -1,0 +1,108 @@
+#wash-board button[data-gallery]{background:#252338;color:#ffdd93;border-color:#967950}
+#wash-board .cr-gallery{padding:1.55em 1.8em;background:linear-gradient(110deg,#050e21ef,#0c1026ed),
+ url('../assets/choir-of-tides.webp') center / cover}
+#wash-board .cr-gallery p{color:#d8e6f4;margin-top:.7em}
+#wash-board .cr-roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9em;margin:1.15em 0}
+#wash-board .cr-roster button{
+ display:grid;place-items:center;gap:.45em;padding:.95em .63em .76em;
+ background:linear-gradient(#10162b,transparent 28%,#08152afd 53%,#061222),
+ url('../assets/choir-of-tides.webp') center / cover;
+ color:#fbeac8;box-shadow:0 6px 12px #0204158a;border-color:color-mix(in srgb,var(--cr-ink) 44%,#14253b)}
+#wash-board .cr-roster button:is(:hover,:focus-visible){outline-color:var(--cr-ink)}
+#wash-board .cr-roster .cr-actor{width:min(94%,24vh)}
+#wash-board .cr-roster strong{font:700 1.4em/1.1 Georgia,serif;text-shadow:0 1px 5px #000}
+#wash-board .cr-roster .cr-path{color:var(--cr-ink);line-height:1.36;min-height:2.9em}
+#wash-board .cr-stamp{display:flex;align-items:center;justify-self:stretch;gap:.5em;min-height:4.55em;
+ text-align:left;padding:.32em;background:#152039;border-radius:6px;border:1px solid #495a724a}
+#wash-board .cr-stamp.cr-seen{background:#12333b;border-color:#73d7b3}
+#wash-board .cr-stamp i{display:block;width:3.34em;flex:none;aspect-ratio:1;background-repeat:no-repeat;background-position-x:80%}
+#wash-board .cr-stamp small{font-size:.87em;color:var(--cr-ink)}
+#wash-board .cr-stamp b{display:block;font:700 1.05em/1.16 Georgia,serif;margin-top:.22em}
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
+ html:not(.user-reduced-motion) #wash-board .cr-actor{animation:cw-idle 2.85s steps(1,end) infinite}
+ html:not(.user-reduced-motion) #wash-board [data-guardian="1"] .cr-actor{animation-delay:-.83s}
+ html:not(.user-reduced-motion) #wash-board [data-guardian="2"] .cr-actor{animation-delay:-1.45s}
+ html:not(.user-reduced-motion) #wash-board [data-guardian="3"] .cr-actor{animation-delay:-2.1s}
+}
+/* The offer replaces the spent Duel control for the rest of this turn. */
+#s-fight .f-hud #duel-btn.cr-ready{
+ background:linear-gradient(120deg,#17132e,color-mix(in srgb,var(--cr-ink) 24%,#091424));
+ color:#fff3d4;border-color:var(--cr-ink);box-shadow:0 0 12px color-mix(in srgb,var(--cr-ink) 48%,transparent)}
+#s-fight .f-hud #duel-btn.cr-ready .legend-icon{aspect-ratio:1;background:var(--cr-art) 0 0/400% 300% no-repeat}
+#game-popover:popover-open:has(#cr-menu){
+ width:min(94vw,143vh,1610px);max-width:none;max-height:95vh;overflow:auto;inset:0;translate:none;margin:auto;
+ padding:1.55em 1.8em 1.2em;letter-spacing:0;text-transform:none;
+ border-radius:14px;border:1px solid #e3b974;color:#f5ebd1;scrollbar-width:thin;
+ background:linear-gradient(123deg,#0b1225ee,#081324ee 54%,#121127fa),url('../assets/choir-of-tides.webp') center / cover;
+ box-shadow:inset 0 0 0 5px #0e1626b5,inset 0 0 0 6px #f4ca7a40,0 12px 65px #030417bf;
+ font:500 clamp(13px,min(1.235vw,2.1vh),24px)/1.23 'Segoe UI',sans-serif;animation:none}
+#game-popover:has(#cr-menu)::backdrop{background:#01041acc;backdrop-filter:blur(4px)}
+#game-popover:has(#cr-menu) #pop-title{font:700 2.25em/1.03 Georgia,serif;text-transform:none;
+ color:#ffebb9;margin:0;text-shadow:0 2px 6px #000b;letter-spacing:0}
+#game-popover:has(#cr-menu) #pop-body{font:inherit;margin:1.12em 0;max-height:none;overflow:visible;padding:0}
+#game-popover:has(#cr-menu) .pop-actions{justify-content:center;padding:0;margin:0;border:none}
+#game-popover:has(#cr-menu) #pop-ok{font:700 1em/1.1 Georgia,serif;padding:.63em 2em;letter-spacing:0;text-transform:none}
+#cr-menu{display:grid;grid-template-columns:38% 1fr;gap:1.35em;text-align:left}
+#cr-menu .cr-portrait{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+ padding:1em .82em;border:1px solid #e7c48977;border-radius:10px;
+ background:linear-gradient(#060f27ed,#07112c1a 47%,#080823ed 95%),url('../assets/choir-of-tides.webp') center / cover;
+ text-shadow:0 2px 4px #010416}
+#cr-menu .cr-portrait small,.cr-credit small{color:var(--cr-ink);font:800 .85em/1.2 'Segoe UI',sans-serif;letter-spacing:.125em;text-transform:uppercase}
+#cr-menu .cr-portrait b{color:#ffebbe;font:700 2em/1.18 Georgia,serif;margin-top:.17em}
+#cr-menu .cr-portrait em{color:#f4f3fc;font:italic 1.06em/1.35 Georgia,serif;text-wrap:balance}
+.cr-actor{display:block;aspect-ratio:1;background-size:400% 300%;background-repeat:no-repeat;
+ filter:drop-shadow(0 10px 8px #000c) drop-shadow(0 0 10px color-mix(in srgb,var(--cr-ink) 40%,transparent))}
+#cr-menu .cr-actor{width:min(100%,36vh);margin:.35em 0}
+#cr-menu .cr-options{display:flex;flex-direction:column;justify-content:center;gap:.73em}
+#cr-menu p{font-size:.98em;line-height:1.24;margin:0}
+#cr-menu .cr-pair{font:700 1.22em/1.14 Georgia,serif;text-wrap:balance;color:var(--cr-ink)}
+#cr-menu p span{color:#b6c4df;float:right;font-size:.95em}
+#cr-menu .cr-note{color:#becde5;font-size:.86em}
+#cr-menu .cr-choice{
+ display:grid;grid-template-columns:23% 1fr 2.1em;text-align:left;width:100%;margin:0;gap:.73em;align-items:center;
+ padding:.83em 1em .83em .48em;min-height:8.6em;letter-spacing:0;text-transform:none;cursor:pointer;font:inherit;
+ background:linear-gradient(105deg,color-mix(in srgb,var(--cr-ink) 19%,#131933),#131c31 40%,#10192c);
+ color:#fff1d2;border:1px solid color-mix(in srgb,var(--cr-ink) 51%,#161b29);border-radius:8px;
+ text-shadow:0 2px 3px #02061c}
+#cr-menu .cr-choice:not(:disabled):is(:hover,:focus-visible){outline:2px solid var(--cr-ink);outline-offset:1px;box-shadow:inset 0 0 2em #ffda7c20}
+#cr-menu .cr-choice i{display:block;width:100%;aspect-ratio:1;background-position-x:80%;background-repeat:no-repeat;
+ filter:drop-shadow(0 4px 5px #02041b)}
+#cr-menu .cr-choice span{display:grid;gap:.3em}
+#cr-menu .cr-choice b{font:700 1.37em/1.12 Georgia,serif;color:#ffebbe}
+#cr-menu .cr-choice strong{font:650 1em/1.23 'Segoe UI',sans-serif;color:var(--cr-ink)}
+#cr-menu .cr-choice small{font-size:.93em;color:#d9e3f7}
+#cr-menu .cr-choice kbd{font:bold 1.05em Consolas,monospace;text-align:center;padding:.3em;background:#f8dfaf;color:#3b2013;border-radius:4px}
+.cr-scene{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#040c23;z-index:999998;pointer-events:auto}
+.cr-hall{position:absolute;inset:0;background:linear-gradient(#07133328,#040e275c 48%,#010a23e3 80%,#040c23),
+ url('../assets/choir-of-tides.webp') center 43%/cover}
+.cr-credit{position:absolute;top:71%;left:0;right:0;display:grid;justify-items:center;gap:1.05vh;
+ font:700 clamp(15px,2.56vh,36px)/1.2 'Segoe UI',sans-serif;color:#f8eddd;text-shadow:0 2px 6px #02051b,0 1px 15px #04091b;
+ z-index:6;text-align:center}
+.cr-credit strong{color:#ffecbc;font:700 min(5.2vw,7.15vh)/1.08 Georgia,serif}
+.cr-credit span{color:#e6eeff}
+.cr-scene .rv-target{left:75%;top:42%;width:min(28vw,39vh)}
+.cr-scene .rv-target::before{content:'';position:absolute;bottom:-2%;left:10%;width:80%;height:13%;
+ background:radial-gradient(ellipse,#000414ed,transparent 71%)}
+.cr-scene :is(.cr-live,.cr-shadow,.cr-mirror){position:absolute;left:26%;top:39%;width:min(43vw,58vh);
+ margin:max(-21.5vw,-29vh);aspect-ratio:1}
+.cr-scene .cr-live{z-index:1}
+.cr-scene .cr-shadow{background:radial-gradient(ellipse 42% 6% at 50% 95%,#00051ee8,transparent)}
+.cr-scene .cr-mirror{transform-origin:50% 96%;scale:1 -.58;filter:blur(1.7px);
+ mask-image:linear-gradient(to top,#0004 6%,transparent 34%)}
+.cr-label,.cr-number{position:absolute;top:60%;white-space:nowrap;translate:-50% 0;color:#ffe8b2;
+ font:700 min(1.85vw,3vh)/1.15 Georgia,serif;letter-spacing:.019em;text-shadow:0 3px 4px #0c0a23,0 1px 8px #030718}
+.cr-number{left:75%;top:12%;color:var(--cr-ink);font-size:5.8vh;z-index:6}
+.cr-source,.cr-spell{z-index:3;filter:drop-shadow(0 4px 8px #071326ca) drop-shadow(0 0 11px color-mix(in srgb,var(--cr-ink) 46%,transparent))}
+.cr-aura{mix-blend-mode:screen;z-index:2}
+#cr-menu button{transition:none;animation:none}
+#cr-menu button:is(:hover,:focus-visible){transform:none}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */{
+ #cr-menu *,#cr-menu *::before,#cr-menu *::after,#s-fight #duel-btn.cr-ready{animation:none!important;transition:none!important}
+}
+html.user-reduced-motion #cr-menu *,html.user-reduced-motion #s-fight #duel-btn.cr-ready{animation:none!important;transition:none!important}
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
+ html:not(.user-reduced-motion) #cr-menu .cr-actor,html:not(.user-reduced-motion) #s-fight #duel-btn.cr-ready .legend-icon{
+  animation:cw-idle 2.8s steps(1,end) infinite}
+ html:not(.user-reduced-motion) #s-fight #duel-btn.cr-ready{animation:cr-ready 1.65s ease-in-out infinite alternate}
+}
+@keyframes cr-ready{to{box-shadow:0 0 18px color-mix(in srgb,var(--cr-ink) 65%,transparent),inset 0 0 13px #d2f9ff46}}

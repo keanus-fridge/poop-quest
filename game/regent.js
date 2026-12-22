@@ -111,6 +111,8 @@ const Regent = {
         if(active && e.revealDue && !S._ultimateAnimating){
             e.revealDue=false;
             [98,147,196,294].forEach((hz,i)=>Director.tone(hz,hz*1.03,.47,.105,.065*i,'triangle'));
+            SFX.setIntensity?.(1);
+            if(typeof CombatAnim!=='undefined')CombatAnim.phaseShift('FELINE FURY!','PHASE II · ROYAL THRONE AWAKENS');
             this.surge('enemy','steam',.94);
             const el=document.getElementById('enemy-fight-sprite');
             if(!Director.reduced()){

@@ -21,7 +21,7 @@
 #shop-balance img {width:1.5em;height:1.5em}
 .shop-actor {display:block;flex:none;width:min(91%,31vh,370px);aspect-ratio:1;filter:drop-shadow(0 6px 4px #090718b3);
  background:url('../assets/sprites/bath-vendor.webp') 0 0 / 400% 200% no-repeat}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) .shop-actor {animation:monty 3.35s steps(1,end) infinite}
  html:not(.user-reduced-motion) .selling .shop-actor {animation:sale .91s steps(4,jump-none) 1, monty 3.35s .91s steps(1,end) infinite}
 }
@@ -61,7 +61,7 @@
 .forge-flare {position:absolute;inset:0 0 29%;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse,#19113ae8,#171429c2,transparent 78%)}
 .forge-flare .card-art {display:none;position:absolute;width:39%;filter:drop-shadow(0 0 12px #efb24b)}
 .forge-flare .card-art:last-child {display:block}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) .forge-flare .card-art {display:block;animation:meld-item .55s ease-in both}
  html:not(.user-reduced-motion) .forge-flare .card-art:nth-child(2) {--side:65%}
  html:not(.user-reduced-motion) .forge-flare .card-art:last-child {animation:forge-result .64s .49s ease-out both}

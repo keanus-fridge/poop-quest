@@ -123,7 +123,11 @@ const Finale={
         if(!Playbook.ready())return false;
         Director.hideCard();
         const plans=this.options(),charge=S.pounceCharge||0;
-        const hint=S.pounceUsedThisTurn?'Limit spent. Build charge again next turn.':
+        const sameTurn=BattleBook.foe===S.enemy&&BattleBook.rounds?.at(-1)?.turn===S.turn&&
+            BattleBook.rounds.at(-1).moves?.some(m=>m.legend);
+        const hint=Crown.pair()?'Crown Fusion ready. Back out and press D.':
+            S.pounceUsedThisTurn?'Limit spent. Build charge again next turn.':
+            sameTurn?'Cast a Limit this turn, then press D for Crown Fusion.':
             'One Limit per turn. '+(S.bristolStance==='log'?'Solo at 3 cards · Duo at 4':'Play 4 cards to charge.');
         G.popShow('Limit Breaks',`<section id="fn-menu">
             <div class="fn-strip"><span>${hint}</span><b>${S.enemy.name}  ·  ${S.enemy.hp} HP  /  ${S.enemy.block} Block</b></div>
@@ -192,8 +196,15 @@ const Finale={
             const scene=motion?this.raise(root,p):null;
             root.classList.toggle('fn-still',!scene);
             if(scene){
+                OverdriveCinema?.mount(root,{
+                    label:p.duo?'DUO LIMIT BREAK':'LIMIT BREAK',
+                    sub:p.name.toUpperCase(),
+                    color:p.accent,
+                    color2:p.duo?'#ffe484':'#ffffff',
+                    kind:p.duo?'duo':'limit'
+                });
                 SFX.play('ultimateCharge',.75);
-                await wait(p.duo?1460:1100);
+                await wait(p.duo?2550:2280);
             }else await wait(85);
             const contacts=Math.max(1,p.shots);
             for(let i=0;i<contacts;i++){
@@ -205,6 +216,7 @@ const Finale={
                 if(scene){
                     Revue.hit();
                     this.land(scene,p,hits.at(-1),last);
+                    OverdriveCinema?.burst(root,p.accent,last,p.support?0.34:0.72,0.48);
                 }
                 if(last)break;
                 output.textContent=this.summary(hits,{cured:[]});
@@ -222,10 +234,12 @@ const Finale={
             G.addLog(p.name+' · '+message,p.support?'heal':'dmg');
             if(scene){
                 if(extra.heal||extra.block)this.bless(scene,extra);
+                OverdriveCinema?.burst(root,p.accent,true,0.52,0.48);
                 SFX.play('ultimateImpact',p.support?.42:.82);
             }
-            await wait(scene?1130:130);
+            await wait(scene?1520:130);
         }finally{
+            OverdriveCinema?.clear(root);
             Revue.clear(root);
             root.getAnimations({subtree:true}).forEach(a=>a.cancel());
             root.classList.remove('active','fn-still');
@@ -249,6 +263,8 @@ const Finale={
         if(!scene)return;
         const {stage}=scene;
         if(p.support)scene.img.style.scale='-1 1';
+        Cinema.reveal(scene,p.hero?['hero']:p.ids);
+        scene.actor.getAnimations().forEach(a=>a.effect.updateTiming({delay:940}));
         const actors=p.hero?[null]:p.ids;
         scene.casters=actors.map((id,i)=>{
             const actor=document.createElement('i');
@@ -259,14 +275,14 @@ const Finale={
             actor.style.width=p.duo?'min(23vw,34vh)':'min(29vw,40vh)';
             stage.append(actor);
             actor.animate([{opacity:0,translate:'-13vw 5vh'},{offset:.65,opacity:1,translate:'1vw -1vh'},{opacity:1,translate:'0 0'}],
-                {duration:595,delay:125*i,fill:'backwards',easing:'ease-out'});
+                {duration:595,delay:925+125*i,fill:'backwards',easing:'ease-out'});
             actor.animate([{backgroundPosition:'0% 33.33333%'},{backgroundPosition:'100% 33.33333%'}],
-                {duration:465,delay:90*i,easing:'steps(6,jump-none)'});
-            this.pose(actor,490+85*i,p.duo?765:630,p.support);
+                {duration:465,delay:925+90*i,easing:'steps(6,jump-none)'});
+            this.pose(actor,1290+85*i,p.duo?725:590,p.support);
             const item=Revue.glyph(document.createElement('i'),id?Revue.schools[id]:Revue.weapon()[0]);
             item.className='rv-bolt fn-seed';
             stage.append(item);
-            const y=p.duo?(i?13:-13):-4,span=p.duo?925:730,delay=p.duo?550:390;
+            const y=p.duo?(i?13:-13):-4,span=p.duo?925:730,delay=p.duo?1130:1100;
             Revue.poses(item,span,delay,.88);
             item.animate([
                 {opacity:0,translate:'-15vw 6vh',transform:'scale(.42)'},
@@ -277,11 +293,11 @@ const Finale={
             return actor;
         });
         root.querySelector('.fn-world').animate([{transform:'scale(1.14)'},{transform:'scale(1.01)'}],
-            {duration:5600,easing:'ease-out',fill:'forwards'});
+            {duration:6700,easing:'ease-out',fill:'forwards'});
         root.querySelector('.fn-caption').animate([{opacity:0,translate:'0 4vh'},{opacity:1,translate:'0 0'}],
             {duration:590,easing:'ease-out',fill:'backwards'});
         const chord=p.support?[392,494,587,784]:p.duo?[294,440,587,740,880]:[262,392,523];
-        chord.forEach((v,i)=>Director.tone(v,v*1.004,.86,.066,i*.165));
+        chord.forEach((v,i)=>Director.tone(v,v*1.004,.86,.066,.44+i*.24));
         return scene;
     },
     pose(actor,delay,duration,support){
@@ -292,7 +308,7 @@ const Finale={
     },
     async launch(scene,p,i,count){
         const last=i===count-1,first=!i,sign=i%2?-1:1;
-        const span=first?(p.support?1120:800):last?650:count>5?375:455;
+        const span=first?(p.support?1190:count===1?1160:920):last?785:count>5?405:490;
         const side=first||last?'min(31vw,49vh)':'min(23vw,35vh)';
         const {stage,casters}=scene;
         const bolt=Revue.glyph(document.createElement('i'),p.spell);
@@ -300,16 +316,18 @@ const Finale={
         bolt.style.width=side;
         bolt.style.marginLeft=bolt.style.marginTop='calc('+side+' / -2)';
         stage.append(bolt);
+        // Vary elevation as each volley rises into its finishing strike.
+        const lift=last?1:first?.91:i%2?.58:.76;
         const mid={
             drive:['-21vw -2vh',1],cut:['-17vw '+sign*11+'vh',sign*24],
-            dive:['-13vw -18vh',34],orbit:['-22vw '+sign*12+'vh',-sign*30],
-            rain:['-12vw -21vh',44],rise:['-18vw 11vh',-5]
+            dive:['-13vw '+(-19*lift)+'vh',34*lift],orbit:['-22vw '+sign*12+'vh',-sign*30],
+            rain:['-12vw '+(-21*lift)+'vh',44*lift],rise:['-18vw '+(11*lift)+'vh',-5]
         }[p.path];
         const rise=['rain','dive'].includes(p.path);
         const at=rise?'-37vw -14vh':'-36vw -3vh';
         const motion=[
             {opacity:0,translate:at,transform:'scale(.54)'},
-            {offset:.16,opacity:1,translate:rise?'-29vw -22vh':'-32vw 0',transform:'scale(.85)'},
+            {offset:.16,opacity:1,translate:rise?'-29vw '+(-22*lift)+'vh':'-32vw 0',transform:'scale(.85)'},
             {offset:.53,opacity:1,translate:mid[0],transform:'rotate('+mid[1]+'deg)'},
             {offset:.95,opacity:1,translate:'-1vw 0',transform:'scale(1.09)'},
             {opacity:1,translate:'0 0',transform:'scale(1.1)'}
@@ -318,6 +336,7 @@ const Finale={
             if(last||first||j===i%casters.length)this.pose(actor,0,span+90,p.support);
         }
         Director.tone(p.support?392:157+i*41,p.support?784:615+i*51,span/1050,.048,0,'triangle');
+        Cinema.flourish(scene,p,i,count,bolt,motion,span);
         const travel=bolt.animate(motion,{duration:span,fill:'forwards'});
         // The sixth frame is reserved for impact. Run the actual strike at
         // the end of the travel animation, even on a slow rendering frame.
@@ -331,6 +350,7 @@ const Finale={
     },
     land(scene,p,hit,last){
         const {stage,count}=scene;
+        Cinema.impact(scene,Cinema.colors[Number(p.spell.slice(6))],last,p.support?262:p.duo?147:196);
         if(hit){
             const txt=document.createElement('b');
             txt.className='fn-hit';

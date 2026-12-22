@@ -89,7 +89,7 @@
 #s-fight .cc-banner div {display:grid;gap:.42em}
 #s-fight .cc-banner strong {font:700 2.12em/1 Georgia,serif;color:#ffe6b7}
 #s-fight .cc-banner b {color:#ebf4ff}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) #counter-call[open]{animation:pb-open .24s ease-out both}
  html:not(.user-reduced-motion) #counter-call button{transition:translate .18s ease-out}
  html:not(.user-reduced-motion) #counter-call button:enabled:is(:hover,:focus-visible) {translate:0 -4px}

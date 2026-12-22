@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-    <meta name="application-name" content="Poop Quest · Grand Finale">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Poop Quest | Sacred Flush · Director’s Cut</title>
@@ -713,7 +712,7 @@
         .house-party-entry-arrow { color: #c8f4bc; font-size: 1.1rem; transition: transform .2s ease; }
         .house-party-entry:hover .house-party-entry-arrow { transform: translateX(3px); }
         .house-party-entry.is-ready { border-color: rgba(245, 213, 137, .62); background: linear-gradient(115deg, rgba(129, 103, 53, .28), rgba(25, 44, 39, .58)); }
-        @media (prefers-reduced-motion: reduce) { .house-party-entry-arrow { transition: none; } }
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ { .house-party-entry-arrow { transition: none; } }
 
         .sb-group {
             display: grid;
@@ -4975,7 +4974,7 @@
         .rift-event-choice small { color: var(--mu); font: .57rem/1.38 'JetBrains Mono', monospace; }
         .rift-event-result { display: grid; justify-items: center; gap: .45rem; margin: .35rem 0 .65rem; padding: .85rem .65rem; border: 1px solid rgba(194, 158, 255, .4); border-radius: 10px; color: #f2e8ff; background: radial-gradient(ellipse at 50% 0%, rgba(112, 75, 164, .25), transparent 75%), rgba(28, 23, 42, .82); text-align: center; }
         .rift-event-result strong { color: #ffe29c; }
-        @media (prefers-reduced-motion: reduce) { .rift-event-choice { transition: none; } }
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ { .rift-event-choice { transition: none; } }
         html.user-reduced-motion .rift-event-choice { transition: none; }
 
         /* 8C: WAAPI Shockwave CSS keyframe */
@@ -8711,7 +8710,7 @@
               .level-up-head-copy strong { font-size: .72rem; }
               .level-up-head-copy small { font-size: .49rem; }
           }
-          @media (prefers-reduced-motion: reduce) { .level-up-choice { transition: none; } }
+          @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ { .level-up-choice { transition: none; } }
           .reward-title {
               font-family: 'JetBrains Mono', monospace;
               color: var(--gold);
@@ -8913,7 +8912,7 @@
               .reward-boon strong { grid-column: 2; grid-row: 1; font-size: .72rem; text-align: left; }
               .reward-boon small { grid-column: 2; grid-row: 2; font-size: .61rem; text-align: left; }
           }
-          @media (prefers-reduced-motion: reduce) {
+          @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
               .reward-card, .reward-charm, .loot-item, .run-charm-chip.charm-trigger, .victory-hero-art, .victory-title, .victory-particle, .victory-overlay { animation: none !important; transition: none !important; }
           }
           html.user-reduced-motion .reward-card,
@@ -10184,7 +10183,7 @@
             .weapon-card { min-height: 140px; padding: .55rem; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-breach.breach-arrival .breach-heading,
             #s-breach.breach-arrival .breach-ledger,
             #s-breach.breach-arrival .b-choice-head,
@@ -10924,7 +10923,7 @@
         .run-boon-resonance { display: inline-flex; align-items: center; gap: .22rem; max-width: 170px; padding: .18rem .36rem; border: 1px solid rgba(255, 224, 151, .66); border-radius: 999px; background: linear-gradient(105deg, rgba(121, 80, 159, .52), rgba(87, 69, 29, .42)); color: #fff0be; font: 900 .42rem/1.1 'JetBrains Mono', monospace; white-space: nowrap; box-shadow: 0 0 12px rgba(198, 156, 255, .18); }
         .run-boon-resonance.resonance-pulsing { position: relative; z-index: 2; animation: resonancePulse .72s cubic-bezier(.16,.84,.24,1); }
         @keyframes resonancePulse { 36% { transform: translateY(-2px) scale(1.16); filter: brightness(1.55); border-color: #fff0be; box-shadow: 0 0 24px rgba(255, 224, 151, .86), 0 0 34px rgba(198, 156, 255, .55); } }
-        @media (prefers-reduced-motion: reduce) { .run-boon-resonance.resonance-pulsing { animation: none !important; filter: brightness(1.25); } }
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ { .run-boon-resonance.resonance-pulsing { animation: none !important; filter: brightness(1.25); } }
         html.user-reduced-motion .run-boon-resonance.resonance-pulsing { animation: none !important; filter: brightness(1.25); }
         .stance-crest-icon {
             width: 20px;
@@ -11536,7 +11535,7 @@
             #s-fight .combo-text { font-size: 1.55rem; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-house .hs-player.moving,
             #hero-sprite.walking,
             #s-fight #hero-fight-sprite,
@@ -11700,7 +11699,7 @@
 
         @media (max-width: 600px) {
             .throne-upgrade-grid { grid-template-columns: minmax(0,1fr); }
-
+    
             .throne-upgrade-card p { min-height: 0; }
             .party-draft-grid { grid-template-columns: minmax(0, 1fr); gap: .38rem; }
             .party-draft-card { padding: .5rem; }
@@ -11715,7 +11714,7 @@
             #s-fight .party-ult-copy small { font-size: .42rem; }
             #s-fight .party-member-chip { font-size: .42rem; }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             .party-ult-button.ready, .party-member-chip, .party-member-chip.passive-trigger { animation: none !important; }
             .ultimate-cinematic.party-ultimate .ultimate-party-avatar,
             .ultimate-cinematic.party-ultimate.active .ultimate-party-glyph,
@@ -11779,7 +11778,7 @@
             #s-fight #enemy-fight-sprite.enemy-cistern-warden,
             #s-fight #enemy-fight-sprite.enemy-mireglass-oracle { width: min(260px, 88vw); height: min(260px, 74vw); }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-corridor .corr-entity-enemy.enemy-cistern-warden,
             #s-corridor .corr-entity-enemy.enemy-mireglass-oracle,
             #s-fight #enemy-fight-sprite.enemy-cistern-warden,
@@ -11843,7 +11842,7 @@
         @media (max-width: 600px) {
             #s-fight #enemy-fight-sprite.enemy-suds-colossus { width: min(270px, 88vw); height: min(270px, 74vw); }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-corridor .corr-entity-enemy.enemy-suds-colossus,
             #s-fight #enemy-fight-sprite.enemy-suds-colossus,
             #s-fight #enemy-fight-sprite.enemy-suds-colossus.suds-charged,
@@ -11952,10 +11951,10 @@
             .art-gallery-tab, .art-gallery-state { min-height:32px; padding:.38rem .48rem; font-size:.48rem; }
         }
         @media (max-width:390px) { .art-gallery-grid { grid-template-columns:minmax(0,1fr); } }
-        @media (prefers-reduced-motion:reduce) { #game-popover.art-gallery-open .art-gallery-card { animation:none; } #art-gallery .art-gallery-sheet { animation:none!important; background-position:var(--preview-still, 0% 0%) !important; } }
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ { #game-popover.art-gallery-open .art-gallery-card { animation:none; } #art-gallery .art-gallery-sheet { animation:none!important; background-position:var(--preview-still, 0% 0%) !important; } }
         html.user-reduced-motion #game-popover.art-gallery-open .art-gallery-card { animation:none; }
         html.user-reduced-motion #art-gallery .art-gallery-sheet { animation:none!important; background-position:var(--preview-still, 0% 0%) !important; }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-corridor .corr-entity-enemy.enemy-sump-leviathan,
             #s-fight #enemy-fight-sprite.enemy-sump-leviathan,
             #s-fight #enemy-fight-sprite.enemy-sump-leviathan.leviathan-riptide { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -11993,7 +11992,7 @@
         @media (max-width: 600px) {
             #s-fight #enemy-fight-sprite.enemy-porcelain-paladin { width: min(260px, 88vw); height: min(270px, 74vw); }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-corridor .corr-entity-enemy.enemy-porcelain-paladin,
             #s-fight #enemy-fight-sprite.enemy-porcelain-paladin,
             #s-fight #enemy-fight-sprite.enemy-porcelain-paladin.paladin-charged,
@@ -12033,7 +12032,7 @@
             .party-duo-avatar .companion-art { width: 14px; height: 21px; flex-basis: 14px; }
             .companion-sprite.companion-art { width: 29px; height: 36px; flex-basis: 29px; }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             .party-draft-em.companion-art, .companion-sprite.companion-art { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
         }
         html.user-reduced-motion .party-draft-em.companion-art,
@@ -12080,7 +12079,7 @@
             animation: supply-cache-float 2.8s ease-in-out infinite alternate !important;
         }
         @keyframes supply-cache-float { to { translate: 0 -5px; scale: 1.025; } }
-        @media (prefers-reduced-motion: reduce) { #s-corridor .corr-entity-treasure { animation: none !important; } }
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ { #s-corridor .corr-entity-treasure { animation: none !important; } }
         html.user-reduced-motion #s-corridor .corr-entity-treasure { animation: none !important; }
         .corr-cleaning-prop {
             position: absolute; bottom: 6%; z-index: 3; width: 72px; height: 84px;
@@ -12182,7 +12181,7 @@
             .corr-party-follower { width: 82px; height: 98px; }
             .corr-cleaning-prop { width: 52px; height: 64px; }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             .corr-party-follower, .corr-party-follower.moving, .corr-cleaning-prop,
             .party-member-chip.companion-attacking, .stomachache-rumble, .dizzy-wobble,
             .battle-toot-cloud-vfx span, .corr-party-follower.companion-attacking::before,
@@ -12237,7 +12236,7 @@
         @keyframes enemy-paladin-jet { 0%,100% { transform: translateX(0) scale(1); } 22% { transform: translateX(13px) translateY(-4px) scale(.93); } 54% { transform: translateX(-58px) translateY(-11px) scale(1.15) rotate(-4deg); } 76% { transform: translateX(-33px) scale(1.07); } }
         @keyframes enemy-plunger-jab { 0%,100% { transform: translateX(0) scale(1); } 28% { transform: translateX(16px) scale(.92,.98); } 62% { transform: translateX(-46px) scale(1.12) rotate(-5deg); } 82% { transform: translateX(-19px) scale(1.03); } }
         @keyframes enemy-paper-lash { 0%,100% { transform:translateX(0) rotate(0) scale(1); } 22% { transform:translateX(10px) rotate(4deg) scale(.94,.98); } 53% { transform:translateX(-44px) rotate(-8deg) scale(1.1,1.06); } 76% { transform:translateX(-20px) rotate(2deg) scale(1.04); } }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             .anim-atk-enemy[class*="enemy-attack-"] { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
         }
         html.user-reduced-motion .anim-atk-enemy[class*="enemy-attack-"] { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -12326,11 +12325,11 @@
         @keyframes companion-support-soap-bloom { 0% { opacity: 0; translate: -6px 12px; scale: .26; rotate: -14deg; } 38% { opacity: 1; scale: .95; } 100% { opacity: 0; translate: 20px -38px; scale: .7; rotate: 22deg; } }
         .companion-art.companion-art-animated { position: relative; background-image: none !important; overflow: visible; }
         .companion-frame-layer { position: absolute; left: 50%; bottom: 0; display: block; width: 100%; height: auto; max-height: 100%; aspect-ratio: 1 / 1; transform: translateX(-50%); pointer-events: none; background-repeat: no-repeat; background-size: 600% 400%; background-position: 0% 0%; animation: companion-sheet-idle 1.08s steps(6, jump-none) infinite; image-rendering: auto; }
-        .companion-frame-cat_basic { background-image: url('assets/sprites/companion_cat_basic_vanguard_frames.webp?v=grand-finale'); }
-        .companion-frame-star_fox { background-image: url('assets/sprites/companion_star_fox_astral_frames.webp?v=grand-finale'); }
-        .companion-frame-moss_rabbit { background-image: url('assets/sprites/companion_moss_rabbit_warden_frames.webp?v=grand-finale'); }
-        .companion-frame-storm_owl { background-image: url('assets/sprites/companion_storm_owl_artillerist_frames.webp?v=grand-finale'); }
-        .companion-frame-paper_mouse { background-image: url('assets/sprites/companion_paper_mouse_tidekeeper_frames.webp?v=grand-finale'); }
+        .companion-frame-cat_basic { background-image: url('assets/sprites/companion_cat_basic_vanguard_frames.webp'); }
+        .companion-frame-star_fox { background-image: url('assets/sprites/companion_star_fox_astral_frames.webp'); }
+        .companion-frame-moss_rabbit { background-image: url('assets/sprites/companion_moss_rabbit_warden_frames.webp'); }
+        .companion-frame-storm_owl { background-image: url('assets/sprites/companion_storm_owl_artillerist_frames.webp'); }
+        .companion-frame-paper_mouse { background-image: url('assets/sprites/companion_paper_mouse_tidekeeper_frames.webp'); }
         #s-house .hs-player {
             width: clamp(56px, 7vw, 88px);
             height: clamp(56px, 7vw, 88px);
@@ -12342,7 +12341,7 @@
             animation: hero-sheet-idle 1.08s steps(6, jump-none) infinite;
         }
         #s-house .hs-player.moving { animation: hero-sheet-walk .48s steps(6, jump-none) infinite; }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-house .hs-player { animation: none !important; background-position: 0% 0% !important; }
         }
         html.user-reduced-motion #s-house .hs-player { animation: none !important; background-position: 0% 0% !important; }
@@ -12373,7 +12372,7 @@
         @keyframes hero-sheet-walk { from { background-position: 0% 33.3333%; } to { background-position: 100% 33.3333%; } }
         @keyframes hero-sheet-attack { from { background-position: 0% 66.6667%; } to { background-position: 100% 66.6667%; } }
         @keyframes hero-sheet-support { from { background-position: 0% 100%; } to { background-position: 100% 100%; } }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-fight #hero-fight-sprite, #s-corridor .hero-sprite { animation: none !important; background-position: 0% 0% !important; }
         }
         html.user-reduced-motion #s-fight #hero-fight-sprite,
@@ -12407,7 +12406,7 @@
             pointer-events: none; animation: elite-ring-pulse 1.7s ease-in-out infinite alternate;
         }
         @keyframes elite-ring-pulse { from { opacity: .55; transform: translateX(-50%) scale(.94); } to { opacity: 1; transform: translateX(-50%) scale(1.04); } }
-        @media (prefers-reduced-motion: reduce) { #s-corridor .corr-entity-enemy.elite-guardian::after { animation: none; } }
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ { #s-corridor .corr-entity-enemy.elite-guardian::after { animation: none; } }
         html.user-reduced-motion #s-corridor .corr-entity-enemy.elite-guardian::after { animation: none; }
         #s-map .map-node.node-type-elite { background: linear-gradient(155deg, rgba(148, 104, 42, .98), rgba(48, 38, 25, .98)); border-color: rgba(255, 220, 137, .76); }
         #s-map .map-node.node-type-elite.available { box-shadow: 0 0 24px rgba(255, 206, 100, .3), inset 0 0 22px rgba(255, 222, 137, .1); }
@@ -12457,7 +12456,7 @@
         @keyframes enemy-sheet-telegraph { from { background-position: 0% 33.3333%; } to { background-position: 100% 33.3333%; } }
         @keyframes enemy-sheet-attack { from { background-position: 0% 66.6667%; } to { background-position: 100% 66.6667%; } }
         @keyframes enemy-sheet-hit { from { background-position: 0% 100%; } to { background-position: 100% 100%; } }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-fight #enemy-fight-sprite.enemy-action-sheet,
             #s-corridor .corr-entity-enemy.enemy-action-sheet { animation: none !important; background-position: var(--enemy-still, 0% 0%) !important; }
             #s-fight #enemy-fight-sprite.enemy-action-sheet.enemy-frame-walk,
@@ -12481,7 +12480,7 @@
         html.user-reduced-motion #s-corridor .corr-entity-enemy.enemy-fullbody.enemy-sump-leviathan.enemy-action-sheet,
         html.user-reduced-motion #s-corridor .corr-entity-enemy.enemy-fullbody.enemy-porcelain-paladin.enemy-action-sheet,
         html.user-reduced-motion #s-corridor .corr-entity-enemy.enemy-fullbody.enemy-suds-colossus.enemy-action-sheet { animation: none !important; background-position: var(--enemy-still, 0% 0%) !important; }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-fight #enemy-fight-sprite.enemy-action-sheet.enemy-sheet-four,
             #s-corridor .corr-entity-enemy.enemy-fullbody.enemy-action-sheet.enemy-sheet-four { animation:none !important; background-position:var(--enemy-still, 0% 0%) !important; }
         }
@@ -12508,7 +12507,7 @@
             #s-fight #enemy-fight-sprite.enemy-mega-king,
             #s-fight #enemy-fight-sprite.enemy-mega-fury { width: min(276px, 88vw); height: min(276px, 78vw); }
         }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-fight #enemy-fight-sprite.enemy-mega-king { filter: drop-shadow(0 0 16px rgba(246, 190, 82, .38)); }
             #s-fight #enemy-fight-sprite.enemy-mega-fury { filter: drop-shadow(0 0 18px rgba(186, 73, 255, .48)); }
         }
@@ -12521,11 +12520,11 @@
         @keyframes companion-sheet-walk { from { background-position: 0% 33.3333%; } to { background-position: 100% 33.3333%; } }
         @keyframes companion-sheet-attack { from { background-position: 0% 66.6667%; } to { background-position: 100% 66.6667%; } }
         @keyframes companion-sheet-support { from { background-position: 0% 100%; } to { background-position: 100% 100%; } }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             .companion-frame-layer { animation: none !important; background-position: 0% 0% !important; }
         }
         html.user-reduced-motion .companion-frame-layer { animation: none !important; background-position: 0% 0% !important; }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             .anim-atk-enemy[class*="enemy-attack-"] { animation-duration: .01ms !important; }
             .vfx-projectile::before,
             .vfx-projectile::after { animation: none !important; }
@@ -12618,14 +12617,14 @@
             92%, 100% { opacity: 0; }
         }
         @keyframes riposte-still { from { opacity: .82; } to { opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-fight .riposte-art.is-playing { background-position: 0% var(--second-row); animation: riposte-still .23s ease-out both; }
             .art-gallery-stage > .riposte-art { animation: none; background-position: 0% var(--second-row); }
         }
         html.user-reduced-motion #s-fight .riposte-art.is-playing { background-position: 0% var(--second-row); animation: riposte-still .23s ease-out both; }
         html.user-reduced-motion .art-gallery-stage > .riposte-art { animation: none; background-position: 0% var(--second-row); }
         html.user-reduced-motion #s-fight #hero-box.riposte-earned .hp-bar-wrap::before { display: none; }
-        @media (prefers-reduced-motion: reduce) {
+        @media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
             #s-fight #hero-box.riposte-earned .hp-bar-wrap::before { display: none; }
         }
         @media (max-width: 420px) {
@@ -12690,7 +12689,7 @@
         .battle-ally:is(.companion-attacking, .companion-supporting) {
             filter: drop-shadow(0 2px 6px #050409) drop-shadow(0 0 8px var(--party-accent));
         }
-        @media (prefers-reduced-motion: no-preference) {
+        @media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
             html:not(.user-reduced-motion) .battle-ally.companion-attacking { animation: ally-step .65s ease-out both; }
             html:not(.user-reduced-motion) .battle-ally.companion-supporting { animation: ally-cast .74s ease-out both; }
         }
@@ -12728,7 +12727,7 @@
             color: #ffe8ac; font-size: clamp(.85rem, 1.4vw, 1.22rem); border: 1px solid #ffc67891;
             font-variant-numeric: tabular-nums; background: linear-gradient(110deg, #772927f0, #24121bf5);
         }
-        @media (prefers-reduced-motion: no-preference) {
+        @media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
             html:not(.user-reduced-motion) .combat-readouts > span { animation: combat-readout-rise 1.15s ease-out both; }
         }
         @keyframes combat-readout-rise {
@@ -12973,7 +12972,7 @@
         #breach-party .lineup-info b { color: #93e8d1; font: 800 .61rem/1.3 'JetBrains Mono', monospace; }
         .weapon-card .weapon-card-tag { font: 600 .56rem/1.2 'Inter', sans-serif; }
         .weapon-card .weapon-card-tag .card-art { width: 1.65em; }
-        @media (prefers-reduced-motion: no-preference) {
+        @media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
             html:not(.user-reduced-motion) .lineup-lead { animation: hero-sheet-idle 1.08s steps(6, jump-none) infinite; }
             html:not(.user-reduced-motion) .lineup-lead.swing { animation: hero-sheet-attack .68s steps(6, jump-none) 1 both; }
             html:not(.user-reduced-motion) .party-draft-card:hover .companion-frame-layer {
@@ -13075,7 +13074,7 @@
             #s-fight #ultimate-cinematic .ultimate-cutin { grid-template-rows: 54% auto; }
             #ultimate-cinematic .ultimate-title { font-size: min(4vw, 6.5dvh); }
         }
-        @media (prefers-reduced-motion: no-preference) {
+        @media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
             html:not(.user-reduced-motion) #s-fight #ultimate-cinematic.active::before { animation: astral-arrival .95s ease-out both; }
             html:not(.user-reduced-motion) #ultimate-cinematic.active .ultimate-portrait-frame { animation: astral-rise .45s cubic-bezier(.16,.84,.23,1.08) both; }
             html:not(.user-reduced-motion) #ultimate-cinematic.active .ultimate-copy { animation: astral-rise .38s .12s both; }
@@ -13096,12 +13095,12 @@
             100% { opacity: 0; transform: scale(1.45); }
         }
     </style>
-    <link rel="stylesheet" href="game/chapter.css?v=grand-finale">
-    <script src="game/journey.js?v=grand-finale"></script>
-    <script src="game/stagecraft.js?v=grand-finale"></script>
-    <script src="game/duel.js?v=grand-finale"></script>
-    <script src="game/cistern.js?v=grand-finale"></script>
-    <script src="game/laundry.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="game/chapter.css">
+    <script src="game/journey.js"></script>
+    <script src="game/stagecraft.js"></script>
+    <script src="game/duel.js"></script>
+    <script src="game/cistern.js"></script>
+    <script src="game/laundry.js"></script>
 <style>
 #pq-homecoming{box-sizing:border-box;width:min(760px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #816f3f;border-radius:20px;background:#141617;color:#fbf0d7;box-shadow:0 24px 100px #000b;font-family:Georgia,serif;text-align:center}
 #pq-homecoming::backdrop{background:#08090bf2}
@@ -13124,51 +13123,68 @@
 @keyframes pqh-ripple{0%{opacity:0;transform:scale(.3)}24%{opacity:.55}100%{opacity:0;transform:scale(1.5)}}
 @media (max-width:430px){.pqh-window{left:15%;width:20%}.pqh-frame::after{box-shadow:inset 0 0 34px 5px #08080d99}}
 @media (max-height:450px){.pqh-frame{height:clamp(125px,42vh,180px)}.pqh-caption{padding-block:12px}.pqh-caption p{margin-bottom:10px}}
-@media (prefers-reduced-motion:reduce){.pqh-seal{animation:none}.pqh-ripple{display:none}}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */{.pqh-seal{animation:none}.pqh-ripple{display:none}}
 </style>
-    <link rel="stylesheet" href="chronicle.css?v=grand-finale">
-    <script src="chronicle.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/director.css?v=grand-finale">
-    <script src="game/director.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/baths.css?v=grand-finale">
-    <script src="game/baths.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/loot.css?v=grand-finale">
-    <script src="game/loot.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/shop.css?v=grand-finale">
-    <script src="game/shop.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/regent.css?v=grand-finale">
-    <script src="game/regent.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/battle-book.css?v=grand-finale">
-    <script src="game/battle-book.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/dojo.css?v=grand-finale">
-    <script src="game/dojo.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/field-guide.css?v=grand-finale">
-    <link rel="stylesheet" href="game/stagecraft.css?v=grand-finale">
-    <link rel="stylesheet" href="game/tide.css?v=grand-finale">
-    <script src="game/tide.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/revue.css?v=grand-finale">
-    <script src="game/revue.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/impact.css?v=grand-finale">
-    <script src="game/impact.js?v=grand-finale"></script>
-    <script src="game/legacy.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/folio.css?v=grand-finale">
-    <script src="game/folio.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/margot.css?v=grand-finale">
-    <script src="game/margot.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/playbook.css?v=grand-finale">
-    <script src="game/playbook.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/counterplay.css?v=grand-finale">
-    <script src="game/counterplay.js?v=grand-finale"></script>
-    <script src="game/countercall.js?v=grand-finale"></script>
-    <script src="game/review.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/cistern.css?v=grand-finale">
-    <script src="game/field-guide.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/spin.css?v=grand-finale">
-    <script src="game/spin.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/finale.css?v=grand-finale">
-    <script src="game/finale.js?v=grand-finale"></script>
-    <link rel="stylesheet" href="game/encore.css?v=grand-finale">
-    <script src="game/encore.js?v=grand-finale"></script>
+    <link rel="stylesheet" href="chronicle.css">
+    <script src="chronicle.js"></script>
+    <link rel="stylesheet" href="game/director.css">
+    <script src="game/director.js"></script>
+    <link rel="stylesheet" href="game/baths.css">
+    <script src="game/baths.js"></script>
+    <link rel="stylesheet" href="game/loot.css">
+    <script src="game/loot.js"></script>
+    <link rel="stylesheet" href="game/shop.css">
+    <script src="game/shop.js"></script>
+    <link rel="stylesheet" href="game/regent.css">
+    <script src="game/regent.js"></script>
+    <link rel="stylesheet" href="game/battle-book.css">
+    <script src="game/battle-book.js"></script>
+    <link rel="stylesheet" href="game/dojo.css">
+    <script src="game/dojo.js"></script>
+    <link rel="stylesheet" href="game/field-guide.css">
+    <link rel="stylesheet" href="game/stagecraft.css">
+    <link rel="stylesheet" href="game/tide.css">
+    <script src="game/tide.js"></script>
+    <link rel="stylesheet" href="game/revue.css">
+    <script src="game/revue.js"></script>
+    <link rel="stylesheet" href="game/impact.css">
+    <script src="game/impact.js"></script>
+    <script src="game/legacy.js"></script>
+    <link rel="stylesheet" href="game/folio.css">
+    <script src="game/folio.js"></script>
+    <link rel="stylesheet" href="game/margot.css">
+    <script src="game/margot.js"></script>
+    <link rel="stylesheet" href="game/playbook.css">
+    <script src="game/playbook.js"></script>
+    <link rel="stylesheet" href="game/counterplay.css">
+    <script src="game/counterplay.js"></script>
+    <script src="game/countercall.js"></script>
+    <script src="game/review.js"></script>
+    <link rel="stylesheet" href="game/cistern.css">
+    <script src="game/field-guide.js"></script>
+    <link rel="stylesheet" href="game/spin.css">
+    <script src="game/spin.js"></script>
+    <link rel="stylesheet" href="game/finale.css">
+    <script src="game/finale.js"></script>
+    <link rel="stylesheet" href="game/encore.css">
+    <script src="game/encore.js"></script>
+    <link rel="stylesheet" href="game/cinema.css">
+    <script src="game/cinema.js"></script>
+    <script src="game/overture.js"></script>
+    <link rel="stylesheet" href="game/crown.css">
+    <script src="game/crown.js"></script>
+    <link rel="stylesheet" href="game/palace.css">
+    <script src="game/palace.js"></script>
+    <link rel="stylesheet" href="game/combat-anim.css">
+    <script src="game/combat-anim.js"></script>
+    <link rel="stylesheet" href="game/card-cinema.css">
+    <script src="game/card-props.js"></script>
+    <script src="game/card-cinema.js"></script>
+    <link rel="stylesheet" href="game/overdrive-cinema.css">
+    <script src="game/overdrive-cinema.js"></script>
+    <script src="game/soundscape.js"></script>
+    <link rel="stylesheet" href="game/ambiance.css">
+    <script src="game/ambiance.js"></script>
 </head>
 
 <body>
@@ -13990,6 +14006,7 @@
             Dojo.pip,
             { name: 'Three-Ply Trickster', em: '🧻', hp: 48, atkBonus: 0, sprite: 'assets/sprites/enemy_three_ply_trickster.png', sheet: 'assets/sprites/dc-enemy_three_ply_trickster_sheet.webp', sheetFrames: 4, phases: PAPER_TRICKSTER_PHASES, intro: 'Its ribbon trap makes next turn’s cards cost +1. Brace for the three-hit flurry, then punish its paper fortress.' },
             ...Baths.rivals,
+            Palace.lord,
             ...Legacy.foes,
             Duel.guardian,
             { name: 'The Mega Cat', em: '💀', hp: Regent.hp, atkBonus: 0, sprite: 'assets/sprites/dc-royal.webp' },
@@ -14010,6 +14027,7 @@
             'Suds Colossus': { art: 'assets/sprites/enemy_suds_colossus.png', pos: 'right -4px bottom -12px', size: '58% auto', opacity: '.22', accent: 'rgba(87, 235, 220, 0.24)' },
             [Dojo.pip.name]: { art: Dojo.pip.sprite, pos: 'right -5px bottom -12px', size:'56% auto', opacity:'.2', accent:'rgba(249,183,85,.22)' },
             'Three-Ply Trickster': { art: 'assets/sprites/enemy_three_ply_trickster.png', pos: 'right -5px bottom -12px', size: '58% auto', opacity: '.23', accent: 'rgba(229, 199, 143, 0.22)' },
+            [Palace.lord.name]: { art: Palace.lord.sprite, pos: 'right -6px bottom -12px', size: '58% auto', opacity: '.22', accent: 'rgba(255, 178, 86, 0.24)' },
         };
         const BESTIARY_STORAGE_KEY = 'poopquest_bestiary_v1';
         function readBestiaryDiscoveries() {
@@ -14045,6 +14063,7 @@
             { id: 'n8', type: 'treasure', em: '💎', label: 'CACHE', desc: '+2 HP · −2 Stress · +25 ATP', detail: 'A safe cache before the throne: restore 2 HP, remove 2 Stress, and gain 25 ATP.', floor: 3, slot: 2 },
             { id: 'n9', type: 'boss', em: '☠', label: 'BOSS', desc: 'Final battle', detail: 'Defeat The Mega Cat to finish the run.', floor: 4, slot: 0 },
             { id:'n11', type:'fight', label:'Steam Court', floor:1, slot:3 },
+            { id:'n14', type:'fight', label:'Koi Palace', floor:1, slot:3 },
             ...Legacy.foes.map(e=>({id:e.line,type:'fight',label:e.train,floor:1,slot:4,desc:e.intro})),
             { id: 'n10', type: 'elite', em: '◉', label: 'Ninth Stall', desc: 'Optional · The Hush', detail: 'Optional dungeon. Defeat The Hush to win a second life for the rest of the run. A fusion interrupts its first eclipse.', floor: 4, slot: 1 },
         ];
@@ -14829,11 +14848,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             openBestiary() { FieldGuide.open(); },
             artGalleryCatalog() {
                 const companionSheets = {
-                    cat_basic: 'assets/sprites/companion_cat_basic_vanguard_frames.webp?v=grand-finale',
-                    star_fox: 'assets/sprites/companion_star_fox_astral_frames.webp?v=grand-finale',
-                    moss_rabbit: 'assets/sprites/companion_moss_rabbit_warden_frames.webp?v=grand-finale',
-                    storm_owl: 'assets/sprites/companion_storm_owl_artillerist_frames.webp?v=grand-finale',
-                    paper_mouse: 'assets/sprites/companion_paper_mouse_tidekeeper_frames.webp?v=grand-finale',
+                    cat_basic: 'assets/sprites/companion_cat_basic_vanguard_frames.webp',
+                    star_fox: 'assets/sprites/companion_star_fox_astral_frames.webp',
+                    moss_rabbit: 'assets/sprites/companion_moss_rabbit_warden_frames.webp',
+                    storm_owl: 'assets/sprites/companion_storm_owl_artillerist_frames.webp',
+                    paper_mouse: 'assets/sprites/companion_paper_mouse_tidekeeper_frames.webp',
                 };
                 const hero = [{
                     title: 'The Flush Knight', kicker: 'HERO · RUSTY PLUNGER',
@@ -15030,11 +15049,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 return true;
             },
             loadSettings() {
-                const settings = { volume: 0.7, reducedMotion: false, textScale: 1, controlHints: 'auto' };
+                const settings = { volume: 0.7, music: true, reducedMotion: false, textScale: 1, controlHints: 'auto' };
                 try {
                     const saved = JSON.parse(localStorage.getItem('pq_settings_v1') || '{}');
                     const volume = Number(saved.volume);
                     if (Number.isFinite(volume)) settings.volume = Math.max(0, Math.min(1, volume));
+                    if (typeof saved.music === 'boolean') settings.music = saved.music;
                     if (typeof saved.reducedMotion === 'boolean') settings.reducedMotion = saved.reducedMotion;
                     const textScale = Number(saved.textScale);
                     if (Number.isFinite(textScale)) settings.textScale = Math.max(0.9, Math.min(1.2, textScale));
@@ -15045,6 +15065,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             applySettings() {
                 const settings = G.settings || (G.settings = G.loadSettings());
                 SFX.setVolume(settings.volume);
+                SFX.setMusicEnabled?.(settings.music !== false);
                 document.documentElement.style.fontSize = `${Math.round(settings.textScale * 100)}%`;
                 document.documentElement.classList.toggle('user-reduced-motion', settings.reducedMotion);
                 const controlHints = settings.controlHints === 'auto'
@@ -15057,6 +15078,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const settingsOutput = document.getElementById('settings-volume-output');
                 if (settingsVolume) settingsVolume.value = String(settings.volume);
                 if (settingsOutput) settingsOutput.value = `${Math.round(settings.volume * 100)}%`;
+                const musicToggle = document.getElementById('settings-music');
+                if (musicToggle) musicToggle.checked = settings.music !== false;
                 const motionToggle = document.getElementById('settings-reduced-motion');
                 if (motionToggle) motionToggle.checked = settings.reducedMotion;
                 const textSize = document.getElementById('settings-text-size');
@@ -15071,6 +15094,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (key === 'volume') {
                     const volume = Number(value);
                     if (Number.isFinite(volume)) settings.volume = Math.max(0, Math.min(1, volume));
+                } else if (key === 'music') {
+                    settings.music = Boolean(value);
                 } else if (key === 'reducedMotion') {
                     settings.reducedMotion = Boolean(value);
                 } else if (key === 'textScale') {
@@ -15179,6 +15204,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             </select>
                             <div class="settings-hint">Choose which instructions appear in How to Play. Press ? to open it during a run.</div>
                         </div>
+                        <label class="settings-toggle" for="settings-music">
+                            <input type="checkbox" id="settings-music" ${settings.music !== false ? 'checked' : ''} onchange="G.updateSetting('music', this.checked)">
+                            <span class="settings-toggle-copy"><strong>Background music</strong><span class="settings-hint">Adaptive soundtrack for each region, duel, and boss.</span></span>
+                        </label>
                         <label class="settings-toggle" for="settings-reduced-motion">
                             <input type="checkbox" id="settings-reduced-motion" ${settings.reducedMotion ? 'checked' : ''} onchange="G.updateSetting('reducedMotion', this.checked)">
                             <span class="settings-toggle-copy"><strong>Reduce motion</strong><span class="settings-hint">Calms animation and screen effects.</span></span>
@@ -15945,7 +15974,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 document.getElementById('house-pprev').textContent = first
                     ? first+'   /   '+CARDS[FOOD_CARDS[first][0]].name+' opens your first battle'
                     : 'Supper at the cottage      ·      ? for controls';
-
+                
                 if (btn) btn.disabled = totalPrepared < 2;
                 if (btnMain) btnMain.textContent = totalPrepared >= 2 ? 'Enter Toilet Dimension' : 'Approach the Toilet';
                 if (btnSub) {
@@ -16245,7 +16274,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 // Group by floor
                 const floors = { 1: [], 2: [], 3: [], 4: [] };
                 const floorLabels = { 1: 'Small Intestine', 2: 'Large Intestine', 3: 'Gurgleworks', 4: 'Sacred Flush' };
-                MAP_DEF.filter(n=>n.id!=='n11' && !Legacy.line(n.id)).forEach(n => floors[n.floor].push(n));
+                MAP_DEF.filter(n=>n.id!=='n11' && n.id!=='n14' && !Legacy.line(n.id)).forEach(n => floors[n.floor].push(n));
                 // Determine available nodes
                 const available = G.getAvailableNodes();
                 [1, 2, 3, 4].forEach(fl => {
@@ -16257,7 +16286,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         div.type = 'button';
                         const isCleared = S.mapCleared.includes(node.id);
                         const isAvail = available.includes(node.id);
-                        const isRecommended = S.mapCleared.every(id=>id==='n11') && node.id === 'n1';
+                        const isRecommended = S.mapCleared.every(id=>id==='n11'||id==='n14') && node.id === 'n1';
                         const nodeDetail = node.detail || node.desc;
                         div.className = 'map-node node-type-' + node.type + (node.type === 'boss' ? ' boss-node' : '') + (isCleared ? ' cleared' : isAvail ? ' available' : ' locked');
                         if (isRecommended) div.classList.add('recommended');
@@ -16277,7 +16306,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     });
                     container.appendChild(row);
                 });
-                Baths.gate(container);
+                Palace.gates(container);
                 Legacy.gates(container);
                 // Draw SVG connections after nodes are placed
                 requestAnimationFrame(() => {
@@ -16304,7 +16333,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 document.getElementById('map-status').insertAdjacentHTML('beforeend', ` &nbsp;·&nbsp; <span style="color:#f0d386" title="Permanent currency for the Royal Throne Workshop">👑 ${readThroneMeta().seals} Seals</span>`);
                 // Keep the entire fork in view. Let the player inspect one branch at a time.
                 const route = id => MAP_DEF.find(n => n.id===id);
-                const preferred = S.mapCleared.some(id=>id!=='n11') ? available.reduce((best,id)=>
+                const preferred = S.mapCleared.some(id=>id!=='n11'&&id!=='n14') ? available.reduce((best,id)=>
                     !best || route(id).floor>route(best).floor ? id : best,null) : 'n1';
                 if(preferred) Director.preview(preferred);
                 const runKit = document.getElementById('map-run-kit');
@@ -16419,7 +16448,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             getAvailableNodes() {
                 const detour=Legacy.detours();
                 if(!S.mapCleared.includes('n11'))detour.push('n11');
-                if(S.mapCleared.every(id=>id==='n11' || Legacy.line(id)))detour.push('n0','n1','n2');
+                if(!S.mapCleared.includes('n14'))detour.push('n14');
+                if(S.mapCleared.every(id=>id==='n11' || id==='n14' || Legacy.line(id)))detour.push('n0','n1','n2');
                 for(const e of Legacy.foes){
                     if(S.mapCleared.includes(e.line) && !S.mapCleared.includes(e.route))detour.push(e.route);
                 }
@@ -16441,6 +16471,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (S.screen !== 'map' || !G.getAvailableNodes().includes(nodeId) ||
                     !MAP_DEF.some(n=>n.id===nodeId && n.type===type)) return;
                 if(nodeId==='n11')return Baths.open();
+                if(nodeId==='n14')return Palace.open();
                 S.mapCurrent = nodeId;
                 S._bookmark=null;
                 if (type === 'fight' || type === 'elite' || type === 'boss') {
@@ -16573,7 +16604,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._leavingRoom = false;
                 S._nearCorrEnt = null;
                 S._corridorEnemy = null;
-                const ninth = S.mapCurrent === 'n10', court = S.mapCurrent==='n11', railway=Legacy.line(S.mapCurrent);
+                const ninth = S.mapCurrent === 'n10', court = S.mapCurrent==='n11', palace = S.mapCurrent==='n14', railway=Legacy.line(S.mapCurrent);
                 S._corridorIsBoss = isBoss;
                 const routeNode = MAP_DEF.find(item => item.id === S.mapCurrent);
                 S._corridorIsElite = !isBoss && routeNode?.type === 'elite';
@@ -16594,6 +16625,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     corrScreen.classList.toggle('corr-boss', !!isBoss);
                     corrScreen.classList.toggle('ninth-stall', ninth);
                     corrScreen.classList.toggle('steam-baths', court);
+                    corrScreen.classList.toggle('koi-palace', palace);
                     corrScreen.classList.toggle('night-line', !!railway);
                     if (region && !railway) corrScreen.classList.add(region.cssClass);
                 }
@@ -16610,6 +16642,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     Legacy.spawn(railway);
                 } else if (court) {
                     Baths.spawn();
+                } else if (palace) {
+                    Palace.spawn();
                 } else if (ninth) {
                     S._corridorEnemy = Duel.guardian;
                     S.corrEnts = [
@@ -16620,12 +16654,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     S.corrEnts.push({ id: 'boss', type: 'enemy', x: 46, em: '👑', name: 'The Mega Cat', active: true });
                 } else {
                     // The first passage teaches the encounter loop with a visible threat and reward.
-                    const openingEncounter = ((S.floorsCleared || 0) === S.mapCleared.filter(id=>id==='n11'||Legacy.line(id)).length) && !S._corridorIsElite;
+                    const openingEncounter = ((S.floorsCleared || 0) === S.mapCleared.filter(id=>id==='n11'||id==='n14'||Legacy.line(id)).length) && !S._corridorIsElite;
                     const firstEncounter = openingEncounter && region?.id === 'smallIntestine';
                     if (openingEncounter || Math.random() < 0.4) {
                         S.corrEnts.push({ id: 't1', type: 'treasure', x: openingEncounter ? 82 : 80 + Math.random() * 50, em: '🧻', name: 'Sacred Supply Cache', active: true });
                     }
-                    const normalEnemies = ENEMIES.filter(item => item.name !== 'The Mega Cat' && item !== Duel.guardian && item !== Dojo.pip && !item.steam && !item.line);
+                    const normalEnemies = ENEMIES.filter(item => item.name !== 'The Mega Cat' && item !== Duel.guardian && item !== Dojo.pip && item !== Palace.lord && !item.steam && !item.line);
                     const encounterPool = normalEnemies.filter(item => region?.enemies.includes(item.name));
                     const _e = S.mapCurrent==='n3' ? Dojo.guests()[0] : firstEncounter
                         ? normalEnemies.find(item => item.name === 'Cat Ninja')
@@ -16635,7 +16669,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     S.corrEnts.push({ id: 'door', type: 'door', x: firstEncounter ? 126 : S.mapCurrent==='n3' ? 220 : 290, em: '🚪', name: 'Exit', active: true });
                 }
 
-                document.getElementById('corr-title').textContent = railway ? railway.train+' · The Midnight Line' : court ? 'The Steam Court · Royal Hot Springs' : ninth ? 'The Ninth Stall · Chapel of the Silent Flush' : isBoss
+                document.getElementById('corr-title').textContent = railway ? railway.train+' · The Midnight Line' : palace ? 'Koi Palace · Terrace of the Golden Shogun' : court ? 'The Steam Court · Royal Hot Springs' : ninth ? 'The Ninth Stall · Chapel of the Silent Flush' : isBoss
                     ? 'The Royal Throne'
                     : region?.id === 'largeIntestine' ? 'Soapstone Galleries · The Drowned Belfry'
                     : region?.id === 'gurgleworks' ? 'The Gurgleworks · Royal Service Tunnels'
@@ -16643,7 +16677,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 document.getElementById('corr-zone-lbl').textContent = isBoss
                     ? 'A / D  TO WALK    ·    E TO CHALLENGE'
                     : 'A / D  TO WALK    ·    CLICK A TARGET    ·    E TO INTERACT';
-                document.getElementById('corr-status').textContent = court ? S._corridorEnemy.name + '   ·   “' + S._corridorEnemy.quote + '”' : isBoss
+                document.getElementById('corr-status').textContent = palace ? 'Goldie the Unflushable   ·   Crown Fusion turns one attack into a heal.' : court ? S._corridorEnemy.name + '   ·   “' + S._corridorEnemy.quote + '”' : isBoss
                     ? 'The Mega Cat awaits · Move close, then E to challenge.'
                     : S._corridorEnemy?.name === 'Cat Ninja'
                         ? 'Cat Ninja · Win on turn 1 or play Block and stop every hit to learn Moonpaw.'
@@ -17163,7 +17197,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 Dojo.invite();
                 Margot.place();
                 G.show('corridor');
-                document.getElementById('corr-status').textContent = Legacy.line(S.mapCurrent) ? 'Ticket punched · Take the exit to open the '+Legacy.line(S.mapCurrent).stop+' shortcut.' : S.mapCurrent === 'n11' ? S._corridorEnemy.prize+' won · Head to the exit to equip it.' : S.mapCurrent === 'n10'
+                document.getElementById('corr-status').textContent = Legacy.line(S.mapCurrent) ? 'Ticket punched · Take the exit to open the '+Legacy.line(S.mapCurrent).stop+' shortcut.' : S.mapCurrent === 'n14' ? 'Royal Fishbowl won · Head to the exit to equip it.' : S.mapCurrent === 'n11' ? S._corridorEnemy.prize+' won · Head to the exit to equip it.' : S.mapCurrent === 'n10'
                     ? 'Last Ply acquired · One extra life. The toilet owes you a refund.'
                     : 'Enemy defeated! Continue exploring...';
                 Journey.save();
@@ -17298,6 +17332,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
                 document.getElementById('s-fight').classList.toggle('night-line',!!Legacy.line(S.mapCurrent));
                 Baths.start();
+                Palace.enter();
                 Regent.start();
                 Dojo.start();
                 if (!S._spin) G.recordBestiaryDiscovery(S.enemy.name);
@@ -17315,6 +17350,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S.block = 0; S.turn = 1; S.energyPenalty = 0; S._blockAnchored = false;
                 document.querySelectorAll('#s-fight .riposte-art.is-playing').forEach(art => art.classList.remove('is-playing'));
                 G.show('fight');
+                if (window.Soundscape) { SFX.setIntensity?.(0); SFX.setMusicMode(Soundscape.resolveFightMode()); }
+                if (typeof Ambiance !== 'undefined') Ambiance.mount('fight');
                 document.getElementById('s-fight').scrollTop = 0;
                 G.updateBristol(0);
                 const sphincterBanner = document.getElementById('sphincter-banner');
@@ -17400,7 +17437,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._bondUsed=false;
                 S._bondPlays={};
                 S._weaponPerksTriggered = { attack: false, skill: false };
-                S.pounceCharge = 0;
+                S.pounceCharge = Palace.charge();
                 S.pounceUsedThisTurn = false;
                 S._ultimateAnimating = false;
                 if (S.playerTaunt > 0) S.playerTaunt--;
@@ -17552,6 +17589,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 triggeredCharms.forEach(id => G.pulseRunCharm(id));
                 const hudTurn = document.getElementById('hud-turn');
                 hudTurn.textContent = 'Turn ' + S.turn;
+                if (typeof Ambiance !== 'undefined') Ambiance.onTurnStart(S.turn);
                 hudTurn.classList.remove('turn-pop');
                 void hudTurn.offsetWidth; // reflow
                 hudTurn.classList.add('turn-pop');
@@ -17647,7 +17685,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 return true;
             },
             animateTagIn(ally, card) {
-                if (G.settings?.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                if (G.settings?.reducedMotion || document.documentElement.classList.contains('user-reduced-motion')) return;
                 const actor = document.getElementById('battle-' + ally.id);
                 if (!actor || !card?.isConnected) return;
                 const origin = actor.getBoundingClientRect();
@@ -17919,7 +17957,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                           G.createParticleExplosion('hero-box', 36, 'clean');
                       }
                   }
-                  if (S.cardsPlayedThisTurn === 5 && !G.settings?.reducedMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                  if (S.cardsPlayedThisTurn === 5 && !G.settings?.reducedMotion && !document.documentElement.classList.contains('user-reduced-motion')) {
                       const sweep = document.createElement('div');
                       sweep.className = 'clean-sweep-burst';
                       sweep.setAttribute('aria-hidden', 'true');
@@ -18002,7 +18040,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     G.spawnFloatingText('hero-box', '−3 STRESS', 'ft-heal');
                 }
 
-
+                
                   if (S.charms?.includes('emergency_roll') && !S._emergencyRollUsed &&
                       ((S.hero.buffs?.dizzy || 0) > 0 || (S.hero.buffs?.stomachAche || 0) > 0)) {
                       S._emergencyRollUsed = true;
@@ -18432,6 +18470,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 hp ??= enemy.hp - (enemy.buffs?.poison || 0);
                 if (hp <= 0) return null;
                 if (enemy.rival) return Baths.intent(enemy);
+                if (Palace.inside(enemy)) return Palace.intent(enemy);
                 if (enemy.name === Duel.guardian.name) return Duel.hushIntent(hp,enemy);
                 if (enemy.isBoss) {
                     const threshold = enemy.maxHp * Regent.threshold();
@@ -18462,6 +18501,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             syncEnemyIntent() {
                 if (!S.enemy) return;
                 Baths.sync();
+                Palace.sync();
                 Regent.sync();
                 Dojo.sync();
                 Tide.sync();
@@ -18681,7 +18721,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!caster || !spell) return;
                 const attack = card.type === 'attack';
                 G.animatePartyAttack(ally.id, G.signaturePose(ally.id));
-                const reduced = G.settings?.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const reduced = G.settings?.reducedMotion || document.documentElement.classList.contains('user-reduced-motion');
                 const bounds = scene.getBoundingClientRect();
                 const origin = caster.getBoundingClientRect();
                 const target = document.getElementById(attack ? 'enemy-fight-sprite' : 'hero-fight-sprite').getBoundingClientRect();
@@ -18845,11 +18885,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.startPlayerTurn();
                     };
 
-                    if (status || ['silence','reflect','jam','pump'].includes(phase.type)) {
+                    if (status || ['silence','reflect','jam','pump','pardon'].includes(phase.type)) {
                         const done=HitReview.special(phase,status,advanceTurn);
                         if (status) return Tide.castStatus(phase,done);
                         if (phase.type==='silence') return Dojo.hiccup(done);
                         if (phase.type==='reflect') return Baths.resolve(done);
+                        if (phase.type==='pardon') return Palace.pardon(phase,done);
                         if (phase.type==='jam') return Regent.jam(phase,done);
                         return Regent.pump(phase,done);
                     }
@@ -19312,6 +19353,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   // If victory happens before End Turn, consume the Weak duration after
                   // its affected player turn so it cannot leak into the next encounter.
                   G.tickPlayerWeak();
+                  if (typeof CombatAnim !== 'undefined' && S.enemy && !S.enemy._koShown) {
+                      S.enemy._koShown = true;
+                      CombatAnim.koFinish(!!S.enemy.isBoss);
+                  }
                   SFX.play('win');
                   const xpGain = G.awardRunXP();
                   G.updateFightUI();
@@ -19330,6 +19375,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   lootCont.innerHTML = '';
                   overlay.classList.toggle('boss-victory', !!S.enemy.isBoss);
                   overlay.classList.toggle('bath-victory', !!S.enemy.rival);
+                  overlay.classList.toggle('palace-victory', Palace.inside());
                   
                   // Logic to generate random loot visual
                   let atpGain = 10 + Math.floor(Math.random() * 20) + (S.enemy.isElite ? 15 : 0);
@@ -19442,6 +19488,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                       const r=S.enemy.rival;
                       lootCont.insertAdjacentHTML('afterbegin',`<div class="bath-prize">${Baths.icon(r)}<strong>${r.prize}</strong><span>${r.perk}</span></div>`);
                   }
+                  if (Palace.inside()) lootCont.insertAdjacentHTML('afterbegin',Palace.prize());
                   if (S.enemy.name === Duel.guardian.name) lootCont.insertAdjacentHTML('afterbegin',
                     '<div class="last-ply-prize"><i class="dc-ply" aria-hidden="true"></i><strong>Last Ply · Extra life</strong>Return with 6 HP after one lethal hit.</div>');
                   Loot.open(overlay);
@@ -19993,7 +20040,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (isEnemyProjectile && S.enemy.rival) Baths.whistle(S.enemy.rival);
                 try { window.SFX?.play(isEnemyProjectile ? 'enemy' : type === 'pounce' ? 'pounce' : `spell-${projectileType}`, isEnemyProjectile ? 0.5 : 0.62); } catch(e) {}
 
-                const reducedMotion = !!G.settings?.reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const reducedMotion = !!G.settings?.reducedMotion || document.documentElement.classList.contains('user-reduced-motion');
                 const projectileProfiles = {
                     'bath-admiral': {duration:485,arc:-18,spin:14,start:.48,end:1.04},
                     'bath-mousse': {duration:680,arc:-75,spin:95,start:.24,end:1.34},
@@ -20464,7 +20511,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             btnClick: function() { return this.play('click'); },
             loot: function() { return this.play('loot'); }
         };
-        
+
+        if (window.Soundscape) Soundscape.install(SFX);
+
         G.settings = G.loadSettings();
         G.applySettings();
 

@@ -61,7 +61,7 @@
 .ledge-art i:nth-child(2) {left:56%;background-position:center bottom;bottom:-10%;height:86%;translate:calc(var(--near,0vw) * 1.6) 0}
 .ledge-art i:last-child {left:92%;background-position:right bottom;height:98%;translate:calc(var(--near,0vw) * .78) 0}
 html.user-reduced-motion #s-corridor #corr-viewport {--near:0vw!important;--drift:0%!important}
-@media (prefers-reduced-motion:reduce) {#s-corridor #corr-viewport {--near:0vw!important;--drift:0%!important}}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {#s-corridor #corr-viewport {--near:0vw!important;--drift:0%!important}}
 
 /* Anchor the plume to Cerulean's mouth in atlas coordinates. Extra space
    to the right carries spray well past the end of the source painting. */
@@ -92,7 +92,7 @@ html.user-reduced-motion #s-corridor #corr-viewport {--near:0vw!important;--drif
  100% {translate:-10% 0}
 }
 html.user-reduced-motion #vault-flow {display:none}
-@media (prefers-reduced-motion:reduce) {#vault-flow {display:none}}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {#vault-flow {display:none}}
 
 /* The bottom of the fourth lightning frame shares space with the next row. */
 .party-spell[data-spell="storm_owl"] {

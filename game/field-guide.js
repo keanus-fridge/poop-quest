@@ -3,6 +3,7 @@
 const FieldGuide={
     location(e){
         if(e.line)return ['The Midnight Line','Win '+e.wins+(e.wins===1?' run':' runs')+' against Mega Cat. Board the '+e.train+' to unlock a shortcut to the '+e.stop+'.','night-line'];
+        if(e===Palace.lord)return ['Koi Palace','Visit the Koi Palace on the map. Combine a Limit and a Duel to cast Crown Fusion.','palace-of-plenty'];
         if(e.steam)return ['Steam Court','Visit the Steam Court on the map. Choose one of three bathhouse duels.','steam-court'];
         if(e===Duel.guardian)return ['Ninth Stall','After floor three, make a detour to the Ninth Stall before the throne.','bg_ninth_stall'];
         if(e.name==='The Mega Cat')return ['Royal Throne','Finish three floors and go to the throne. Bring a Block card.','royal-gallery'];
@@ -58,7 +59,7 @@ const FieldGuide={
         // On his first turn the piper always checks the notes before the HP trigger.
         if(next&&Dojo.soloActive()&&foe.notes){
             sections.push(this.damageLine('After one more hit',Dojo.solo(foe.notes-1)));
-        }else if(next&&!foe.rival&&!Dojo.soloActive()){
+        }else if(next&&!foe.rival&&!Palace.inside(foe)&&!Dojo.soloActive()){
             const interrupt=foe.isBoss?!foe.phaseTwo:entry===Duel.guardian||(!foe.berserked&&Dojo.lesson());
             if(interrupt && afterPoison>limit && !next.interrupted && !foe.bell){
                 sections.push(this.damageLine('At '+limit+' HP or less',G.nextEnemyMove(limit)));
@@ -187,6 +188,8 @@ const FieldGuide={
                 'Win on turn one or play Block and stop every hit.';
             notes=`<div class="fg-note"><b>${title}</b> at half HP &nbsp; · &nbsp; ${damage}${hits>1?' × '+hits:''} base damage${extra}</div>
               <div class="fg-tip">${cardArtwork(cid)}<div><b>${earned?'Earned':'Learn'} ${CARDS[cid].name}</b> &nbsp; ${CARDS[cid].desc}<p>${learn} Choose reward 1.</p></div></div>`;
+        }else if(e===Palace.lord){
+            notes=`<div class="fg-tip">${Palace.bowl()}<div><b>Royal Fishbowl</b> &nbsp; ${Palace.gift}<p>Starts turns 1 and 2 with +2 Limit charge. Cast Crown Fusion to turn Goldie’s attack into a 4 HP heal.</p></div></div>`;
         }else if(e.steam){
             notes=`<div class="fg-tip">${Baths.icon(e)}<div><b>${e.prize}</b> &nbsp; ${e.perk}<p>Reflect the spell to deal ${e.counter} damage. Win the duel to keep the prize for this run.</p></div></div>`;
         }else if(e===Duel.guardian){

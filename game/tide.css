@@ -2,7 +2,7 @@
 #s-fight #enemy-sprite-wrap #enemy-fight-sprite.enemy-sump-leviathan {scale:1.12}
 #s-fight #enemy-sprite-wrap #enemy-fight-sprite.enemy-cistern-warden {scale:1.15}
 #s-fight #enemy-sprite-wrap #enemy-fight-sprite.enemy-mireglass-oracle {scale:1.13}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) #guest-list button:is(:hover,:focus-visible,[aria-pressed=true]) i:not(.card-art) {animation:enemy-sheet-idle 1.65s steps(var(--poses,6),jump-none) infinite}
 }
 /* First screen. The continue card always describes its own journey. */
@@ -64,7 +64,7 @@
 #belfry-bell small {color:#ffb197;font:600 max(.81em,11px)/1.24 'Segoe UI',sans-serif}
 #belfry-bell[data-risk=guard] small {color:#9dfbe0}
 #belfry-bell:is(:hover,:focus-visible) {outline:2px solid #ffdf97;outline-offset:2px;background:#2c1c26}
-@media(prefers-reduced-motion:no-preference){
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
  html:not(.user-reduced-motion) #s-fight.belfry .bell-rung .hall-frame::after {animation:bell-resonance 1.2s ease-out both}
 }
 @keyframes bell-resonance {
@@ -96,10 +96,10 @@
  width:auto;height:100%;mix-blend-mode:screen;pointer-events:none
 }
 html.user-reduced-motion .bell-spray {display:none}
-@media (prefers-reduced-motion:reduce){.bell-spray {display:none}}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */{.bell-spray {display:none}}
 
 /* Time the horn dip, eye flash and open jaw to the spell release. */
-@media(prefers-reduced-motion:no-preference){
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
  html:not(.user-reduced-motion) #s-fight.belfry #enemy-sprite-wrap #enemy-fight-sprite.enemy-frame-attack {
   animation:tidal-cast .71s steps(1,end) both!important
  }
@@ -183,7 +183,7 @@ html.user-reduced-motion .bell-spray {display:none}
 .fmeta {color:#c3dfdb;display:block;margin-top:.32rem;font-size:clamp(12px,1.54vh,17px);overflow-wrap:anywhere}
 .fame-book footer {font-size:clamp(12px,1.54vh,16px);color:#abccc8;white-space:pre}
 .fame-book .btn-ghost {font-size:inherit;color:#ffe0a6;border-color:#967346;padding:.78em 1.4em}
-@media (prefers-reduced-motion:reduce) {#fame-party .lineup-lead {animation:none!important}}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {#fame-party .lineup-lead {animation:none!important}}
 @media (max-aspect-ratio:3/2), (max-height:740px) {
  .fame-book {gap:9px;padding:2.5vh 2vw}
  .fame-detail {padding-block:1.2vh}

@@ -1,5 +1,5 @@
 // Cinderwing flies through the dryer door. Three plays in any order
-// light the furnace. Each branch has a single 2320 ms gameplay contact.
+// light the furnace. Each branch has a single contact as its painted spell lands.
 const Laundry={
     cast(root,plan,motion){
         if(plan.revive)return this.revive(root,motion);
@@ -23,7 +23,7 @@ const Laundry={
             [3345,0],[3530,1],[3710,2],[3880,1],[4070,0]
         ];
         art.animate(frames.map(([t,i])=>({offset:t/4070,backgroundPosition:
-            i%4*100/3+'% '+Math.floor(i/4)*50+'%',easing:'steps(1,end)'})),{duration:4070,fill:'both'});
+            i%4*100/3+'% '+Math.floor(i/4)*50+'%',easing:'steps(1,end)'})),{duration:4070,delay:800,fill:'both'});
         const path=[
             [0,0,0,.2,0],[.1,0,0,.22,0],[.18,-.9,-1.7,.76,1],[.25,-2,-4,.97,1],
             [.335,-1.1,3.8,.89,1],[.404,-2,-3.3,1,1],[.46,4,0,1,1],
@@ -31,17 +31,18 @@ const Laundry={
             [.745,0,-3.1,.94,1],[.82,0,-1,.92,1],[.915,-1,-3,.96,1],[1,.1,1,.93,1]
         ];
         art.animate(path.map(([offset,x,y,s,opacity])=>({offset,translate:x+'vw '+y+'vh',scale:s,opacity})),
-            {duration:4070,fill:'both'});
+            {duration:4070,delay:800,fill:'both'});
         const scene=Revue.stage(root,[],'phoenix',!plan.shots);
+        if(!plan.shots)scene.img.style.scale='-1 1';
         scene.burst=plan.type==='attack'?'firebird':plan.type==='block'?'aegis':'quill';
-        scene.actor.getAnimations().forEach(a=>a.effect.updateTiming({delay:1080}));
+        scene.actor.getAnimations().forEach(a=>a.effect.updateTiming({delay:1880}));
         // Spell actor is still at the porthole on narrow PCs. Keep both
         // feather trails on independent arcs, and its payload ahead of them.
         for(const [j,lane] of [-1,1].entries()){
             const item=Revue.glyph(document.createElement('i'),'quill');
             item.className='cw-spark';
             scene.stage.append(item);
-            const delay=960+140*j,duration=1290;
+            const delay=1760+140*j,duration=1290;
             Revue.poses(item,duration,delay,.9);
             item.animate([
                 {opacity:0,translate:'-50% -50%',rotate:'-16deg',scale:.3},
@@ -50,10 +51,10 @@ const Laundry={
                 {opacity:0,translate:'calc(-50% + 39vw) -50%',rotate:'82deg',scale:.35}
             ],{duration,delay,fill:'both'});
         }
-        Revue.bolt(scene,plan.spell,1710,610,0,true);
         const notes=plan.shots?[165,247,330,494,660,988]:plan.anchor?[196,247,294,392,494,588]:[247,330,440,494,660,880];
-        notes.forEach((f,i)=>Director.tone(f,f*1.005,.68,.069,.29+i*.296,'sine'));
-        Director.tone(138,587,.53,.069,1.58,'triangle');
+        notes.forEach((f,i)=>Director.tone(f,f*1.005,.68,.069,.47+i*.37,'sine'));
+        Director.tone(138,587,.53,.069,2.38,'triangle');
+        return scene;
     },
     deliver(root,plan){
         const gift=document.createElement('div');
@@ -75,15 +76,16 @@ const Laundry={
             const roll=Revue.glyph(document.createElement('i'),'wingroll');
             roll.className='cw-angel';
             root.append(roll);
-            Revue.poses(roll,1490,210,.67);
+            Revue.poses(roll,2040,210,.76);
             roll.animate([
                 {opacity:0,translate:'-50% 110%',rotate:v*17+'deg',scale:.56},
                 {offset:.42,opacity:1,translate:'-50% -27%',rotate:v*4+'deg',scale:1},
                 {offset:.64,opacity:1,translate:'-50% -45%',rotate:v*-9+'deg',scale:1},
                 {opacity:0,translate:'-50% -70%',rotate:v*-4+'deg',scale:.76}
-            ],{duration:1510,delay:170,fill:'both'});
+            ],{duration:2080,delay:170,fill:'both'});
             roll.style.left=(50+v*31)+'%';
         }
-        [392,494,587,784].forEach((n,j)=>Director.tone(n,n*1.001,.49,.067,.36+j*.174));
+        [392,494,587,784].forEach((n,j)=>Director.tone(n,n*1.001,.49,.067,.36+j*.27));
+        return {root,stage:root,kind:'revive',support:true};
     }
 };

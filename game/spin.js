@@ -28,8 +28,8 @@ const Spin={
          done:'The eclipse passes. From the next stall comes a very quiet “thanks”.'}
     ],
     cleared:new Set(),
-    job(i){return i>=3?Encore.acts[i-3]:this.jobs[i]},
-    bill(i){return (i>=3?'Grand Finale':'Laundry Night')+'   /   '+this.job(i).title},
+    job(i){return i>=Overture.first?Overture.shows[i-Overture.first]:i>=3?Encore.acts[i-3]:this.jobs[i]},
+    bill(i){return i>=Overture.first?'Double Feature   /   One turn':(i>=3?'Grand Finale':'Laundry Night')+'   /   '+this.job(i).title},
     mount(){
         const button=document.createElement('button');
         button.type='button';
@@ -46,8 +46,16 @@ const Spin={
         panel.addEventListener('cancel',e=>{e.preventDefault();this.back()});
         panel.addEventListener('keydown',e=>{
             e.stopPropagation();
+            // Consume Escape while replacing a nested guide. Repeated native
+            // dialog cancellation can otherwise dismiss the parent as well.
+            if(e.key==='Escape'){
+                e.preventDefault();
+                if(!e.repeat)this.back();
+                return;
+            }
             if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
             if(this.mode==='preview'){
+                if(this.index>=Overture.first)return Overture.keys(e);
                 if(this.index>=3)return Encore.keys(e);
                 const d=({ArrowLeft:-1,ArrowRight:1})[e.key];
                 if(d||/^[123]$/.test(e.key)){
@@ -58,9 +66,16 @@ const Spin={
         });
         const direct=new URLSearchParams(location.search).get('spin');
         Encore.mount();
+        Overture.mount();
         if(S.screen==='title'&&/^[123]$/.test(direct))this.open(Number(direct)-1);
     },
     back(){
+        if(this.mode==='program'||this.mode==='gallery'){
+            const mode=this.mode;
+            Overture.open(this.index-Overture.first);
+            this.panel.querySelector('[data-'+mode+']').focus({preventScroll:true});
+            return;
+        }
         if(this.mode==='pause'){this.panel.close();return}
         this.leave();
     },
@@ -80,10 +95,11 @@ const Spin={
             G.show('title');
         }
         const trial=this.index>=3;
-        if(new URLSearchParams(location.search).has('spin')||new URLSearchParams(location.search).has('finale')){
+        if(['spin','finale','overture'].some(k=>new URLSearchParams(location.search).has(k))){
             const url=new URL(location.href);
             url.searchParams.delete('spin');
             url.searchParams.delete('finale');
+            url.searchParams.delete('overture');
             history.replaceState(history.state,'',url);
         }
         const ticket=document.getElementById('wash-ticket');
@@ -91,6 +107,7 @@ const Spin={
         (trial?document.getElementById('encore-ticket'):ticket).focus({preventScroll:true});
     },
     open(i,mode='preview',result=null){
+        if(i>=Overture.first)return Overture.open(i-Overture.first,mode,result);
         if(i>=3)return Encore.open(i-3,mode,result);
         if(!this.jobs[i])return;
         const el=this.panel, job=this.jobs[i];
@@ -130,6 +147,7 @@ const Spin={
             ${!done&&!paused?`<nav aria-label="Select a puzzle">${picks}</nav>`:won?'':hints}
             <footer>
             <button type="button" data-start>${action}  ›</button>
+            ${mode==='preview'?'<button type="button" data-overture title="Start with a full Limit and three Duel echoes">Double Feature</button>':''}
             ${moves?'<button type="button" data-encore>Watch turn</button>':''}
             ${paused||won?'<button type="button" data-again>Retry</button>':''}
             ${paused||done?'<button type="button" data-list>Puzzles</button>':''}
@@ -139,6 +157,7 @@ const Spin={
             </div></section>`;
         const bind=(sel,f)=>{const b=el.querySelector(sel);if(b)b.onclick=f};
         bind('[data-start]',()=>paused?this.back():won?(all?this.leave():this.open(next)):this.start(i));
+        bind('[data-overture]',()=>Overture.open(0));
         bind('[data-encore]',()=>{
             el.close();
             const restore=()=>this.open(i,mode,result);
@@ -160,7 +179,11 @@ const Spin={
         const hall=foe===Duel.guardian?'bg_ninth_stall':foe.tidal?'belfry':foe.name==='Cat Ninja'?'moon-dojo':'dc-arena';
         const src=[Journey.weapons()[job.gear].visualSheet,foe.sheet,'assets/'+hall+'.webp'];
         if(job.pair)src.push(...Encore.sheets(job));
-        const images=src.map(url=>{
+        if(!job.pair||job.festival)src.push('assets/vow-ancients.webp','assets/sprites/overture-spells.webp',
+            'assets/sprites/refill.webp','assets/sprites/deluge.webp','assets/sprites/cinderwing.webp',
+            'assets/sprites/phoenix-spells.webp','assets/sea-of-porcelain.webp','assets/three-ply-archive.webp','assets/last-laundry.webp');
+        if(!job.pair)src.push('assets/sprites/applause-spells.webp');
+        const images=[...new Set(src)].map(url=>{
             const img=new Image();
             img.fetchPriority='high';
             img.src=url;
@@ -217,6 +240,7 @@ const Spin={
         // Deal the puzzle after opening triggers and before the first render.
         // The banked Attack in puzzle two is a real discarded instance.
         const {i}=S._spin,job=this.job(i);
+        if(job.festival)return Overture.deal(job);
         if(job.pair)return Encore.deal(job);
         if(job.echo){
             const echo=mkInst(job.echo);
@@ -231,6 +255,7 @@ const Spin={
     },
     cue(){
         const {i,replayed}=S._spin,job=this.job(i);
+        if(job.festival)return Overture.cue();
         if(job.pair)return Encore.cue(job);
         const name=CARDS[job.card].name;
         if(S.duel.used&&S.duel.used!=='phoenix')return 'Duel spent   ·   F to retry with Cinderwing';
@@ -257,6 +282,7 @@ const Spin={
         S._turnEnding=true;
         Director.queueList=[];
         Director.hideCard();
+        if(job.festival)return Overture.finish(job,i-Overture.first);
         if(job.pair)return Encore.finish(job,i-3,reason);
         const win=alive&&replayed===job.card&&(
             i===0?reason==='win':i===1?S.riposteTurn===S.turn+1:phase?.interrupted&&S.stress===0);

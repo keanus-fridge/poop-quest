@@ -4,6 +4,16 @@
 
 Dinner is over. The bathroom has opened a portal. Assemble a party of animals, grab a plunger and fight through the Toilet Dimension in a turn-based deckbuilding RPG.
 
+## What’s New: 56 Unique Card Animations, Overdrive Cinema, Koi Palace & Crown Fusion
+
+[Play now](https://keanus-fridge.github.io/poop-quest/) · [Play Double Feature](https://keanus-fridge.github.io/poop-quest/?overture=10) · [Play Grand Finale](https://keanus-fridge.github.io/poop-quest/?finale=1) · [Try Laundry Night](https://keanus-fridge.github.io/poop-quest/?spin=1)
+
+* **56 Unique Illustrated Card Animations** — Every single card in the game (all 50 deck cards + all 6 Dojo lesson cards) has its own hand-crafted cel-shaded SVG prop, custom comic impact stamp, slanted JRPG card-art cut-in, 60fps Canvas 2D physics effect, elemental target hit-reaction aura, and matched organic Foley SFX—zero shared props and zero generic fallbacks.
+* **Widescreen Overdrive Cinema** — **Limit Breaks**, **Ancient Summons**, and **Crown Fusions** launch a longer full-screen 2.35:1 widescreen cinematic with tailored sacred magic-circle mandalas (Solar Astrolabe, Porcelain Tide Crest, Solar Cinderwing Sunburst, Imperial Seal Hexagon, Sovereign Crown Constellation), anime radial speed-lines, live hit counter HUD, white-gold finisher bursts, and orchestral harp/cello swells.
+* **FF9-Inspired Medieval Lofi Soundtrack & Living Biomes** — 11 adaptive medieval lofi themes (rolled nylon lute, vibrato wooden Celtic flute, music-box celesta, bowed cello bass, vinyl warmth & chapel reverb, plus a **Background music** toggle in **Settings**), organic Foley SFX, enemy lunge choreography, Perfect Parry, Phase II awakening, live-arena KO finishers, and living ambient particles across all 9 biomes.
+* **Koi Palace & Crown Fusion** — Take the optional detour above the Steam Court to face **Goldie the Unflushable**, combine a **Limit** and a **Duel** in the same turn to unlock **Crown Fusion** and trigger **Royal Pardon**, and win the **Royal Fishbowl** (+1 starting Limit charge in every later battle).
+* **Double Feature** — Pair any two companions against The Hush in a one-turn showcase to perform both a Limit and a Duel (and chain into Crown Fusion) with all four Choir of Tides guardians.
+
 ## Grand Finale
 
 [Play the first trial](https://keanus-fridge.github.io/poop-quest/?finale=1) · [Jump to the tenth](https://keanus-fridge.github.io/poop-quest/?finale=10) · [Try Laundry Night](https://keanus-fridge.github.io/poop-quest/?spin=1)

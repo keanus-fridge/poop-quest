@@ -47,8 +47,8 @@ const Revue = {
     },
     preload(){
         this.assets ||= new Map();
-        const sheets=new Set(Object.values(this.art).map(row=>row[0]));
-        const panoramas=['sea-of-porcelain','three-ply-archive','last-laundry','sky-cistern','bg_astral_cistern'];
+        const sheets=new Set(Object.values(this.art).map(row=>row[0]).filter(key=>!key.startsWith('coronet-')));
+        const panoramas=['sea-of-porcelain','three-ply-archive','last-laundry','sky-cistern','bg_astral_cistern','vow-knights','vow-sages','vow-ancients'];
         for(const key of [...sheets,'refill','deluge','cinderwing',...panoramas]){
             if(this.assets.has(key))continue;
             const pic=new Image();
@@ -69,9 +69,9 @@ const Revue = {
         const beats=card.sp==='punch_pass'?Math.min(3,S.cardsPlayedThisTurn+1):
             ['twice','moon_paw','signature_starfall'].includes(card.sp)?2:
             ['soap_barrage','resonance_foam'].includes(card.sp)?3:1;
-        const reduced=Director.reduced(),spacing=reduced?0:155;
-        const contact=reduced?80:bound?930:caster?840:heavy?805:attack?690:610;
-        const recovery=reduced?0:(bound?430:heavy?380:315)+(beats-1)*spacing;
+        const reduced=Director.reduced(),spacing=reduced?0:165;
+        const contact=reduced?80:bound?1120:caster?1020:heavy?1020:attack?920:860;
+        const recovery=reduced?0:(bound?540:heavy?500:460)+(beats-1)*spacing;
         return {spell,gesture,contact,recovery,caster,attack,heavy,melee,bound,beats,spacing};
     },
     glyph(node,kind){
@@ -155,7 +155,7 @@ const Revue = {
             });
             if(S.weapon==='w_secret')paint('chip','sun',.37,210,t=>
                 [x+(end-x)*t,-.19-.17*Math.sin(Math.PI*t),-92*(1-t),.62+.38*t]);
-            Director.tone(pitch,pitch*1.72,.24,.055,.15,weapon==='toxin'?'sawtooth':'triangle');
+            if(!window.Soundscape?.installed)Director.tone(pitch,pitch*1.72,.24,.055,.15,weapon==='toxin'?'sawtooth':'triangle');
         }
         // The companion layer supplies the large spell. Add only its smaller
         // returning effects to avoid hiding the party's performance.
@@ -357,7 +357,7 @@ Object.assign(Revue,{
             {translate:'0 0',filter:'brightness(1.95)'},{offset:.24,translate:'3vw -1vh',rotate:'7deg',filter:'brightness(1.41)'},
             {translate:'0 0',rotate:'0deg',filter:'none'}
         ],{duration:403,easing:'ease-out'});
-        if(kind!=='limit'&&(count>0||support||kind==='phoenix')){
+        if(kind!=='limit'&&kind!=='crown'&&(count>0||support||kind==='phoenix')){
             const burst=this.glyph(document.createElement('i'),kind==='phoenix'?scene.burst:support?'heart':kind==='dragon'?'splash':this.schools[ids[count%ids.length]]||'claw');
             burst.className='rv-impact';
             actor.append(burst);
@@ -412,19 +412,21 @@ Object.assign(Revue,{
         sky.innerHTML='<i class="rv-occult"></i>';
         root.prepend(sky);
         if(Director.reduced())return;
-        const marks=[0,318,548,811,1064,1310,1510,1720,1950,2180,2480,2770,3060];
+        const duration=heal?4660:5540;
+        const marks=[0,460,765,1100,1440,1710,2020,2320,2600,2880,3110,3400];
         const pose=i=> (i%4*100/3)+'% '+(Math.floor(i/4)*50)+'%';
-        art.animate(marks.map((t,i)=>({offset:t/3060,backgroundPosition:pose(Math.min(11,i)),easing:'steps(1,end)'})),{duration:3060,fill:'both'});
+        // Let Cerulean breathe again on the second and third downbeats.
+        const cells=marks.map((ms,i)=>[ms,i]);
+        cells.push(...(heal?[[3770,2],[4020,1],[4380,0]]:
+            [[3580,9],[3740,10],[3960,7],[4180,8],[4350,9],[4550,10],[4770,11],[5050,1],[5310,0]]));
+        const frames=cells.map(([ms,i])=>({offset:ms/duration,backgroundPosition:pose(i),easing:'steps(1,end)'}));
+        if(!heal)art.dataset.settle=cells.at(-3)[0];
+        art.animate(frames,{duration,fill:'both'});
+        if(!heal)Cinema.spray(figure,art,cells,duration);
         const scene=this.stage(root,[],kind,heal);
-        scene.actor.getAnimations().forEach(a=>a.effect.updateTiming({delay:1140}));
-        this.bolt(scene,heal?'ward':'wave',1550,445,0,true);
-        if(!heal){
-            this.bolt(scene,'wave',1770,445,-.82);
-            this.bolt(scene,'wave',1990,445,.84);
-        }else{
-            this.bolt(scene,'paper',1470,530,1);
-            this.bolt(scene,'paper',1470,530,-1);
-        }
-        [220,330,440,554,660].forEach((n,i)=>Director.tone(n,n*1.001,1,.05,.33+i*.29,'sine'));
+        if(heal)scene.img.style.scale='-1 1';
+        scene.actor.getAnimations().forEach(a=>a.effect.updateTiming({delay:1640}));
+        [220,330,440,554,660].forEach((n,i)=>Director.tone(n,n*1.001,1,.05,.44+i*.39,'sine'));
+        return scene;
     }
 });

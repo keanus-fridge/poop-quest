@@ -30,6 +30,7 @@ const Journey = {
     },
     tile(id) {
         if(Legacy.line(id))return `<span class="hush-token bath-token" aria-hidden="true" style="background-image:url('${Legacy.line(id).sprite}')"></span>`;
+        if (id === 'n14') return `<span class="hush-token bath-token" aria-hidden="true" style="background-image:url('${Palace.lord.sprite}')"></span>`;
         if (id === 'n11') return `<span class="hush-token bath-token" aria-hidden="true" style="background-image:url('${Baths.find(S._bathId)?.sprite || Baths.rivals[0].sprite}')"></span>`;
         if (id === 'n10') return '<span class="hush-token" aria-hidden="true"></span>';
         const index = [0,1,2,3,4,5,6,4,7,8][Number(id.slice(1))];
@@ -157,6 +158,7 @@ const Journey = {
             const room = v.room;
             const enemy = ENEMIES.find(e=>e.name === room?.name);
             check(enemy && (enemy.name === 'The Mega Cat') === (node.type === 'boss') &&
+                (enemy === Palace.lord) === (node.id === 'n14') &&
                 (node.id==='n11' ? enemy===Baths.find(s._bathId) : !enemy.steam) &&
                 (Legacy.line(node.id) ? enemy===Legacy.line(node.id) : !enemy.line) &&
                 (enemy.name === 'The Hush') === (node.id === 'n10') && range(room.x,2,295));

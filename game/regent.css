@@ -62,7 +62,7 @@
 @keyframes rig-cycle {from{background-position-x:0}to{background-position-x:100%}}
 @keyframes rig-slam {0%,23%{background-position:0 100%}24%,52%{background-position:33.33333% 100%}53%,65%{background-position:66.66667% 100%}66%,100%{background-position:100% 100%}}
 @keyframes rig-arrive {from{translate:-50% 10px;opacity:0}}
-@media(prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) .regent-fx {animation:rig-cycle .47s steps(4,jump-none) both}
  html:not(.user-reduced-motion) .regent-rocket {animation:rig-cycle .24s steps(4,jump-none) infinite}
  html:not(.user-reduced-motion) #royal-taps {animation:rig-arrive .18s ease-out both}

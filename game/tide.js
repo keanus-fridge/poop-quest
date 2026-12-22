@@ -315,7 +315,7 @@ Object.assign(Tide,{
             }
             if(play){
                 Director.tone(523,784,.2,.06,0,'triangle');
-                if(!document.documentElement.classList.contains('user-reduced-motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+                if(!document.documentElement.classList.contains('user-reduced-motion')){
                     for(const sprite of el('party').children){
                         const pose=sprite.classList.contains('lineup-lead')?'swing':'companion-supporting';
                         sprite.classList.add(pose);

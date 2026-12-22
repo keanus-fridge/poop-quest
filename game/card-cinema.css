@@ -1,0 +1,99 @@
+/* Bespoke 1.4–1.8s Painterly Illustrated Prop Card Cinema + Elemental Target Reactions */
+#s-fight .f-arena .cc-canvas {
+ position:absolute;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:65;display:block;
+}
+
+/* When a unique non-weapon card spectacle is playing, soften the generic weapon flight so the card's star prop owns the frame! */
+#s-fight.cc-cinematic-active .rv-flight[data-path="weapon"],
+#s-fight.cc-cinematic-active .rv-flight:not([data-path="weapon"]) {
+ opacity:.14!important;
+ filter:blur(1.2px) saturate(.7)!important;
+ transition:opacity .12s ease;
+}
+
+/* Animated painterly SVG props acting out each card right on the battlefield */
+#s-fight .f-arena .cc-prop {
+ position:absolute;pointer-events:none;z-index:69;
+ transform-origin:center center;
+ filter:drop-shadow(0 12px 22px rgba(0,0,0,.76)) drop-shadow(0 0 18px color-mix(in srgb,var(--cc-ink,#ffcf70) 62%,transparent));
+}
+#s-fight .f-arena .cc-prop svg {width:100%;height:100%;display:block;overflow:visible}
+
+/* Comic-book action stamp near the target (SIZZLE!, CHOP!, TWANG!, SPLASH!, KABOOM!) */
+#s-fight .f-arena .cc-onomat {
+ position:absolute;z-index:74;pointer-events:none;
+ font:900 clamp(20px,2.1vw,34px)/1 Georgia,serif;letter-spacing:.06em;
+ text-transform:uppercase;color:#fff8dc;white-space:nowrap;
+ text-shadow:0 3px 0 #1b0c12,0 -2px 0 #1b0c12,2px 0 0 #1b0c12,-2px 0 0 #1b0c12,0 0 26px var(--cc-ink,#ff7840);
+}
+
+/* Elemental Target Hit-Reaction Aura anchored directly on the struck enemy or buffed hero */
+#s-fight .f-arena .cc-react {
+ position:absolute;pointer-events:none;z-index:64;border-radius:50%;
+ transform:translate(-50%,-50%);
+ mix-blend-mode:screen;
+ background:radial-gradient(circle,color-mix(in srgb,var(--cc-ink,#ff8840) 78%,#fff) 0%,color-mix(in srgb,var(--cc-ink,#ff8840) 42%,transparent) 48%,transparent 74%);
+ box-shadow:0 0 42px color-mix(in srgb,var(--cc-ink,#ff8840) 65%,transparent);
+}
+#s-fight .f-arena .cc-react::after {
+ content:"";position:absolute;inset:12%;border-radius:50%;
+ border:2.5px solid color-mix(in srgb,var(--cc-ink,#fff) 85%,#fff);
+ box-shadow:inset 0 0 22px color-mix(in srgb,var(--cc-ink,#fff) 55%,transparent);
+}
+
+/* Brief high-impact contact flash */
+#s-fight .f-arena .cc-hitflash {
+ position:absolute;inset:0;pointer-events:none;z-index:72;
+ background:radial-gradient(circle at var(--cc-hx,72%) var(--cc-hy,50%),color-mix(in srgb,var(--cc-ink,#fff) 44%,#fff) 0%,color-mix(in srgb,var(--cc-ink,#ffaa44) 16%,transparent) 42%,transparent 72%);
+ mix-blend-mode:screen;
+}
+
+/* Dramatic slanted JRPG Card-Art Cut-In Banner (top-left, crisp & solid) */
+#s-fight .cc-cutin {
+ position:absolute;left:2.2%;top:13%;z-index:73;pointer-events:none;
+ display:inline-flex;align-items:center;gap:12px;
+ padding:6px 20px 6px 8px;border-radius:14px;
+ border:1.5px solid color-mix(in srgb,var(--cc-ink,#ffcf70) 88%,#fff);
+ background:linear-gradient(108deg,#0a0e1cf7,#171126f5 56%,color-mix(in srgb,var(--cc-ink,#ffcf70) 32%,#100e1c));
+ box-shadow:0 12px 32px #000d,0 0 24px color-mix(in srgb,var(--cc-ink,#ffcf70) 46%,transparent);
+ transform-origin:left center;
+}
+#s-fight .cc-cutin-art {
+ width:clamp(52px,7.4vh,74px);height:clamp(52px,7.4vh,74px);
+ border-radius:10px;overflow:hidden;flex:none;
+ border:2px solid color-mix(in srgb,var(--cc-ink,#ffcf70) 82%,#fff);
+ box-shadow:0 0 16px color-mix(in srgb,var(--cc-ink,#ffcf70) 52%,transparent);
+ background:#0b0f1b;display:grid;place-items:center;
+}
+#s-fight .cc-cutin-art .card-art {width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+#s-fight .cc-cutin-copy {display:grid;gap:2px;text-align:left}
+#s-fight .cc-cutin-copy small {
+ font:800 clamp(9px,.72vw,11px)/1.1 Consolas,monospace;
+ letter-spacing:.18em;text-transform:uppercase;
+ color:var(--cc-ink,#ffe29a);text-shadow:0 1px 4px #000;
+}
+#s-fight .cc-cutin-copy strong {
+ font:900 clamp(16px,1.46vw,24px)/1.08 Georgia,serif;
+ color:#fff8e6;text-shadow:0 2px 8px #000;white-space:nowrap;
+}
+#s-fight .cc-cutin-copy em {
+ font:600 clamp(10px,.76vw,12px)/1.15 system-ui,sans-serif;font-style:normal;
+ color:#e4dcc8;opacity:.92;white-space:nowrap;
+}
+
+/* Tactile Elemental Card Hover Glow in Hand */
+#hand-area [data-card-id]:hover:not(.unafford) {
+ border-color:color-mix(in srgb,var(--card-ink,#ffd874) 90%,#fff)!important;
+ box-shadow:0 14px 28px #000c,0 0 22px color-mix(in srgb,var(--card-ink,#ffd874) 52%,transparent)!important;
+}
+
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
+ #s-fight .cc-canvas,#s-fight .cc-cutin,#s-fight .cc-prop,#s-fight .cc-onomat,#s-fight .cc-react,#s-fight .cc-hitflash {display:none!important}
+}
+html.user-reduced-motion #s-fight .cc-canvas,
+html.user-reduced-motion #s-fight .cc-cutin,
+html.user-reduced-motion #s-fight .cc-prop,
+html.user-reduced-motion #s-fight .cc-onomat,
+html.user-reduced-motion #s-fight .cc-react,
+html.user-reduced-motion #s-fight .cc-hitflash {display:none!important}

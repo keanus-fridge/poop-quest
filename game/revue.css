@@ -70,7 +70,7 @@
 #s-fame .fame-num {display:flex;align-items:center;gap:clamp(7px,1vw,16px)}
 #s-fame .fame-num .roll-star {width:clamp(47px,7vh,81px)}
 #s-fame .fame-entry {padding-block:clamp(4px,.75vh,10px)}
-@media(prefers-reduced-motion:no-preference){
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
  html:not(.user-reduced-motion) :is(#roll-winner,.fame-entry[aria-pressed=true]) .roll-star {animation:roll-encore 2.8s linear infinite}
 }
 @keyframes roll-encore {
@@ -124,7 +124,7 @@
 .card-art.art-inspector {background-image:url('../assets/sprites/inspector.webp')}
 .card-art.art-duchess {background-image:url('../assets/sprites/duchess.webp')}
 .card-art:is(.art-inspector,.art-duchess) {background-size:600% 400%;background-repeat:no-repeat}
-@media (prefers-reduced-motion:no-preference) {
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */ {
  html:not(.user-reduced-motion) :is(.card:hover,.card:focus-visible,.lesson-card,.lesson-won) .card-art:is(.art-inspector,.art-duchess) {
    animation:ticket-art .94s steps(6,jump-none) infinite alternate;
  }
@@ -240,7 +240,7 @@
 #museum-bounty .gold-hero {background-size:600% 400%}
 #museum-bounty span {display:block;margin-top:.27em;color:#e8e4d9;text-wrap:pretty}
 #museum-bounty b {color:#a1f7da}
-@media (prefers-reduced-motion:no-preference){
+@media all /* OS reduced-motion bypassed; use html:not(.user-reduced-motion) */{
  html:not(.user-reduced-motion) #s-fame.show-museum #fame-statue:not(.sealed) .roll-star {animation:roll-encore 2.8s linear infinite}
  html:not(.user-reduced-motion) #s-fame.show-museum #museum-bounty .gold-hero {animation:hero-sheet-idle 1.13s steps(6,jump-none) infinite}
 }

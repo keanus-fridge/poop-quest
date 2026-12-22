@@ -1,0 +1,230 @@
+/* Koi Palace • floating sunrise bathhouse over the original PC atlas */
+.kp-fish,.kp-gift {
+ display:inline-block;flex:none;aspect-ratio:1;pointer-events:none;
+ background:no-repeat 0 0 / 600% 400%;image-rendering:auto;
+}
+.kp-fish {
+ background-image:url('../assets/sprites/goldie.webp');
+ animation:kp-hover 1.25s steps(6,jump-none) infinite;
+ filter:drop-shadow(0 6px 6px #18080a99);
+}
+.kp-gift {
+ background-image:url('../assets/sprites/imperial-spells.webp');
+ background-position:0 100%;
+ animation:kp-sparkle 1.35s steps(6,jump-none) infinite;
+ filter:drop-shadow(0 3px 5px #0009);
+}
+@keyframes kp-hover {
+ from{background-position:0 0}
+ to{background-position:100% 0}
+}
+@keyframes kp-sparkle {
+ from{background-position:0 100%}
+ to{background-position:100% 100%}
+}
+
+/* Stack both optional map detours cleanly on the right flank of the map. */
+#s-map #map-nodes .kp-detours {
+ position:absolute;z-index:3;top:50%;right:calc(50% - min(47vw,1010px));translate:0 -50%;
+ display:flex;flex-direction:column;gap:clamp(10px,1.5vh,18px);
+ width:min(17vw,314px);
+}
+#s-map #map-nodes .kp-detours #mnode-n11,
+#s-map #map-nodes .kp-detours #mnode-n14 {
+ position:relative!important;top:auto!important;right:auto!important;translate:none!important;
+ width:100%;height:auto;transform:none!important;min-height:min(17.5vh,188px);
+ padding:clamp(9px,1.35vh,18px) 4px;gap:4px;justify-content:center;align-items:center;
+ border-radius:11px;transition:border-color .15s,filter .15s;
+}
+#s-map #map-nodes #mnode-n14 {
+ border:1px solid #f7c272aa;
+ box-shadow:0 9px 22px #140806b8,inset 0 0 0 4px #1d0c10b5,inset 0 0 0 5px #ffd78b55;
+ background:linear-gradient(to bottom,#1e0d12e4,#3b181533 42%,#150a10eb 82%),url('../assets/palace-of-plenty.webp') center 46% / cover;
+ color:#ffefcb;
+}
+#s-map #map-nodes #mnode-n14.available:is(:focus-visible,:hover) {
+ border-color:#ffe7a8;filter:brightness(1.13);transform:none;
+}
+#s-map #map-nodes #mnode-n14.cleared {
+ opacity:1;filter:none;
+ background:linear-gradient(#1b1218cc,#140c12ee 74%),url('../assets/palace-of-plenty.webp') center / cover;
+}
+#mnode-n14 .kp-kicker {
+ font:700 clamp(11px,.78vw,16px)/1.2 Consolas,monospace;text-transform:uppercase;
+ letter-spacing:.105em;color:#ffd285;text-shadow:0 2px 2px black;
+}
+#mnode-n14 .kp-fish {width:46%;margin:-4px 0 -6px}
+#mnode-n14 .kp-gift {width:36%}
+#mnode-n14 strong {font:700 clamp(16px,1.28vw,24px)/1.18 Georgia,serif;text-transform:none}
+#mnode-n14 small {font:500 clamp(12px,.88vw,16px)/1.24 Inter,sans-serif;letter-spacing:0;color:#ffefcf;text-transform:none;padding-inline:9px}
+#s-map #mnode-n14 .node-lbl {max-width:96%;padding:4px 7px;font:700 clamp(13px,1.04vw,20px)/1.2 Georgia,serif}
+
+/* Koi Palace briefing dialog */
+#game-popover:popover-open:has(.kp-decree) {
+ position:fixed;inset:0;translate:none;transform:none;margin:auto;overflow:auto;
+ width:min(90vw,128vh,1320px);max-width:96vw;height:max-content;max-height:96vh;
+ border:1px solid #f9cc82;border-radius:14px;
+ padding:clamp(16px,2.5vh,36px) clamp(18px,2.2vw,44px);
+ box-shadow:0 18px 80px #000c,inset 0 0 0 5px #19090d99,inset 0 0 0 6px #f3c47855;
+ background:linear-gradient(to bottom,#1d0d13e0 1%,#2d1215a8 18%,#3d191518 42%,#150a0fec 94%),
+ url('../assets/palace-of-plenty.webp') center 45% / cover;
+ text-align:left;animation:none;
+}
+#game-popover:has(.kp-decree)::backdrop {background:#0c0711c4;backdrop-filter:blur(5px)}
+#game-popover:has(.kp-decree) .pop-title {
+ font:700 clamp(30px,4.8vh,64px)/1.14 Georgia,serif;color:#fff0c3;letter-spacing:.01em;
+ text-transform:none;text-align:center;text-shadow:0 3px 10px #1e0708;margin:0 0 1.4vh;padding:0;border:none;
+}
+#game-popover:has(.kp-decree) .pop-body {max-height:unset;overflow:visible;padding:0;margin:0}
+#game-popover:has(.kp-decree) .pop-actions {margin:1.8vh 0 0;justify-content:center;padding:0;border:none}
+#game-popover:has(.kp-decree) #pop-ok {
+ font:600 clamp(13px,1.6vh,19px)/1.3 Inter,sans-serif;border:1px solid #e5bf7c9c;
+ color:#ffe9bb;background:#1f1116;text-transform:none;letter-spacing:0;padding:.56em 2.2em;
+}
+.kp-decree {
+ display:grid;grid-template-columns:minmax(220px,.92fr) minmax(0,1.25fr);
+ gap:clamp(14px,2vw,32px);align-items:stretch;
+}
+.kp-portrait {
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding:clamp(14px,2vh,26px);border-radius:12px;
+ border:1px solid #f7ca7b70;background:linear-gradient(180deg,#18090e66,#170a10eb 60%);
+ box-shadow:0 10px 26px #12040888;
+}
+.kp-portrait small {
+ font:700 clamp(11px,1.45vh,18px)/1.2 Consolas,monospace;text-transform:uppercase;
+ letter-spacing:.12em;color:#ffd07e;
+}
+.kp-portrait .kp-fish {width:min(92%,31vh);margin:1vh 0}
+.kp-portrait h3 {
+ font:700 clamp(22px,3.1vh,40px)/1.18 Georgia,serif;color:#ffebc0;
+ text-shadow:0 2px 6px #100406;margin:0 0 .8vh;
+}
+.kp-portrait q {
+ font:italic clamp(14px,1.75vh,22px)/1.35 Georgia,serif;color:#f3dfd0;max-width:28ch;
+}
+.kp-orders {
+ display:flex;flex-direction:column;gap:clamp(8px,1.25vh,16px);
+ padding:clamp(14px,2vh,26px);border-radius:12px;
+ border:1px solid #f7ca7b60;background:linear-gradient(180deg,#160b10d8,#140b11f2);
+}
+.kp-orders h3 {
+ font:700 clamp(18px,2.5vh,32px)/1.2 Georgia,serif;color:#ffe6ac;margin:0;
+}
+.kp-orders p {
+ margin:0;color:#f6ebe0;font:500 clamp(13px,1.62vh,20px)/1.4 Inter,sans-serif;
+}
+.kp-orders p b {color:#ffe09c}
+.kp-orders kbd {
+ display:inline-block;padding:.08em .42em;border-radius:4px;
+ border:1px solid #ffd88d99;background:#26131a;color:#ffeab8;
+ font:700 .92em Consolas,monospace;
+}
+.kp-orders ol {
+ list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+}
+.kp-orders li {
+ display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;
+ border:1px solid #f0c27a3d;background:#1e0f15d8;min-width:0;
+}
+.kp-orders li i {
+ display:inline-block;flex:none;width:clamp(42px,5.4vh,60px);aspect-ratio:1;
+ background-repeat:no-repeat;background-position-x:80%;image-rendering:auto;
+ filter:drop-shadow(0 2px 5px #000b);
+}
+.kp-orders li span {display:grid;gap:2px;min-width:0}
+.kp-orders li small {font:700 clamp(10px,1.15vh,14px)/1.1 Consolas,monospace;color:#f7c572;text-transform:uppercase;letter-spacing:.08em}
+.kp-orders li b {font:700 clamp(12px,1.45vh,18px)/1.18 Georgia,serif;color:#fff2d4}
+.kp-orders li em {font:500 clamp(11px,1.25vh,15px)/1.2 Inter,sans-serif;color:#dfd0c6}
+.kp-orders section {
+ display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;
+ border:1px solid #88f3d966;background:linear-gradient(95deg,#102527e8,#1d121ae8);
+}
+.kp-orders section .kp-gift {width:clamp(42px,5.6vh,62px)}
+.kp-orders section span {color:#eaf7f2;font:500 clamp(13px,1.55vh,19px)/1.32 Inter,sans-serif}
+.kp-orders section b {color:#96ffe6;font:700 1.08em Georgia,serif}
+.kp-orders [data-enter-palace] {
+ margin-top:auto;align-self:stretch;padding:.72em 1.6em;border-radius:9px;
+ border:1px solid #ffe094;color:#231105;font:800 clamp(15px,1.9vh,23px)/1.2 Georgia,serif;
+ background:linear-gradient(180deg,#ffe59e,#e59c44);
+ box-shadow:0 6px 20px #e58d2d55;letter-spacing:.02em;text-transform:none;
+}
+.kp-orders [data-enter-palace]:is(:hover,:focus-visible) {
+ filter:brightness(1.1);outline:2px solid #fff5d6;outline-offset:2px;
+}
+
+/* Koi Palace corridor & combat arena */
+#s-corridor.koi-palace.biome-small-intestine #corr-viewport {
+ --floor:10%;
+ background:linear-gradient(180deg,#230e1040,transparent 38%,#2a12102a 72%,#0d151b44),
+ url('../assets/palace-of-plenty.webp') calc(50% - var(--drift,0%)) 50% / cover no-repeat!important;
+}
+#s-corridor.koi-palace .vault-depth,
+#s-corridor.koi-palace .ledge-art {display:none!important}
+#s-corridor.koi-palace #corr-viewport::after {height:13%;background:linear-gradient(transparent,#0e151d99)!important}
+#s-corridor.koi-palace #corr-viewport::before {background:none}
+#s-corridor.koi-palace :is(.corr-parallax,.corr-region-landmark,.corr-floor-tile,.corr-torch,.corr-wall-lantern,.corr-cleaning-prop) {display:none!important}
+#s-corridor.koi-palace #corr-world #cent-e1 {
+ height:auto;width:clamp(155px,17vw,31vh);aspect-ratio:1;image-rendering:auto;
+ filter:drop-shadow(0 8px 8px #18080a99);
+}
+
+#s-fight.koi-palace {
+ background:linear-gradient(#170b0ec0,#0c0c13fc),url('../assets/palace-of-plenty.webp') center / cover;
+}
+#s-fight.koi-palace .hall-frame {display:none!important}
+#s-fight.koi-palace .f-arena {
+ background:linear-gradient(180deg,#1a0c0e66,#0000 44%,#0c171e18 72%,#0d1018b5),
+ url('../assets/palace-of-plenty.webp') center 74% / cover!important;
+}
+#s-fight.koi-palace #enemy-sprite-wrap #enemy-fight-sprite {
+ image-rendering:auto;scale:1.18;filter:drop-shadow(0 8px 6px #18090cb0);
+}
+#s-fight.koi-palace :is(#hero-box,#enemy-box) .fbox-stats {text-shadow:0 1px 3px black,0 1px 5px black}
+
+/* Upcoming move preview pill during Goldie's fight */
+#kp-next {
+ position:absolute;z-index:6;left:50%;translate:-50% 0;bottom:14%;
+ display:flex;align-items:center;gap:9px;width:max-content;max-width:34%;
+ pointer-events:none;border-radius:8px;padding:.45em .95em;
+ border:1px solid #f7c77a88;background:linear-gradient(105deg,#1d0f15f2,#171a29f5);
+ box-shadow:0 4px 12px #0a060e88;color:#fff3d6;
+}
+#kp-next[hidden]{display:none}
+#kp-next i {display:inline-block;flex:none;width:clamp(34px,3.8vw,48px);aspect-ratio:1;background-repeat:no-repeat;background-position-x:80%;image-rendering:auto}
+#kp-next div {display:grid;gap:2px;text-align:left}
+#kp-next small {font:700 clamp(10px,.78vw,14px)/1.15 Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:#f8ca7a}
+#kp-next b {font:700 clamp(12px,.98vw,19px)/1.15 Georgia,serif}
+#kp-next[data-mode="danger"] {border-color:#ff8470;background:linear-gradient(105deg,#331015f5,#23111cf5)}
+#kp-next[data-mode="danger"] small {color:#ff9c87}
+#kp-next[data-mode="safe"] {border-color:#84ffe2;background:linear-gradient(105deg,#082d2cf5,#13202bf5)}
+#kp-next[data-mode="safe"] small {color:#94ffe6}
+
+/* Royal Fishbowl HUD keepsake badge in later battles */
+#kp-bowl {position:relative;display:flex;align-items:center;cursor:help;z-index:10;margin-right:4px}
+#kp-bowl .kp-gift {height:clamp(24px,3.9vh,48px)}
+#kp-bowl span {
+ position:absolute;top:105%;right:0;width:max-content;max-width:35vw;
+ background:#181426;color:#ffedc5;border:1px solid #f4c67b99;padding:.65em;border-radius:6px;
+ font:500 clamp(13px,1vw,20px)/1.3 Inter,sans-serif;display:none;
+}
+#kp-bowl:is(:focus-visible,:hover) span {display:block}
+
+/* Victory overlay & keepsake prize banner */
+#victory-overlay.palace-victory {
+ background:linear-gradient(#1b0e12a8,#110a0ef5),url('../assets/palace-of-plenty.webp') center / cover;
+}
+.kp-prize {border-color:#88ffe088;background:#102226ea}
+.kp-prize .kp-gift {width:3.1em}
+.kp-prize strong {color:#95ffe6}
+.fg-tip .kp-gift {width:48px}
+
+@media (max-width:960px) {
+ .kp-decree {grid-template-columns:1fr}
+ .kp-orders ol {grid-template-columns:1fr}
+ #s-map #map-nodes .kp-detours {position:static;translate:none;width:100%;flex-direction:row;margin-top:12px}
+}
+@media not all /* OS reduced-motion bypassed; use html.user-reduced-motion */ {
+ .kp-fish,.kp-gift {animation:none!important}
+}
+html.user-reduced-motion .kp-fish,html.user-reduced-motion .kp-gift {animation:none!important}
