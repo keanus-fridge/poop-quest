@@ -108,10 +108,11 @@ const Progression = {
                 puzzlesCleared: Array.isArray(raw.puzzlesCleared) ? [...new Set(raw.puzzlesCleared.map(Number))] : [],
                 skin: this.SKINS[raw.skin] ? raw.skin : 'veteran',
                 limitStyle: raw.limitStyle === 'veteran_overkill' ? 'veteran_overkill' : 'paw_slam',
-                easterFound: !!raw.easterFound
+                easterFound: !!raw.easterFound,
+                classicCards: !!raw.classicCards
             };
         } catch {
-            return { xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam', easterFound: false };
+            return { xp: 0, wins: 0, bossKills: [], puzzlesCleared: [], skin: 'veteran', limitStyle: 'paw_slam', easterFound: false, classicCards: false };
         }
     },
 
@@ -175,6 +176,21 @@ const Progression = {
         this.write(d);
         this.applySkinVisuals();
         this.syncHouseUI();
+        SFX.play?.('click');
+        return true;
+    },
+
+    useClassicCards(data = this.read()) {
+        return !!data.classicCards && this.isUnlocked('skin', 'easter_storybook', data);
+    },
+
+    toggleClassicCards() {
+        const d = this.read();
+        if (!this.isUnlocked('skin', 'easter_storybook', d)) return false;
+        d.classicCards = !d.classicCards;
+        this.write(d);
+        if (typeof Folio !== 'undefined') Folio.index = null;
+        if (typeof G !== 'undefined' && S.screen === 'fight') G.renderHand?.();
         SFX.play?.('click');
         return true;
     },
@@ -666,18 +682,31 @@ const Progression = {
         const maxXp = 480;
         const pct = Math.min(100, Math.round((d.xp / maxXp) * 100));
 
-        const renderSkins = () => Object.values(this.SKINS).map(skin => {
-            const ok = this.isUnlocked('skin', skin.id, d);
-            const eq = d.skin === skin.id;
-            const hidden = !!skin.easter && !ok;
-            return `<article class="pg-card${skin.easter ? ' pg-easter' : ''}${ok ? '' : ' locked'}${eq ? ' equipped' : ''}">` +
-                `<div class="pg-card-top"><span class="pg-portrait"><img src="${skin.portrait}" alt="${hidden ? 'Secret Easter Egg' : skin.name}"></span>` +
-                `<div class="pg-card-copy"><strong>${hidden ? '??? · Secret Easter Egg' : skin.name}</strong><small class="${skin.easter ? 'pg-easter-tag' : ''}">${hidden ? '🎀 CLASSIC ARCHIVE' : skin.tag}</small></div></div>` +
-                `<p class="pg-card-desc">${hidden ? 'An ancient, dangerously adorable relic from the 2026 alpha build. Rumor says tapping the Title logo 5 times—or clearing 3 Map Trials—wakes it up.' : skin.lore}</p>` +
-                `<div class="pg-card-perk">${hidden ? '??? · Unlocks classic skin + bonus ATP perk' : skin.perk}</div>` +
-                `<button type="button" class="pg-btn${eq ? ' is-on' : ''}" ${!ok || eq ? 'disabled' : ''} onclick="if(Progression.equipSkin('${skin.id}'))Progression.openVault('skins')">${eq ? '✓ Equipped' : ok ? 'Equip Skin' : `🔒 ${skin.reqLabel}`}</button>` +
-                `</article>`;
-        }).join('');
+        const renderSkins = () => {
+            const skinCards = Object.values(this.SKINS).map(skin => {
+                const ok = this.isUnlocked('skin', skin.id, d);
+                const eq = d.skin === skin.id;
+                const hidden = !!skin.easter && !ok;
+                return `<article class="pg-card${skin.easter ? ' pg-easter' : ''}${ok ? '' : ' locked'}${eq ? ' equipped' : ''}">` +
+                    `<div class="pg-card-top"><span class="pg-portrait"><img src="${skin.portrait}" alt="${hidden ? 'Secret Easter Egg' : skin.name}"></span>` +
+                    `<div class="pg-card-copy"><strong>${hidden ? '??? · Secret Easter Egg' : skin.name}</strong><small class="${skin.easter ? 'pg-easter-tag' : ''}">${hidden ? '🎀 CLASSIC ARCHIVE' : skin.tag}</small></div></div>` +
+                    `<p class="pg-card-desc">${hidden ? 'An ancient, dangerously adorable relic from the 2026 alpha build. Rumor says tapping the Title logo 5 times—or clearing 3 Map Trials—wakes it up.' : skin.lore}</p>` +
+                    `<div class="pg-card-perk">${hidden ? '??? · Unlocks classic skin + bonus ATP perk' : skin.perk}</div>` +
+                    `<button type="button" class="pg-btn${eq ? ' is-on' : ''}" ${!ok || eq ? 'disabled' : ''} onclick="if(Progression.equipSkin('${skin.id}'))Progression.openVault('skins')">${eq ? '✓ Equipped' : ok ? 'Equip Skin' : `🔒 ${skin.reqLabel}`}</button>` +
+                    `</article>`;
+            });
+            const easterOk = this.isUnlocked('skin', 'easter_storybook', d);
+            const ccOn = easterOk && !!d.classicCards;
+            skinCards.push(
+                `<article class="pg-card pg-easter${easterOk ? '' : ' locked'}${ccOn ? ' equipped' : ''}">` +
+                `<div class="pg-card-copy"><strong>${easterOk ? '🃏 Classic 2026 Card Art' : '??? · Classic Card Templates'}</strong><small class="pg-easter-tag">🎀 SECRET EASTER EGG</small></div>` +
+                `<p class="pg-card-desc">${easterOk ? 'Swap all 24 Veteran character cards back to the original 2026 storybook card illustrations anytime.' : 'Unlock the Secret Easter Egg (tap SACRED FLUSH 5× or clear 3 Map Trials) to toggle the original 2026 card templates.'}</p>` +
+                `<div class="pg-card-perk">${ccOn ? 'Active: Classic 2026 Storybook Card Folio' : 'Default: Gritty Veteran Dark-Fantasy Card Folio'}</div>` +
+                `<button type="button" class="pg-btn${ccOn ? ' is-on' : ''}" ${easterOk ? '' : 'disabled'} onclick="if(Progression.toggleClassicCards())Progression.openVault('skins')">${!easterOk ? '🔒 Secret Easter Egg' : ccOn ? '✓ Classic Cards ON (Click for Veteran)' : 'Enable Classic 2026 Cards'}</button>` +
+                `</article>`
+            );
+            return skinCards.join('');
+        };
 
         const renderWings = () => {
             const comps = [

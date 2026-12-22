@@ -92,13 +92,17 @@ Object.assign(Folio,{
         }
     },
     art(id){
-        if(!this.index){
+        const classic = typeof Progression !== 'undefined' && Progression.useClassicCards?.();
+        const key = classic ? 'classic' : 'veteran';
+        if(!this.index || this._indexMode !== key){
+            this._indexMode = key;
             this.index={};
+            const prefix = classic ? 'folio-classic-' : 'folio-';
             for(const [name,list] of Object.entries(this.plates)){
                 const ids=list.split(' '), n=ids.length/4;
                 ids.forEach((cid,i)=>{
                     const x=(i%n)*100/(n-1),y=Math.floor(i/n)*100/3;
-                    this.index[cid]=`<span class="folio-panel" aria-hidden="true"><i style="background-image:url('assets/folio-${name}.webp');background-position:${x}% ${y}%;background-size:${n*100}% 400%"></i></span>`;
+                    this.index[cid]=`<span class="folio-panel" aria-hidden="true"><i style="background-image:url('assets/${prefix}${name}.webp');background-position:${x}% ${y}%;background-size:${n*100}% 400%"></i></span>`;
                 });
             }
         }
