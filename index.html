@@ -14078,7 +14078,7 @@
             { id: 'n2', type: 'event', em: '🌀', label: 'RIFT', desc: 'Choose 1 of 3 run-changing offers', detail: 'Enter a porcelain pocket dimension and choose one of three bathroom-themed run rewards. The draft stays the same if you step away.', floor: 1, slot: 2 },
             { id: 'n3', type: 'fight', em: '⚔', label: 'FIGHT', desc: 'Large Intestine · cistern threats', detail: 'Large Intestine encounter: newer regional threats, a card reward, and 10–29 ATP. Enemy damage can cost HP.', floor: 2, slot: 0 },
             { id: 'n4', type: 'shop', em: '🛒', label: 'SHOP', desc: 'Heal · charms · card fusion', detail: 'Spend 20 ATP to heal 5 HP, 30 to remove 2 Stress, 35 to purge a card, 40 for a charm, 45 to fuse a pair, or 50 for +5 Max HP.', floor: 2, slot: 1 },
-            { id: 'n5', type: 'rest', em: '🧻', label: 'REST', desc: 'Recover 8 HP or clear 5 Stress', detail: 'A safe porcelain rest stop: choose restore up to 8 HP or remove up to 5 Stress. It offers no fight reward.', floor: 2, slot: 2 },
+            { id: 'n5', type: 'rest', em: '🧻', label: 'REST', desc: 'Heal · Calm · Smith ★ · +1 STR', detail: 'A porcelain campfire nook: recover 8 HP, clear 5 Stress, Smith/Polish a card ★ for free, or Train for +1 permanent Strength.', floor: 2, slot: 2 },
             { id: 'n6', type: 'elite', em: '✦', label: 'ELITE', desc: 'Gurgleworks · enhanced guardian', detail: 'The Gurgleworks elite has +24 HP and +2 attack, then pays +15 ATP, an extra Royal Seal, and a three-choice Rift Boon draft.', floor: 3, slot: 0 },
             { id: 'n7', type: 'shop', em: '🛒', label: 'SHOP', desc: 'Recover or tune your build', detail: 'Spend ATP to heal, clear Stress, purge or fuse a card, claim a charm, or gain Max HP before the final stretch.', floor: 3, slot: 1 },
             { id: 'n8', type: 'treasure', em: '💎', label: 'CACHE', desc: '+2 HP · −2 Stress · +25 ATP', detail: 'A safe cache before the throne: restore 2 HP, remove 2 Stress, and gain 25 ATP.', floor: 3, slot: 2 },
@@ -16560,6 +16560,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!node || S.mapCleared.includes(nodeId) || !G.getAvailableNodes().includes(nodeId)) return;
                 const missingHp = Math.max(0, S.hero.maxHp - S.hero.hp);
                 const stress = Math.max(0, S.stress || 0);
+                const smithable = [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])].filter(c => canPolishCard(c));
                 const choices = [];
                 if (missingHp > 0) {
                     choices.push(`<button type="button" class="pop-btn rest-choice" onclick="G.takeRest('${nodeId}', 'heal')"><span>🛏️ <strong>Sink into the three-ply cushions</strong><small>Restore up to ${Math.min(8, missingHp)} HP.</small></span></button>`);
@@ -16567,12 +16568,36 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (stress > 0) {
                     choices.push(`<button type="button" class="pop-btn rest-choice" onclick="G.takeRest('${nodeId}', 'stress')"><span>🫧 <strong>Take the warm bidet reset</strong><small>Remove up to ${Math.min(5, stress)} Stress.</small></span></button>`);
                 }
-                if (!choices.length) {
+                if (smithable.length > 0) {
+                    choices.push(`<button type="button" class="pop-btn rest-choice rest-smith" onclick="G.openRestSmith('${nodeId}')"><span>⚒️ <strong>Porcelain Anvil — Smith a Card ★</strong><small>Free permanent upgrade (+2 dmg / +2 Block) on any of ${smithable.length} eligible cards.</small></span></button>`);
+                }
+                choices.push(`<button type="button" class="pop-btn rest-choice rest-train" onclick="G.takeRest('${nodeId}', 'train')"><span>🏋️ <strong>Shadowbox the Cistern</strong><small>Gain +1 permanent Strength for the rest of this run.</small></span></button>`);
+                if (missingHp === 0 && stress === 0) {
                     choices.push(`<button type="button" class="pop-btn rest-choice" onclick="G.takeRest('${nodeId}', 'gift')"><span>👑 <strong>Accept the royal paper crown</strong><small>Gain 15 ATP while fully recovered.</small></span></button>`);
                 }
-                G.popShow('🧻 Porcelain Rest Nook', `<p style="color:var(--mu);margin-bottom:.65rem;">Your party gets a quiet moment between the gurgles. Choose one recovery.</p><div class="rest-choice-list">${choices.join('')}</div><p class="rest-choice-note">Resting skips the fight reward on this route.</p>`, () => G.buildMap(), 'Leave Rest Nook', true);
+                G.popShow('🧻 Porcelain Rest Nook', `<p style="color:var(--mu);margin-bottom:.65rem;">Your party gets a quiet campfire moment between the gurgles. Choose one action.</p><div class="rest-choice-list">${choices.join('')}</div><p class="rest-choice-note">Resting skips the fight reward on this route.</p>`, () => G.buildMap(), 'Leave Rest Nook', true);
             },
-            takeRest(nodeId, choice) {
+            openRestSmith(nodeId) {
+                const node = MAP_DEF.find(item => item.id === nodeId && item.type === 'rest');
+                if (!node || S.mapCleared.includes(nodeId) || !G.getAvailableNodes().includes(nodeId)) return false;
+                const smithable = [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])].filter(c => canPolishCard(c));
+                if (!smithable.length) return false;
+                const rows = smithable.map(c => {
+                    const data = cardDataForInstance(c);
+                    const up = cardUpgradePreview(c);
+                    return `<button type="button" class="pg-smith-row" onclick="G.takeRest('${nodeId}','smith','${c.id}')">` +
+                        `<span class="th-deck-art">${Folio.art(c.cid)}</span>` +
+                        `<span class="pg-smith-copy"><strong>${data.name} → ${data.name} ★</strong><small>${data.cost}⚡ · ${data.type.toUpperCase()}</small><em>${up.desc}</em></span>` +
+                        `<b class="pg-smith-go">ETCH ★</b></button>`;
+                }).join('');
+                const body = document.getElementById('pop-body');
+                if (body) {
+                    body.innerHTML = `<div class="pg-smith-head"><button type="button" class="pg-btn" onclick="G.doRest('${nodeId}')">‹ Back</button><span>Choose one card to permanently upgrade for FREE:</span></div><div class="pg-smith-grid">${rows}</div>`;
+                }
+                SFX.play?.('click');
+                return true;
+            },
+            takeRest(nodeId, choice, cardInstId) {
                 const node = MAP_DEF.find(item => item.id === nodeId && item.type === 'rest');
                 if (!node || S.mapCleared.includes(nodeId) || !G.getAvailableNodes().includes(nodeId)) return false;
                 let result = '';
@@ -16586,6 +16611,15 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     if (!removed) return false;
                     S.stress -= removed;
                     result = `🫧 A soothing warm rinse clears the worries away. <strong>−${removed} Stress.</strong>`;
+                } else if (choice === 'smith') {
+                    const target = [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])].find(c => String(c.id) === String(cardInstId) && canPolishCard(c));
+                    if (!target) return false;
+                    target.upgraded = true;
+                    const upData = cardDataForInstance(target);
+                    result = `⚒️ Etched on the Porcelain Anvil! <strong>${upData.name} ★</strong> — ${upData.desc}`;
+                } else if (choice === 'train') {
+                    S.hero.str = (S.hero.str || 0) + 1;
+                    result = `🏋️ Knuckles taped, stance sharpened. <strong>+1 Permanent Strength</strong> (now ${S.hero.str} STR)!`;
                 } else if (choice === 'gift' && S.hero.hp >= S.hero.maxHp && (S.stress || 0) <= 0) {
                     S.atp = (S.atp || 0) + 15;
                     result = '👑 The attendants award a paper crown for impeccable form. <strong>+15 ATP.</strong>';
@@ -16604,7 +16638,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S.stress = Math.max(0, S.stress - 2);
                 S.hero.hp = Math.min(S.hero.hp + 2, S.hero.maxHp);
                 S.atp = (S.atp || 0) + 25;
-                const unownedCharms = Object.keys(RUN_CHARMS).filter(id => !(S.charms || []).includes(id));
+                const lockedCharms = typeof Progression !== 'undefined' ? Progression.lockedCharms() : new Set();
+                const unownedCharms = Object.keys(RUN_CHARMS).filter(id => !(S.charms || []).includes(id) && !lockedCharms.has(id));
                 const charmId = unownedCharms.length ? unownedCharms[Math.floor(Math.random() * unownedCharms.length)] : null;
                 const charm = charmId ? RUN_CHARMS[charmId] : null;
                 if (charmId) {

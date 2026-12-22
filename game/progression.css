@@ -337,4 +337,32 @@
 }
 .pg-kill-row b { font: 800 10.5px/1.2 Consolas, monospace; color: #ffcf76; }
 
+/* Rest Nook Campfire Smithing Grid */
+#game-popover:has(.pg-smith-grid) { width: min(760px, 94vw)!important; max-width: 94vw!important; }
+.pg-smith-head {
+ display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+ font: 700 12px/1.3 system-ui, sans-serif; color: #efe4ce;
+}
+.pg-smith-grid {
+ display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+ gap: 8px; max-height: 54vh; overflow: auto; padding-right: 4px; text-align: left;
+}
+.pg-smith-row {
+ display: grid; grid-template-columns: 72px 1fr auto; gap: 9px; align-items: center;
+ padding: 8px 10px; border-radius: 10px; cursor: pointer; text-align: left;
+ background: rgba(14, 18, 32, .94); border: 1px solid rgba(255, 212, 118, .3); color: #f6ecd8;
+}
+.pg-smith-row:hover { border-color: #ffe484; box-shadow: 0 0 14px rgba(255, 214, 96, .3); }
+.pg-smith-copy { display: grid; gap: 2px; min-width: 0; }
+.pg-smith-copy strong { font: 800 12.5px/1.15 Georgia, serif; color: #fff6dc; }
+.pg-smith-copy small { font: 700 9.5px/1.2 Consolas, monospace; color: #ffd478; }
+.pg-smith-copy em { font: 500 10.5px/1.25 system-ui, sans-serif; font-style: normal; color: #cfc7ba; }
+.pg-smith-go {
+ padding: 4px 8px; border-radius: 7px; font: 900 10px/1.2 Consolas, monospace;
+ background: linear-gradient(135deg, #6e460a, #d89820); color: #160c02; border: 1px solid #fff2b4;
+}
+.rest-choice.rest-smith { border-color: rgba(255, 212, 112, .65)!important; }
+.rest-choice.rest-train { border-color: rgba(255, 118, 102, .58)!important; }
+
+
 

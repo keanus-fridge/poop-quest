@@ -91,7 +91,18 @@ Object.assign(Folio,{
             pic.decode().catch(()=>this.images.delete(name));
         }
     },
+    veteranArt:{
+        shiv_barrage:'assets/card_vet_shiv_barrage.webp',
+        iron_headbutt:'assets/card_vet_iron_headbutt.webp',
+        volatile_brew:'assets/card_vet_volatile_brew.webp',
+        blood_oath:'assets/card_vet_blood_oath.webp',
+        gutter_knuckle:'assets/card_vet_gutter_knuckle.webp',
+        plague_flask:'assets/card_vet_plague_flask.webp'
+    },
     art(id){
+        if(this.veteranArt[id]){
+            return `<span class="folio-panel" aria-hidden="true"><i style="background-image:url('${this.veteranArt[id]}');background-position:50% 50%;background-size:cover"></i></span>`;
+        }
         const classic = typeof Progression !== 'undefined' && Progression.useClassicCards?.();
         const key = classic ? 'classic' : 'veteran';
         if(!this.index || this._indexMode !== key){

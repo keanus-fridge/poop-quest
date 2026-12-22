@@ -554,9 +554,9 @@ const TacticsHUD = {
         return true;
     },
 
-    // Live Hero Arsenal & Build Overview Modal (Click Hero Header or press A in Combat)
+    // Live Hero Arsenal & Build Overview Modal (Click Hero Header, Map Build btn, or press A in Combat)
     openHeroArsenal() {
-        if (S.screen !== 'fight' || !S.hero) return false;
+        if (!S.hero || (S.screen !== 'fight' && S.screen !== 'map')) return false;
         const skin = typeof Progression !== 'undefined'
             ? (Progression.SKINS[S._activeSkinId] || Progression.activeSkin())
             : { name: 'Scarred Veteran', portrait: 'assets/sprites/hero_cat_veteran_portrait.webp', tag: 'DEFAULT', perk: 'Baseline stats' };
@@ -599,7 +599,7 @@ const TacticsHUD = {
             `</div>` +
             `<div class="th-ars-box"><h4>✨ Run Charms (${charms.length})</h4>${charms.length ? `<ul>${charms.join('')}</ul>` : '<p class="muted">None equipped yet — visit Monty’s Shop or win fights!</p>'}</div>` +
             `<div class="th-ars-box"><h4>🌀 Rift Boons (${boons.length})</h4>${boons.length ? `<ul>${boons.join('')}</ul>` : '<p class="muted">No Rift Boons active — clear Elites or Rift nodes!</p>'}</div>` +
-            `</div></section>`, null, 'Back to Fight');
+            `</div></section>`, null, S.screen === 'map' ? 'Back to Map' : 'Back to Fight');
         SFX.play?.('click');
         return true;
     },
@@ -658,6 +658,12 @@ const TacticsHUD = {
         const wPerk = weapon?.perk?.type || '';
         const arch = S.dietaryArchetype?.tag || '';
 
+        // Duplicate count lookup so players see how many copies are already in their deck!
+        const ownedCounts = {};
+        [...(S.deck || []), ...(S.hand || []), ...(S.discard || [])].forEach(inst => {
+            ownedCounts[inst.cid] = (ownedCounts[inst.cid] || 0) + 1;
+        });
+
         const cards = overlay.querySelectorAll('.reward-wrap .reward-card[data-cid]');
         cards.forEach((btn) => {
             btn.querySelector('.th-syn-row')?.remove();
@@ -682,9 +688,11 @@ const TacticsHUD = {
             else if (card.cost === 0 && (bondKind === 'calm' || S.difficulty === 'panic')) syn = '0-Cost Combo';
             else if (card.sp === 'vibe_scan' || card.sp === 'vuln2' || card.sp === 'slow') syn = 'Pro Debuff';
 
+            const owned = ownedCounts[cid] || 0;
             const row = document.createElement('div');
             row.className = 'th-syn-row';
             row.innerHTML = `<span class="th-role-tag">${role}</span>` +
+                (owned > 0 ? `<span class="th-owned-tag" title="You already carry ${owned} cop${owned === 1 ? 'y' : 'ies'} in your deck">×${owned} OWNED</span>` : `<span class="th-new-tag">NEW</span>`) +
                 (syn ? `<span class="th-syn-badge" title="Combos with ${syn}">★ ${syn}</span>` : '');
             btn.append(row);
         });
@@ -816,6 +824,21 @@ const TacticsHUD = {
             tools.prepend(deckBtn);
         }
         deckBtn.textContent = `Deck (${allCards.length})`;
+
+        let buildBtn = document.getElementById('map-build-btn');
+        if (!buildBtn) {
+            buildBtn = document.createElement('button');
+            buildBtn.type = 'button';
+            buildBtn.id = 'map-build-btn';
+            buildBtn.className = 'map-bestiary';
+            buildBtn.setAttribute('aria-haspopup', 'dialog');
+            buildBtn.setAttribute('aria-controls', 'game-popover');
+            buildBtn.onclick = () => this.openHeroArsenal();
+            deckBtn.after(buildBtn);
+        }
+        const relicCnt = (S.charms?.length || 0) + (S.boons?.length || 0);
+        buildBtn.textContent = `⚔ Build${relicCnt ? ` (${relicCnt})` : ''}`;
+        buildBtn.title = 'Inspect your live Hero Skin, Weapon, Party Bond, Charms, Boons & Deck Curve!';
 
         let rankChip = document.getElementById('map-rank-chip');
         const rt = S._runTactics;

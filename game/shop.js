@@ -1,10 +1,15 @@
 // The Gut Shop. Quotes and purchases come from the same live list. Only
 // existing card instances are spent, including when a deck has duplicates.
 const Shop = {
-    prices:{heal:20,stress:30,maxhp:50,charm:40,fuse:45,purge:35},
+    prices:{heal:20,stress:30,maxhp:50,charm:40,fuse:45,purge:35,reroll:15},
     all(){return [...S.deck,...S.hand,...S.discard]},
+    availableCharms(exclude=''){
+        const locked=typeof Progression!=='undefined'?Progression.lockedCharms():new Set();
+        return Object.keys(RUN_CHARMS).filter(id=>!S.charms.includes(id)&&!locked.has(id)&&id!==exclude);
+    },
     stock(){
         const coin=this.prices, charm=RUN_CHARMS[this.charm], count=this.fusions().filter(f=>!f.missing.length).length;
+        const canReroll=this.availableCharms(this.charm).length>0;
         return [
             ['heal','Gut Restore','probiotic_flask',coin.heal,'Heal up to 5 HP',S.hero.hp>=S.hero.maxHp?'Full health':''],
             ['stress','Meditation','moonwash_bloom',coin.stress,'Wash away 2 Stress',S.stress<=0?'At peace':''],
@@ -12,7 +17,8 @@ const Shop = {
             ['purge','Colon Cleanse','clean_sweep',coin.purge,'Remove one card',''],
             ['polish','Porcelain Etching','sacred_ink',CARD_POLISH_COST,'Add 2 damage or Block',''],
             ['fuse','Resonance Forge','celestial_flush',coin.fuse,count?count+' ready to fuse':'Browse recipes',''],
-            ...(charm?[['charm',charm.name,this.charm,coin.charm,charm.desc,S.charms.includes(this.charm)?'Equipped':'']]:[])
+            ...(charm?[['charm',charm.name,this.charm,coin.charm,charm.desc,S.charms.includes(this.charm)?'Equipped':'']]:[]),
+            ...(canReroll?[['reroll','Reroll Charm','coins',coin.reroll,'Rotate Monty’s trinket stock to a fresh unlocked Charm','']]:[])
         ];
     },
     fusions(){
@@ -31,7 +37,8 @@ const Shop = {
     open(node){
         if(S.screen!=='map'||!G.getAvailableNodes().includes(node)||!MAP_DEF.some(n=>n.id===node&&n.type==='shop'))return;
         this.node=node;
-        this.charm=Object.keys(RUN_CHARMS).find(id=>!S.charms.includes(id));
+        const pool=this.availableCharms();
+        this.charm=pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
         S.mapCleared.push(node);
         this.tab='stock';this.selected=null;
         const html=`<section id="pq-shop">
@@ -132,6 +139,11 @@ const Shop = {
         }else if(kind==='charm'){
             S.charms.push(this.charm);receipt=item[1]+' equipped.';
             if(this.charm==='victory_mint')S.hero.hp=Math.min(S.hero.maxHp,S.hero.hp+2);
+        }else if(kind==='reroll'){
+            const nextPool=this.availableCharms(this.charm);
+            if(!nextPool.length)return;
+            this.charm=nextPool[Math.floor(Math.random()*nextPool.length)];
+            receipt=`Stock rotated → ${RUN_CHARMS[this.charm].name}!`;
         }else if(kind==='heal'){
             const gain=Math.min(5,S.hero.maxHp-S.hero.hp);
             S.hero.hp+=gain;receipt='Restored '+gain+' HP.';
