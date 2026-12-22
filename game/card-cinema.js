@@ -41,7 +41,7 @@ const CardCinema = {
             const cardEl = e.target?.closest?.('#hand-area [data-card-id]');
             if (!cardEl || cardEl === this._lastHovered) return;
             this._lastHovered = cardEl;
-            const cid = cardEl.dataset.cardId;
+            const cid = cardEl.dataset.cid || cardEl.dataset.cardId;
             const def = typeof CardProps !== 'undefined' ? CardProps.defs[cid] : null;
             if (def?.ink) cardEl.style.setProperty('--card-ink', def.ink);
             if (!cardEl.classList.contains('unafford')) SFX.cardHover?.();
@@ -955,7 +955,8 @@ const CardCinema = {
 
         const cid = inst?.cid || '';
         const spec = this.specFor(inst, card);
-        const total = Math.max(1320, (plan?.contact || 920) + (plan?.recovery || 480));
+        const spd = typeof TacticsHUD !== 'undefined' ? TacticsHUD.speedScale() : 1;
+        const total = Math.max(Math.round(1320 * spd), (plan?.contact || Math.round(920 * spd)) + (plan?.recovery || Math.round(480 * spd)));
         const contact = plan?.contact || Math.round(total * 0.65);
         const hitFrac = Math.min(0.76, Math.max(0.45, contact / total));
         this.stats.played++;

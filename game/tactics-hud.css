@@ -336,6 +336,44 @@
 }
 .th-autopsy-cta:hover {filter:brightness(1.1)}
 
+/* Boss & Enemy Phase Threshold Notch on #enemy-box .hp-bar-wrap */
+#enemy-box .hp-bar-wrap {position:relative;overflow:visible!important}
+#enemy-box .th-phase-notch {
+ position:absolute;top:-3px;bottom:-3px;width:2px;z-index:8;pointer-events:none;
+ background:linear-gradient(180deg,#fff7c2,#ff6454);
+ box-shadow:0 0 8px rgba(255,112,84,.9);
+}
+#enemy-box .th-phase-notch b {
+ position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);
+ white-space:nowrap;padding:1px 6px;border-radius:999px;
+ font:900 9px/1.2 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;
+ background:rgba(48,12,20,.94);border:1px solid rgba(255,138,108,.75);color:#ffe4a8;
+ box-shadow:0 2px 8px rgba(0,0,0,.7);
+}
+#enemy-box .th-phase-notch.is-boss b {
+ background:linear-gradient(135deg,#66101e,#b82236);border-color:#ffd878;color:#fff4c6;
+}
+
+/* Combat Speed Toggle Pill (1x / 1.5x Turbo) */
+#s-fight .f-hud .th-speed-btn {
+ display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+ padding:2px 8px;border-radius:999px;
+ font:800 10px/1.2 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;
+ background:rgba(12,18,32,.88);border:1px solid rgba(255,212,120,.38);color:#e6dcc8;
+ white-space:nowrap;
+}
+#s-fight .f-hud .th-speed-btn.turbo {
+ background:linear-gradient(135deg,#5a3808,#be7e18);border-color:#ffe684;color:#fff8dc;
+ box-shadow:0 0 12px rgba(255,212,96,.42);
+}
+
+/* Deck Inspector Mastery Progress Pill */
+.th-deck-mastery {
+ display:inline-block;margin-left:5px;padding:1px 5px;border-radius:999px;
+ font:800 9px/1.2 Consolas,monospace;background:rgba(120,242,192,.14);
+ border:1px solid rgba(120,242,192,.44);color:#b2ffe0;
+}
+
 html.user-reduced-motion #hand-area .card .th-pill,
 html.user-reduced-motion #s-fight.th-low-hp .f-arena::before,
 html.user-reduced-motion #s-fight .f-arena .th-forecast {

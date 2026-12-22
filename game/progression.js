@@ -763,7 +763,7 @@ const Progression = {
     },
 
     // Award Veteran XP on combat victories & run completion
-    onFightWon(enemy) {
+    onFightWon(enemy, lootCont) {
         if (S._spin || !enemy) return;
         const gain = enemy.isBoss ? (S.difficulty === 'panic' ? 200 : 120)
             : (enemy.name === 'Goldie the Unflushable' || enemy.name === 'The Hush' || enemy.rival) ? 60
@@ -771,6 +771,13 @@ const Progression = {
         const res = this.awardXp(gain, enemy.name, { win: !!enemy.isBoss, boss: enemy.isBoss || enemy.isElite || enemy.rival ? enemy.name : null });
         S._runVeteranXp = (S._runVeteranXp || 0) + gain;
         S._runNewUnlocks = [...(S._runNewUnlocks || []), ...res.newly.map(u => u.name)];
+        if (res.newly.length && lootCont) {
+            const toast = document.createElement('div');
+            toast.className = 'pg-victory-unlock';
+            toast.innerHTML = `<span>🎉 NEW VETERAN UNLOCK: <b>${res.newly.map(u => u.name).join(' · ')}</b> (+${gain} XP)</span>` +
+                `<button type="button" class="pg-btn" onclick="Progression.openVault()">🏆 Open Vault</button>`;
+            lootCont.prepend(toast);
+        }
         if (S._activeSkinId === 'easter_storybook') {
             const extraAtp = 5;
             S.atp = (S.atp || 0) + extraAtp;
@@ -801,7 +808,57 @@ const Progression = {
             `<div class="pg-xp-track"><div class="pg-xp-fill" style="width:${pct}%"></div></div>` +
             (unlocked.length ? `<div class="pg-run-xp-new">🎉 NEWLY UNLOCKED: ${unlocked.join(' · ')}</div>` : '');
         statsEl.before(box);
+        const btns = document.querySelector('#s-result .res-btns');
+        if (btns && !document.getElementById('btn-pg-rematch')) {
+            const rb = document.createElement('button');
+            rb.type = 'button';
+            rb.id = 'btn-pg-rematch';
+            rb.className = 'btn-gold';
+            rb.textContent = '⚔️ Instant Rematch';
+            rb.title = 'Jump straight back to Floor 1 with your same loadout, Difficulty & latest Throne Perks!';
+            rb.onclick = () => this.rematch();
+            btns.prepend(rb);
+        }
         this.syncTitleButton();
+    },
+
+    // Instant Rematch: immediately starts a fresh Floor-1 run with the same loadout & latest Throne Perks!
+    rematch() {
+        const prevFoods = (S.foods || []).slice(0, 2);
+        const prevLife = (S.lifestyles || []).slice(0, 2);
+        const prevComps = (S.companions || []).map(c => c.id);
+        const prevWeapon = S.weapon;
+        const prevDiff = S.difficulty || 'chill';
+        const prevTrial = S.trial || 0;
+        const prevClass = S.heroClass || 'Veteran';
+        const prevArch = S.dietaryArchetype || { name: '⚖️ Standard Digestion', tag: 'BALANCED', desc: 'Neutral peristaltic rhythm' };
+
+        S = newState();
+        window.S = S;
+        const throneMeta = readThroneMeta();
+        S._throneLevels = throneMeta.levels;
+        S.difficulty = prevDiff;
+        Legacy.begin(throneMeta);
+        S.trial = prevTrial;
+        S.foods = prevFoods.length ? prevFoods : ['Taco', 'Burger'];
+        S.lifestyles = prevLife.length ? prevLife : [0, 3];
+        S.companions = prevComps.map(id => COMPANIONS[id]).filter(Boolean);
+        S._partyChosen = true;
+        S.heroClass = prevClass;
+        S.dietaryArchetype = prevArch;
+        S._weaponChoices = Journey.weapons(prevClass, prevArch);
+        const w = S._weaponChoices.find(item => item.id === prevWeapon) || S._weaponChoices[0];
+        S.weapon = w.id;
+        const foodCards = S.foods.flatMap(f => FOOD_CARDS[f] || []);
+        const partyCards = S.companions.map(c => COMPANIONS[c.id]?.starterCard).filter(Boolean);
+        S.deck = [...w.cards, ...foodCards, ...partyCards].map(c => mkInst(c));
+        G.shuffle(S.deck);
+        S.lifestyles.forEach(l => EVENTS[l]?.apply?.(S));
+        if (S.dietaryArchetype?.tag === 'ZEN HARMONY') S.maxDraw = (S.maxDraw || 4) + 1;
+        G.applyHeroWeaponArt();
+        G.showMap();
+        SFX.play?.('click');
+        return true;
     },
 
     bindTitleEasterEgg() {

@@ -19576,7 +19576,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                       lootCont.appendChild(div);
                   });
                   if (typeof TacticsHUD !== 'undefined') TacticsHUD.onVictory(lootCont);
-                  if (typeof Progression !== 'undefined') Progression.onFightWon(S.enemy);
+                  if (typeof Progression !== 'undefined') Progression.onFightWon(S.enemy, lootCont);
 
                   if (S._pendingLevelUps > 0) {
                       const levelPanel = document.createElement('section');

@@ -612,7 +612,11 @@ const TacticsHUD = {
             const c = cardDataForInstance(inst);
             if (!c) return '';
             const up = inst.upgraded || inst.boonInfused;
-            const mBadge = c.masteryLevel === 2 ? ' · ✦ II' : c.masteryLevel === 1 ? ' · ✦ I' : '';
+            const mBadge = c.masteryLevel === 2
+                ? '<span class="th-deck-mastery">✦ II MAX</span>'
+                : c.masteryLevel === 1
+                    ? `<span class="th-deck-mastery">✦ I · ${c.masteryProgress ? `${c.masteryProgress.uses}/${c.masteryProgress.next}` : '10/10'}</span>`
+                    : c.masteryProgress ? `<span class="th-deck-mastery">${c.masteryProgress.uses}/${c.masteryProgress.next} → ✦ I</span>` : '';
             return `<div class="th-deck-item${up ? ' upgraded' : ''}" data-type="${c.type}">` +
                 `<span class="th-deck-art">${Folio.art(inst.cid)}</span>` +
                 `<span class="th-deck-copy"><strong>${c.name}${up ? ' ★' : ''}</strong>` +
@@ -749,12 +753,72 @@ const TacticsHUD = {
         });
     },
 
+    SPEED_KEY: 'pq_speed_v1',
+    isTurbo() {
+        try { return localStorage.getItem(this.SPEED_KEY) === '1.5'; } catch { return false; }
+    },
+    speedScale() {
+        return this.isTurbo() ? 0.62 : 1;
+    },
+    toggleSpeed() {
+        const next = !this.isTurbo();
+        try { localStorage.setItem(this.SPEED_KEY, next ? '1.5' : '1'); } catch {}
+        this.syncSpeedBtn();
+        SFX.play?.('click');
+        return next;
+    },
+    syncSpeedBtn() {
+        const hud = document.querySelector('#s-fight .f-hud');
+        if (!hud) return;
+        let btn = hud.querySelector('.th-speed-btn');
+        if (S.screen !== 'fight' || !S.enemy) { btn?.remove(); return; }
+        if (!btn) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'th-speed-btn';
+            btn.onclick = () => this.toggleSpeed();
+            const setBtn = hud.querySelector('.combat-settings-btn');
+            if (setBtn) setBtn.before(btn); else hud.append(btn);
+        }
+        const turbo = this.isTurbo();
+        btn.classList.toggle('turbo', turbo);
+        btn.textContent = turbo ? '⚡ 1.5×' : '⚡ 1×';
+        btn.title = turbo ? 'Turbo Card Cinema (1.5× speed). Click to return to 1×.' : 'Standard Card Cinema (1×). Click for snappy 1.5× Turbo animations.';
+    },
+
+    // Boss & Enemy Phase Threshold Notch on #enemy-box .hp-bar-wrap
+    syncPhaseNotch() {
+        const wrap = document.querySelector('#enemy-box .hp-bar-wrap');
+        if (!wrap) return;
+        wrap.querySelector('.th-phase-notch')?.remove();
+        const foe = S.enemy;
+        if (S.screen !== 'fight' || S._finished || !foe || foe.hp <= 0 || !foe.maxHp) return;
+        let pct = 0, label = '', isBoss = false;
+        if (foe.isBoss && !foe.phaseTwo) {
+            pct = Math.round((typeof Regent !== 'undefined' ? Regent.threshold() : 0.55) * 100);
+            label = `⚡${pct}% FURY`;
+            isBoss = true;
+        } else if (!foe.isBoss && !foe.berserked && Array.isArray(foe.phases) && foe.phases.length && !(typeof Palace !== 'undefined' && Palace.inside(foe)) && foe.name !== Duel?.guardian?.name) {
+            pct = 50;
+            label = '🔥50%';
+        }
+        if (!pct) return;
+        const notch = document.createElement('span');
+        notch.className = 'th-phase-notch' + (isBoss ? ' is-boss' : '');
+        notch.style.left = pct + '%';
+        notch.setAttribute('aria-hidden', 'true');
+        notch.innerHTML = `<b>${label}</b>`;
+        wrap.append(notch);
+    },
+
     sync() {
         this.clearPreview();
         this.scanHand();
         this.syncNextMove();
+        this.syncPhaseNotch();
         this.syncClutchTags();
         this.syncLiveRank();
+        this.syncSpeedBtn();
         this.syncEndTurn();
         if (typeof Progression !== 'undefined') Progression.syncFightHud();
     }

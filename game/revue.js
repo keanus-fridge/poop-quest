@@ -71,9 +71,10 @@ const Revue = {
         const beats=card.sp==='punch_pass'?Math.min(3,S.cardsPlayedThisTurn+1):
             ['twice','moon_paw','signature_starfall'].includes(card.sp)?2:
             ['soap_barrage','resonance_foam'].includes(card.sp)?3:1;
-        const reduced=Director.reduced(),spacing=reduced?0:165;
-        const contact=reduced?80:bound?1120:caster?1020:heavy?1020:attack?920:860;
-        const recovery=reduced?0:(bound?540:heavy?500:460)+(beats-1)*spacing;
+        const spd = typeof TacticsHUD !== 'undefined' ? TacticsHUD.speedScale() : 1;
+        const reduced=Director.reduced(),spacing=reduced?0:Math.round(165*spd);
+        const contact=reduced?80:Math.round((bound?1120:caster?1020:heavy?1020:attack?920:860)*spd);
+        const recovery=reduced?0:Math.round(((bound?540:heavy?500:460)+(beats-1)*165)*spd);
         return {spell,gesture,contact,recovery,caster,attack,heavy,melee,bound,beats,spacing};
     },
     glyph(node,kind){
