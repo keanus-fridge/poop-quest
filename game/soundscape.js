@@ -1395,6 +1395,28 @@ const Soundscape = {
         this.noise({ dur: 0.035, vol: 0.042, type: 'bandpass', fromHz: 2200, toHz: 3600, q: 2.0 });
     },
 
+    // Lush FF9-inspired Victory Fanfare harp & wooden flute flourish (extra grand on S / S+ rank!)
+    victoryFanfare(rank = 'A') {
+        if (!this.ctx && this.sfx) this.initGraph(this.sfx);
+        if (!this.ctx || !this.sfxBus || !this.sfxEnabled) return;
+        this.stats.sfxPlayed++;
+        const notes = (rank === 'S+' || rank === 'S')
+            ? [523.25, 659.25, 783.99, 1046.5, 987.77, 1318.51]
+            : [440, 554.37, 659.25, 880];
+        notes.forEach((hz, i) => {
+            this.osc({ type: 'sine', from: hz, to: hz * 1.003, dur: 0.48 + (i === notes.length - 1 ? 0.45 : 0), vol: 0.1, delay: 0.08 + i * 0.085, attack: 0.01 });
+        });
+    },
+
+    // Crisp metallic coin clink for Monty's Shop purchases
+    shopCoin() {
+        if (!this.ctx && this.sfx) this.initGraph(this.sfx);
+        if (!this.ctx || !this.sfxBus || !this.sfxEnabled) return;
+        this.stats.sfxPlayed++;
+        this.modalPing([[1760, 0.5], [2637, 0.3]], 0.01, 0.22, 0.14);
+        this.modalPing([[2093, 0.5], [3136, 0.25]], 0.09, 0.34, 0.14);
+    },
+
     // Lush FF9-inspired orchestral harp glissando + cello swell + celestial bells for Limit Breaks, Summons & Crown Fusions
     overdriveSwell(kind = 'limit') {
         if (!this.ctx && this.sfx) this.initGraph(this.sfx);
@@ -1483,6 +1505,8 @@ const Soundscape = {
         sfxObj.stanceShift = function (stance) { engine.stanceShift(stance); };
         sfxObj.cardDeal = function (count) { engine.cardDeal(count); };
         sfxObj.cardHover = function () { engine.cardHover(); };
+        sfxObj.victoryFanfare = function (rank) { engine.victoryFanfare(rank); };
+        sfxObj.shopCoin = function () { engine.shopCoin(); };
         sfxObj.overdriveSwell = function (kind) { engine.overdriveSwell(kind); };
         sfxObj.audioStats = function () {
             return {

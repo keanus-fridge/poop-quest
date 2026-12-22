@@ -1,0 +1,78 @@
+/* Live Tactical Card Badges (LETHAL / PARRY / BOND / BREAKER), Combat Efficiency Grade Seal & Low-HP Danger Pulse */
+
+/* Crisp tactical pill centered along top edge of playable cards (clears hotkey left & cost orb right) */
+#hand-area .card { position: relative; }
+#hand-area .card .th-pill {
+ position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:8;
+ pointer-events:none;white-space:nowrap;
+ padding:2px 8px;border-radius:999px;
+ font:900 9.5px/1.15 Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;
+ border:1.5px solid #fff8;
+ box-shadow:0 4px 12px #000c,0 0 14px var(--th-glow,#ffd868);
+}
+#hand-area .card .th-pill-lethal {
+ background:linear-gradient(135deg,#8a1020,#e62434 55%,#ff9228);
+ color:#fff8dc;border-color:#ffe68a;--th-glow:#ff3c42;
+ animation:th-pulse 1.1s ease-in-out infinite;
+}
+#hand-area .card .th-pill-parry {
+ background:linear-gradient(135deg,#0c4e74,#189ce8 55%,#64f4ff);
+ color:#041624;border-color:#e4fcff;--th-glow:#56e8ff;
+ animation:th-pulse 1.3s ease-in-out infinite;
+}
+#hand-area .card .th-pill-bond {
+ background:linear-gradient(135deg,#125c36,#24b866 55%,#96ff9e);
+ color:#041c0e;border-color:#dcffe0;--th-glow:#54f28c;
+}
+#hand-area .card .th-pill-breaker {
+ background:linear-gradient(135deg,#6e3e08,#d88418 55%,#ffda5c);
+ color:#1a0c02;border-color:#fff2b8;--th-glow:#ffb838;
+}
+@keyframes th-pulse {
+ 0%,100%{transform:translateX(-50%) scale(1)}
+ 50%{transform:translateX(-50%) scale(1.09)}
+}
+
+/* Victory Overlay Tactical Efficiency Grade Seal */
+.th-grade-banner {
+ width:100%;max-width:520px;margin:0 auto 6px;
+ display:flex;align-items:center;justify-content:center;gap:14px;
+ padding:9px 18px;border-radius:14px;
+ border:1.5px solid color-mix(in srgb,var(--th-ink,#ffd868) 78%,#fff);
+ background:linear-gradient(110deg,#0c1020f0,color-mix(in srgb,var(--th-ink,#ffd868) 20%,#121024f0));
+ box-shadow:0 10px 26px #000b,0 0 22px color-mix(in srgb,var(--th-ink,#ffd868) 38%,transparent);
+}
+.th-grade-seal {
+ flex:none;width:46px;height:46px;border-radius:50%;
+ display:grid;place-items:center;
+ font:900 22px/1 Georgia,serif;color:#140c04;
+ background:radial-gradient(circle at 35% 30%,#fff9d8,var(--th-ink,#ffd868) 60%,#9a6410);
+ border:2px solid #fff8dc;
+ box-shadow:0 0 18px var(--th-ink,#ffd868);
+}
+.th-grade-meta {display:grid;gap:2px;text-align:left}
+.th-grade-meta strong {
+ font:900 13px/1.15 Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;
+ color:var(--th-ink,#ffe89a);
+}
+.th-grade-meta small {
+ font:600 11.5px/1.25 system-ui,sans-serif;color:#e6dec8;opacity:.92;
+}
+
+/* Low-HP Adrenaline Danger Heartbeat Pulse (HP <= 35%) */
+#s-fight.th-low-hp .f-arena::before {
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:61;
+ box-shadow:inset 0 0 58px 12px rgba(235,28,48,.52);
+ animation:th-heartbeat 1.35s ease-in-out infinite;
+}
+@keyframes th-heartbeat {
+ 0%,100%{opacity:.42}
+ 22%{opacity:.95}
+ 40%{opacity:.54}
+ 62%{opacity:.82}
+}
+
+html.user-reduced-motion #hand-area .card .th-pill,
+html.user-reduced-motion #s-fight.th-low-hp .f-arena::before {
+ animation:none!important;
+}

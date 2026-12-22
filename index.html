@@ -13185,6 +13185,8 @@
     <script src="game/soundscape.js"></script>
     <link rel="stylesheet" href="game/ambiance.css">
     <script src="game/ambiance.js"></script>
+    <link rel="stylesheet" href="game/tactics-hud.css">
+    <script src="game/tactics-hud.js"></script>
 </head>
 
 <body>
@@ -17414,6 +17416,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     S._throneBlessingAnnounced = true;
                 }
                 G.startPlayerTurn();
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.onFightStart();
                 if (S.enemy.sheet) G.playSpriteAnim('enemy', 'walk');
                 Dojo.arrive();
             },
@@ -18845,6 +18848,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (S.screen !== 'fight' || S.enemy.hp <= 0 || S.hero.hp <= 0 || S._finished) return;
                 if (S._turnEnding || S._ultimateAnimating || Director.queue('end','end')) return;
                 Director.hideCard();
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.onTurnEnd();
                 S._turnEnding = true;
                 S._revivedCard = null;
                 Duel.refresh();
@@ -19437,6 +19441,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                       div.innerHTML = `<div class="loot-icon">${Loot.image(item.art)}</div><div class="loot-label">${item.label}</div>`;
                       lootCont.appendChild(div);
                   });
+                  if (typeof TacticsHUD !== 'undefined') TacticsHUD.onVictory(lootCont);
 
                   if (S._pendingLevelUps > 0) {
                       const levelPanel = document.createElement('section');
@@ -20013,6 +20018,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 });
 
                 G.syncEnemyIntent();
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.sync();
             },
             addLog(msg, cls = '') {
                 BattleBook.event(msg,cls);

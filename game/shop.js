@@ -151,6 +151,7 @@ const Shop = {
         keeper.classList.remove('selling');
         void keeper.offsetWidth;
         keeper.classList.add('selling');
+        SFX.shopCoin?.();
         SFX.loot();
         if(cut){
             keeper.insertAdjacentHTML('beforeend',`<aside class="forge-flare" aria-hidden="true">${cut.map(cardArtwork).join('')}</aside>`);

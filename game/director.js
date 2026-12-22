@@ -318,6 +318,7 @@ Object.assign(Director, {
         this.sparks(r.right-12,r.top+r.height*.5,true,'#80ffe5');
         [784,1175,1568].forEach((f,i)=>this.tone(f,f,.54,.11,.025*i));
         if(typeof CombatAnim!=='undefined')CombatAnim.parry();
+        if(typeof TacticsHUD!=='undefined')TacticsHUD.onParry();
         if(!this.reduced()) el.animate([{filter:'brightness(1.7) drop-shadow(0 0 15px #8affed)'},{filter:'none'}],{duration:330});
     }
 });

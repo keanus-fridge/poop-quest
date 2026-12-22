@@ -242,7 +242,7 @@ Object.assign(Folio,{
         if(p.rolls.some(r=>r.phase?.type!==phase?.type || r.phase?.lbl!==phase?.lbl))list.push('Next move depends on the roll');
         else if(phase?.lbl && phase.lbl!==G.nextEnemyMove()?.lbl)list.push('Next move · '+phase.lbl.split(' — ')[0]);
         if(p.bond)list.push(Legacy.bond()[0]+' '+p.bond);
-        if(p.pressure && !p.down && (p.incoming || p.guarded))list.push('Pressure +3 per hit');
+        if(p.pressure && !p.down && (p.incoming || p.guarded))list.push('Pressure +'+p.pressure+' per hit');
         if(p.rolls.some(r=>r.accident))list.push('Unblocked hit risks an accident');
         else if(p.rolls.some(r=>r.incoming>=S.hero.hp+r.heal&&!r.down))list.push(S._lastPly?'Last Ply at risk':'Lethal hit possible');
         if(p.anchored && !S._blockAnchored)list.push('Block anchored');
