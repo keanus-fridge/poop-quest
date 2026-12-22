@@ -52,6 +52,7 @@ const Loot = {
             btn.dataset.key=key;
         });
         this.sync();
+        if(typeof TacticsHUD!=='undefined')TacticsHUD.tagRewards(overlay);
         overlay.querySelector('.victory-scroll').scrollTop=0;
     },
     active(){

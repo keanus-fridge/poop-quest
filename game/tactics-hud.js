@@ -279,8 +279,124 @@ const TacticsHUD = {
         statsEl.before(card);
     },
 
+    // Universal Next-Turn Enemy Intent Peek (gives players 1-turn tactical foresight on Normal & Pro Hard!)
+    syncNextMove() {
+        const box = document.getElementById('enemy-box');
+        if (!box) return;
+        let pill = box.querySelector('.th-next-move');
+        const hide = S.screen !== 'fight' || S._finished || !S.enemy || S.enemy.hp <= 0 ||
+            (typeof Palace !== 'undefined' && Palace.inside(S.enemy)) ||
+            S.enemy.name === Duel?.guardian?.name;
+        if (hide) {
+            pill?.remove();
+            return;
+        }
+        const foe = S.enemy;
+        const phases = foe.isBoss ? (foe.phaseTwo ? null : null) : foe.phases;
+        // Predict next turn's move via a read-only enemy clone with phaseIdx + 1 (and berserked=true if current turn already triggers the half-HP move!)
+        const halfTriggeredNow = !foe.berserked && !foe.isBoss && (foe.bell || foe.hp <= foe.maxHp / 2);
+        const clone = { ...foe, phaseIdx: (foe.phaseIdx || 0) + (halfTriggeredNow ? 0 : 1), bell: false, berserked: foe.berserked || halfTriggeredNow };
+        let next = null;
+        try { next = G.nextEnemyMove(foe.hp, clone); } catch { next = null; }
+        if (!next) { pill?.remove(); return; }
+
+        const strike = G.enemyStrike(next, { ...S, enemy: clone, block: 0, cardsPlayedThisTurn: 0, playedGuard: false });
+        const title = (next.lbl || 'Move').split(' — ')[0];
+        let detail = '';
+        let tone = 'normal';
+        if (strike) {
+            detail = strike.hits > 1 ? `${strike.perHit}×${strike.hits}` : `${strike.perHit} dmg`;
+            if (next.strip) detail += ` · −${next.strip} Blk`;
+            if (strike.damage >= 12 || strike.hits >= 3 || next.strip) tone = 'danger';
+        } else if (next.type === 'def') {
+            const defVal = next.val + (S._spin ? 0 : S.difficulty === 'panic' ? 6 : 2);
+            detail = `+${defVal} Blk`;
+            tone = 'safe';
+        } else if (next.type === 'charge') {
+            detail = `+${next.val} Charge`;
+            tone = 'danger';
+        } else {
+            detail = next.type === 'tnt' ? 'Cost +1' : next.type === 'poison' ? 'Poison' : 'Special';
+        }
+
+        if (!pill) {
+            pill = document.createElement('div');
+            pill.className = 'th-next-move';
+            pill.setAttribute('aria-hidden', 'true');
+            box.append(pill);
+        }
+        pill.dataset.tone = tone;
+        pill.innerHTML = `<span>NEXT →</span><b>${title} · ${detail}</b>`;
+    },
+
+    // Highlight Companion Tag-In buttons if their free signature gives a LETHAL or PARRY this turn!
+    syncClutchTags() {
+        const btns = document.querySelectorAll('#hero-companions .tag-button');
+        btns.forEach((btn, idx) => {
+            btn.classList.remove('th-clutch');
+            if (btn.disabled || S.screen !== 'fight' || S._turnEnding || S._finished || !S.enemy || S.enemy.hp <= 0) return;
+            const ally = S.companions?.[idx];
+            if (!ally?.starterCard) return;
+            const inst = mkInst(ally.starterCard);
+            const card = cardDataForInstance(inst);
+            if (!card) return;
+            const cost = G.handCost(inst, card);
+            if (cost > S.energy) return;
+            try {
+                const p = Folio.predict(inst, card, cost);
+                if (p && (p.rolls.every(r => r.down) || p.rolls.every(r => r.parry))) {
+                    btn.classList.add('th-clutch');
+                }
+            } catch {}
+        });
+    },
+
+    // Stamp Role Tags & Build-Aware ★ SYNERGY Badges onto Victory Draft Cards!
+    tagRewards(overlay) {
+        if (!overlay || S._spin) return;
+        const bond = typeof Legacy !== 'undefined' ? Legacy.bond() : null;
+        const bondKind = bond?.[2] || '';
+        const bondName = bond?.[0] || '';
+        const weapon = (S._weaponChoices || []).find(w => w.id === S.weapon);
+        const wPerk = weapon?.perk?.type || '';
+        const arch = S.dietaryArchetype?.tag || '';
+
+        const cards = overlay.querySelectorAll('.reward-wrap .reward-card[data-cid]');
+        cards.forEach((btn) => {
+            btn.querySelector('.th-syn-row')?.remove();
+            const cid = btn.dataset.cid;
+            const card = cid ? CARDS[cid] : null;
+            if (!card) return;
+
+            let role = '⚔ STRIKE';
+            if (card.type === 'block') role = '🛡 GUARD';
+            else if (['scoville_hit', 'stress_hit'].includes(card.sp) || /hot|spicy|capsaicin/i.test(cid)) role = '🔥 SPICE';
+            else if (['poison3', 'glass_dart', 'miasma'].includes(card.sp) || /poison|miasma/i.test(cid)) role = '☠ POISON';
+            else if (['energy', 'draw', 'shift_bristol'].includes(card.sp) || /overclock|jitter|sugar/i.test(cid)) role = '⚡ TEMPO';
+            else if (['morale', 'flora_heal', 'pressure', 'signature_spin'].includes(card.sp)) role = '✨ HEAL/CALM';
+            else if (['vibe_scan', 'weak2', 'vuln2', 'slow'].includes(card.sp)) role = '🎯 DEBUFF';
+
+            let syn = '';
+            if (card.type === 'block' && ['guard', 'draw', 'heal', 'rain'].includes(bondKind)) syn = bondName;
+            else if (card.type === 'attack' && ['energy', 'weak', 'poison', 'guard'].includes(bondKind) && (card.cost <= 1 || card.sp === 'twice')) syn = bondName;
+            else if (card.type === 'skill' && ['cash', 'ward', 'poison', 'rain'].includes(bondKind)) syn = bondName;
+            else if (role === '☠ POISON' && (wPerk === 'attackPoison' || bondKind === 'poison')) syn = 'Poison Build';
+            else if (card.type === 'block' && (arch === 'COMPACTED BULK' || S.bristolStance === 'pebble')) syn = 'Pebble +50%';
+            else if (card.cost === 0 && (bondKind === 'calm' || S.difficulty === 'panic')) syn = '0-Cost Combo';
+            else if (card.sp === 'vibe_scan' || card.sp === 'vuln2' || card.sp === 'slow') syn = 'Pro Debuff';
+
+            const row = document.createElement('div');
+            row.className = 'th-syn-row';
+            row.innerHTML = `<span class="th-role-tag">${role}</span>` +
+                (syn ? `<span class="th-syn-badge" title="Combos with ${syn}">★ ${syn}</span>` : '');
+            btn.append(row);
+        });
+    },
+
     sync() {
         this.scanHand();
+        this.syncNextMove();
+        this.syncClutchTags();
     }
 };
 window.TacticsHUD = TacticsHUD;

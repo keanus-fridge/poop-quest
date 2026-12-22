@@ -132,6 +132,7 @@ const Palace={
     },
     pardon(p,done){
         const foe=S.enemy,turn=S.turn;
+        if(typeof TacticsHUD!=='undefined')TacticsHUD.banter('pardon');
         const ms=G.playSpriteAnim('enemy','attack',p.projectile)||950;
         setTimeout(()=>{
             if(S.enemy!==foe||S.turn!==turn||!S._turnEnding||S.screen!=='fight'||S._finished||!S.hero.hp||!foe.hp)return;
