@@ -85,7 +85,9 @@ const FieldGuide={
         G.popShow('Scout  ·  Turn '+S.turn,`<section id="field-guide" class="fg-scout" aria-label="Enemy forecast">
             <aside class="fg-forecast">${sections.join('')}<p>${tip}</p></aside><div class="fg-leaf"></div>
             </section>`,null,'Back to battle   [G]');
-        const actor=foe.isBoss&&foe.phaseTwo?{...entry,sheet:'assets/sprites/regent.webp',sheetFrames:4}:entry;
+        const p2Form = foe.phaseTwo && typeof BossPhases !== 'undefined' ? BossPhases.formFor(foe) : null;
+        const actor = p2Form ? { ...entry, sheet: p2Form.sheet, sheetFrames: p2Form.frames, name: p2Form.title || entry.name }
+            : foe.isBoss && foe.phaseTwo ? { ...entry, sheet: 'assets/sprites/regent.webp', sheetFrames: 4 } : entry;
         this.page(document.querySelector('.fg-scout .fg-leaf'),actor,true,index,true);
         return true;
     },
@@ -157,24 +159,28 @@ const FieldGuide={
         tiles.forEach((btn,i)=>btn.onclick=()=>show(i));
         show(index,false);
     },
-    page(leaf,e,known,index,live=false){
+    page(leaf,e,known,index,live=false,showPhase2=false){
         const [place,trail,art]=this.location(e), cid=Dojo.lesson(e);
+        const p2Form = !live && known && typeof BossPhases !== 'undefined' ? BossPhases.formFor(e) : null;
+        const activeEntry = (showPhase2 && p2Form) ? { ...e, sheet: p2Form.sheet, sheetFrames: p2Form.frames } : e;
         const info=known?this.record(e,cid,live):`<div class="fg-note"><b>Follow the trail</b><p>${trail}</p></div>
             <div class="fg-tip">Meeting this enemy reveals its moves and field notes. You can come back here from the map.</div>`;
         leaf.classList.toggle('fg-hidden',!known);
         leaf.innerHTML=`<div class="fg-stage" style="--hall:url('${new URL('assets/'+art+'.webp',document.baseURI).href}')">
-            <div class="fg-label"><small>No. ${String(index+1).padStart(2,'0')} &nbsp; / &nbsp; ${place}</small>
-            <h3>${known?e.name:'Unknown visitor'}</h3>
+            <div class="fg-label"><small>No. ${String(index+1).padStart(2,'0')} &nbsp; / &nbsp; ${place}${showPhase2 && p2Form ? ' · ⚡ PHASE II' : ''}</small>
+            <h3>${known?(showPhase2 && p2Form ? p2Form.title : e.name):'Unknown visitor'}</h3>
             <span>${live?S.enemy.hp+' / '+S.enemy.maxHp+' HP &nbsp; · &nbsp; '+(S.enemy.block||0)+' Block':known?e.hp+' base HP &nbsp; · &nbsp; ATK '+((e.atkBonus||0)>=0?'+':'')+(e.atkBonus||0):'Field notes locked'}</span>
-            ${known?'<button type="button" class="fg-play">'+(live && cid?'Watch signature':'Watch attack')+' &nbsp; <kbd>A</kbd></button>':''}</div>
-            <i aria-hidden="true" class="fg-sprite" style="${this.sheet(e)}"></i>
+            ${known?'<button type="button" class="fg-play">'+(live && cid?'Watch signature':'Watch attack')+' &nbsp; <kbd>A</kbd></button>':''}${p2Form?'<button type="button" class="fg-phase-btn" aria-pressed="'+String(showPhase2)+'">'+(showPhase2?'↩ Phase I':'⚡ Phase II Form')+'</button>':''}</div>
+            <i aria-hidden="true" class="fg-sprite" style="${this.sheet(activeEntry)}"></i>
             </div><div class="fg-details">${info}</div>`;
         const sprite=leaf.querySelector('.fg-sprite');
-        const cols=e.sheetFrames||(e.sheet?6:4);
+        const cols=activeEntry.sheetFrames||(activeEntry.sheet?6:4);
         if(!Director.reduced())sprite.animate([{backgroundPositionX:'0%'},{backgroundPositionX:'100%'}],
             {duration:1230,easing:'steps('+cols+',jump-none)',iterations:Infinity});
         const play=leaf.querySelector('.fg-play');
-        if(play)play.onclick=()=>this.preview(leaf,e,cols);
+        if(play)play.onclick=()=>this.preview(leaf,activeEntry,cols);
+        const phaseBtn=leaf.querySelector('.fg-phase-btn');
+        if(phaseBtn)phaseBtn.onclick=()=>this.page(leaf,e,known,index,live,!showPhase2);
     },
     record(e,cid,live=false){
         const phases=e.phases||(live&&S.enemy.phaseTwo?BOSS_ENRAGED_PHASES:BOSS_PHASES);

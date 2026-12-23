@@ -69,6 +69,7 @@ const PartySurvival = {
     // Roll who the enemy targets on this attack turn (Hero or any living Ally!)
     rollTarget(state = S) {
         this.ensure(state);
+        if (state) state._interceptUsedThisTurn = false;
         if (!state || state._spin || !state.enemy || state.enemy.hp <= 0) {
             if (state) state._enemyTargetId = 'hero';
             return 'hero';

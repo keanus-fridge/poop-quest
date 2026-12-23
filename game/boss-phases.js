@@ -61,6 +61,34 @@
 
     const GOLDIE_BASE_VALS = Object.freeze([3, 14, 7]);
 
+    // Bespoke Phase II Movesets for all transformed bosses (applied once on Phase II entry)
+    const PHASE2_MOVESETS = Object.freeze({
+        'Admiral Quack': Object.freeze([
+            { type: 'multi', val: 4, hits: 3, lbl: 'Plunger Broadside Salvo', cls: 'int-atk' },
+            { type: 'undertowHit', val: 11, strip: 4, lbl: 'Superheated Boiler Ram', cls: 'int-atk' }
+        ]),
+        'Madame Mousse': Object.freeze([
+            { type: 'atk', val: 12, dizzy: 1, lbl: 'Scalding Plasma Trident', cls: 'int-atk' },
+            { type: 'multi', val: 5, hits: 2, weak: 1, lbl: 'Boil-Over Maelstrom', cls: 'int-atk' }
+        ]),
+        'Count Lintula': Object.freeze([
+            { type: 'atk', val: 14, lbl: 'Static Lint Scythe', cls: 'int-atk' },
+            { type: 'multi', val: 4, hits: 3, weak: 1, lbl: 'Blood-Static Storm', cls: 'int-atk' }
+        ]),
+        'Inspector Rinse': Object.freeze([
+            { type: 'multi', val: 4, hits: 4, lbl: 'TP-Gatling Barrage — 4 × 4', cls: 'int-atk' },
+            { type: 'tnt', val: 0, lbl: 'Fare Lockdown · Cards cost +1', cls: 'int-tnt' },
+            { type: 'atk', val: 13, lbl: 'Full-Throttle Slam — 13 damage', cls: 'int-atk' },
+            { type: 'weakHit', val: 9, weak: 1, lbl: 'Iron Seat Check — 9 + Weak', cls: 'int-atk' }
+        ]),
+        'Duchess Downpour': Object.freeze([
+            { type: 'undertowHit', val: 11, strip: 6, lbl: 'Quad Monsoon Torrent — Strip 6 Block then hit for 11', cls: 'int-atk' },
+            { type: 'weakHit', val: 10, weak: 1, lbl: 'Abyssal Squall — 10 + Weak', cls: 'int-atk' },
+            { type: 'multi', val: 4, hits: 4, lbl: 'Four Hydro-Cannons — 4 × 4', cls: 'int-atk' },
+            { type: 'def', val: 14, lbl: 'Storm Porcelain Bulwark · 14 Block', cls: 'int-def' }
+        ])
+    });
+
     // Bespoke Phase II Transformed Boss Sprite Sheets & Awakened Form Titles
     const FORMS = Object.freeze({
         'Goldie the Unflushable': Object.freeze({
@@ -231,6 +259,18 @@
                         burst.style.setProperty('--bp-ink2', profile.ink2);
                     }
                     wrap.appendChild(burst);
+                    // Radiating metamorphosis spark burst (14 sparks, auto-cleaned with burst)
+                    for (let i = 0; i < 14; i++) {
+                        const sp = document.createElement('i');
+                        sp.className = 'bp-morph-spark';
+                        const ang = (Math.PI * 2 * i) / 14 + (i % 2 ? 0.14 : -0.14);
+                        const dist = 78 + (i % 4) * 26;
+                        sp.style.setProperty('--bp-dx', `${Math.round(Math.cos(ang) * dist)}px`);
+                        sp.style.setProperty('--bp-dy', `${Math.round(Math.sin(ang) * dist)}px`);
+                        sp.style.setProperty('--bp-rot', `${Math.round((ang * 180) / Math.PI)}deg`);
+                        sp.style.setProperty('--bp-sd', `${(i % 5) * 35}ms`);
+                        burst.appendChild(sp);
+                    }
                     this._morphTimer = setTimeout(() => {
                         this._morphTimer = 0;
                         sprite.classList.remove('bp-morphing');
@@ -283,9 +323,21 @@
             return PROFILES.guardian_overdrive;
         },
 
-        // Idempotently empower Goldie's bespoke Phase II move titles (without double-buffing val)
+        // Idempotently empower bespoke Phase II movesets for Goldie, Steam Rivals & Midnight Line bosses
         empowerMoves(foe, profile) {
-            if (!foe || !profile || profile.id !== 'crowned_leviathan' || !Array.isArray(foe.phases)) {
+            if (!foe || !profile || foe._bpEmpowered) return false;
+            const name = String(foe.name || '');
+
+            if (PHASE2_MOVESETS[name]) {
+                foe.phases = PHASE2_MOVESETS[name].map(m => ({ ...m }));
+                foe._bpEmpowered = true;
+                if (typeof G !== 'undefined' && typeof G.syncEnemyIntent === 'function') {
+                    G.syncEnemyIntent();
+                }
+                return true;
+            }
+
+            if (profile.id !== 'crowned_leviathan' || !Array.isArray(foe.phases)) {
                 return false;
             }
             const bespoke = profile.moves;
@@ -426,10 +478,8 @@
             this._activeProfile = profile;
             target._bpProfile = profile.id;
 
-            // Empower Goldie's Phase II moves cleanly
-            if (profile.id === 'crowned_leviathan') {
-                this.empowerMoves(target, profile);
-            }
+            // Empower bespoke Phase II movesets cleanly (Goldie, Steam Rivals & Midnight Line bosses)
+            this.empowerMoves(target, profile);
 
             // Apply bespoke arena aura + live Phase II sprite transformation + persistent badge
             this.applyArenaAura(profile);
@@ -509,7 +559,7 @@
             this._activeProfile = profile;
             foe._bpProfile = profile.id;
 
-            if (profile.id === 'crowned_leviathan' && !foe._bpEmpowered) {
+            if (!foe._bpEmpowered) {
                 this.empowerMoves(foe, profile);
             }
 

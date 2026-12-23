@@ -490,6 +490,47 @@
  55% { opacity: .68; transform: translate(-50%, -50%) scale(1.38); }
  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.72); }
 }
+#s-fight #enemy-sprite-wrap .bp-morph-spark {
+ position: absolute;
+ left: 50%;
+ top: 50%;
+ width: 18px;
+ height: 3px;
+ border-radius: 999px;
+ background: linear-gradient(90deg, #fffdf0, var(--bp-ink, #ffd058), var(--bp-ink2, #38e8ff));
+ box-shadow: 0 0 10px var(--bp-ink, #ffd058), 0 0 16px var(--bp-ink2, #38e8ff);
+ transform: translate(-50%, -50%) rotate(var(--bp-rot, 0deg)) scaleX(.4);
+ opacity: 0;
+ animation: bpMorphSpark .86s cubic-bezier(.14, .86, .22, 1) var(--bp-sd, 0ms) forwards;
+}
+@keyframes bpMorphSpark {
+ 0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--bp-rot, 0deg)) scaleX(.4); }
+ 18% { opacity: 1; transform: translate(calc(-50% + var(--bp-dx, 60px) * .28), calc(-50% + var(--bp-dy, 0px) * .28)) rotate(var(--bp-rot, 0deg)) scaleX(1.3); }
+ 100% { opacity: 0; transform: translate(calc(-50% + var(--bp-dx, 60px)), calc(-50% + var(--bp-dy, 0px))) rotate(var(--bp-rot, 0deg)) scaleX(.2); }
+}
+/* Bestiary Phase II Toggle Button */
+#field-guide .fg-phase-btn {
+ margin-left: 6px;
+ padding: 4px 10px;
+ border-radius: 999px;
+ border: 1px solid rgba(255, 208, 88, .55);
+ background: linear-gradient(135deg, rgba(255, 196, 68, .22), rgba(56, 232, 255, .14));
+ color: #ffe7a8;
+ font: 800 11px/1.2 'JetBrains Mono', Consolas, monospace;
+ letter-spacing: .05em;
+ cursor: pointer;
+ transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+#field-guide .fg-phase-btn:hover {
+ transform: translateY(-1px);
+ box-shadow: 0 0 14px rgba(255, 208, 88, .4);
+}
+#field-guide .fg-phase-btn[aria-pressed="true"] {
+ background: linear-gradient(135deg, rgba(255, 92, 118, .48), rgba(255, 208, 88, .32));
+ border-color: #ffd670;
+ color: #fff8e4;
+ box-shadow: 0 0 16px rgba(255, 92, 118, .45);
+}
 
 /* ── 5. FULL REDUCED-MOTION SUPPORT ── */
 html.user-reduced-motion #s-fight .f-arena[class*="bp-p2-"]::after,

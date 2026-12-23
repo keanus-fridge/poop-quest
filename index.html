@@ -14923,11 +14923,48 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     detail: enemy.intro || 'A royal foe with a full-frame battle animation.',
                     asset: enemy.sheet || 'assets/sprites/dc-king.webp', accent: enemy.name === 'Three-Ply Trickster' ? '#e5c78f' : '#8fd9c8', sheet: true, frames: enemy.sheetFrames || 4,
                 }));
-                enemies.push({
-                    title: 'The Mega Cat · Feline Fury', kicker: 'FINAL BOSS · ENRAGED PHASE',
-                    detail: 'Double Pump, Refill, Thronefall, Paper Cut and Burst Pipe. Pick one valve. Hot boosts four hits. Cold cancels one strike. Pair Cold with a Block card to bounce his throne back for 12.',
-                    asset: 'assets/sprites/regent.webp', accent: '#d69bff', sheet: true, frames:4,
-                });
+                enemies.push(
+                    {
+                        title: 'The Mega Cat · Feline Fury', kicker: 'FINAL BOSS · PHASE II',
+                        detail: 'Double Pump, Refill, Thronefall, Paper Cut and Burst Pipe. Pick one valve. Hot boosts four hits. Cold cancels one strike. Pair Cold with a Block card to bounce his throne back for 12.',
+                        asset: 'assets/sprites/regent.webp', accent: '#d69bff', sheet: true, frames: 4,
+                    },
+                    {
+                        title: 'Goldie · Crowned Leviathan', kicker: 'KOI PALACE · PHASE II',
+                        detail: 'Evolves at 50% HP into an Imperial Koi-Dragon Shogun wielding Imperial Hard Knocks, Imperial Great Flush & Golden Plunger Tax.',
+                        asset: 'assets/sprites/goldie-phase2.webp', accent: '#ffd058', sheet: true, frames: 6,
+                    },
+                    {
+                        title: 'The Hush · Abyssal Eclipse', kicker: 'NINTH STALL · PHASE II',
+                        detail: 'Unfurls six eldritch arms beneath a blazing Blood-Moon solar-eclipse plumbing halo.',
+                        asset: 'assets/sprites/hush-phase2.webp', accent: '#c884ff', sheet: true, frames: 4,
+                    },
+                    {
+                        title: 'Admiral Quack · Ironclad Mk II', kicker: 'STEAM COURT · PHASE II',
+                        detail: 'Pilots a white-porcelain Steam-Bathtub Mech Walker armed with twin Plunger Broadside Cannons.',
+                        asset: 'assets/sprites/bath-admiral-phase2.webp', accent: '#ff8c42', sheet: true, frames: 4,
+                    },
+                    {
+                        title: 'Madame Mousse · War Empress', kicker: 'STEAM COURT · PHASE II',
+                        detail: 'Ignites her axolotl gill-flames in porcelain battle armor with a plasma-charged golden bidet-trident.',
+                        asset: 'assets/sprites/bath-mousse-phase2.webp', accent: '#ff88d4', sheet: true, frames: 4,
+                    },
+                    {
+                        title: 'Count Lintula · Nosferatu', kicker: 'STEAM COURT · PHASE II',
+                        detail: 'Mutates into a feral static-lightning vampire bat lord wielding a cursed Dryer-Lint Scythe.',
+                        asset: 'assets/sprites/bath-lint-phase2.webp', accent: '#c884ff', sheet: true, frames: 4,
+                    },
+                    {
+                        title: 'Inspector Rinse · Overclocked', kicker: 'MIDNIGHT LINE · PHASE II',
+                        detail: 'Straps into a boiler-powered locomotive exo-suit armed with twin TP-Roll Gatling Cannons.',
+                        asset: 'assets/sprites/inspector-phase2.webp', accent: '#ffaa58', sheet: true, frames: 6,
+                    },
+                    {
+                        title: 'Duchess Downpour · Storm Kraken', kicker: 'MIDNIGHT LINE · PHASE II',
+                        detail: 'Shatters her porcelain shower cap into a storm halo while unleashing quad brass shower-head hydro-cannons.',
+                        asset: 'assets/sprites/duchess-phase2.webp', accent: '#56dcff', sheet: true, frames: 6,
+                    }
+                );
                 return {
                     characters: [...hero, ...party],
                     monsters: enemies,
@@ -18204,6 +18241,18 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (card.type === 'block') {
                     S.playedGuard = true;
                     Regent.arm(ctx);
+                    if (!S._interceptUsedThisTurn && typeof PartySurvival !== 'undefined') {
+                        const guardedAlly = PartySurvival.currentTarget(S);
+                        if (guardedAlly) {
+                            S._interceptUsedThisTurn = true;
+                            S.block += 2;
+                            if (!ctx.preview) {
+                                G.addLog(`🛡 SQUAD INTERCEPT! Leaping to cover ${guardedAlly.name} (+2 Bonus Block)!`, 'blk');
+                                G.spawnFloatingText('hero-box', `🛡 INTERCEPT +2`, 'ft-block');
+                                G.pulsePartyCompanion?.(guardedAlly.id);
+                            }
+                        }
+                    }
                 }
                 G.applyWeaponPerk(card);
                 G.resolveBoonAfterCard(card);
