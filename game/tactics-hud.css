@@ -597,7 +597,34 @@ html.user-reduced-motion #s-fight .f-arena .cb-popnum {
  display:none!important;
 }
 
-/* Wave XX: 8-10 Card Hand Ergonomics (1024x768 & Steam Deck) + Native Gamepad Focus Ring */
+/* Wave XX + XXI: 8-10 Card Hand Ergonomics, 1024x768 Top HUD Anti-Crush & Native Gamepad Focus Ring */
+#s-fight .f-hud {
+ flex-wrap: nowrap !important;
+ max-height: 48px !important;
+ align-items: center !important;
+ overflow: hidden !important;
+}
+#s-fight .f-hud > * {
+ flex-shrink: 0;
+ white-space: nowrap;
+}
+#s-fight .f-hud #dc-cue {
+ flex: 1 1 60px !important;
+ min-width: 0 !important;
+ overflow: hidden !important;
+ text-overflow: ellipsis !important;
+ white-space: nowrap !important;
+ text-align: center;
+}
+@media (max-width: 1180px) {
+ #s-fight .f-hud {
+  gap: 5px !important;
+  padding-inline: 8px !important;
+ }
+ #s-fight .f-hud #dc-cue {
+  display: none !important;
+ }
+}
 #hand-area[data-hand-size="wide"] {
  gap: 5px !important;
  padding-inline: 6px !important;
