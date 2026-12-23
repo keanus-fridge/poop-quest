@@ -448,6 +448,31 @@
   drop-shadow(0 0 34px color-mix(in srgb, var(--bp-ink2, #ffd468) 46%, transparent))
   drop-shadow(0 12px 14px rgba(0, 0, 0, .58));
 }
+/* Elemental Overdrive Metamorphosis transforms for Floor-3 Gurgleworks Elites */
+#s-fight #enemy-fight-sprite.bp-od-forge {
+ filter: contrast(1.18) saturate(1.45) sepia(.28) hue-rotate(-24deg)
+  drop-shadow(0 0 22px rgba(255, 118, 42, .85))
+  drop-shadow(0 0 42px rgba(255, 224, 110, .48))
+  drop-shadow(0 12px 14px rgba(0, 0, 0, .62));
+}
+#s-fight #enemy-fight-sprite.bp-od-astral {
+ filter: contrast(1.22) saturate(1.55) hue-rotate(58deg)
+  drop-shadow(0 0 22px rgba(196, 118, 255, .88))
+  drop-shadow(0 0 42px rgba(72, 232, 255, .52))
+  drop-shadow(0 12px 14px rgba(0, 0, 0, .62));
+}
+#s-fight #enemy-fight-sprite.bp-od-venom {
+ filter: contrast(1.2) saturate(1.6) hue-rotate(-48deg)
+  drop-shadow(0 0 22px rgba(168, 72, 255, .86))
+  drop-shadow(0 0 40px rgba(78, 248, 168, .50))
+  drop-shadow(0 12px 14px rgba(0, 0, 0, .62));
+}
+#s-fight #enemy-fight-sprite.bp-od-jester {
+ filter: contrast(1.22) saturate(1.5) hue-rotate(-14deg)
+  drop-shadow(0 0 22px rgba(255, 78, 138, .86))
+  drop-shadow(0 0 42px rgba(255, 214, 88, .52))
+  drop-shadow(0 12px 14px rgba(0, 0, 0, .62));
+}
 #s-fight #enemy-fight-sprite.bp-morphing {
  animation: bpMorphFlash .92s cubic-bezier(.16, .88, .26, 1) both !important;
 }

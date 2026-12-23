@@ -184,7 +184,17 @@ Object.assign(Folio,{
             fusion_miasma_lash:'2 Poison · 1 Weak',moonblade_crescent:'Strike + guard',
             astral_starfall:'2 hits · '+(c.bondMastered||afflicted?'Draw '+(1+pull):'Draw vs afflicted'),
             verdant_rootwall:'Heal '+(c.bondMastered?4:2)+' · Bristol −0.3',
-            bidet_arc_cannon:'Weak · Energy vs attack',sanctified_spin:'Cure · −'+(c.bondMastered?3:2)+' Stress'
+            bidet_arc_cannon:'Weak · Energy vs attack',sanctified_spin:'Cure · −'+(c.bondMastered?3:2)+' Stress',
+            shiv_barrage:'3 hits · +1 Vulnerable',
+            iron_headbutt:'Strike + 9 Block',
+            volatile_brew:'4 Poison · +1.5 Stress',
+            blood_oath:'−2 HP · +2 Energy · Draw 2',
+            gutter_knuckle:'Strike + 7 Block',
+            plague_flask:'4 Poison · 2 Weak · Draw 1',
+            aegis_bulwark:typeof PartySurvival!=='undefined'&&PartySurvival.currentTarget(S)?'Ally +3 HP · +1⚡ next turn':'Guard · Ally bonus if targeted',
+            plunger_vendetta:(()=>{let m=Math.max(0,(S.hero.maxHp||20)-(S.hero.hp||0));if(typeof PartySurvival!=='undefined')(S.companions||[]).forEach(ally=>{const v=PartySurvival.vital(ally.id,S);if(v)m+=Math.max(0,v.maxHp-v.hp);});return 'Vendetta +'+Math.floor(m/5)*3+' dmg';})(),
+            royal_triage:'Squad Heal +'+(c.val||4)+' HP each',
+            shatter_guard:(S.enemy?.block||0)>0?'Shatters '+S.enemy.block+' Block · +2 Vuln':'Breaks all Block · +2 Vuln'
         };
         let text=facts[cid]||Director.cardBrief(inst,c);
         if(pull&&!text.includes('Draw '+(1+pull)))text+=' · Draw '+pull;
@@ -199,7 +209,9 @@ Object.assign(Folio,{
         if(c.sp==='pressure')return 'Cleanse';
         if(c.sp==='shift_bristol'||c.sp==='draw')return 'Draw '+(c.val&&c.sp==='draw'?c.val:2);
         if(c.sp==='str2'||c.sp==='str2press3')return '+2 Strength';
-        if(['morale','flora_heal','signature_spin'].includes(c.sp))return heal==='0'?'Full HP':'+'+heal+' HP';
+        if(['morale','flora_heal','signature_spin','royal_triage'].includes(c.sp))return c.sp==='royal_triage'?'+'+(c.val||4)+' Squad HP':heal==='0'?'Full HP':'+'+heal+' HP';
+        if(c.sp==='blood_oath')return '+2⚡ · Draw 2';
+        if(c.sp==='plague_flask')return '4 Poison · 2 Weak';
         if(c.sp==='zen_align')return 'Zen form';
         return c.type.charAt(0).toUpperCase()+c.type.slice(1);
     },

@@ -131,10 +131,20 @@ const PartySurvival = {
         const v = this.vital(allyId, state);
         if (!v) return;
         const wasAlive = !v.ko && v.hp > 0;
+        const prevHp = v.hp;
         v.hp = Math.max(0, Math.min(v.maxHp, Math.round(newHp)));
         v.ko = v.hp <= 0;
         const ally = (state.companions || []).find(c => c.id === allyId);
         if (ally) { ally.hp = v.hp; ally.ko = v.ko; }
+        if (v.hp < prevHp && state?.screen === 'fight' && !document.documentElement?.classList?.contains('user-reduced-motion')) {
+            const allyEl = document.getElementById('battle-' + allyId);
+            if (allyEl) {
+                allyEl.classList.remove('ps-ally-hit');
+                void allyEl.offsetWidth;
+                allyEl.classList.add('ps-ally-hit');
+                setTimeout(() => allyEl.classList.remove('ps-ally-hit'), 420);
+            }
+        }
         if (wasAlive && v.ko) {
             const name = ally?.name || allyId;
             G.addLog(`☠️ ${name} was KNOCKED OUT! Use a Phoenix Plunger or Rest Nook to revive!`, 'dmg');

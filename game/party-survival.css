@@ -178,3 +178,23 @@
  border: 1px solid #f0b8ff;
 }
 .ps-map-party { color: #c8f6de; font-weight: 700; }
+
+/* Ally Hit Recoil Flash & Squad Intercept Bodyguard Shimmer */
+#battle-party .battle-ally.ps-ally-hit {
+ animation: psAllyHit .38s cubic-bezier(.16, .88, .28, 1);
+}
+@keyframes psAllyHit {
+ 0% { transform: translateX(0); filter: brightness(1); }
+ 22% { transform: translateX(-11px) rotate(-5deg); filter: brightness(2.6) saturate(1.8) drop-shadow(0 0 18px #ff3e56); }
+ 60% { transform: translateX(5px) rotate(2deg); filter: brightness(1.4) drop-shadow(0 0 10px #ff5468); }
+ 100% { transform: translateX(0); filter: brightness(1); }
+}
+#hero-fight-sprite.ps-intercepting {
+ filter: drop-shadow(0 0 22px #58e4ff) drop-shadow(0 0 10px #ffd870) brightness(1.22);
+ transition: filter .22s ease;
+}
+#battle-party .battle-ally.ps-guarded {
+ filter: drop-shadow(0 0 18px #66ecff) drop-shadow(0 0 10px #fff4b8) brightness(1.18);
+ transition: filter .25s ease;
+}
+html.user-reduced-motion #battle-party .battle-ally.ps-ally-hit { animation: none !important; }

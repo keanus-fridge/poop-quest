@@ -76,6 +76,23 @@
             { type: 'undertowHit', val: 12, strip: 5, lbl: 'Molten Boiler Slam — Strip 5 Block + 12 dmg', cls: 'int-atk' },
             { type: 'multi', val: 5, hits: 3, lbl: 'Scalding Suds Barrage — 5 × 3', cls: 'int-atk' }
         ]),
+        'Cistern Warden': Object.freeze([
+            { type: 'atk', val: 15, lbl: 'Juggernaut Wrench Smash — 15 damage', cls: 'int-atk' },
+            { type: 'def', val: 16, lbl: 'Overpressure Boiler Shell · +16 Block', cls: 'int-def' },
+            { type: 'multi', val: 6, hits: 2, lbl: 'Scalding Valve Rupture — 6 × 2', cls: 'int-atk' }
+        ]),
+        'Mireglass Oracle': Object.freeze([
+            { type: 'weakHit', val: 11, weak: 2, lbl: 'Astral Mirror Hex — 11 + 2 Weak', cls: 'int-atk' },
+            { type: 'multi', val: 4, hits: 4, lbl: 'Shattered Prism Volley — 4 × 4', cls: 'int-atk' }
+        ]),
+        'Sump Leviathan': Object.freeze([
+            { type: 'undertowHit', val: 13, strip: 6, lbl: 'Abyssal Drain Maelstrom — Strip 6 Block + 13 dmg', cls: 'int-atk' },
+            { type: 'poison', val: 4, weak: 1, lbl: 'Hydra Venom Surge — +4 Poison · Weak', cls: 'int-deb' }
+        ]),
+        'Three-Ply Trickster': Object.freeze([
+            { type: 'multi', val: 4, hits: 4, lbl: 'Phantom Ribbon Flurry — 4 × 4', cls: 'int-atk' },
+            { type: 'atk', val: 13, dizzy: 1, lbl: 'Cursed Roll Jackpot — 13 + Dizzy', cls: 'int-atk' }
+        ]),
         'Admiral Quack': Object.freeze([
             { type: 'multi', val: 4, hits: 3, lbl: 'Plunger Broadside Salvo', cls: 'int-atk' },
             { type: 'undertowHit', val: 11, strip: 4, lbl: 'Superheated Boiler Ram', cls: 'int-atk' }
@@ -121,6 +138,34 @@
             frames: 6,
             title: 'Suds · Molten Titan',
             scale: 1.05
+        }),
+        'Cistern Warden': Object.freeze({
+            sheet: null,
+            frames: 6,
+            title: 'Warden · Iron Juggernaut',
+            scale: 1.08,
+            overdriveClass: 'bp-od-forge'
+        }),
+        'Mireglass Oracle': Object.freeze({
+            sheet: null,
+            frames: 6,
+            title: 'Oracle · Astral Weaver',
+            scale: 1.07,
+            overdriveClass: 'bp-od-astral'
+        }),
+        'Sump Leviathan': Object.freeze({
+            sheet: null,
+            frames: 6,
+            title: 'Sump · Abyssal Hydra',
+            scale: 1.08,
+            overdriveClass: 'bp-od-venom'
+        }),
+        'Three-Ply Trickster': Object.freeze({
+            sheet: null,
+            frames: 4,
+            title: 'Trickster · Phantom Jester',
+            scale: 1.07,
+            overdriveClass: 'bp-od-jester'
         }),
         'Goldie the Unflushable': Object.freeze({
             sheet: 'assets/sprites/goldie-phase2.webp',
@@ -216,6 +261,10 @@
             if (/cat\s+ninja/i.test(name)) return FORMS['Cat Ninja'];
             if (/porcelain\s+paladin/i.test(name)) return FORMS['Porcelain Paladin'];
             if (/suds\s+colossus/i.test(name)) return FORMS['Suds Colossus'];
+            if (/cistern\s+warden/i.test(name)) return FORMS['Cistern Warden'];
+            if (/mireglass\s+oracle/i.test(name)) return FORMS['Mireglass Oracle'];
+            if (/sump\s+leviathan/i.test(name)) return FORMS['Sump Leviathan'];
+            if (/three-ply\s+trickster/i.test(name)) return FORMS['Three-Ply Trickster'];
             if (/goldie/i.test(name)) return FORMS['Goldie the Unflushable'];
             if (/the\s+hush/i.test(name)) return FORMS['The Hush'];
             if (/admiral\s+quack/i.test(name)) return FORMS['Admiral Quack'];
@@ -254,12 +303,18 @@
             }
 
             if (form && !foe.isBoss) {
-                const href = new URL(form.sheet, document.baseURI).href;
-                sprite.style.setProperty('--enemy-sheet-image', `url('${href}')`);
-                sprite.classList.add('enemy-action-sheet', 'enemy-sheet-painted');
-                sprite.classList.remove('enemy-sheet-pixel');
-                sprite.classList.toggle('enemy-sheet-four', form.frames === 4);
-                sprite.dataset.bpForm = form.sheet;
+                if (form.sheet) {
+                    const href = new URL(form.sheet, document.baseURI).href;
+                    sprite.style.setProperty('--enemy-sheet-image', `url('${href}')`);
+                    sprite.classList.add('enemy-action-sheet', 'enemy-sheet-painted');
+                    sprite.classList.remove('enemy-sheet-pixel');
+                    sprite.classList.toggle('enemy-sheet-four', form.frames === 4);
+                    sprite.dataset.bpForm = form.sheet;
+                    foe._transformedSheet = form.sheet;
+                } else if (form.overdriveClass) {
+                    sprite.classList.add(form.overdriveClass);
+                    sprite.dataset.bpForm = form.overdriveClass;
+                }
                 if (wrap && form.scale && form.scale !== 1) {
                     wrap.style.setProperty('--bp-scale', String(form.scale));
                     wrap.classList.add('bp-wrap-transformed');
@@ -268,7 +323,6 @@
                 if (enName && form.title) {
                     enName.textContent = form.title;
                 }
-                foe._transformedSheet = form.sheet;
                 foe._transformedTitle = form.title;
             } else if (foe.isBoss) {
                 sprite.dataset.bpForm = 'assets/sprites/regent.webp';
@@ -571,7 +625,7 @@
             }
             const sprite = document.getElementById('enemy-fight-sprite');
             if (sprite) {
-                sprite.classList.remove('bp-transformed', 'bp-morphing');
+                sprite.classList.remove('bp-transformed', 'bp-morphing', 'bp-od-forge', 'bp-od-astral', 'bp-od-venom', 'bp-od-jester');
                 sprite.style.removeProperty('--bp-ink');
                 sprite.style.removeProperty('--bp-ink2');
                 delete sprite.dataset.bpForm;

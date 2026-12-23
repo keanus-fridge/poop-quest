@@ -13839,7 +13839,7 @@
             const base = CARDS[inst?.cid];
             if (!base || !Number.isFinite(Number(base.val))) return null;
             const current = cardDataForInstance(inst);
-            const bonusLabel = base.type === 'block' ? 'Block' : 'damage';
+            const bonusLabel = base.type === 'block' ? 'Block' : base.sp === 'royal_triage' ? 'Squad HP' : 'damage';
             return { ...current, name: `${base.name} +`, val: Number(current.val) + 2, desc: `${current.desc} · +2 ${bonusLabel} (Porcelain Etching)`, upgraded: true };
         }
         function cardDataForInstance(inst) {
@@ -13849,7 +13849,7 @@
             const masteryLevel = cardMasteryLevel(inst);
             const masteryUses = Math.max(0, Math.floor(Number(inst.masteryUses) || 0));
             const masteryEligible = ['attack', 'block'].includes(base.type) && Number.isFinite(Number(base.val)) && Number(base.val) > 0;
-            const bonusLabel = base.type === 'block' ? 'Block' : 'damage';
+            const bonusLabel = base.type === 'block' ? 'Block' : base.sp === 'royal_triage' ? 'Squad HP' : 'damage';
             const masteryNote = masteryLevel === 2
                 ? `Mastered: +2 ${bonusLabel}`
                 : masteryLevel === 1 ? `Seasoned: +1 ${bonusLabel}` : '';
@@ -13871,7 +13871,7 @@
         }
         function canPolishCard(inst) {
             const card = inst && CARDS[inst.cid];
-            return !!card && !inst.upgraded && !card.fusionOnly && ['attack', 'block'].includes(card.type) && Number.isFinite(Number(card.val)) && Number(card.val) > 0;
+            return !!card && !inst.upgraded && !card.fusionOnly && (['attack', 'block'].includes(card.type) || card.sp === 'royal_triage') && Number.isFinite(Number(card.val)) && Number(card.val) > 0;
         }
         const CARD_FUSIONS = [
             { id: 'foamrail', ingredients: ['soap_barrage', 'plunger_comet'], result: 'fusion_foam_comet' },
@@ -18284,6 +18284,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                 G.spawnFloatingText('hero-box', `🛡 INTERCEPT +${hasPlume ? '6' : '2'}`, 'ft-block');
                                 if (hasPlume) G.pulseRunCharm?.('phoenix_feather');
                                 G.pulsePartyCompanion?.(guardedAlly.id);
+                                const hSpr = document.getElementById('hero-fight-sprite');
+                                const aSpr = document.getElementById('battle-' + guardedAlly.id);
+                                if (hSpr) { hSpr.classList.add('ps-intercepting'); setTimeout(() => hSpr.classList.remove('ps-intercepting'), 520); }
+                                if (aSpr) { aSpr.classList.add('ps-guarded'); setTimeout(() => aSpr.classList.remove('ps-guarded'), 680); }
                             }
                         }
                     }

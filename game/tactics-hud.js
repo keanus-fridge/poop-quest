@@ -511,15 +511,19 @@ const TacticsHUD = {
         }
 
         const buffs = Object.entries(foe.buffs || {}).filter(([, v]) => v > 0).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(' · ') || 'None';
+        const p2Form = foe.phaseTwo && typeof BossPhases !== 'undefined' ? BossPhases.formFor?.(foe) : null;
         const portrait = (typeof FIGHT_BOX_ART !== 'undefined' && FIGHT_BOX_ART[foe.name]?.art) || foe.sprite || '';
+        const portraitHtml = p2Form?.sheet
+            ? `<span class="th-dossier-img th-dossier-p2" title="${p2Form.title}"><i style="display:block;width:100%;height:100%;background:url('${p2Form.sheet}') 0% 0% / ${(p2Form.frames || 6) * 100}% 400% no-repeat;filter:drop-shadow(0 0 8px rgba(255,208,88,.65))"></i></span>`
+            : portrait ? `<span class="th-dossier-img"><img src="${portrait}" alt="${foe.name}"></span>` : '';
         const threshText = foe.isBoss
             ? (foe.phaseTwo ? '⚡ Phase II Active' : `⚡ Phase II @ ${Math.round((typeof Regent !== 'undefined' ? Regent.threshold() : 0.55) * 100)}% HP (${Math.ceil(foe.maxHp * (typeof Regent !== 'undefined' ? Regent.threshold() : 0.55))} HP)`)
-            : foe.berserked ? '🔥 Berserk Triggered' : `🔥 Half-HP Trigger @ ${Math.floor(foe.maxHp / 2)} HP`;
+            : foe.phaseTwo ? `⚡ Phase II · ${p2Form?.title || 'Enraged'}` : foe.berserked ? '🔥 Berserk Triggered' : `🔥 Half-HP Trigger @ ${Math.floor(foe.maxHp / 2)} HP`;
 
-        G.popShow(`🔍 Tactical Dossier · ${foe.name}`,
+        G.popShow(`🔍 Tactical Dossier · ${p2Form?.title || foe.name}`,
             `<section class="th-dossier-modal">` +
             `<div class="th-dossier-head">` +
-            (portrait ? `<span class="th-dossier-img"><img src="${portrait}" alt="${foe.name}"></span>` : '') +
+            portraitHtml +
             `<div class="th-dossier-meta">` +
             `<div class="th-dossier-badges"><span>HP ${foe.hp}/${foe.maxHp}</span><span>🛡 Block ${foe.block || 0}</span><span>${diffLbl}</span><span>${threshText}</span></div>` +
             `<small>Active Statuses: <b>${buffs}</b></small>` +
@@ -583,8 +587,14 @@ const TacticsHUD = {
         const avgCost = allCards.length ? (allCards.reduce((sum, inst) => sum + (Number(cardDataForInstance(inst)?.cost) || 0), 0) / allCards.length).toFixed(2) : '0.00';
 
         const alliesHtml = (S.companions || []).length
-            ? S.companions.map(c => `<span class="th-ars-pill">🐾 ${c.name} · ${c.role || 'Ally'}</span>`).join('')
+            ? S.companions.map(c => {
+                const v = typeof PartySurvival !== 'undefined' ? PartySurvival.vital(c.id) : null;
+                const hpStr = v ? (v.ko ? ' · ☠️ KO' : ` · ♥ ${v.hp}/${v.maxHp}`) : '';
+                return `<span class="th-ars-pill${v?.ko ? ' muted' : ''}">🐾 ${c.name}${hpStr}</span>`;
+            }).join('')
             : '<span class="th-ars-pill muted">Solo Run</span>';
+        const sup = typeof FieldKit !== 'undefined' ? FieldKit.ensure(S) : S.supplies;
+        const supLine = sup ? `<p class="th-ars-mono">🎒 Belt: ${sup.potion || 0}🧪 · ${sup.phoenix || 0}🔥 · ${sup.aegis || 0}🛡 · ${sup.espresso || 0}⚡</p>` : '';
 
         G.popShow(`⚔️ Hero Arsenal · ${skin.name}`,
             `<section class="th-dossier-modal">` +
@@ -609,6 +619,7 @@ const TacticsHUD = {
             `<div class="th-ars-pills">${alliesHtml}</div>` +
             `<p>${bond ? `★ Bond <b>${bond[0]}</b>: ${bond[1]}` : 'No active Party Bond'}</p>` +
             `<p class="th-ars-mono">🎴 Draw: ${(S.deck || []).length} · ✋ Hand: ${(S.hand || []).length} · 🗑 Discard: ${(S.discard || []).length} · ⚡ ${avgCost} Avg</p>` +
+            supLine +
             `</div>` +
             `<div class="th-ars-box"><h4>✨ Run Charms (${charms.length})</h4>${charms.length ? `<ul>${charms.join('')}</ul>` : '<p class="muted">None equipped yet — visit Monty’s Shop or win fights!</p>'}</div>` +
             `<div class="th-ars-box"><h4>🌀 Rift Boons (${boons.length})</h4>${boons.length ? `<ul>${boons.join('')}</ul>` : '<p class="muted">No Rift Boons active — clear Elites or Rift nodes!</p>'}</div>` +
