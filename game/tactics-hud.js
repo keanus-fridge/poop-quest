@@ -282,6 +282,7 @@ const TacticsHUD = {
         if (typeof Folio === 'undefined' || !Array.isArray(S.hand)) return;
         const ha = document.getElementById('hand-area');
         if (!ha) return;
+        ha.dataset.handSize = S.hand.length >= 8 ? 'wide' : 'normal';
         this.stats.scans++;
         let count = 0;
 
@@ -679,8 +680,15 @@ const TacticsHUD = {
             { title: 'Tactical Intel & Speed', keys: [
                 ['I / A', 'Enemy Move Dossier · Your Hero Arsenal & Build'],
                 ['E / S', 'Field Supplies (Heal/Revive) · Turbo Speed (1×/1.5×)'],
+                ['Space', 'Corridor Quick-Dash (zip to next encounter / gate)'],
                 ['T / L / G', 'Turn Plan · Battle Log · Field Guide Scout'],
                 ['? / Esc', 'Open this Hotkey Sheet · Close any modal']
+            ]},
+            { title: '🎮 Plug & Play Controller (Xbox / PS / Deck)', keys: [
+                ['D-Pad / Stick', 'Navigate cards, map nodes & corridors'],
+                ['A / B', 'Play focused card or select · Close modal'],
+                ['X / Y', 'Field Kit Supplies · Enemy Move Dossier'],
+                ['LB / RB / Start', 'Duel Fusion · Limit Breaks · End Turn']
             ]}
         ];
         const html = groups.map(g =>

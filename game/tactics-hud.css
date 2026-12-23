@@ -596,3 +596,56 @@ html.user-reduced-motion #s-fight .f-arena .th-banter,
 html.user-reduced-motion #s-fight .f-arena .cb-popnum {
  display:none!important;
 }
+
+/* Wave XX: 8-10 Card Hand Ergonomics (1024x768 & Steam Deck) + Native Gamepad Focus Ring */
+#hand-area[data-hand-size="wide"] {
+ gap: 5px !important;
+ padding-inline: 6px !important;
+}
+#hand-area[data-hand-size="wide"] .card {
+ min-width: 0;
+ flex: 1 1 0;
+ max-width: 122px;
+}
+#hand-area[data-hand-size="wide"] .card:not(.unafford):hover,
+#hand-area[data-hand-size="wide"] .card.gp-focus {
+ transform: translateY(-7px) scale(1.03) !important;
+ z-index: 35;
+}
+@media (max-width: 1120px) {
+ #hand-area[data-hand-size="wide"] .card {
+  padding: 5px 5px 6px !important;
+ }
+ #hand-area[data-hand-size="wide"] .card .c-name {
+  font-size: .68rem !important;
+ }
+ #hand-area[data-hand-size="wide"] .card .c-desc {
+  font-size: .58rem !important;
+ }
+}
+.gp-focus {
+ outline: 2.5px solid #ffe072 !important;
+ outline-offset: 2px;
+ box-shadow: 0 0 0 4px rgba(255, 224, 114, .24), 0 0 22px rgba(255, 200, 74, .52) !important;
+}
+#gp-toast {
+ position: fixed;
+ left: 50%;
+ bottom: 18px;
+ z-index: 9999;
+ transform: translate(-50%, 16px);
+ opacity: 0;
+ pointer-events: none;
+ padding: 8px 16px;
+ border-radius: 999px;
+ border: 1px solid rgba(255, 218, 128, .62);
+ background: linear-gradient(135deg, rgba(28, 20, 44, .96), rgba(14, 11, 24, .98));
+ color: #fff2cc;
+ font: 700 .74rem/1.3 'JetBrains Mono', monospace;
+ box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 0 16px rgba(255, 204, 88, .28);
+ transition: opacity .22s ease, transform .22s ease;
+}
+#gp-toast.show {
+ opacity: 1;
+ transform: translate(-50%, 0);
+}

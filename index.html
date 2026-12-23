@@ -13197,6 +13197,7 @@
     <script src="game/field-kit.js"></script>
     <link rel="stylesheet" href="game/veteran-archive.css">
     <script src="game/veteran-archive.js"></script>
+    <script src="game/gamepad.js"></script>
 </head>
 
 <body>
@@ -17440,6 +17441,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             // ── FIGHT ──
             startFight(isBoss, zoneId) {
                 document.getElementById('roll-scout')?.remove();
+                const _vo = document.getElementById('victory-overlay');
+                if (_vo) { _vo.classList.remove('active', 'boss-victory'); _vo.inert = true; }
                 if (typeof BossPhases !== 'undefined') BossPhases.clear();
                 if (typeof FieldKit !== 'undefined') FieldKit.clear();
                 S._bookDrawn=null;
