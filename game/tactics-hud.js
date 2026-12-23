@@ -12,7 +12,8 @@ const TacticsHUD = {
             intro: ['Twin plungers drawn. Let’s see if you actually read your hand.', 'Hope you brought Block—my slash doesn’t miss.'],
             parry: ['Impossible—you parried BOTH plungers?!', 'Tch! Clean guard… I won’t underestimate you again!'],
             bigHit: ['Gah! Watch the scarf, rookie!', 'Okay, that combo actually stung!'],
-            lowHp: ['Not bad… now face the shadow of the stall!', 'My ninja pride refuses to get flushed!']
+            lowHp: ['Not bad… now face the shadow of the stall!', 'My ninja pride refuses to get flushed!'],
+            phase2: ['Crimson Shogun awakened! Taste flaming twin tonfas!']
         },
         'Goldie the Unflushable': {
             ink: '#ffd066',
@@ -20,6 +21,7 @@ const TacticsHUD = {
             parry: ['You dare deflect imperial porcelain?!', 'Splendid footwork, land-dweller!'],
             bigHit: ['My golden scales! How uncouth!', 'A worthy strike against the Koi Throne!'],
             lowHp: ['The Koi Palace shall NEVER drain!', 'Guards! Bring the deluxe fish flakes!'],
+            phase2: ['CROWNED LEVIATHAN! Drown beneath the Imperial Tide!'],
             pardon: ['A Crown Fusion?! …Magnificent. Have a royal snack instead.']
         },
         'The Mega Cat': {
@@ -35,21 +37,96 @@ const TacticsHUD = {
             intro: ['Pressure climbing. Brace when the faultline hums.', 'Stone shell sealed. Show me your best break.'],
             parry: ['My faultline… deflected?! Impressive.', 'Solid armor, little cat!'],
             bigHit: ['Cracks in the cistern wall!', 'Heavy impact—recalibrating shell!'],
-            lowHp: ['Pressure critical! Hold the pipes!']
+            lowHp: ['Pressure critical! Hold the pipes!'],
+            phase2: ['Boiler valves REDLINE! Iron Juggernaut engaged!']
+        },
+        'Mireglass Oracle': {
+            ink: '#d08aff',
+            intro: ['I saw your deck draw before you shuffled it.', 'Step into the mirror haze—every weakness reflects twice.'],
+            parry: ['You shattered my refraction?! Unforeseen…', 'A clean guard breaks the prophecy!'],
+            bigHit: ['My stained glass! How reckless!', 'The prism fractures—adjusting fate!'],
+            lowHp: ['The mirror cracks… yet six wings still burn!'],
+            phase2: ['ASTRAL WEAVER UNVEILED! Gaze into the shattered vanity!']
         },
         'Sump Leviathan': {
             ink: '#56e8ff',
             intro: ['Riptide strips weak shields. Anchor your guard or sink.', 'The deep drain claims careless decks!'],
             parry: ['You rode the Riptide untouched?!', 'Steady paws against the tide!'],
             bigHit: ['ROAR! The waters boil!', 'Sharp strike through the scales!'],
-            lowHp: ['The abyss will not be silenced!']
+            lowHp: ['The abyss will not be silenced!'],
+            phase2: ['THREE HEADS RISE FROM THE SUMP! Behold the Abyssal Hydra!']
+        },
+        'Porcelain Paladin': {
+            ink: '#ffe072',
+            intro: ['By the Sacred Seat, your build shall be judged!', 'Raise your plunger—let us test your resolve!'],
+            parry: ['A righteous guard! Worthy of the Porcelain Order!', 'Hmph—clean steel meets clean porcelain!'],
+            bigHit: ['By the cistern! You cracked my pauldrons!', 'A heavy blow against the light!'],
+            lowHp: ['Even cracked porcelain shines brighter in gold!'],
+            phase2: ['KINTSUGI ASCENSION! Radiant Crusader wings unfurl!']
+        },
+        'Suds Colossus': {
+            ink: '#ff8a40',
+            intro: ['Full Rinse scrubs cheap tricks clean off my hull.', 'Step into the boiler room—let’s turn up the steam!'],
+            parry: ['Clang!! Your guard held against the suds hammer?!', 'Solid brace, tiny brawler!'],
+            bigHit: ['BOILER DENTED! Venting excess foam!', 'Whoa—that shook my rivets!'],
+            lowHp: ['Pressure peaking! Going full molten core!'],
+            phase2: ['MOLTEN TITAN ONLINE! Both hammers at boiling point!']
+        },
+        'Three-Ply Trickster': {
+            ink: '#e5c78f',
+            intro: ['Three plies of chaos, zero mercy! Hope you packed cheap cards!', 'Ribbon Snare ready—care to pay double for that hand?'],
+            parry: ['Hey! Nobody parries my quilted flurry!', 'No fair—you folded my favorite trick!'],
+            bigHit: ['Ow! Watch the perforation lines!', 'Hey, that tore two whole sheets!'],
+            lowHp: ['Unspooling fast… time to show my cursed core!'],
+            phase2: ['PHANTOM JESTER! Welcome to the final unspooling!']
+        },
+        'Admiral Quack': {
+            ink: '#ff9a48',
+            intro: ['All hands to the tub! Prepare for a brass broadside!', 'Think you can sink the Bathhouse Fleet, deckhand?'],
+            parry: ['Blimey! They bounced my plunger volley!', 'Hold steady—this cat knows naval defense!'],
+            bigHit: ['Hull breach on the starboard rubber!', 'Quack!! My brass monocle!'],
+            lowHp: ['Abandon duck—engage the Porcelain Walker!'],
+            phase2: ['IRONCLAD MK II DEPLOYED! Full steam broadside!']
+        },
+        'Madame Mousse': {
+            ink: '#ff88d4',
+            intro: ['Darling, that deck is dreadfully under-exfoliated.', 'Mind the scalding foam—it ruins cheap fur.'],
+            parry: ['Oh my! Such immaculate defensive poise!', 'Splendid guard, little rogue—encore!'],
+            bigHit: ['How rude! You smudged my war-crown!', 'Agh! That splashed my silk cloak!'],
+            lowHp: ['You’ve ruined the spa day—now face the War Empress!'],
+            phase2: ['WAR EMPRESS IGNITED! Taste plasma-heated mousse!']
+        },
+        'Count Lintula': {
+            ink: '#c884ff',
+            intro: ['Ah… fresh static in the laundry air. Delicious.', 'Your shields cling like dryer sheets—let me shred them!'],
+            parry: ['Hiss! Grounded against my static shock?!', 'Clever little mortal—you discharged my curse!'],
+            bigHit: ['Curse you! My velvet cape!', 'A sharp strike through the lint cloud!'],
+            lowHp: ['You awaken the ancient beast of the spin cycle!'],
+            phase2: ['NOSFERATU OF THE DRYER! Drown in blood-static!']
+        },
+        'Inspector Rinse': {
+            ink: '#ffaa58',
+            intro: ['Tickets, please! Unbalanced decks pay the surcharge!', 'All aboard the Midnight Line—next stop, defeat!'],
+            parry: ['Ticket punched—clean parry verified!', 'Hmph! Properly stamped defense!'],
+            bigHit: ['Watch the conductor’s brass armor!', 'Schedule delayed—rerouting power!'],
+            lowHp: ['Final warning—switching engine to Overclock!'],
+            phase2: ['OVERCLOCKED LOCOMOTIVE! Twin TP-Gatlings spinning hot!']
+        },
+        'Duchess Downpour': {
+            ink: '#56dcff',
+            intro: ['Care for a torrential rinse, little land-rat?', 'My quad showerheads wash away careless squads!'],
+            parry: ['Impeccable umbrella work! Not a drop got through!', 'You weathered the squall—how thrilling!'],
+            bigHit: ['Heavens! You chipped my porcelain halo!', 'Bold strike against the Monsoon Duchess!'],
+            lowHp: ['The barometer plunges… unleash the Storm Kraken!'],
+            phase2: ['STORM KRAKEN AWAKENED! Four hydro-cannons at full flood!']
         },
         'The Hush': {
             ink: '#c48eff',
             intro: ['Silence falls on the Ninth Stall. Summon or perish.', 'One wasted Energy and the Eclipse takes you.'],
             parry: ['Even silence bends to a perfect guard…'],
             bigHit: ['A loud strike in my quiet hall!'],
-            lowHp: ['No… the curtain cannot close on me!']
+            lowHp: ['No… the curtain cannot close on me!'],
+            phase2: ['ABYSSAL ECLIPSE! Six arms seal the Ninth Stall forever!']
         },
         default: {
             ink: '#ffb468',
@@ -409,8 +486,13 @@ const TacticsHUD = {
             'Suds Colossus': 'Full Rinse scrubs Poison/Weak/Vuln into extra Foam Block! Wait until right AFTER Full Rinse to commit big debuffs.',
             'Three-Ply Trickster': 'Ribbon Snare makes cards cost +1 next turn—bank 0-cost cards or Energy skills for that turn and parry Three-Ply Flurry (3×3).',
             'Goldie the Unflushable': 'Hold your Duel summon and charge Limit for Turn 2—firing Crown Fusion turns The Great Flush into a +4 HP Royal Pardon!',
+            'Admiral Quack': 'Follow his Bathhouse rule to reflect his signature for massive burst; at ≤50% HP Ironclad Mk II unleashes Plunger Broadsides & Boiler Ram (strip 4 Block).',
+            'Madame Mousse': 'Reflect her Steam Court spell early; once War Empress awakens at ≤50% HP, save Block for Scalding Plasma Trident (Dizzy) & Boil-Over Maelstrom.',
+            'Count Lintula': 'Reflect his static curse to crack his guard; at ≤50% HP Nosferatu slams hard with Static Lint Scythe & Blood-Static Storm.',
+            'Inspector Rinse': 'Watch for Fare Lockdown (+1 card cost) on the Midnight Line; at ≤50% HP Overclocked fires 4×4 TP-Gatling Barrage—stack Block to Parry!',
+            'Duchess Downpour': 'Over-block by 6+ against Quad Monsoon Torrent (strips 6 Block first) and watch for Storm Kraken’s 4×4 Hydro-Cannons at ≤50% HP!',
             'The Hush': 'Never waste Energy in the Ninth Stall. Pair Companion Tag-Ins with Fusion/Limits to interrupt its Eclipse!',
-            'The Mega Cat': 'Track the ⚡ Fury notch (70% Pro Hard / 55% Normal)! Don’t push Phase II on an empty Block turn—burst past it with Guard or Limit ready.'
+            'The Mega Cat': 'Track the ⚡ Fury notch (70% Pro Hard / 60% Normal)! Don’t push Phase II on an empty Block turn—burst past it with Guard or Limit ready.'
         };
         return tips[name] || 'Check the exact move order below: stack Block on heavy multi-hit turns to score Riposte Parries and burn big combos on Defense turns.';
     },
@@ -429,7 +511,7 @@ const TacticsHUD = {
             if (phase.dizzy) effect += ' · Dizzy';
         } else if (phase.type === 'def' || phase.type === 'pump' || phase.type === 'rinse') {
             tone = 'def';
-            const defVal = (phase.val || 0) + (S._spin ? 0 : S.difficulty === 'panic' ? 6 : 2);
+            const defVal = (phase.val || 0) + (S._spin ? 0 : S.difficulty === 'panic' ? 6 : 4);
             effect = `🛡 +${defVal} Block${phase.type === 'rinse' ? ' · Scrubs debuffs' : phase.type === 'pump' ? ' · Charges Slam' : ''}`;
         } else if (phase.type === 'charge') {
             tone = 'danger';

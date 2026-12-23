@@ -473,6 +473,9 @@
   drop-shadow(0 0 42px rgba(255, 214, 88, .52))
   drop-shadow(0 12px 14px rgba(0, 0, 0, .62));
 }
+#s-fight #enemy-fight-sprite.enemy-cat-ninja.bp-transformed {
+ scale: 1 1;
+}
 #s-fight #enemy-fight-sprite.bp-morphing {
  animation: bpMorphFlash .92s cubic-bezier(.16, .88, .26, 1) both !important;
 }

@@ -25,7 +25,7 @@ const FieldGuide={
         return ['Gurgleworks','Take the Elite passage on floor three. The guardian varies.','dc-arena'];
     },
     mirror(e){
-        return ['Cat Ninja','Suds Colossus','Three-Ply Trickster'].includes(e.name);
+        return !e?._phase2 && ['Cat Ninja','Suds Colossus','Three-Ply Trickster'].includes(e.name);
     },
     sheet(e){
         const src=e.sheet||'assets/sprites/dc-king.webp';
@@ -80,15 +80,18 @@ const FieldGuide={
             ?`Press B in battle to swap moves. Your first attack grants +${Tide.gear(S.weapon).perk.value} Block from the ${Tide.gear(S.weapon).name.replace(/^The /,'')}, enough to parry the signature.`
             :'Press B in battle to swap the current move for the half-HP signature now. Parry to learn it.';
         else if(sections.length>1)tip='Deal '+(afterPoison-limit)+' more HP damage to trigger '+(foe.isBoss?'Feline Fury.':'the signature.')+(foe.buffs.poison?' Poison included.':'');
-        if(S.difficulty==='panic' && next && !S.playedGuard)tip+=Tide.extra()?' Includes +3 per hit.':' Three cards without Block add 3 per hit.';
+        if(!S._spin && next && !S.playedGuard){
+            const pen=S.difficulty==='panic'?4:2;
+            tip+=Tide.extra()?` Includes +${pen} per hit (unguarded 3-card penalty).`:` Three cards without Block add +${pen} per hit.`;
+        }
         Director.hideCard();
         G.popShow('Scout  ·  Turn '+S.turn,`<section id="field-guide" class="fg-scout" aria-label="Enemy forecast">
             <aside class="fg-forecast">${sections.join('')}<p>${tip}</p></aside><div class="fg-leaf"></div>
             </section>`,null,'Back to battle   [G]');
         const p2Form = foe.phaseTwo && typeof BossPhases !== 'undefined' ? BossPhases.formFor(foe) : null;
-        const actor = p2Form ? { ...entry, sheet: p2Form.sheet, sheetFrames: p2Form.frames, name: p2Form.title || entry.name }
-            : foe.isBoss && foe.phaseTwo ? { ...entry, sheet: 'assets/sprites/regent.webp', sheetFrames: 4 } : entry;
-        this.page(document.querySelector('.fg-scout .fg-leaf'),actor,true,index,true);
+        const actor = p2Form ? { ...entry, sheet: p2Form.sheet, sheetFrames: p2Form.frames, name: p2Form.title || entry.name, _phase2: true }
+            : foe.isBoss && foe.phaseTwo ? { ...entry, sheet: 'assets/sprites/regent.webp', sheetFrames: 4, _phase2: true } : entry;
+        this.page(document.querySelector('.fg-scout .fg-leaf'),actor,true,index,true,!!foe.phaseTwo);
         return true;
     },
     damageLine(caption,move){
@@ -162,8 +165,8 @@ const FieldGuide={
     page(leaf,e,known,index,live=false,showPhase2=false){
         const [place,trail,art]=this.location(e), cid=Dojo.lesson(e);
         const p2Form = !live && known && typeof BossPhases !== 'undefined' ? BossPhases.formFor(e) : null;
-        const activeEntry = (showPhase2 && p2Form) ? { ...e, sheet: p2Form.sheet, sheetFrames: p2Form.frames } : e;
-        const info=known?this.record(e,cid,live):`<div class="fg-note"><b>Follow the trail</b><p>${trail}</p></div>
+        const activeEntry = (showPhase2 && p2Form && p2Form.sheet) ? { ...e, sheet: p2Form.sheet, sheetFrames: p2Form.frames, _phase2: true } : e;
+        const info=known?this.record(e,cid,live,showPhase2):`<div class="fg-note"><b>Follow the trail</b><p>${trail}</p></div>
             <div class="fg-tip">Meeting this enemy reveals its moves and field notes. You can come back here from the map.</div>`;
         leaf.classList.toggle('fg-hidden',!known);
         leaf.innerHTML=`<div class="fg-stage" style="--hall:url('${new URL('assets/'+art+'.webp',document.baseURI).href}')">
@@ -182,11 +185,20 @@ const FieldGuide={
         const phaseBtn=leaf.querySelector('.fg-phase-btn');
         if(phaseBtn)phaseBtn.onclick=()=>this.page(leaf,e,known,index,live,!showPhase2);
     },
-    record(e,cid,live=false){
-        const phases=e.phases||(live&&S.enemy.phaseTwo?BOSS_ENRAGED_PHASES:BOSS_PHASES);
-        const cycle=phases.map(p=>p.lbl.split(' — ')[0]).join('  ›  ');
+    record(e,cid,live=false,showPhase2=false){
+        const p2Active = showPhase2 || (live && S.enemy?.phaseTwo);
+        const p2Moves = p2Active && typeof BossPhases !== 'undefined' ? BossPhases.PHASE2_MOVESETS?.[e.name] : null;
+        const p2Form = p2Active && typeof BossPhases !== 'undefined' ? BossPhases.formFor?.(e) : null;
+        const phases = p2Moves ? p2Moves : (e.phases || (p2Active ? BOSS_ENRAGED_PHASES : BOSS_PHASES));
+        const cycle = (p2Active && e === Palace.lord && typeof BossPhases !== 'undefined' && BossPhases.PROFILES?.crowned_leviathan?.moves)
+            ? BossPhases.PROFILES.crowned_leviathan.moves.join('  ›  ')
+            : phases.map(p=>p.lbl.split(' — ')[0]).join('  ›  ');
         let notes;
-        if(cid){
+        if(p2Active && p2Form && e.name !== 'The Mega Cat'){
+            const bonus = e === Palace.lord ? '+12 Block · +2 STR · Imperial Moves' : '+10 Block · +2 STR · Enraged Moveset';
+            notes=`<div class="fg-note"><b>⚡ ${p2Form.title}</b> &nbsp; · &nbsp; Triggers at ≤50% HP (${bonus})</div>` +
+                `<div class="fg-tip"><div><b>Phase II Metamorphosis</b><p>Transforms mid-battle with bespoke attacks and an arena aura. Budget Block, Field Kit items (E), or Limits before crossing 50% HP!</p></div></div>`;
+        }else if(cid){
             const [,title,damage,hits,rider]=Dojo.teachers[e.name];
             const extra=rider?.dizzy?' · Dizzy on damage':rider?.strip?' · Strips '+rider.strip+' Block':'';
             const earned=live&&S.enemy.lessonWon;
@@ -201,7 +213,8 @@ const FieldGuide={
         }else if(e===Duel.guardian){
             notes='<div class="fg-tip"><div><b>Last Ply</b><p>Win here to survive one lethal blow with up to 6 HP. Look for the seal on the map.</p></div></div>';
         }else{
-            notes=`<div class="fg-tip"><div><b>Feline Fury</b> &nbsp; at ${Regent.threshold()>.5?'65%':'50%'} HP<p>Hot adds 5 damage to four hits. Cold seals the next strike. Play a Block card with Cold to return 12 damage.</p></div></div>`;
+            const regPct = Math.round((typeof Regent !== 'undefined' ? Regent.threshold() : 0.6) * 100);
+            notes=`<div class="fg-tip"><div><b>Feline Fury</b> &nbsp; at ${regPct}% HP<p>Hot adds 5 damage to four hits. Cold seals the next strike. Play a Block card with Cold to return 12 damage.</p></div></div>`;
         }
         return `<p>${e.intro||'The king can call his throne into battle. Watch the pressure valves after he mounts up.'}</p><div class="fg-cycle">${cycle}</div>${notes}`;
     },
@@ -209,7 +222,7 @@ const FieldGuide={
         leaf.querySelectorAll('.fg-action,.fg-volley').forEach(el=>el.remove());
         const stage=leaf.querySelector('.fg-stage'), sprite=stage.querySelector('.fg-sprite');
         const actor=document.createElement('i');
-        const ninja=e.name==='Cat Ninja', king=e.name==='The Mega Cat';
+        const ninja=e.name==='Cat Ninja' && !e._phase2, king=e.name==='The Mega Cat';
         const frames=ninja?16:cols;
         actor.className='fg-sprite fg-action';
         actor.style.cssText=ninja?"background-image:url('assets/sprites/moon-paw.webp');background-size:400% 400%":this.sheet(e);

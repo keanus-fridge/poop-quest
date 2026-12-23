@@ -140,32 +140,28 @@
             scale: 1.05
         }),
         'Cistern Warden': Object.freeze({
-            sheet: null,
+            sheet: 'assets/sprites/warden-phase2.webp',
             frames: 6,
             title: 'Warden · Iron Juggernaut',
-            scale: 1.08,
-            overdriveClass: 'bp-od-forge'
+            scale: 1.06
         }),
         'Mireglass Oracle': Object.freeze({
-            sheet: null,
+            sheet: 'assets/sprites/oracle-phase2.webp',
             frames: 6,
             title: 'Oracle · Astral Weaver',
-            scale: 1.07,
-            overdriveClass: 'bp-od-astral'
+            scale: 1.06
         }),
         'Sump Leviathan': Object.freeze({
-            sheet: null,
+            sheet: 'assets/sprites/sump-phase2.webp',
             frames: 6,
             title: 'Sump · Abyssal Hydra',
-            scale: 1.08,
-            overdriveClass: 'bp-od-venom'
+            scale: 1.06
         }),
         'Three-Ply Trickster': Object.freeze({
-            sheet: null,
+            sheet: 'assets/sprites/trickster-phase2.webp',
             frames: 4,
             title: 'Trickster · Phantom Jester',
-            scale: 1.07,
-            overdriveClass: 'bp-od-jester'
+            scale: 1.06
         }),
         'Goldie the Unflushable': Object.freeze({
             sheet: 'assets/sprites/goldie-phase2.webp',
