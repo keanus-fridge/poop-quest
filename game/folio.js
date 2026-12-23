@@ -97,7 +97,11 @@ Object.assign(Folio,{
         volatile_brew:'assets/card_vet_volatile_brew.webp',
         blood_oath:'assets/card_vet_blood_oath.webp',
         gutter_knuckle:'assets/card_vet_gutter_knuckle.webp',
-        plague_flask:'assets/card_vet_plague_flask.webp'
+        plague_flask:'assets/card_vet_plague_flask.webp',
+        aegis_bulwark:'assets/card_vet_aegis_bulwark.webp',
+        plunger_vendetta:'assets/card_vet_plunger_vendetta.webp',
+        royal_triage:'assets/card_vet_royal_triage.webp',
+        shatter_guard:'assets/card_vet_shatter_guard.webp'
     },
     art(id){
         if(this.veteranArt[id]){

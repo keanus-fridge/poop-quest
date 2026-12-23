@@ -374,6 +374,30 @@ const CardProps = {
             ink: '#6cff78', tag: 'PLAGUE FLASK', sub: 'Venomous brass-crow censer burst!', word: 'MIASMA!',
             motion: 'dropFoe', fx: 'toxic', sfx: 'poison', size: [134, 144],
             svg: `<svg viewBox="0 0 144 156"><circle cx="72" cy="96" r="42" fill="#32b848" stroke="#102814" stroke-width="5"/><rect x="58" y="28" width="28" height="28" rx="6" fill="#9c7a38" stroke="#2c1c06" stroke-width="3.5"/><path d="M46 96 Q72 78 98 96 Q72 114 46 96 Z" fill="#a8ff74" opacity=".8"/><circle cx="58" cy="84" r="7" fill="#e4ffba"/><circle cx="86" cy="108" r="5" fill="#e4ffba"/></svg>`
+        },
+        // 63. Porcelain Bulwark (Unlockable Veteran Tank Card)
+        aegis_bulwark: {
+            ink: '#6ce4ff', tag: 'PORCELAIN BULWARK', sub: 'Kintsugi toilet-seat bastion guards the whole squad!', word: 'BULWARK!',
+            motion: 'guard', fx: 'shield', sfx: 'shield', size: [136, 152],
+            svg: `<svg viewBox="0 0 148 164"><ellipse cx="74" cy="84" rx="58" ry="68" fill="#eef6ff" stroke="#d8a238" stroke-width="7"/><ellipse cx="74" cy="88" rx="34" ry="42" fill="#182a42" stroke="#6ce4ff" stroke-width="4"/><path d="M26 54 L52 72 L38 112 M122 60 L96 80 L110 120" stroke="#ffd868" stroke-width="4" fill="none"/><circle cx="74" cy="30" r="9" fill="#ffd868" stroke="#5a3608" stroke-width="2.5"/></svg>`
+        },
+        // 64. Plunger Vendetta (Unlockable Veteran Comeback Card)
+        plunger_vendetta: {
+            ink: '#ff5244', tag: 'PLUNGER VENDETTA', sub: 'Scarred fury scales with missing squad HP!', word: 'VENDETTA!',
+            motion: 'punch', fx: 'crimsonRage', sfx: 'punch', size: [154, 128],
+            svg: `<svg viewBox="0 0 168 138"><line x1="20" y1="112" x2="112" y2="36" stroke="#8a4c1c" stroke-width="14" stroke-linecap="round"/><line x1="20" y1="112" x2="112" y2="36" stroke="#f0b65c" stroke-width="5" stroke-linecap="round"/><path d="M96 18 C126 6 154 34 142 66 L94 46 Z" fill="#d42828" stroke="#ffe478" stroke-width="4.5"/><polygon points="118,10 132,32 158,28 140,48 156,70 128,60 112,82 110,54 84,48 108,34" fill="#ff9832" opacity=".65"/></svg>`
+        },
+        // 65. Royal Triage (Unlockable Rare Squad Heal Card)
+        royal_triage: {
+            ink: '#5effc8', tag: 'ROYAL TRIAGE', sub: 'Sacred emerald restorative salve heals Hero & Allies!', word: 'TRIAGE!',
+            motion: 'pourSelf', fx: 'chalice', sfx: 'water', size: [132, 144],
+            svg: `<svg viewBox="0 0 144 156"><rect x="24" y="34" width="96" height="96" rx="20" fill="#123a34" stroke="#6affcc" stroke-width="5.5"/><path d="M72 52 L72 112 M42 82 L102 82" stroke="#9effdf" stroke-width="16" stroke-linecap="round"/><polygon points="72,12 82,28 62,28" fill="#ffd868" stroke="#5a3608" stroke-width="2.5"/></svg>`
+        },
+        // 66. Shatter Guard (Unlockable Armor-Breaker Card)
+        shatter_guard: {
+            ink: '#c87cff', tag: 'SHATTER GUARD', sub: 'Void halberd obliterates ALL Enemy Block!', word: 'SHATTERED!',
+            motion: 'dropFoe', fx: 'meteor', sfx: 'metal', size: [152, 144],
+            svg: `<svg viewBox="0 0 164 156"><polygon points="34,26 82,16 74,78 24,62" fill="#8294b2" stroke="#ffe278" stroke-width="4"/><polygon points="94,20 142,34 132,92 88,74" fill="#647494" stroke="#ffe278" stroke-width="4"/><polygon points="44,90 122,96 96,144 58,136" fill="#505e7a" stroke="#ffe278" stroke-width="4"/><path d="M86 8 L68 74 L96 80 L76 148" stroke="#d888ff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
         }
     }
 };

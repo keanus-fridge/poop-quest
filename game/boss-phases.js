@@ -61,8 +61,21 @@
 
     const GOLDIE_BASE_VALS = Object.freeze([3, 14, 7]);
 
-    // Bespoke Phase II Movesets for all transformed bosses (applied once on Phase II entry)
+    // Bespoke Phase II Movesets for all transformed bosses & elites (applied once on Phase II entry)
     const PHASE2_MOVESETS = Object.freeze({
+        'Cat Ninja': Object.freeze([
+            { type: 'multi', val: 5, hits: 3, lbl: 'Crimson Moonfall — 5 × 3', cls: 'int-atk' },
+            { type: 'weakHit', val: 12, weak: 1, lbl: 'Shadow Plunger Ambush — 12 + Weak', cls: 'int-atk' }
+        ]),
+        'Porcelain Paladin': Object.freeze([
+            { type: 'atk', val: 14, lbl: 'Kintsugi Radiant Smite — 14 damage', cls: 'int-atk' },
+            { type: 'def', val: 14, lbl: 'Holy Seat Bulwark · +14 Block', cls: 'int-def' },
+            { type: 'multi', val: 6, hits: 2, lbl: 'Angelic Plunger Bash — 6 × 2', cls: 'int-atk' }
+        ]),
+        'Suds Colossus': Object.freeze([
+            { type: 'undertowHit', val: 12, strip: 5, lbl: 'Molten Boiler Slam — Strip 5 Block + 12 dmg', cls: 'int-atk' },
+            { type: 'multi', val: 5, hits: 3, lbl: 'Scalding Suds Barrage — 5 × 3', cls: 'int-atk' }
+        ]),
         'Admiral Quack': Object.freeze([
             { type: 'multi', val: 4, hits: 3, lbl: 'Plunger Broadside Salvo', cls: 'int-atk' },
             { type: 'undertowHit', val: 11, strip: 4, lbl: 'Superheated Boiler Ram', cls: 'int-atk' }
@@ -91,6 +104,24 @@
 
     // Bespoke Phase II Transformed Boss Sprite Sheets & Awakened Form Titles
     const FORMS = Object.freeze({
+        'Cat Ninja': Object.freeze({
+            sheet: 'assets/sprites/cat-ninja-phase2.webp',
+            frames: 6,
+            title: 'Cat Ninja · Crimson Shogun',
+            scale: 1.05
+        }),
+        'Porcelain Paladin': Object.freeze({
+            sheet: 'assets/sprites/paladin-phase2.webp',
+            frames: 6,
+            title: 'Paladin · Radiant Crusader',
+            scale: 1.05
+        }),
+        'Suds Colossus': Object.freeze({
+            sheet: 'assets/sprites/suds-phase2.webp',
+            frames: 6,
+            title: 'Suds · Molten Titan',
+            scale: 1.05
+        }),
         'Goldie the Unflushable': Object.freeze({
             sheet: 'assets/sprites/goldie-phase2.webp',
             frames: 6,
@@ -169,6 +200,7 @@
     const BossPhases = {
         PROFILES,
         FORMS,
+        PHASE2_MOVESETS,
         ARENA_CLASSES,
         _awTimer: 0,
         _morphTimer: 0,
@@ -181,6 +213,9 @@
             const name = typeof foe === 'string' ? foe : String(foe.name || '');
             if (FORMS[name]) return FORMS[name];
             if (foe.isBoss || /mega\s*cat/i.test(name)) return FORMS['The Mega Cat'];
+            if (/cat\s+ninja/i.test(name)) return FORMS['Cat Ninja'];
+            if (/porcelain\s+paladin/i.test(name)) return FORMS['Porcelain Paladin'];
+            if (/suds\s+colossus/i.test(name)) return FORMS['Suds Colossus'];
             if (/goldie/i.test(name)) return FORMS['Goldie the Unflushable'];
             if (/the\s+hush/i.test(name)) return FORMS['The Hush'];
             if (/admiral\s+quack/i.test(name)) return FORMS['Admiral Quack'];
@@ -500,6 +535,21 @@
 
             // Mount 2.2s full-arena JRPG cut-in overlay (gracefully skipped under reduced-motion)
             this.playAwakening(target, profile);
+
+            // Leviathan Fang Run Charm: Breaking a Boss into Phase II deals 10 bonus true dmg & grants +1 Energy!
+            if (state && Array.isArray(state.charms) && state.charms.includes('phase_breaker') && !target._phaseBreakerFired) {
+                target._phaseBreakerFired = true;
+                target.hp = Math.max(1, target.hp - 10);
+                state.energy = (state.energy || 0) + 1;
+                if (typeof G !== 'undefined') {
+                    G.pulseRunCharm?.('phase_breaker');
+                    G.addLog('🦷 Leviathan Fang: Phase II break deals 10 bonus damage & +1 Energy!', 'dmg');
+                    G.spawnFloatingText?.('enemy-box', '🦷 −10 FANG BREAK', 'ft-damage');
+                    G.spawnFloatingText?.('hero-box', '🦷 +1 ENERGY', 'ft-heal');
+                    G.refreshVitals?.();
+                    G.updateFightUI?.();
+                }
+            }
 
             return profile;
         },

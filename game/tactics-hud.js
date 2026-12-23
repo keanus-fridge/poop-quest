@@ -490,13 +490,24 @@ const TacticsHUD = {
             const curIdx = (foe.phaseIdx || 0) % foe.phases.length;
             const nextIdx = ((foe.phaseIdx || 0) + 1) % foe.phases.length;
             rowsHtml += foe.phases.map((m, i) => this.formatPhaseRow(m, clone, i === curIdx && !halfNow ? 'now' : i === nextIdx ? 'next' : '')).join('');
-            if (!foe.berserked) {
+            const p2Set = !foe.phaseTwo && typeof BossPhases !== 'undefined' && typeof PartySurvival !== 'undefined' && PartySurvival.isTwoPhaseFoe(foe) ? BossPhases.PHASE2_MOVESETS?.[foe.name] : null;
+            if (p2Set) {
+                const p2Form = BossPhases.formFor?.(foe);
+                rowsHtml += `<div class="th-dossier-sep">⚡ Phase II Transformation Intel (≤ 50% HP → ${p2Form?.title || 'Enraged Form'} · +10 Block, +2 STR)</div>`;
+                rowsHtml += p2Set.map(m => this.formatPhaseRow(m, clone, 'phase2')).join('');
+            } else if (!foe.berserked) {
                 rowsHtml += `<div class="th-dossier-sep">🔥 Half-HP Trigger (≤ 50% HP)</div>`;
                 rowsHtml += this.formatPhaseRow({ type: 'atk', val: 12 - (foe.atkBonus || 0) + (foe.ascensionAttackBonus || 0), lbl: 'BERSERK — Heavy Enraged Strike' }, clone, 'phase2');
             }
         } else {
             if (curMove) rowsHtml += this.formatPhaseRow(curMove, clone, 'now');
             if (nextMove && nextMove !== curMove) rowsHtml += this.formatPhaseRow(nextMove, nextClone, 'next');
+            const p2Set = !foe.phaseTwo && typeof BossPhases !== 'undefined' ? BossPhases.PHASE2_MOVESETS?.[foe.name] : null;
+            if (p2Set) {
+                const p2Form = BossPhases.formFor?.(foe);
+                rowsHtml += `<div class="th-dossier-sep">⚡ Phase II Transformation Intel (≤ 50% HP → ${p2Form?.title || 'Overboiled Form'} · +10 Block, +2 STR)</div>`;
+                rowsHtml += p2Set.map(m => this.formatPhaseRow(m, clone, 'phase2')).join('');
+            }
         }
 
         const buffs = Object.entries(foe.buffs || {}).filter(([, v]) => v > 0).map(([k, v]) => `${k.toUpperCase()} ${v}`).join(' · ') || 'None';

@@ -74,6 +74,13 @@ const Progression = {
         { id: 'skin_corsair', kind: 'skin', target: 'corsair', name: 'Void Corsair', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Hero Skin · +1 Turn-1 Energy & +5 dmg on 1st Attack/turn (−2 Max HP).' },
         { id: 'limit_overkill', kind: 'limit', target: 'veteran_overkill', name: 'Veteran Overkill Limit', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Upgrades Paw-Slam into a 26 true-damage + 6 Block + 1 Vulnerable finisher!' },
         { id: 'charm_skull_plunger', kind: 'charm', target: 'skull_plunger', name: 'Grim Plunger', reqXp: 480, reqWins: 4, reqLabel: '480 XP or 4 Wins', desc: 'Trinket · Winning any fight restores +4 HP and grants +1 Limit Charge next fight.' },
+        { id: 'card_aegis_bulwark', kind: 'card', target: 'aegis_bulwark', name: 'Porcelain Bulwark', reqXp: 90, reqWins: 1, reqLabel: '90 XP or 1 Win', desc: '2⚡ Block · +14 Block; if an Ally is targeted, heal them 3 HP & +1 Energy next turn.' },
+        { id: 'charm_porcelain_bell', kind: 'charm', target: 'porcelain_bell', name: 'Throne Bell', reqXp: 90, reqWins: 1, reqLabel: '90 XP or 1 Win', desc: 'Trinket · First time an Ally drops ≤50% HP each fight, gain +8 Emergency Block.' },
+        { id: 'card_shatter_guard', kind: 'card', target: 'shatter_guard', name: 'Shatter Guard', reqXp: 160, reqWins: 2, reqLabel: '160 XP or 2 Wins', desc: '1⚡ Attack · Deal 8 damage, strip ALL Enemy Block & inflict 2 Vulnerable.' },
+        { id: 'charm_phoenix_feather', kind: 'charm', target: 'phoenix_feather', name: 'Cinder Plume', reqXp: 160, reqWins: 2, reqLabel: '160 XP or 2 Wins', desc: 'Trinket · Reviving an Ally or triggering Squad Intercept grants +4 Block & Draw 1.' },
+        { id: 'card_plunger_vendetta', kind: 'card', target: 'plunger_vendetta', name: 'Plunger Vendetta', reqXp: 280, reqWins: 3, reqLabel: '280 XP or 3 Wins', desc: '1⚡ Attack · Deal 6 damage + 3 per 5 missing Party HP (Hero + Allies).' },
+        { id: 'charm_phase_breaker', kind: 'charm', target: 'phase_breaker', name: 'Leviathan Fang', reqXp: 280, reqWins: 3, reqLabel: '280 XP or 3 Wins', desc: 'Trinket · Breaking any Boss into Phase II deals 10 bonus damage & grants +1 Energy.' },
+        { id: 'card_royal_triage', kind: 'card', target: 'royal_triage', name: 'Royal Triage', reqXp: 420, reqWins: 4, reqLabel: '420 XP or 4 Wins', desc: '2⚡ Skill (RARE) · Restore 4 HP to Hero & 4 HP to every living Ally.' },
         { id: 'skin_easter_storybook', kind: 'skin', target: 'easter_storybook', easter: true, name: 'Storybook Kitten (Easter Egg)', reqXp: 600, reqWins: 99, reqPuzzles: 3, reqLabel: 'Clear 3 Map Trials or tap Title Logo 5×', desc: 'Secret Classic Skin · +2 Max HP, +2 Turn-1 Block & +20% Bonus ATP every win!' }
     ],
 
@@ -1115,7 +1122,7 @@ const Progression = {
             `<div class="pg-tabs" role="tablist">` +
             `<button type="button" class="pg-tab${tab === 'skins' ? ' active' : ''}" onclick="Progression.openVault('skins')">🎭 Hero Skins (5)</button>` +
             `<button type="button" class="pg-tab${tab === 'wings' ? ' active' : ''}" onclick="Progression.openVault('wings')">🐾 Mercs &amp; House Wings (4)</button>` +
-            `<button type="button" class="pg-tab${tab === 'arsenal' ? ' active' : ''}" onclick="Progression.openVault('arsenal')">🃏 Cards, Charms &amp; Summons (9)</button>` +
+            `<button type="button" class="pg-tab${tab === 'arsenal' ? ' active' : ''}" onclick="Progression.openVault('arsenal')">🃏 Cards, Charms &amp; Summons (16)</button>` +
             `<button type="button" class="pg-tab${tab === 'records' ? ' active' : ''}" onclick="Progression.openVault('records')">☠️ Gauntlet &amp; Records</button>` +
             `</div>` +
             (tab === 'records' ? bodyHtml : `<div class="pg-grid${tab !== 'arsenal' ? ' pg-grid-2' : ''}">${bodyHtml}</div>`) +

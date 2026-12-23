@@ -13779,6 +13779,10 @@
             blood_oath: { name: 'Veteran’s Grit', cost: 0, type: 'skill', val: 0, sp: 'blood_oath', desc: 'Lose 2 HP to gain +2 Energy and Draw 2 cards', em: 'GRIT', unlockable: true },
             gutter_knuckle: { name: 'Gutter Knuckle', cost: 1, type: 'attack', val: 9, scalesWith: 'str', sp: 'gutter_knuckle', desc: 'Deal 9 +2 per STR damage and gain 7 Block', em: 'BOAR', partyOnly: true },
             plague_flask: { name: 'Plague Flask', cost: 1, type: 'skill', val: 0, sp: 'plague_flask', desc: 'Apply 4 Poison and 2 Weak, then Draw 1 card', em: 'CROW', partyOnly: true },
+            aegis_bulwark: { name: 'Porcelain Bulwark', cost: 2, type: 'block', val: 14, sp: 'aegis_bulwark', desc: '+14 Block · If an Ally is targeted, heal them 3 HP & +1 Energy next turn', em: 'AEGIS', unlockable: true },
+            plunger_vendetta: { name: 'Plunger Vendetta', cost: 1, type: 'attack', val: 6, scalesWith: 'str', sp: 'plunger_vendetta', desc: 'Deal 6 + 3 per 5 missing Party HP (Hero + Allies)', em: 'VEND', unlockable: true },
+            royal_triage: { name: 'Royal Triage', cost: 2, type: 'skill', val: 4, sp: 'royal_triage', desc: 'Restore 4 HP to Hero & 4 HP to every living Ally', em: 'HEAL', unlockable: true },
+            shatter_guard: { name: 'Shatter Guard', cost: 1, type: 'attack', val: 8, scalesWith: 'str', sp: 'shatter_guard', desc: 'Deal 8 dmg · Strip ALL Enemy Block & inflict 2 Vulnerable', em: 'CRSH', unlockable: true },
 
         };
         // Explicit atlas coordinates keep art stable when new cards join the deck.
@@ -14180,7 +14184,10 @@
             squeaky_decoy: { icon: 'assets/sprites/loot/squeaky_decoy.webp', name: 'Squeaky Decoy', em: '🦆', desc: 'Your first Attack each turn launches the Squeaky Decoy for 4 bonus damage and 1 Weak.' },
             rusty_knuckles: { name: 'Brass Knuckles', em: '🥊', desc: 'Attacks pierce 3 Enemy Block and deal +2 bonus damage.' },
             flask_of_fury: { name: 'Moonshine Canteen', em: '🥃', desc: 'First time HP drops ≤50% per fight, gain +3 Strength & +10 Block.' },
-            skull_plunger: { name: 'Grim Plunger', em: '☠️', desc: 'Winning any battle restores +4 HP and grants +1 Limit Charge next fight.' }
+            skull_plunger: { name: 'Grim Plunger', em: '☠️', desc: 'Winning any battle restores +4 HP and grants +1 Limit Charge next fight.' },
+            porcelain_bell: { name: 'Throne Bell', em: '🔔', desc: 'First time an Ally drops ≤50% HP per fight, gain +8 Emergency Block.' },
+            phoenix_feather: { name: 'Cinder Plume', em: '🪶', desc: 'Reviving an Ally or triggering Squad Intercept grants +4 Block & Draw 1.' },
+            phase_breaker: { name: 'Leviathan Fang', em: '🦷', desc: 'Breaking any Boss into Phase II deals 10 bonus damage & grants +1 Energy.' }
         };
         const RUN_BOONS = {
             brass_plungerhead: { name: 'Brass Plungerhead', em: '🪠', accent: '#f0bd83', desc: 'Your first Attack each turn gains +3 damage.' },
@@ -14963,6 +14970,21 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         title: 'Duchess Downpour · Storm Kraken', kicker: 'MIDNIGHT LINE · PHASE II',
                         detail: 'Shatters her porcelain shower cap into a storm halo while unleashing quad brass shower-head hydro-cannons.',
                         asset: 'assets/sprites/duchess-phase2.webp', accent: '#56dcff', sheet: true, frames: 6,
+                    },
+                    {
+                        title: 'Cat Ninja · Crimson Shogun', kicker: 'GAUNTLET & ELITE · PHASE II',
+                        detail: 'Awakens in cracked crimson samurai armor with flaming dual plunger-tonfas & Crimson Moonfall.',
+                        asset: 'assets/sprites/cat-ninja-phase2.webp', accent: '#ff4b58', sheet: true, frames: 6,
+                    },
+                    {
+                        title: 'Porcelain Paladin · Radiant Crusader', kicker: 'GURGLEWORKS ELITE · PHASE II',
+                        detail: 'Shattered kintsugi white-porcelain armor erupting with golden angelic light-wings & Radiant Smite.',
+                        asset: 'assets/sprites/paladin-phase2.webp', accent: '#ffe072', sheet: true, frames: 6,
+                    },
+                    {
+                        title: 'Suds Colossus · Molten Titan', kicker: 'GURGLEWORKS ELITE · PHASE II',
+                        detail: 'Superheated obsidian boiler-core titan slamming twin blazing brass pipe-hammers.',
+                        asset: 'assets/sprites/suds-phase2.webp', accent: '#ff8a40', sheet: true, frames: 6,
                     }
                 );
                 return {
@@ -17372,6 +17394,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._rewardVictoryOpenedForFight = false;
                 S._emergencyRollUsed = false;
                 S._boonOpeningUsedThisFight = false;
+                S._bellUsedThisFight = false;
+                S._nextTurnBonusEnergy = 0;
                 const ascension = Math.max(0, Math.min(ASCENSION_MAX, Number(S.ascensionLevel) || 0));
                 const isPanic = S.difficulty === 'panic';
                 const depthZones = S._spin ? 0 : Math.max(0, Number(S.corridorZonesCleared) || 0);
@@ -17618,6 +17642,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
                 S.cardsPlayedThisTurn = 0;
                 S._partyGearTriggered = {};
+                if ((S._nextTurnBonusEnergy || 0) > 0) {
+                    const extra = S._nextTurnBonusEnergy;
+                    S._nextTurnBonusEnergy = 0;
+                    S.energy += extra;
+                    G.addLog(`🛡 Porcelain Bulwark: +${extra} banked Energy!`, 'sys');
+                    G.spawnFloatingText('hero-box', `+${extra}⚡ BULWARK`, 'ft-heal');
+                }
                 S._squeakyDecoyUsedThisTurn = false;
                 S.enemy.rainGuard=false;
                 S._bondUsed=false;
@@ -18245,10 +18276,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         const guardedAlly = PartySurvival.currentTarget(S);
                         if (guardedAlly) {
                             S._interceptUsedThisTurn = true;
-                            S.block += 2;
+                            const hasPlume = (S.charms || []).includes('phoenix_feather');
+                            S.block += 2 + (hasPlume ? 4 : 0);
+                            if (hasPlume) G.drawCards(1);
                             if (!ctx.preview) {
-                                G.addLog(`🛡 SQUAD INTERCEPT! Leaping to cover ${guardedAlly.name} (+2 Bonus Block)!`, 'blk');
-                                G.spawnFloatingText('hero-box', `🛡 INTERCEPT +2`, 'ft-block');
+                                G.addLog(`🛡 SQUAD INTERCEPT! Leaping to cover ${guardedAlly.name} (+${hasPlume ? '6' : '2'} Bonus Block${hasPlume ? ' & Draw 1 🪶' : ''})!`, 'blk');
+                                G.spawnFloatingText('hero-box', `🛡 INTERCEPT +${hasPlume ? '6' : '2'}`, 'ft-block');
+                                if (hasPlume) G.pulseRunCharm?.('phoenix_feather');
                                 G.pulsePartyCompanion?.(guardedAlly.id);
                             }
                         }
@@ -18399,6 +18433,69 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.drawCards(1);
                         G.spawnFloatingText('enemy-box', '+4 POISON · +2 WEAK', 'ft-damage');
                         G.addLog(`${card.name} · Vex applies 4 Poison, 2 Weak & draws 1!`, 'sys');
+                        break;
+                    }
+                    case 'aegis_bulwark': {
+                        G.playSpriteAnim('hero', 'block');
+                        const blk = cardBlock(card.val);
+                        S.block += blk;
+                        const guarded = typeof PartySurvival !== 'undefined' ? PartySurvival.currentTarget(S) : null;
+                        if (guarded) {
+                            const v = PartySurvival.vital(guarded.id, S);
+                            if (v && !v.ko) {
+                                const gain = Math.min(3, v.maxHp - v.hp);
+                                if (!ctx.preview && gain > 0) PartySurvival.setAllyHp(guarded.id, v.hp + gain, S);
+                            }
+                            S._nextTurnBonusEnergy = (S._nextTurnBonusEnergy || 0) + 1;
+                        }
+                        G.spawnFloatingText('hero-box', `+${blk} BULWARK${guarded ? ' · +1⚡ NEXT' : ''}`, 'ft-block');
+                        G.addLog(`${card.name} · +${blk} Block${guarded ? ` & healed ${guarded.name} (+3 HP, +1 Energy next turn)!` : '!'}`, 'blk');
+                        break;
+                    }
+                    case 'plunger_vendetta': {
+                        G.playSpriteAnim('hero', 'attack');
+                        let missing = Math.max(0, (S.hero.maxHp || 20) - (S.hero.hp || 0));
+                        if (typeof PartySurvival !== 'undefined') {
+                            (S.companions || []).forEach(c => {
+                                const v = PartySurvival.vital(c.id, S);
+                                if (v) missing += Math.max(0, v.maxHp - v.hp);
+                            });
+                        }
+                        const vendBonus = Math.floor(missing / 5) * 3;
+                        dmg = def(card.val + vendBonus);
+                        G.dealDmg(dmg, card);
+                        G.spawnFloatingText('enemy-box', `-${dmg} VENDETTA`, 'ft-damage');
+                        G.addLog(`${card.name} · ${dealt()} damage (+${vendBonus} from ${missing} missing squad HP)!`, 'dmg');
+                        break;
+                    }
+                    case 'royal_triage': {
+                        G.playSpriteAnim('hero', 'heal');
+                        const healAmt = card.val || 4;
+                        S.hero.hp = Math.min(S.hero.maxHp, S.hero.hp + healAmt);
+                        let allyHealed = 0;
+                        if (typeof PartySurvival !== 'undefined' && !ctx.preview) {
+                            PartySurvival.livingAllies(S).forEach(c => {
+                                const v = PartySurvival.vital(c.id, S);
+                                if (v && v.hp < v.maxHp) {
+                                    const g = Math.min(healAmt, v.maxHp - v.hp);
+                                    PartySurvival.setAllyHp(c.id, v.hp + g, S);
+                                    allyHealed += g;
+                                }
+                            });
+                        }
+                        G.spawnFloatingText('hero-box', `+${healAmt} SQUAD HEAL`, 'ft-heal');
+                        G.addLog(`${card.name} · Restored +${recovered()} Hero HP${allyHealed ? ` & +${allyHealed} total Ally HP!` : '!'}`, 'heal');
+                        break;
+                    }
+                    case 'shatter_guard': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const stripped = S.enemy.block || 0;
+                        S.enemy.block = 0;
+                        dmg = def(card.val);
+                        G.dealDmg(dmg, card);
+                        S.enemy.buffs.vuln = (S.enemy.buffs.vuln || 0) + 2;
+                        G.spawnFloatingText('enemy-box', `-${dmg}${stripped ? ` · SHATTERED ${stripped} BLK` : ' · +2 VULN'}`, 'ft-damage');
+                        G.addLog(`${card.name} · ${stripped ? `Shattered ${stripped} Enemy Block, ` : ''}${dealt()} damage & +2 Vulnerable!`, 'dmg');
                         break;
                     }
                     case 'plunger_comet': {

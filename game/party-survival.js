@@ -14,9 +14,9 @@ const PartySurvival = {
         plague_crow: 14
     },
 
-    RARE_HEAL_IDS: new Set(['warmth', 'comfort', 'liquid_courage', 'probiotic_bloom', 'verdant_rootwall', 'sanctified_spin']),
-    HEAL_SPECIALS: new Set(['morale', 'combo', 'lcourage', 'flora_heal', 'signature_spin']),
-    COMMON_BLOCK_IDS: new Set(['guard_up', 'fiber_shield', 'tidal_anchor', 'mirror_mitt', 'cistern_counter', 'iron_headbutt', 'gutter_knuckle', 'surf_duck', 'rain_check']),
+    RARE_HEAL_IDS: new Set(['warmth', 'comfort', 'liquid_courage', 'probiotic_bloom', 'verdant_rootwall', 'sanctified_spin', 'royal_triage']),
+    HEAL_SPECIALS: new Set(['morale', 'combo', 'lcourage', 'flora_heal', 'signature_spin', 'royal_triage']),
+    COMMON_BLOCK_IDS: new Set(['guard_up', 'fiber_shield', 'tidal_anchor', 'mirror_mitt', 'cistern_counter', 'iron_headbutt', 'gutter_knuckle', 'surf_duck', 'rain_check', 'aegis_bulwark']),
 
     // Ensure persistent companion HP & finite supply belt exist on S (never auto-heals!)
     ensure(state = typeof S !== 'undefined' ? S : null) {
@@ -142,6 +142,12 @@ const PartySurvival = {
             (SFX.allyKo ? SFX.allyKo() : SFX.play?.('heroHurt', 0.72));
             // Switch target back to hero cleanly
             state._enemyTargetId = 'hero';
+        } else if (wasAlive && !v.ko && v.hp <= Math.floor(v.maxHp / 2) && !state._bellUsedThisFight && (state.charms || []).includes('porcelain_bell')) {
+            state._bellUsedThisFight = true;
+            state.block = (state.block || 0) + 8;
+            G.pulseRunCharm?.('porcelain_bell');
+            G.addLog(`🔔 Throne Bell: ${ally?.name || allyId} hurt — +8 Emergency Block!`, 'blk');
+            G.spawnFloatingText?.('hero-box', '🔔 +8 BELL BLOCK', 'ft-block');
         }
         this.syncUI();
     },
@@ -309,6 +315,12 @@ const PartySurvival = {
                 G.addLog(`🔥 Phoenix Plunger REVIVED ${ally.name} at ${v.hp}/${v.maxHp} HP!`, 'heal');
                 G.spawnFloatingText?.('hero-box', `🔥 ${ally.name} REVIVED!`, 'ft-heal');
                 SFX.phoenixRevive?.();
+                if ((S.charms || []).includes('phoenix_feather') && S.screen === 'fight') {
+                    S.block = (S.block || 0) + 4;
+                    G.drawCards?.(1);
+                    G.pulseRunCharm?.('phoenix_feather');
+                    G.addLog('🪶 Cinder Plume: Revive grants +4 Block & Draw 1!', 'blk');
+                }
             } else if (kind === 'potion' && !v.ko && v.hp < v.maxHp) {
                 const gain = Math.min(7, v.maxHp - v.hp);
                 v.hp += gain;
