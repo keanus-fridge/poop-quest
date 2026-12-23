@@ -101,7 +101,10 @@ Object.assign(Folio,{
         aegis_bulwark:'assets/card_vet_aegis_bulwark.webp',
         plunger_vendetta:'assets/card_vet_plunger_vendetta.webp',
         royal_triage:'assets/card_vet_royal_triage.webp',
-        shatter_guard:'assets/card_vet_shatter_guard.webp'
+        shatter_guard:'assets/card_vet_shatter_guard.webp',
+        tag_team_barrage:'assets/card_vet_tag_barrage.webp',
+        porcelain_bastion:'assets/card_vet_porcelain_bastion.webp',
+        throne_breaker:'assets/card_vet_throne_breaker.webp'
     },
     art(id){
         if(this.veteranArt[id]){
@@ -194,7 +197,10 @@ Object.assign(Folio,{
             aegis_bulwark:typeof PartySurvival!=='undefined'&&PartySurvival.currentTarget(S)?'Ally +3 HP · +1⚡ next turn':'Guard · Ally bonus if targeted',
             plunger_vendetta:(()=>{let m=Math.max(0,(S.hero.maxHp||20)-(S.hero.hp||0));if(typeof PartySurvival!=='undefined')(S.companions||[]).forEach(ally=>{const v=PartySurvival.vital(ally.id,S);if(v)m+=Math.max(0,v.maxHp-v.hp);});return 'Vendetta +'+Math.floor(m/5)*3+' dmg';})(),
             royal_triage:'Squad Heal +'+(c.val||4)+' HP each',
-            shatter_guard:(S.enemy?.block||0)>0?'Shatters '+S.enemy.block+' Block · +2 Vuln':'Breaks all Block · +2 Vuln'
+            shatter_guard:(S.enemy?.block||0)>0?'Shatters '+S.enemy.block+' Block · +2 Vuln':'Breaks all Block · +2 Vuln',
+            tag_team_barrage:(S._tagUsedBy||S._interceptUsedThisTurn)?'★ Squad Sync: +6 dmg · Draw 1':'+6 dmg & Draw 1 after Tag-In/Intercept',
+            porcelain_bastion:typeof PartySurvival!=='undefined'&&PartySurvival.currentTarget(S)?'★ Intercept: +5 Blk · Ally +3♥':'+5 Blk & Ally +3♥ if targeted',
+            throne_breaker:(S.enemy?.phaseTwo||(S.enemy?.block||0)>0)?'★ Breaker: Strip 6 Blk · +10 dmg':'Strip 6 Blk · +10 vs Phase II/Armor'
         };
         let text=facts[cid]||Director.cardBrief(inst,c);
         if(pull&&!text.includes('Draw '+(1+pull)))text+=' · Draw '+pull;

@@ -16,7 +16,7 @@ const PartySurvival = {
 
     RARE_HEAL_IDS: new Set(['warmth', 'comfort', 'liquid_courage', 'probiotic_bloom', 'verdant_rootwall', 'sanctified_spin', 'royal_triage']),
     HEAL_SPECIALS: new Set(['morale', 'combo', 'lcourage', 'flora_heal', 'signature_spin', 'royal_triage']),
-    COMMON_BLOCK_IDS: new Set(['guard_up', 'fiber_shield', 'tidal_anchor', 'mirror_mitt', 'cistern_counter', 'iron_headbutt', 'gutter_knuckle', 'surf_duck', 'rain_check', 'aegis_bulwark']),
+    COMMON_BLOCK_IDS: new Set(['guard_up', 'fiber_shield', 'tidal_anchor', 'mirror_mitt', 'cistern_counter', 'iron_headbutt', 'gutter_knuckle', 'surf_duck', 'rain_check', 'aegis_bulwark', 'porcelain_bastion']),
 
     // Ensure persistent companion HP & finite supply belt exist on S (never auto-heals!)
     ensure(state = typeof S !== 'undefined' ? S : null) {

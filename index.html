@@ -13788,6 +13788,9 @@
             plunger_vendetta: { name: 'Plunger Vendetta', cost: 1, type: 'attack', val: 6, scalesWith: 'str', sp: 'plunger_vendetta', desc: 'Deal 6 + 3 per 5 missing Party HP (Hero + Allies)', em: 'VEND', unlockable: true },
             royal_triage: { name: 'Royal Triage', cost: 2, type: 'skill', val: 4, sp: 'royal_triage', desc: 'Restore 4 HP to Hero & 4 HP to every living Ally', em: 'HEAL', unlockable: true },
             shatter_guard: { name: 'Shatter Guard', cost: 1, type: 'attack', val: 8, scalesWith: 'str', sp: 'shatter_guard', desc: 'Deal 8 dmg · Strip ALL Enemy Block & inflict 2 Vulnerable', em: 'CRSH', unlockable: true },
+            tag_team_barrage: { name: 'Tag-Team Barrage', cost: 1, type: 'attack', val: 10, scalesWith: 'str', sp: 'tag_team_barrage', desc: 'Deal 10 dmg · +6 dmg & Draw 1 if Tag-In or Intercept fired this turn', em: 'DUO' },
+            porcelain_bastion: { name: 'Porcelain Bastion', cost: 1, type: 'block', val: 9, sp: 'porcelain_bastion', desc: '+9 Block · If an Ally is targeted, +5 extra Block & heal them +3 HP', em: 'BAST' },
+            throne_breaker: { name: 'Throne Breaker', cost: 2, type: 'attack', val: 18, scalesWith: 'str', sp: 'throne_breaker', desc: 'Strip 6 Block & deal 18 dmg · +10 bonus dmg vs Phase II or Armored foes', em: 'THRN' },
 
         };
         // Explicit atlas coordinates keep art stable when new cards join the deck.
@@ -15517,6 +15520,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     try {
                         G._enteringHouse = false;
                         S = newState(); window.S = S; nextId = 0;
+                        S._runStartedAt = Date.now();
                         Journey.begin();
                         const throneMeta = readThroneMeta();
                         S._throneLevels = throneMeta.levels;
@@ -18570,6 +18574,44 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         S.enemy.buffs.vuln = (S.enemy.buffs.vuln || 0) + 2;
                         G.spawnFloatingText('enemy-box', `-${dmg}${stripped ? ` · SHATTERED ${stripped} BLK` : ' · +2 VULN'}`, 'ft-damage');
                         G.addLog(`${card.name} · ${stripped ? `Shattered ${stripped} Enemy Block, ` : ''}${dealt()} damage & +2 Vulnerable!`, 'dmg');
+                        break;
+                    }
+                    case 'tag_team_barrage': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const squadSync = !!(S._tagUsedBy || S._interceptUsedThisTurn);
+                        dmg = def(card.val + (squadSync ? 6 : 0));
+                        G.dealDmg(dmg, card);
+                        if (squadSync && !ctx.preview) G.drawCards(1);
+                        G.spawnFloatingText('enemy-box', `-${dmg}${squadSync ? ' · SQUAD SYNC!' : ''}`, 'ft-damage');
+                        G.addLog(`${card.name} · ${dealt()} damage${squadSync ? ' (+6 Squad Sync bonus & Draw 1!)' : '!'}`, 'dmg');
+                        break;
+                    }
+                    case 'porcelain_bastion': {
+                        G.playSpriteAnim('hero', 'block');
+                        const guarded = typeof PartySurvival !== 'undefined' ? PartySurvival.currentTarget(S) : null;
+                        const blk = cardBlock(card.val + (guarded ? 5 : 0));
+                        S.block += blk;
+                        if (guarded) {
+                            const v = PartySurvival.vital(guarded.id, S);
+                            if (v && !v.ko) {
+                                const gain = Math.min(3, v.maxHp - v.hp);
+                                if (!ctx.preview && gain > 0) PartySurvival.setAllyHp(guarded.id, v.hp + gain, S);
+                            }
+                        }
+                        G.spawnFloatingText('hero-box', `+${blk} BASTION${guarded ? ' · ALLY +3♥' : ''}`, 'ft-block');
+                        G.addLog(`${card.name} · +${blk} Block${guarded ? ` & patched ${guarded.name} (+3 HP)!` : '!'}`, 'blk');
+                        break;
+                    }
+                    case 'throne_breaker': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const preBlk = S.enemy.block || 0;
+                        const stripped = Math.min(6, preBlk);
+                        S.enemy.block = Math.max(0, preBlk - stripped);
+                        const bonus = (S.enemy.phaseTwo || stripped > 0) ? 10 : 0;
+                        dmg = def(card.val + bonus);
+                        G.dealDmg(dmg, card);
+                        G.spawnFloatingText('enemy-box', `-${dmg}${bonus ? ' · THRONE BREAK!' : ''}`, 'ft-damage');
+                        G.addLog(`${card.name} · ${stripped ? `Stripped ${stripped} Block & ` : ''}${dealt()} damage${bonus ? ' (+10 Phase II/Armor Breaker!)' : '!'}`, 'dmg');
                         break;
                     }
                     case 'plunger_comet': {

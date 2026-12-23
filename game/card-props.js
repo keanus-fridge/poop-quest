@@ -398,6 +398,24 @@ const CardProps = {
             ink: '#c87cff', tag: 'SHATTER GUARD', sub: 'Void halberd obliterates ALL Enemy Block!', word: 'SHATTERED!',
             motion: 'dropFoe', fx: 'meteor', sfx: 'metal', size: [152, 144],
             svg: `<svg viewBox="0 0 164 156"><polygon points="34,26 82,16 74,78 24,62" fill="#8294b2" stroke="#ffe278" stroke-width="4"/><polygon points="94,20 142,34 132,92 88,74" fill="#647494" stroke="#ffe278" stroke-width="4"/><polygon points="44,90 122,96 96,144 58,136" fill="#505e7a" stroke="#ffe278" stroke-width="4"/><path d="M86 8 L68 74 L96 80 L76 148" stroke="#d888ff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        },
+        // 67. Tag-Team Barrage (Squad Combo Attack Card)
+        tag_team_barrage: {
+            ink: '#ffae42', tag: 'TAG-TEAM BARRAGE', sub: 'Plunger, cosmic TP-staff & toilet-seat shield strike as one!', word: 'SQUAD SYNC!',
+            motion: 'punch', fx: 'crimsonRage', sfx: 'punch', size: [156, 134],
+            svg: `<svg viewBox="0 0 172 146"><path d="M18 118 Q74 68 148 26" stroke="#ff9a32" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M26 32 Q84 74 152 114" stroke="#b868ff" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="94" cy="72" r="24" fill="#fff4c8" stroke="#ff6e36" stroke-width="5"/><polygon points="94,28 104,58 136,58 110,76 120,108 94,88 68,108 78,76 52,58 84,58" fill="#ffe066"/></svg>`
+        },
+        // 68. Porcelain Bastion (Squad Intercept Defense Card)
+        porcelain_bastion: {
+            ink: '#58e8ff', tag: 'PORCELAIN BASTION', sub: 'Kintsugi double-seat tower shield seals out lethal volleys!', word: 'BASTION!',
+            motion: 'guard', fx: 'shield', sfx: 'shield', size: [140, 156],
+            svg: `<svg viewBox="0 0 152 168"><rect x="26" y="16" width="100" height="136" rx="46" fill="#f0f6ff" stroke="#d49e34" stroke-width="7"/><ellipse cx="76" cy="56" rx="26" ry="20" fill="#182a42" stroke="#58e8ff" stroke-width="4"/><ellipse cx="76" cy="112" rx="26" ry="20" fill="#182a42" stroke="#58e8ff" stroke-width="4"/><path d="M30 84 L122 84 M44 38 L60 54 M108 132 L92 116" stroke="#ffd868" stroke-width="4" fill="none"/></svg>`
+        },
+        // 69. Throne Breaker (Phase II & Armor Finisher Card)
+        throne_breaker: {
+            ink: '#ff4848', tag: 'THRONE BREAKER', sub: 'Meteor battle-plunger warhammer shatters royal armor & Phase II bosses!', word: 'THRONE BREAK!',
+            motion: 'dropFoe', fx: 'meteor', sfx: 'metal', size: [158, 148],
+            svg: `<svg viewBox="0 0 172 160"><line x1="86" y1="16" x2="86" y2="112" stroke="#9e5620" stroke-width="14" stroke-linecap="round"/><path d="M40 88 C44 48 128 48 132 88 Z" fill="#d82c2c" stroke="#ffe070" stroke-width="5"/><polygon points="24,132 58,102 74,138 102,100 148,136 116,148 86,124 54,148" fill="#eef4ff" stroke="#ff7c38" stroke-width="4"/><circle cx="86" cy="96" r="14" fill="#fff6cc" opacity=".88"/></svg>`
         }
     }
 };

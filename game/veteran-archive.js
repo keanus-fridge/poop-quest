@@ -78,11 +78,14 @@
 
             const now = new Date();
             const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            const startTs = Number(st._runStartedAt) || 0;
+            const durationSec = startTs > 0 ? Math.max(1, Math.min(86400, Math.round((Date.now() - startTs) / 1000))) : 0;
 
             return {
                 id: 'run_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 ts: Date.now(),
                 date: dateStr,
+                durationSec,
                 outcome: isWin ? 'win' : 'defeat',
                 mode,
                 killer,
@@ -124,15 +127,25 @@
             return entry;
         },
 
+        formatDuration(sec) {
+            const s = Math.max(0, Math.floor(Number(sec) || 0));
+            if (!s) return '—';
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return m ? `${m}m ${String(r).padStart(2, '0')}s` : `${r}s`;
+        },
+
         summary(entries) {
             const list = Array.isArray(entries) ? entries : this.read();
-            let wins = 0, proWins = 0, bestScore = 0, totalParries = 0, bestGrade = '—';
+            let wins = 0, proWins = 0, bestScore = 0, totalParries = 0, bestGrade = '—', deepestLoop = 1, fastestWinSec = 0;
             const skinCounts = {};
             for (const r of list) {
                 if (r.outcome === 'win') {
                     wins++;
                     if (r.difficulty === 'panic') proWins++;
+                    if (r.durationSec > 0 && (!fastestWinSec || r.durationSec < fastestWinSec)) fastestWinSec = r.durationSec;
                 }
+                if ((r.endlessLoop || 1) > deepestLoop) deepestLoop = r.endlessLoop || 1;
                 if ((r.score || 0) > bestScore) bestScore = r.score || 0;
                 totalParries += r.parries || 0;
                 if ((GRADE_ORDER[r.grade] || 0) > (GRADE_ORDER[bestGrade] || 0)) bestGrade = r.grade;
@@ -141,7 +154,7 @@
             }
             const topSkin = Object.entries(skinCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Scarred Veteran';
             const winRate = list.length ? Math.round((wins / list.length) * 100) : 0;
-            return { total: list.length, wins, winRate, proWins, bestScore, totalParries, bestGrade, topSkin };
+            return { total: list.length, wins, winRate, proWins, bestScore, totalParries, bestGrade, topSkin, deepestLoop, fastestWinSec };
         },
 
         formatBuildText(entry) {
@@ -196,6 +209,7 @@
                 if (filter === 'panic') return r.difficulty === 'panic';
                 if (filter === 'sandbox') return !!r.sandbox;
                 if (filter === 'seeded') return !!r.seed;
+                if (filter === 'endless') return (r.endlessLoop || 1) > 1;
                 return true;
             });
             if (!filtered.length) {
@@ -224,7 +238,7 @@
                     `<span class="va-date">${esc(r.date || '')}</span>` +
                     `</div>` +
                     `<div class="va-line">${esc(r.skin)} · <b>${esc(r.weapon)}</b> · Squad: ${esc(squad)} · ${r.deckCount} cards</div>` +
-                    `<div class="va-sub">${esc(r.killer)} · ${r.floors} floors · ${r.parries || 0} Parries${r.avgPct ? ` · ${r.avgPct}% Mastery` : ''}${esc(charms)}</div>` +
+                    `<div class="va-sub">${esc(r.killer)} · ${r.floors} floors · ${r.parries || 0} Parries${r.durationSec ? ` · ⏱ ${this.formatDuration(r.durationSec)}` : ''}${r.avgPct ? ` · ${r.avgPct}% Mastery` : ''}${esc(charms)}</div>` +
                     `</div>` +
                     `<button type="button" class="va-copy-btn" onclick="VeteranArchive.copyBuild('${esc(r.id)}',this)" title="Copy formatted build card to clipboard">📋 Copy</button>` +
                     `</article>`;
@@ -241,12 +255,14 @@
                 `<div class="va-stat"><b>${sum.proWins}</b><span>Pro Hard Wins</span></div>` +
                 `<div class="va-stat"><b>${esc(sum.bestGrade)}</b><span>Peak Grade</span></div>` +
                 `<div class="va-stat"><b>${sum.bestScore.toLocaleString()}</b><span>Best Score</span></div>` +
-                `<div class="va-stat"><b>${sum.totalParries}</b><span>Total Parries</span></div>` +
+                `<div class="va-stat"><b>Loop ${['I','II','III','IV','V','VI','VII','VIII','IX','X'][sum.deepestLoop - 1] || sum.deepestLoop}</b><span>Deepest Loop</span></div>` +
+                `<div class="va-stat"><b>${this.formatDuration(sum.fastestWinSec)}</b><span>Fastest Win</span></div>` +
                 `</div>` +
                 `<div class="va-tabs" role="tablist" aria-label="Filter Run Archive">` +
                 `<button type="button" class="va-tab${filter === 'all' ? ' active' : ''}" data-f="all" onclick="VeteranArchive.setFilter('all',this)">All (${entries.length})</button>` +
                 `<button type="button" class="va-tab${filter === 'win' ? ' active' : ''}" data-f="win" onclick="VeteranArchive.setFilter('win',this)">🏆 Victories (${sum.wins})</button>` +
                 `<button type="button" class="va-tab${filter === 'panic' ? ' active' : ''}" data-f="panic" onclick="VeteranArchive.setFilter('panic',this)">💀 Pro Hard</button>` +
+                `<button type="button" class="va-tab${filter === 'endless' ? ' active' : ''}" data-f="endless" onclick="VeteranArchive.setFilter('endless',this)">🔥 Endless</button>` +
                 `<button type="button" class="va-tab${filter === 'sandbox' ? ' active' : ''}" data-f="sandbox" onclick="VeteranArchive.setFilter('sandbox',this)">🧪 Sandbox</button>` +
                 `<button type="button" class="va-tab${filter === 'seeded' ? ' active' : ''}" data-f="seeded" onclick="VeteranArchive.setFilter('seeded',this)">🎲 Seeded</button>` +
                 `</div>` +
