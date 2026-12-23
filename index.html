@@ -13195,6 +13195,8 @@
     <script src="game/boss-phases.js"></script>
     <link rel="stylesheet" href="game/field-kit.css">
     <script src="game/field-kit.js"></script>
+    <link rel="stylesheet" href="game/veteran-archive.css">
+    <script src="game/veteran-archive.js"></script>
 </head>
 
 <body>
@@ -20079,11 +20081,19 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 Legacy.result(r);
                 if (typeof TacticsHUD !== 'undefined') TacticsHUD.onResult();
                 if (typeof Progression !== 'undefined') Progression.onResult();
+                if (typeof VeteranArchive !== 'undefined') {
+                    VeteranArchive.record(S);
+                    VeteranArchive.enhanceResult();
+                }
                 G.show('result');
             },
 
             // ── HALL OF FAME ──
-            showFame(saved) { G.show('fame'); G.renderFame(saved); },
+            showFame(saved) {
+                G.show('fame');
+                G.renderFame(saved);
+                if (typeof VeteranArchive !== 'undefined') VeteranArchive.enhanceFame();
+            },
             saveAndFame() { G.showFame(G.saveFame()); },
             readFameEntries() {
                 try {

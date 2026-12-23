@@ -128,6 +128,48 @@ const TacticsHUD = {
             lowHp: ['No… the curtain cannot close on me!'],
             phase2: ['ABYSSAL ECLIPSE! Six arms seal the Ninth Stall forever!']
         },
+        'Gut Goblin': {
+            ink: '#8be068',
+            intro: ['Heh-heh! Nice Energy bar—be a shame if I pickpocketed it!', 'One whiff of Toot Cloud and you’ll forget how to block!'],
+            parry: ['Gah! Quit blocking my greasy shiv!', 'Hey! That guard ruined my snack break!'],
+            bigHit: ['Yowch!! Right in the goblin spleen!', 'Whoa—who gave the housecat real combos?!'],
+            lowHp: ['Time for emergency goblin snacks—don’t touch me!']
+        },
+        'Sludge Slug': {
+            ink: '#7ee69e',
+            intro: ['*SQUELCH* …Try cracking fifteen layers of pure drain slime.', 'Slow and heavy wins the bowel, little whisker!'],
+            parry: ['*GLORP?!* You actually bounced my Sludge Slam?!', 'Tough shield for such tiny paws…'],
+            bigHit: ['*SPLAT!* My premium slime coat!', 'Grrgh—that pierced straight through the muck!'],
+            lowHp: ['*BUBBLE!* Melting… too much firepower!']
+        },
+        'Tummy Troll': {
+            ink: '#ffb468',
+            intro: ['RUMBLE!! Your gut’s gonna hit 15 Stress before Turn 3!', 'Troll smash! Troll make next card hurt your belly!'],
+            parry: ['HUH?! Little cat stopped big club?!', 'No fair! Club supposed to flatten!'],
+            bigHit: ['OOOF!! Right in the midnight taco!', 'Ow! Troll not like sharp cards!'],
+            lowHp: ['Tummy Troll getting heartburn… GRAAAH!']
+        },
+        'Bloat Spirit': {
+            ink: '#86d4ff',
+            intro: ['Oooooh… hand over that Energy before the Parade begins!', 'Floaty, gassy, and ready to drain your whole turn!'],
+            parry: ['Whaaa—my Poltergeist Parade bounced right off?!', 'Solid Block… you’re no ordinary furball!'],
+            bigHit: ['*PFFFT!* You deflated my ectoplasm!', 'Agh! Too much pressure!'],
+            lowHp: ['Dissipating… one more hit and I’m flushed!']
+        },
+        'Cramp Demon': {
+            ink: '#ff6678',
+            intro: ['Lockup first—then Knot Strike tears through Vulnerable hide!', 'Hope you packed a Cleanse, mortal… I hit 50% harder!'],
+            parry: ['CURSES! Even through Lockup you parried me?!', 'Impossible! My Knot Strike never misses!'],
+            bigHit: ['ARGH! That broke my demon posture!', 'Bold strike—you’ll pay for that sting!'],
+            lowHp: ['My grip is slipping… burn it all down!']
+        },
+        'Pip the Piper': {
+            ink: '#78e6d8',
+            intro: ['Three notes on the porcelain flute—hit me thrice to silence the solo!', 'Care to dance to the Lower Pipes concerto?'],
+            parry: ['Bravo! You parried the finale right on beat!', 'Clean guard—tough crowd down here!'],
+            bigHit: ['Squeak!! Watch the reed, you dropped a note!', 'Oof! That threw off my whole tempo!'],
+            lowHp: ['Encore cancelled… packing up the flute!']
+        },
         default: {
             ink: '#ffb468',
             intro: ['Hope you planned your turn—no free rides down here!', 'Show me what that deck can really do!'],
@@ -491,6 +533,7 @@ const TacticsHUD = {
             'Count Lintula': 'Reflect his static curse to crack his guard; at ≤50% HP Nosferatu slams hard with Static Lint Scythe & Blood-Static Storm.',
             'Inspector Rinse': 'Watch for Fare Lockdown (+1 card cost) on the Midnight Line; at ≤50% HP Overclocked fires 4×4 TP-Gatling Barrage—stack Block to Parry!',
             'Duchess Downpour': 'Over-block by 6+ against Quad Monsoon Torrent (strips 6 Block first) and watch for Storm Kraken’s 4×4 Hydro-Cannons at ≤50% HP!',
+            'Pip the Piper': 'Each HP hit silences one note on his flute—land 3 hits on Turn 1 to cancel his opening concert completely!',
             'The Hush': 'Never waste Energy in the Ninth Stall. Pair Companion Tag-Ins with Fusion/Limits to interrupt its Eclipse!',
             'The Mega Cat': 'Track the ⚡ Fury notch (70% Pro Hard / 60% Normal)! Don’t push Phase II on an empty Block turn—burst past it with Guard or Limit ready.'
         };
@@ -991,6 +1034,25 @@ const TacticsHUD = {
         const relicCnt = (S.charms?.length || 0) + (S.boons?.length || 0);
         buildBtn.textContent = `⚔ Build${relicCnt ? ` (${relicCnt})` : ''}`;
         buildBtn.title = 'Inspect your live Hero Skin, Weapon, Party Bond, Charms, Boons & Deck Curve!';
+
+        let archBtn = document.getElementById('map-archive-btn');
+        const archCnt = typeof VeteranArchive !== 'undefined' ? VeteranArchive.read().length : 0;
+        if (archCnt > 0) {
+            if (!archBtn) {
+                archBtn = document.createElement('button');
+                archBtn.type = 'button';
+                archBtn.id = 'map-archive-btn';
+                archBtn.className = 'map-bestiary';
+                archBtn.setAttribute('aria-haspopup', 'dialog');
+                archBtn.setAttribute('aria-controls', 'game-popover');
+                archBtn.onclick = () => VeteranArchive.open('all');
+                buildBtn.after(archBtn);
+            }
+            archBtn.textContent = `📜 Runs (${archCnt})`;
+            archBtn.title = 'Open Veteran Run Archive & Copyable Build Cards!';
+        } else {
+            archBtn?.remove();
+        }
 
         let rankChip = document.getElementById('map-rank-chip');
         const rt = S._runTactics;
