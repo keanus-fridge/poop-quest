@@ -310,3 +310,121 @@
     text-transform: uppercase;
 }
 .va-seed-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Wave XXIV: Starting House Meal-to-Card Build Planner */
+#game-popover:has(.va-planner-modal) {
+    width: min(760px, 92vw);
+    max-width: min(760px, 92vw);
+}
+.va-planner-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+.va-planner-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+}
+.va-planner-banner > div {
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 214, 128, .22);
+    background: linear-gradient(155deg, rgba(30, 22, 46, .88), rgba(16, 12, 26, .94));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.va-planner-banner span {
+    font: 700 .58rem/1.2 'JetBrains Mono', monospace;
+    letter-spacing: .07em;
+    color: rgba(232, 220, 198, .62);
+}
+.va-planner-banner b {
+    font: 700 .76rem/1.25 'Inter', sans-serif;
+    color: #ffe7a8;
+}
+.va-plan-note {
+    margin: 0;
+    font: 500 .76rem/1.4 'Inter', sans-serif;
+    color: rgba(236, 226, 206, .82);
+}
+.va-plan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 48vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+.va-plan-row {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 220, 148, .18);
+    background: rgba(22, 17, 34, .88);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.va-plan-row.is-eaten {
+    border-color: rgba(126, 248, 192, .45);
+    box-shadow: inset 3px 0 0 #7ef8c0;
+}
+.va-plan-row.is-locked { opacity: .66; }
+.va-plan-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.va-plan-head strong {
+    font: 800 .8rem/1.2 'Inter', sans-serif;
+    color: #fff6dc;
+}
+.va-eaten-tag {
+    margin-left: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(126, 248, 192, .18);
+    border: 1px solid rgba(126, 248, 192, .52);
+    color: #b8ffe0;
+    font: 800 .58rem/1.2 'JetBrains Mono', monospace;
+}
+.va-plan-lead {
+    font: 500 .7rem/1.2 'JetBrains Mono', monospace;
+    color: rgba(232, 220, 198, .72);
+    margin-left: auto;
+}
+.va-plan-lead b { color: #ffd97a; }
+.va-plan-go {
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 214, 128, .42);
+    background: rgba(48, 36, 68, .86);
+    color: #ffe8ae;
+    font: 700 .66rem/1.2 'JetBrains Mono', monospace;
+    cursor: pointer;
+}
+.va-plan-go:hover { border-color: #ffe084; background: rgba(74, 54, 102, .92); }
+.va-plan-lock {
+    font: 700 .64rem/1.2 'JetBrains Mono', monospace;
+    color: rgba(226, 206, 178, .55);
+}
+.va-plan-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.va-plan-card {
+    padding: 2px 7px;
+    border-radius: 6px;
+    font: 700 .66rem/1.25 'Inter', sans-serif;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(34, 28, 48, .9);
+    color: #f0e8d8;
+}
+.va-plan-card[data-type="attack"] { border-color: rgba(255, 118, 118, .45); color: #ffd0d0; }
+.va-plan-card[data-type="block"] { border-color: rgba(114, 204, 255, .45); color: #cdeeff; }
+.va-plan-card[data-type="skill"] { border-color: rgba(126, 248, 192, .42); color: #c8ffe4; }
+.va-plan-card[data-type="power"] { border-color: rgba(255, 214, 104, .5); color: #fff0bc; }

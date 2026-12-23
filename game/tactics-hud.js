@@ -949,6 +949,85 @@ const TacticsHUD = {
             `</div>` +
             seedHtml +
             `<div class="th-house-bond${bond ? '' : ' muted'}">${bond ? `★ ${bond[0]} · ${bond[1]}` : 'Pick 2 allies to awaken a Party Bond passive'}</div>`;
+
+        // Attach interactive Starting House Meal-to-Card Build Planner button to .room-quick-bar
+        const qbar = document.querySelector('#s-house .room-quick-bar');
+        if (qbar) {
+            let planBtn = document.getElementById('th-house-planner-btn');
+            if (!planBtn) {
+                planBtn = document.createElement('button');
+                planBtn.type = 'button';
+                planBtn.id = 'th-house-planner-btn';
+                planBtn.className = 'rq-btn pg-skin-btn';
+                planBtn.onclick = () => this.openHousePlanner();
+                qbar.append(planBtn);
+            }
+            const ate = (S.foods || []).length;
+            planBtn.textContent = `📋 Build Guide (${ate}/3)`;
+            planBtn.title = 'Inspect every dish’s Opening Hand Lead Card, starter deck additions & live build synergies!';
+        }
+    },
+
+    // Interactive Starting House Meal-to-Card & Starter Build Planner
+    openHousePlanner() {
+        const foods = Array.isArray(S.foods) ? S.foods : [];
+        const skin = typeof Progression !== 'undefined' ? Progression.activeSkin?.() : null;
+        const bond = typeof Legacy !== 'undefined' ? Legacy.bond() : null;
+        const seed = typeof SeededRun !== 'undefined' ? SeededRun.current() : '';
+        const wingFoods = {
+            'Ghost Jerky': { wing: 'basement', room: 'Smokehouse Wing' },
+            'Bone Broth': { wing: 'basement', room: 'Smokehouse Wing' },
+            'Sludge Espresso': { wing: 'rooftop', room: 'Brew Lab Wing' },
+            'Midnight Moonshine': { wing: 'rooftop', room: 'Brew Lab Wing' }
+        };
+        const baseRooms = {
+            'Coffee': { room: 'kitchen', lbl: 'Kitchen' },
+            'Taco': { room: 'kitchen', lbl: 'Kitchen' },
+            'Salad': { room: 'dining', lbl: 'Dining' },
+            'Pizza': { room: 'dining', lbl: 'Dining' },
+            'Sushi': { room: 'dining', lbl: 'Dining' },
+            'Burger': { room: 'kitchen', lbl: 'Kitchen' }
+        };
+        const fc = typeof FOOD_CARDS !== 'undefined' ? FOOD_CARDS : {};
+        const allDishes = Object.keys(fc);
+        const rows = allDishes.map(dish => {
+            const cids = fc[dish] || [];
+            if (!cids.length) return '';
+            const wf = wingFoods[dish];
+            const unlocked = !wf || (typeof Progression !== 'undefined' && Progression.isUnlocked?.('wing', wf.wing));
+            const eaten = foods.includes(dish);
+            const leadName = (typeof CARDS !== 'undefined' && CARDS[cids[0]]?.name) || cids[0];
+            const cardTags = cids.map((cid, i) => {
+                const c = typeof CARDS !== 'undefined' ? CARDS[cid] : null;
+                const nm = c?.name || cid;
+                const tp = c?.type || 'attack';
+                return `<span class="va-plan-card" data-type="${tp}">${i === 0 ? '★ ' : ''}${nm}</span>`;
+            }).join('');
+            const loc = wf
+                ? (unlocked ? `<button type="button" class="va-plan-go" onclick="document.getElementById('game-popover')?.hidePopover?.();Progression.openHouseWing('${wf.wing}')">${wf.room} →</button>` : `<span class="va-plan-lock">🔒 ${wf.room}</span>`)
+                : baseRooms[dish]
+                    ? `<button type="button" class="va-plan-go" onclick="document.getElementById('game-popover')?.hidePopover?.();G.teleportRoom('${baseRooms[dish].room}')">${baseRooms[dish].lbl} →</button>`
+                    : '';
+            return `<div class="va-plan-row${eaten ? ' is-eaten' : ''}${unlocked ? '' : ' is-locked'}">` +
+                `<div class="va-plan-head"><strong>${dish}${eaten ? ' <span class="va-eaten-tag">✓ EATEN</span>' : ''}</strong>` +
+                `<span class="va-plan-lead">Opening Draw: <b>${leadName}</b></span>${loc}</div>` +
+                `<div class="va-plan-cards">${cardTags}</div></div>`;
+        }).join('');
+
+        const firstDish = foods[0];
+        const firstLead = firstDish && fc[firstDish]?.[0] && typeof CARDS !== 'undefined' ? CARDS[fc[firstDish][0]]?.name : 'Pick your first dish to set Turn 1 Lead Card';
+        const html = `<section class="va-planner-modal">` +
+            `<div class="va-planner-banner">` +
+            `<div><span>HERO SKIN</span><b>${skin?.name || 'Scarred Veteran'}</b></div>` +
+            `<div><span>MEALS SEALED</span><b>${foods.length} / 3${firstDish ? ` · Lead: ${firstLead}` : ''}</b></div>` +
+            `<div><span>PARTY BOND</span><b>${bond ? bond[0] : 'Choose 2 Allies'}</b></div>` +
+            `${seed ? `<div><span>ACTIVE SEED</span><b>🎲 ${seed}</b></div>` : ''}` +
+            `</div>` +
+            `<p class="va-plan-note">Your <b>1st dish</b> puts its <b>★ Lead Card</b> on top of your opening Turn 1 hand. Mix up to 3 dishes (or unlocked Wing recipes) to sculpt your starter archetype!</p>` +
+            `<div class="va-plan-list">${rows}</div></section>`;
+        G.popShow('📋 Starting House · Meal & Starter-Deck Planner', html, null, 'Back to Cottage');
+        SFX.play?.('click');
+        return true;
     },
 
     // Smart Tactical Recommendation Badges inside Monty's Shop
