@@ -61,6 +61,58 @@
 
     const GOLDIE_BASE_VALS = Object.freeze([3, 14, 7]);
 
+    // Bespoke Phase II Transformed Boss Sprite Sheets & Awakened Form Titles
+    const FORMS = Object.freeze({
+        'Goldie the Unflushable': Object.freeze({
+            sheet: 'assets/sprites/goldie-phase2.webp',
+            frames: 6,
+            title: 'Goldie · Leviathan',
+            scale: 1.04
+        }),
+        'The Hush': Object.freeze({
+            sheet: 'assets/sprites/hush-phase2.webp',
+            frames: 4,
+            title: 'Hush · Abyssal Eclipse',
+            scale: 1.05
+        }),
+        'Admiral Quack': Object.freeze({
+            sheet: 'assets/sprites/bath-admiral-phase2.webp',
+            frames: 4,
+            title: 'Quack · Ironclad Mk II',
+            scale: 1.06
+        }),
+        'Madame Mousse': Object.freeze({
+            sheet: 'assets/sprites/bath-mousse-phase2.webp',
+            frames: 4,
+            title: 'Mousse · War Empress',
+            scale: 1.05
+        }),
+        'Count Lintula': Object.freeze({
+            sheet: 'assets/sprites/bath-lint-phase2.webp',
+            frames: 4,
+            title: 'Lintula · Nosferatu',
+            scale: 1.06
+        }),
+        'Inspector Rinse': Object.freeze({
+            sheet: 'assets/sprites/inspector-phase2.webp',
+            frames: 6,
+            title: 'Rinse · Overclocked',
+            scale: 1.05
+        }),
+        'Duchess Downpour': Object.freeze({
+            sheet: 'assets/sprites/duchess-phase2.webp',
+            frames: 6,
+            title: 'Duchess · Storm Kraken',
+            scale: 1.05
+        }),
+        'The Mega Cat': Object.freeze({
+            sheet: 'assets/sprites/regent.webp',
+            frames: 4,
+            title: 'Mega Cat · Mk II',
+            scale: 1.0
+        })
+    });
+
     function esc(str) {
         return String(str ?? '')
             .replace(/&/g, '&amp;')
@@ -88,9 +140,106 @@
 
     const BossPhases = {
         PROFILES,
+        FORMS,
         ARENA_CLASSES,
         _awTimer: 0,
+        _morphTimer: 0,
         _activeProfile: null,
+        _preloaded: {},
+
+        // Resolve the bespoke Phase II transformed sprite sheet for a boss (or null for generic Elites)
+        formFor(foe) {
+            if (!foe) return null;
+            const name = typeof foe === 'string' ? foe : String(foe.name || '');
+            if (FORMS[name]) return FORMS[name];
+            if (foe.isBoss || /mega\s*cat/i.test(name)) return FORMS['The Mega Cat'];
+            if (/goldie/i.test(name)) return FORMS['Goldie the Unflushable'];
+            if (/the\s+hush/i.test(name)) return FORMS['The Hush'];
+            if (/admiral\s+quack/i.test(name)) return FORMS['Admiral Quack'];
+            if (/madame\s+mousse/i.test(name)) return FORMS['Madame Mousse'];
+            if (/count\s+lintula|lintula/i.test(name)) return FORMS['Count Lintula'];
+            if (/inspector\s+rinse/i.test(name)) return FORMS['Inspector Rinse'];
+            if (/duchess\s+downpour/i.test(name)) return FORMS['Duchess Downpour'];
+            return null;
+        },
+
+        // Preload Phase II transformed sprite sheet at fight start so metamorphosis is instant with zero flicker
+        preload(foe) {
+            const form = this.formFor(foe);
+            if (!form || !form.sheet || this._preloaded[form.sheet]) return false;
+            try {
+                const img = new Image();
+                img.src = new URL(form.sheet, document.baseURI).href;
+                this._preloaded[form.sheet] = img;
+                return true;
+            } catch (_) {
+                return false;
+            }
+        },
+
+        // Swap #enemy-fight-sprite into its Phase II transformed boss form + optional metamorphosis shockwave
+        transformSprite(foe, profile, animate) {
+            const sprite = document.getElementById('enemy-fight-sprite');
+            const wrap = document.getElementById('enemy-sprite-wrap');
+            if (!sprite || !foe) return false;
+
+            const form = this.formFor(foe);
+            sprite.classList.add('bp-transformed');
+            if (profile) {
+                sprite.style.setProperty('--bp-ink', profile.ink);
+                sprite.style.setProperty('--bp-ink2', profile.ink2);
+            }
+
+            if (form && !foe.isBoss) {
+                const href = new URL(form.sheet, document.baseURI).href;
+                sprite.style.setProperty('--enemy-sheet-image', `url('${href}')`);
+                sprite.classList.add('enemy-action-sheet', 'enemy-sheet-painted');
+                sprite.classList.remove('enemy-sheet-pixel');
+                sprite.classList.toggle('enemy-sheet-four', form.frames === 4);
+                sprite.dataset.bpForm = form.sheet;
+                if (wrap && form.scale && form.scale !== 1) {
+                    wrap.style.setProperty('--bp-scale', String(form.scale));
+                    wrap.classList.add('bp-wrap-transformed');
+                }
+                const enName = document.getElementById('en-name');
+                if (enName && form.title) {
+                    enName.textContent = form.title;
+                }
+                foe._transformedSheet = form.sheet;
+                foe._transformedTitle = form.title;
+            } else if (foe.isBoss) {
+                sprite.dataset.bpForm = 'assets/sprites/regent.webp';
+                foe._transformedSheet = 'assets/sprites/regent.webp';
+                foe._transformedTitle = 'Mega Cat · Mk II';
+            }
+
+            if (animate && !isReducedMotion()) {
+                if (this._morphTimer) {
+                    clearTimeout(this._morphTimer);
+                    this._morphTimer = 0;
+                }
+                sprite.classList.remove('bp-morphing');
+                void sprite.offsetWidth;
+                sprite.classList.add('bp-morphing');
+                if (wrap) {
+                    wrap.querySelectorAll('.bp-morph-burst').forEach(n => n.remove());
+                    const burst = document.createElement('div');
+                    burst.className = 'bp-morph-burst';
+                    burst.setAttribute('aria-hidden', 'true');
+                    if (profile) {
+                        burst.style.setProperty('--bp-ink', profile.ink);
+                        burst.style.setProperty('--bp-ink2', profile.ink2);
+                    }
+                    wrap.appendChild(burst);
+                    this._morphTimer = setTimeout(() => {
+                        this._morphTimer = 0;
+                        sprite.classList.remove('bp-morphing');
+                        burst.remove();
+                    }, 960);
+                }
+            }
+            return true;
+        },
 
         // Resolve the bespoke Phase II profile for any two-phase boss/elite/rival
         profileFor(foe) {
@@ -282,8 +431,9 @@
                 this.empowerMoves(target, profile);
             }
 
-            // Apply bespoke arena aura + persistent badge
+            // Apply bespoke arena aura + live Phase II sprite transformation + persistent badge
             this.applyArenaAura(profile);
+            this.transformSprite(target, profile, true);
             this.mountBadge(profile);
 
             // Dramatic Phase II awakening SFX (with safe bossRoar fallback)
@@ -307,6 +457,10 @@
         // Cleanly remove all Phase II classes, overlays, timers, and badges
         clear() {
             this.clearAwakening();
+            if (this._morphTimer) {
+                clearTimeout(this._morphTimer);
+                this._morphTimer = 0;
+            }
             const arena = getArena();
             if (arena) {
                 for (const cls of ARENA_CLASSES) {
@@ -314,6 +468,19 @@
                 }
                 arena.style.removeProperty('--bp-ink');
                 arena.style.removeProperty('--bp-ink2');
+            }
+            const sprite = document.getElementById('enemy-fight-sprite');
+            if (sprite) {
+                sprite.classList.remove('bp-transformed', 'bp-morphing');
+                sprite.style.removeProperty('--bp-ink');
+                sprite.style.removeProperty('--bp-ink2');
+                delete sprite.dataset.bpForm;
+            }
+            const wrap = document.getElementById('enemy-sprite-wrap');
+            if (wrap) {
+                wrap.classList.remove('bp-wrap-transformed');
+                wrap.style.removeProperty('--bp-scale');
+                wrap.querySelectorAll('.bp-morph-burst').forEach(n => n.remove());
             }
             document.querySelectorAll('.bp-enraged-badge').forEach(n => n.remove());
             this._activeProfile = null;
@@ -347,6 +514,7 @@
             }
 
             this.applyArenaAura(profile);
+            this.transformSprite(foe, profile, false);
             this.mountBadge(profile);
             return true;
         }

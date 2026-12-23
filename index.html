@@ -17473,6 +17473,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 Palace.enter();
                 Regent.start();
                 Dojo.start();
+                if (typeof BossPhases !== 'undefined' && S.enemy) BossPhases.preload(S.enemy);
                 if (!S._spin) G.recordBestiaryDiscovery(S.enemy.name);
                 const selectedWeapon = (S._weaponChoices || []).find(weapon => weapon.id === S.weapon);
                 const weaponLabel = document.getElementById('hero-weapon-label');

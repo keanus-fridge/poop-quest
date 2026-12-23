@@ -436,12 +436,69 @@
  }
 }
 
+/* ── 4b. PHASE II BOSS METAMORPHOSIS FLASH & TRANSFORMED AURA ── */
+#s-fight #enemy-sprite-wrap.bp-wrap-transformed {
+ transform: scale(var(--bp-scale, 1.1));
+ transform-origin: center bottom;
+ transition: transform .42s cubic-bezier(.16, .9, .24, 1);
+}
+#s-fight #enemy-fight-sprite.bp-transformed {
+ filter:
+  drop-shadow(0 0 18px color-mix(in srgb, var(--bp-ink, #ff5258) 78%, transparent))
+  drop-shadow(0 0 34px color-mix(in srgb, var(--bp-ink2, #ffd468) 46%, transparent))
+  drop-shadow(0 12px 14px rgba(0, 0, 0, .58));
+}
+#s-fight #enemy-fight-sprite.bp-morphing {
+ animation: bpMorphFlash .92s cubic-bezier(.16, .88, .26, 1) both !important;
+}
+#s-fight #enemy-sprite-wrap .bp-morph-burst {
+ position: absolute;
+ left: 50%;
+ top: 52%;
+ width: 260px;
+ height: 260px;
+ border-radius: 50%;
+ pointer-events: none;
+ z-index: 42;
+ transform: translate(-50%, -50%) scale(.2);
+ background: radial-gradient(
+  circle,
+  rgba(255, 255, 245, .96) 0%,
+  color-mix(in srgb, var(--bp-ink, #ffd058) 84%, transparent) 34%,
+  color-mix(in srgb, var(--bp-ink2, #38e8ff) 52%, transparent) 62%,
+  transparent 74%
+ );
+ box-shadow:
+  0 0 42px var(--bp-ink, #ffd058),
+  inset 0 0 24px #fff;
+ animation: bpMorphBurst .92s cubic-bezier(.12, .86, .22, 1) forwards;
+}
+@keyframes bpMorphFlash {
+ 0% { filter: brightness(1) saturate(1); }
+ 18% { filter: brightness(3.6) saturate(0.2) drop-shadow(0 0 36px #fff); }
+ 42% { filter: brightness(2.4) saturate(1.4) drop-shadow(0 0 32px var(--bp-ink, #ffd058)); }
+ 100% {
+  filter:
+   drop-shadow(0 0 18px color-mix(in srgb, var(--bp-ink, #ff5258) 78%, transparent))
+   drop-shadow(0 0 34px color-mix(in srgb, var(--bp-ink2, #ffd468) 46%, transparent))
+   drop-shadow(0 12px 14px rgba(0, 0, 0, .58));
+ }
+}
+@keyframes bpMorphBurst {
+ 0% { opacity: 0; transform: translate(-50%, -50%) scale(.18); }
+ 16% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+ 55% { opacity: .68; transform: translate(-50%, -50%) scale(1.38); }
+ 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.72); }
+}
+
 /* ── 5. FULL REDUCED-MOTION SUPPORT ── */
 html.user-reduced-motion #s-fight .f-arena[class*="bp-p2-"]::after,
-html.user-reduced-motion #enemy-box .fbox-top .bp-enraged-badge {
+html.user-reduced-motion #enemy-box .fbox-top .bp-enraged-badge,
+html.user-reduced-motion #s-fight #enemy-fight-sprite.bp-morphing {
  animation: none !important;
 }
-html.user-reduced-motion #s-fight .f-arena .bp-awakening {
+html.user-reduced-motion #s-fight .f-arena .bp-awakening,
+html.user-reduced-motion #s-fight #enemy-sprite-wrap .bp-morph-burst {
  display: none !important;
  animation: none !important;
 }
