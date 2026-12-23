@@ -19639,7 +19639,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 // Guarantee at least 1 Blocking option when drafting 3 cards
                 if (count >= 3 && !choices.some(cid => CARDS[cid]?.type === 'block')) {
                     const blocks = source.filter(cid => !choices.includes(cid) && (CARDS[cid]?.type === 'block' || (typeof PartySurvival !== 'undefined' && PartySurvival.COMMON_BLOCK_IDS.has(cid))));
-                    if (blocks.length) choices.push(blocks[Math.floor(Math.random() * blocks.length)]);
+                    if (blocks.length) choices.push(blocks[Math.floor((typeof SeededRun !== 'undefined' ? SeededRun.random('draft') : Math.random()) * blocks.length)]);
                 }
                 while (choices.length < count && source.length) {
                     const cid = pickWeighted(source);
