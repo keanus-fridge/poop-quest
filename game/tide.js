@@ -15,8 +15,8 @@ const Tide = {
             b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
         }
         rail.querySelector('p').textContent=mode==='panic'
-            ?'PRO MODE (90–95% efficiency) · Foes +70% HP, +4 ATK & opening armor. 3+ cards without Block adds +4/hit. +0.60 Stress/turn. Fury at 70%. +100% score & bonus Royal Seals.'
-            :'Tactical Standard · Foes +30% HP & +2 ATK (scales deeper). Read cards, block & chain combos or die on fight 1. Earn Royal Seals to unlock Throne perks & Nightmare Trials.';
+            ?'PRO MODE (90–95% efficiency) · Foes +75% HP, +5 ATK & heavy opening armor. 3+ cards without Block adds +4/hit. +0.60 Stress/turn. Fury at 70%. +100% score & bonus Royal Seals.'
+            :'Tactical Standard · Foes +45% HP, +3 ATK & opening armor. 3+ cards without Block adds +2/hit. Read intents, guard & combo or die on fight 1. Unlock Throne perks & Veteran cards to climb.';
     },
     choose(mode){
         if(!Object.hasOwn(this.modes,mode)||S.screen!=='title')return;
@@ -34,23 +34,31 @@ const Tide = {
     // The trigger is a card count, never an energy count. The same guard flag
     // controls parries. Passive Block from a weapon does not arm a parry.
     extra(state=S){
-        return state.difficulty==='panic' && !state.playedGuard && state.cardsPlayedThisTurn>=3 ? 4 : 0;
+        if(state._spin || state.playedGuard || state.cardsPlayedThisTurn<3) return 0;
+        return state.difficulty==='panic' ? 4 : 2;
     },
     risk(){
         const badge=document.getElementById('ascension-fight-badge');
-        if(S.difficulty!=='panic'){
+        if(!badge) return;
+        if(S._spin){
             badge.classList.remove('pressure');
             delete badge.dataset.heat;
-            if(!S.ascensionLevel)badge.classList.remove('active');
             return;
         }
+        const isHard=S.difficulty==='panic';
+        const pen=isHard?4:2;
         const hot=this.extra();
         const heat=S.playedGuard?'safe':hot?'hot':S.cardsPlayedThisTurn===2?'warn':'base';
         const change=badge.dataset.heat!==heat;
         badge.classList.add('pressure','active');
         badge.dataset.heat=heat;
-        badge.title='PRO HARD · Foes +70% HP, +4 ATK & opening armor. Play a Block card or stop at two cards to avoid +4 damage per hit this turn.';
-        badge.textContent=S.playedGuard?'PRO · Guard Safe':hot?'PRO · +4 / hit!':heat==='warn'?'3rd card · Block or +4/hit':'PRO HARD · Play Block';
+        badge.title=isHard
+            ?'PRO HARD · Foes +75% HP, +5 ATK & heavy armor. Play a Block card or stop at two cards to avoid +4 damage per hit this turn.'
+            :'TACTICAL NORMAL · Foes +45% HP, +3 ATK & opening armor. Play a Block card or stop at two cards to avoid +2 damage per hit this turn.';
+        badge.textContent=S.playedGuard?(isHard?'PRO · Guard Safe':'Guard Safe')
+            :hot?(isHard?'PRO · +4 / hit!':'UNGUARDED · +2/hit!')
+            :heat==='warn'?`3rd card · Block or +${pen}/hit`
+            :(isHard?'PRO HARD · Play Block':'NORMAL · Guard Ready');
         if(change&&hot&&!S._turnEnding&&S.enemy.hp>0){
             Director.tone(173,104,.14,.08,0,'triangle');
             Director.tone(139,91,.18,.065,.09,'triangle');

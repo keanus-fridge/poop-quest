@@ -22,7 +22,7 @@ const PartySurvival = {
     ensure(state = typeof S !== 'undefined' ? S : null) {
         if (!state) return;
         if (!state.supplies || typeof state.supplies !== 'object') {
-            state.supplies = { potion: 2, phoenix: 1, aegis: 1, espresso: 0 };
+            state.supplies = { potion: 1, phoenix: 1, aegis: 1, espresso: 0 };
         }
         if (typeof FieldKit !== 'undefined') FieldKit.ensure(state);
         if (!state.allyVitals || typeof state.allyVitals !== 'object') {

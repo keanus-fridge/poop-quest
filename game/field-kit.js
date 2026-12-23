@@ -6,7 +6,7 @@
 
 const FieldKit = {
     DEFAULTS: {
-        potion: 2,
+        potion: 1,
         phoenix: 1,
         aegis: 1,
         espresso: 0
@@ -18,7 +18,7 @@ const FieldKit = {
             icon: '🧪',
             name: 'Gut Potion',
             short: 'Potion',
-            start: 2,
+            start: 1,
             combatOnly: false,
             desc: 'Restore +7 HP to Hero or any living Ally.'
         },

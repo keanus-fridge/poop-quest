@@ -769,7 +769,7 @@ const TacticsHUD = {
         const bond = typeof Legacy !== 'undefined' ? Legacy.bond() : null;
         box.innerHTML =
             `<div class="th-house-prep-row">` +
-            `<span class="th-house-diff" data-mode="${isHard ? 'panic' : 'chill'}">${isHard ? 'PRO HARD · +70% HP' : 'NORMAL · +30% HP'}</span>` +
+            `<span class="th-house-diff" data-mode="${isHard ? 'panic' : 'chill'}">${isHard ? 'PRO HARD · +75% HP · +5 ATK' : 'NORMAL · +45% HP · +3 ATK'}</span>` +
             `<button type="button" class="th-house-work" onclick="G.openThroneWorkshop()">👑 ${totalPerks}/${maxPerks} · ${meta.seals} Seals</button>` +
             `</div>` +
             `<div class="th-house-bond${bond ? '' : ' muted'}">${bond ? `★ ${bond[0]} · ${bond[1]}` : 'Pick 2 allies to awaken a Party Bond passive'}</div>`;
@@ -781,9 +781,18 @@ const TacticsHUD = {
         if (!list) return;
         if (list.dataset.tab === 'stock') {
             const lowHp = S.hero && S.hero.maxHp > 0 && (S.hero.hp / S.hero.maxHp) <= 0.65;
-            const healBtn = list.querySelector('button[data-buy="heal"]:not(:disabled)');
+            const hasKoAlly = typeof PartySurvival !== 'undefined' && (S.companions || []).some(c => PartySurvival.isKo(c.id));
+            const healBtn = list.querySelector('button[data-buy="potion"]:not(:disabled), button[data-buy="heal"]:not(:disabled)');
             if (lowHp && healBtn && !healBtn.querySelector('.th-shop-tag')) {
                 healBtn.querySelector('strong')?.insertAdjacentHTML('beforeend', '<span class="th-shop-tag th-shop-warn">⚠ LOW HP</span>');
+            }
+            if (hasKoAlly) {
+                ['phoenix', 'triage'].forEach(k => {
+                    const btn = list.querySelector(`button[data-buy="${k}"]:not(:disabled)`);
+                    if (btn && !btn.querySelector('.th-shop-tag')) {
+                        btn.querySelector('strong')?.insertAdjacentHTML('beforeend', '<span class="th-shop-tag th-shop-warn">☠ ALLY KO</span>');
+                    }
+                });
             }
             const fuseBtn = list.querySelector('button[data-tab="fuse"]:not(:disabled)');
             if (fuseBtn && typeof Shop !== 'undefined' && Shop.fusions?.().some(f => !f.missing.length) && !fuseBtn.querySelector('.th-shop-tag')) {
@@ -943,6 +952,7 @@ const TacticsHUD = {
 
     clearPreview() {
         document.querySelector('#s-fight .f-arena .th-forecast')?.remove();
+        document.getElementById('hp-bar-preview')?.remove();
     },
 
     previewCard(cardEl) {
@@ -984,17 +994,39 @@ const TacticsHUD = {
             if (dmgR !== '0') { tone = 'attack'; parts.push(`⚔ −${dmgR} HP`); }
             if (shdR !== '0') { if (tone === 'utility') tone = 'attack'; parts.push(`🛡 −${shdR} ARMOR`); }
             if (blkR !== '0') {
+                const interceptReady = card.type === 'block' && !S._interceptUsedThisTurn && typeof PartySurvival !== 'undefined' && !!PartySurvival.currentTarget(S);
+                const intTag = interceptReady ? ' (🛡 INTERCEPT)' : '';
                 if (p.rolls.every(r => r.parry)) {
                     tone = 'parry';
-                    parts.push(`🛡 +${blkR} BLOCK → ★ FULL PARRY`);
+                    parts.push(`🛡 +${blkR} BLOCK${intTag} → ★ FULL PARRY`);
                 } else {
                     if (tone === 'utility') tone = 'block';
-                    parts.push(`🛡 +${blkR} BLOCK${p.incoming > 0 ? ` · ${p.incoming} DMG LEFT` : ''}`);
+                    parts.push(`🛡 +${blkR} BLOCK${intTag}${p.incoming > 0 ? ` · ${p.incoming} DMG LEFT` : ''}`);
                 }
             }
             if (healR !== '0' && !healR.startsWith('-')) parts.push(`💚 +${healR} HP`);
             if (energyGain > 0) parts.push(`⚡ +${energyGain} ENERGY`);
             if (!parts.length) parts.push(`✦ ${card.name}`);
+        }
+        // Live Enemy HP Bar Cut Preview Segment!
+        const hpNumDmg = p.damage || 0;
+        const enHpBar = document.getElementById('hp-bar');
+        const hpWrap = enHpBar?.parentElement;
+        if (hpWrap && S.enemy && S.enemy.maxHp > 0 && hpNumDmg > 0) {
+            const curPct = Math.max(0, Math.min(100, (S.enemy.hp / S.enemy.maxHp) * 100));
+            const afterHp = Math.max(0, S.enemy.hp - hpNumDmg);
+            const afterPct = Math.max(0, Math.min(100, (afterHp / S.enemy.maxHp) * 100));
+            const cutW = Math.max(1.2, curPct - afterPct);
+            const isTwoPhase = !S.enemy.phaseTwo && typeof PartySurvival !== 'undefined' && PartySurvival.isTwoPhaseFoe(S.enemy);
+            const threshHp = isTwoPhase ? S.enemy.maxHp * PartySurvival.phaseThreshold(S.enemy) : -1;
+            const breaksPhase2 = isTwoPhase && afterHp > 0 && S.enemy.hp > threshHp && afterHp <= threshHp;
+            if (breaksPhase2) parts.push('⚡ TRIGGERS PHASE II');
+            const seg = document.createElement('div');
+            seg.id = 'hp-bar-preview';
+            seg.className = p.rolls.every(r => r.down) ? 'is-lethal' : breaksPhase2 ? 'is-phase2' : '';
+            seg.style.left = `${afterPct}%`;
+            seg.style.width = `${cutW}%`;
+            hpWrap.append(seg);
         }
         if (p.bond) parts.push('★ BOND');
         if (p.accident) { tone = 'danger'; parts.push('⚠ STRESS OVERFLOW'); }

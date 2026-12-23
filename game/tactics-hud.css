@@ -495,9 +495,50 @@
 }
 .th-ars-pill.muted {background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#bfb7a8}
 
+/* Live Card-Hover Enemy HP Damage Cut Preview Segment */
+#enemy-box .hp-track, #enemy-box .hp-wrap { position: relative; }
+#hp-bar-preview {
+ position: absolute; top: 0; bottom: 0; z-index: 4; pointer-events: none;
+ background: repeating-linear-gradient(-45deg, rgba(255, 76, 88, .92) 0 5px, rgba(255, 224, 150, .86) 5px 10px);
+ box-shadow: 0 0 12px rgba(255, 72, 86, .85), inset 0 0 6px rgba(255, 255, 255, .45);
+ animation: thCutPulse .68s ease-in-out infinite alternate;
+}
+#hp-bar-preview.is-phase2 {
+ background: repeating-linear-gradient(-45deg, rgba(255, 206, 68, .95) 0 5px, rgba(56, 232, 255, .9) 5px 10px);
+ box-shadow: 0 0 16px rgba(255, 210, 76, .95);
+}
+#hp-bar-preview.is-lethal {
+ background: linear-gradient(90deg, #ff3448, #ffe682, #ff3448);
+ box-shadow: 0 0 18px rgba(255, 58, 76, 1);
+}
+@keyframes thCutPulse {
+ 0% { opacity: .62; filter: brightness(.95); }
+ 100% { opacity: 1; filter: brightness(1.25); }
+}
+
+/* Single-line razor-crisp Enemy Header (zero ugly 2-line intent wrapping!) */
+#enemy-box .fbox-top { flex-wrap: nowrap; min-width: 0; }
+#enemy-box .fbox-top #en-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44%; }
+#enemy-box .fbox-top #en-intent { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52%; font-size: clamp(9px, .82vw, 11px); }
+
+/* Tactile Card-Type Hover Elevation Rim Glow */
+#hand-area .card:not(.unafford):hover {
+ box-shadow: 0 14px 28px rgba(0, 0, 0, .62), 0 0 18px rgba(255, 214, 110, .42);
+}
+#hand-area .card.card-attack:not(.unafford):hover {
+ box-shadow: 0 14px 28px rgba(0, 0, 0, .62), 0 0 20px rgba(255, 92, 68, .52);
+}
+#hand-area .card.card-block:not(.unafford):hover {
+ box-shadow: 0 14px 28px rgba(0, 0, 0, .62), 0 0 20px rgba(78, 224, 255, .52);
+}
+#hand-area .card.card-skill:not(.unafford):hover {
+ box-shadow: 0 14px 28px rgba(0, 0, 0, .62), 0 0 20px rgba(178, 118, 255, .52);
+}
+
 html.user-reduced-motion #hand-area .card .th-pill,
 html.user-reduced-motion #s-fight.th-low-hp .f-arena::before,
-html.user-reduced-motion #s-fight .f-arena .th-forecast {
+html.user-reduced-motion #s-fight .f-arena .th-forecast,
+html.user-reduced-motion #hp-bar-preview {
  animation:none!important;
 }
 html.user-reduced-motion #s-fight .f-arena .th-banter,
