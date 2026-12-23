@@ -933,11 +933,21 @@ const TacticsHUD = {
         const totalPerks = Object.values(meta.levels || {}).reduce((a, b) => a + (Number(b) || 0), 0);
         const maxPerks = (typeof THRONE_UPGRADES !== 'undefined' ? THRONE_UPGRADES.length : 6) * 3;
         const bond = typeof Legacy !== 'undefined' ? Legacy.bond() : null;
+        const seed = typeof SeededRun !== 'undefined' ? SeededRun.current() : '';
+        const today = typeof SeededRun !== 'undefined' ? SeededRun.today() : '';
+        const seedHtml = typeof SeededRun !== 'undefined'
+            ? `<div class="th-house-seed-row">` +
+              `<button type="button" class="th-seed-toggle${seed ? ' active' : ''}" onclick="SeededRun.toggleDaily()" title="Toggle today’s deterministic Daily Seed (${today})">` +
+              `${seed ? `🎲 SEED: ${seed}` : `🎲 Daily Seed (${today})`}</button>` +
+              `<button type="button" class="th-seed-edit" onclick="SeededRun.openModal()" title="Enter a custom run seed">✎</button>` +
+              `</div>`
+            : '';
         box.innerHTML =
             `<div class="th-house-prep-row">` +
             `<span class="th-house-diff" data-mode="${isHard ? 'panic' : 'chill'}">${isHard ? 'PRO HARD · +75% HP · +5 ATK' : 'NORMAL · +45% HP · +3 ATK'}</span>` +
             `<button type="button" class="th-house-work" onclick="G.openThroneWorkshop()">👑 ${totalPerks}/${maxPerks} · ${meta.seals} Seals</button>` +
             `</div>` +
+            seedHtml +
             `<div class="th-house-bond${bond ? '' : ' muted'}">${bond ? `★ ${bond[0]} · ${bond[1]}` : 'Pick 2 allies to awaken a Party Bond passive'}</div>`;
     },
 
@@ -1093,6 +1103,19 @@ const TacticsHUD = {
             loopChip.title = `Endless Royal Descent Loop ${roman}: Enemies have +${(loopN - 1) * 35}% HP, +${(loopN - 1) * 3} ATK & +${(loopN - 1) * 4} Opening Armor!`;
         } else {
             loopChip?.remove();
+        }
+        let seedChip = document.getElementById('map-seed-chip');
+        const activeSeed = typeof SeededRun !== 'undefined' ? SeededRun.current() : '';
+        if (activeSeed) {
+            if (!seedChip) {
+                seedChip = document.createElement('span');
+                seedChip.id = 'map-seed-chip';
+                tools.prepend(seedChip);
+            }
+            seedChip.textContent = `🎲 ${activeSeed}`;
+            seedChip.title = `Deterministic Seeded Run (${activeSeed}): Card drafts, Rift offers & deck shuffles follow this exact seed.`;
+        } else {
+            seedChip?.remove();
         }
         if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
     },

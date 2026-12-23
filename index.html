@@ -13198,6 +13198,7 @@
     <link rel="stylesheet" href="game/veteran-archive.css">
     <script src="game/veteran-archive.js"></script>
     <script src="game/gamepad.js"></script>
+    <script src="game/daily-seed.js"></script>
 </head>
 
 <body>
@@ -16765,15 +16766,16 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     const boons = eligible.filter(o => !o.dilemma);
                     const choices = [];
                     // Always guarantee 2 high-stakes Shrine Dilemmas + 2 classic Rift Boons (4 total choices)
+                    const rng = () => (typeof SeededRun !== 'undefined' ? SeededRun.random('rift') : Math.random());
                     while (choices.length < 2 && dilemmas.length) {
-                        choices.push(dilemmas.splice(Math.floor(Math.random() * dilemmas.length), 1)[0].id);
+                        choices.push(dilemmas.splice(Math.floor(rng() * dilemmas.length), 1)[0].id);
                     }
                     while (choices.length < 4 && boons.length) {
-                        choices.push(boons.splice(Math.floor(Math.random() * boons.length), 1)[0].id);
+                        choices.push(boons.splice(Math.floor(rng() * boons.length), 1)[0].id);
                     }
                     const rest = [...dilemmas, ...boons];
                     while (choices.length < 4 && rest.length) {
-                        choices.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0].id);
+                        choices.push(rest.splice(Math.floor(rng() * rest.length), 1)[0].id);
                     }
                     S._riftEventChoices[nodeId] = choices;
                     Journey.save();
@@ -19630,7 +19632,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     const avail = list.filter(cid => !choices.includes(cid));
                     if (!avail.length) return null;
                     const total = avail.reduce((s, cid) => s + cardWeight(cid), 0);
-                    let r = Math.random() * total;
+                    let r = (typeof SeededRun !== 'undefined' ? SeededRun.random('draft') : Math.random()) * total;
                     for (const cid of avail) { r -= cardWeight(cid); if (r <= 0) return cid; }
                     return avail[avail.length - 1];
                 };
@@ -20545,7 +20547,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 el.insertBefore(d, el.firstChild);
                 while (el.children.length > 20) el.removeChild(el.lastChild);
             },
-            shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[arr[i], arr[j]] = [arr[j], arr[i]]; } },
+            shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor((typeof SeededRun !== 'undefined' ? SeededRun.random('shuffle') : Math.random()) * (i + 1));[arr[i], arr[j]] = [arr[j], arr[i]]; } },
 
             // ── UTILITY ──
             spawnFloatingText(targetBoxId, text, typeClass) {

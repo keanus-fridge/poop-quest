@@ -259,3 +259,54 @@
     box-shadow: 0 0 14px rgba(255, 112, 54, .28);
     white-space: nowrap;
 }
+/* Wave XXII: Daily & Custom Seeded Runs */
+.th-house-seed-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+}
+.th-seed-toggle,
+.th-seed-edit {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(132, 224, 255, .32);
+    background: rgba(20, 26, 44, .82);
+    color: #cdeeff;
+    font: 700 .66rem/1.2 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: border-color .14s ease, background .14s ease, box-shadow .14s ease;
+}
+.th-seed-toggle { flex: 1; text-align: left; }
+.th-seed-toggle.active {
+    border-color: #7eeeff;
+    background: linear-gradient(135deg, rgba(42, 132, 178, .38), rgba(112, 82, 214, .32));
+    color: #f0fbff;
+    box-shadow: 0 0 12px rgba(102, 224, 255, .28);
+}
+.th-seed-toggle:hover, .th-seed-edit:hover { border-color: #9af0ff; }
+#map-seed-chip, .va-chip-seed {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(46, 128, 172, .26);
+    border: 1px solid rgba(126, 228, 255, .58);
+    color: #d4f4ff;
+    font: 800 .64rem/1.2 'JetBrains Mono', monospace;
+    white-space: nowrap;
+}
+.va-seed-modal { display: flex; flex-direction: column; gap: 10px; max-width: 440px; }
+.va-seed-copy { font: 500 .8rem/1.45 'Inter', sans-serif; color: rgba(238, 230, 214, .86); margin: 0; }
+.va-seed-row { display: flex; gap: 8px; }
+#va-seed-input {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 216, 128, .38);
+    background: rgba(14, 12, 24, .92);
+    color: #fff6dc;
+    font: 700 .82rem/1.2 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+}
+.va-seed-presets { display: flex; flex-wrap: wrap; gap: 6px; }

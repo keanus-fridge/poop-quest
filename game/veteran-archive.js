@@ -91,6 +91,7 @@
                 difficulty: st.difficulty === 'panic' ? 'panic' : 'chill',
                 ascension: Math.max(0, Math.floor(Number(st.ascension) || 0)),
                 endlessLoop: Math.max(1, Math.floor(Number(st.endlessLoop) || 1)),
+                seed: (typeof SeededRun !== 'undefined' ? SeededRun.current(st) : st.runSeed) || '',
                 sandbox: isSandbox,
                 mutIcons,
                 skin: skinObj?.name || 'Scarred Veteran',
@@ -150,12 +151,13 @@
                 : entry.difficulty === 'panic' ? 'PRO HARD' : 'NORMAL';
             const asc = entry.ascension ? ` · Trial ${entry.ascension}` : '';
             const loopTag = (entry.endlessLoop || 1) > 1 ? ` · LOOP ${entry.endlessLoop}` : '';
+            const seedTag = entry.seed ? ` · SEED ${entry.seed}` : '';
             const badge = entry.outcome === 'win' ? '🏆 VICTORY' : '☠ FALLEN';
             const rank = entry.grade && entry.grade !== '—' ? ` · Rank ${entry.grade} (${entry.avgPct}%)` : '';
             const squad = entry.companions?.length ? entry.companions.join(' + ') : 'Solo';
             const charms = entry.charms?.length ? entry.charms.join(', ') : 'None';
             return [
-                `🚽 POOP QUEST: SACRED FLUSH — ${badge}${rank} [${diff}${asc}${loopTag}]`,
+                `🚽 POOP QUEST: SACRED FLUSH — ${badge}${rank} [${diff}${asc}${loopTag}${seedTag}]`,
                 `Hero: ${entry.skin} · Weapon: ${entry.weapon} · Squad: ${squad}`,
                 `Deck: ${entry.deckCount} cards · Charms: ${charms}`,
                 `Floors: ${entry.floors} · Score: ${Number(entry.score || 0).toLocaleString()} · Parries: ${entry.parries || 0} · ${entry.killer}`
@@ -193,6 +195,7 @@
                 if (filter === 'win') return r.outcome === 'win';
                 if (filter === 'panic') return r.difficulty === 'panic';
                 if (filter === 'sandbox') return !!r.sandbox;
+                if (filter === 'seeded') return !!r.seed;
                 return true;
             });
             if (!filtered.length) {
@@ -207,6 +210,7 @@
                         : `<span class="va-chip va-chip-norm">⚔ NORMAL</span>`;
                 const ascTag = r.ascension ? `<span class="va-chip va-chip-asc">T${r.ascension}</span>` : '';
                 const loopTag = (r.endlessLoop || 1) > 1 ? `<span class="va-chip va-chip-loop">🔥 LOOP ${r.endlessLoop}</span>` : '';
+                const seedTag = r.seed ? `<span class="va-chip va-chip-seed">🎲 ${esc(r.seed)}</span>` : '';
                 const rankInk = r.grade === 'S+' ? '#ffe066' : r.grade === 'S' ? '#7ef8c0' : r.grade === 'A' ? '#7ce4ff' : r.grade === 'B' ? '#ffb868' : '#ff848c';
                 const squad = r.companions?.length ? r.companions.join(' & ') : 'Solo';
                 const charms = r.charms?.length ? ` · Relics: ${r.charms.slice(0, 4).join(', ')}${r.charms.length > 4 ? ` +${r.charms.length - 4}` : ''}` : '';
@@ -215,7 +219,7 @@
                     `<div class="va-body">` +
                     `<div class="va-top">` +
                     `<strong>${isWin ? '🏆' : '☠'} ${esc(r.tier)}</strong>` +
-                    `${diffTag}${ascTag}${loopTag}` +
+                    `${diffTag}${ascTag}${loopTag}${seedTag}` +
                     `<span class="va-score">${Number(r.score || 0).toLocaleString()} pts</span>` +
                     `<span class="va-date">${esc(r.date || '')}</span>` +
                     `</div>` +
@@ -244,6 +248,7 @@
                 `<button type="button" class="va-tab${filter === 'win' ? ' active' : ''}" data-f="win" onclick="VeteranArchive.setFilter('win',this)">🏆 Victories (${sum.wins})</button>` +
                 `<button type="button" class="va-tab${filter === 'panic' ? ' active' : ''}" data-f="panic" onclick="VeteranArchive.setFilter('panic',this)">💀 Pro Hard</button>` +
                 `<button type="button" class="va-tab${filter === 'sandbox' ? ' active' : ''}" data-f="sandbox" onclick="VeteranArchive.setFilter('sandbox',this)">🧪 Sandbox</button>` +
+                `<button type="button" class="va-tab${filter === 'seeded' ? ' active' : ''}" data-f="seeded" onclick="VeteranArchive.setFilter('seeded',this)">🎲 Seeded</button>` +
                 `</div>` +
                 `<div class="va-list">${this.renderRows(entries, filter)}</div>` +
                 `</section>`;
