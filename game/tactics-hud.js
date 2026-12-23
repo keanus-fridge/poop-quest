@@ -1071,6 +1071,21 @@ const TacticsHUD = {
         } else {
             rankChip?.remove();
         }
+
+        let loopChip = document.getElementById('map-loop-chip');
+        const loopN = Math.max(1, Number(S.endlessLoop) || 1);
+        if (loopN > 1) {
+            const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][loopN - 1] || String(loopN);
+            if (!loopChip) {
+                loopChip = document.createElement('span');
+                loopChip.id = 'map-loop-chip';
+                tools.prepend(loopChip);
+            }
+            loopChip.textContent = `🔥 LOOP ${roman}`;
+            loopChip.title = `Endless Royal Descent Loop ${roman}: Enemies have +${(loopN - 1) * 35}% HP, +${(loopN - 1) * 3} ATK & +${(loopN - 1) * 4} Opening Armor!`;
+        } else {
+            loopChip?.remove();
+        }
         if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
     },
 
@@ -1329,6 +1344,21 @@ const TacticsHUD = {
             helpBtn.title = 'Combat Controls & Hotkey Cheat-Sheet (Shortcut: ?)';
             helpBtn.onclick = () => this.openHotkeys();
             btn.after(helpBtn);
+        }
+        let fightLoop = document.getElementById('fight-loop-badge');
+        const loopN = Math.max(1, Number(S.endlessLoop) || 1);
+        if (loopN > 1 && !S._spin) {
+            const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][loopN - 1] || String(loopN);
+            if (!fightLoop) {
+                fightLoop = document.createElement('span');
+                fightLoop.id = 'fight-loop-badge';
+                const ascBadge = document.getElementById('ascension-fight-badge');
+                if (ascBadge) ascBadge.after(fightLoop); else btn.before(fightLoop);
+            }
+            fightLoop.textContent = `🔥 LOOP ${roman}`;
+            fightLoop.title = `Endless Royal Descent Loop ${roman}: Enemies have +${(loopN - 1) * 35}% HP, +${(loopN - 1) * 3} ATK & +${(loopN - 1) * 4} Opening Armor!`;
+        } else {
+            fightLoop?.remove();
         }
         const intentEl = document.getElementById('en-intent');
         if (intentEl && !intentEl.dataset.thClickable) {

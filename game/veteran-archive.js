@@ -59,7 +59,7 @@
                 || (typeof Tide !== 'undefined' ? Tide.gear?.(st.weapon) : null);
             const companions = (st.companions || []).map(c => c?.name).filter(Boolean);
             const charms = (st.charms || []).map(id => {
-                if (typeof CHARMS !== 'undefined' && CHARMS[id]?.name) return CHARMS[id].name;
+                if (typeof RUN_CHARMS !== 'undefined' && RUN_CHARMS[id]?.name) return RUN_CHARMS[id].name;
                 return String(id);
             });
             const boons = (st.boons || []).map(b => b?.name || String(b)).filter(Boolean);
@@ -90,6 +90,7 @@
                 tier: String(res.tier?.name || (isWin ? 'VICTORY' : 'FALLEN')).slice(0, 42),
                 difficulty: st.difficulty === 'panic' ? 'panic' : 'chill',
                 ascension: Math.max(0, Math.floor(Number(st.ascension) || 0)),
+                endlessLoop: Math.max(1, Math.floor(Number(st.endlessLoop) || 1)),
                 sandbox: isSandbox,
                 mutIcons,
                 skin: skinObj?.name || 'Scarred Veteran',
@@ -148,12 +149,13 @@
                 ? `SANDBOX ${entry.mutIcons || ''}`.trim()
                 : entry.difficulty === 'panic' ? 'PRO HARD' : 'NORMAL';
             const asc = entry.ascension ? ` · Trial ${entry.ascension}` : '';
+            const loopTag = (entry.endlessLoop || 1) > 1 ? ` · LOOP ${entry.endlessLoop}` : '';
             const badge = entry.outcome === 'win' ? '🏆 VICTORY' : '☠ FALLEN';
             const rank = entry.grade && entry.grade !== '—' ? ` · Rank ${entry.grade} (${entry.avgPct}%)` : '';
             const squad = entry.companions?.length ? entry.companions.join(' + ') : 'Solo';
             const charms = entry.charms?.length ? entry.charms.join(', ') : 'None';
             return [
-                `🚽 POOP QUEST: SACRED FLUSH — ${badge}${rank} [${diff}${asc}]`,
+                `🚽 POOP QUEST: SACRED FLUSH — ${badge}${rank} [${diff}${asc}${loopTag}]`,
                 `Hero: ${entry.skin} · Weapon: ${entry.weapon} · Squad: ${squad}`,
                 `Deck: ${entry.deckCount} cards · Charms: ${charms}`,
                 `Floors: ${entry.floors} · Score: ${Number(entry.score || 0).toLocaleString()} · Parries: ${entry.parries || 0} · ${entry.killer}`
@@ -204,6 +206,7 @@
                         ? `<span class="va-chip va-chip-pro">💀 PRO HARD</span>`
                         : `<span class="va-chip va-chip-norm">⚔ NORMAL</span>`;
                 const ascTag = r.ascension ? `<span class="va-chip va-chip-asc">T${r.ascension}</span>` : '';
+                const loopTag = (r.endlessLoop || 1) > 1 ? `<span class="va-chip va-chip-loop">🔥 LOOP ${r.endlessLoop}</span>` : '';
                 const rankInk = r.grade === 'S+' ? '#ffe066' : r.grade === 'S' ? '#7ef8c0' : r.grade === 'A' ? '#7ce4ff' : r.grade === 'B' ? '#ffb868' : '#ff848c';
                 const squad = r.companions?.length ? r.companions.join(' & ') : 'Solo';
                 const charms = r.charms?.length ? ` · Relics: ${r.charms.slice(0, 4).join(', ')}${r.charms.length > 4 ? ` +${r.charms.length - 4}` : ''}` : '';
@@ -212,7 +215,7 @@
                     `<div class="va-body">` +
                     `<div class="va-top">` +
                     `<strong>${isWin ? '🏆' : '☠'} ${esc(r.tier)}</strong>` +
-                    `${diffTag}${ascTag}` +
+                    `${diffTag}${ascTag}${loopTag}` +
                     `<span class="va-score">${Number(r.score || 0).toLocaleString()} pts</span>` +
                     `<span class="va-date">${esc(r.date || '')}</span>` +
                     `</div>` +
@@ -260,10 +263,23 @@
             if (typeof SFX !== 'undefined') SFX.cardHover?.();
         },
 
-        // Attach Copy Build & Run Archive buttons cleanly to the Result Screen and Hall of Fame
+        // Attach Endless Royal Descent (on boss_win), Copy Build & Run Archive buttons cleanly to Result Screen
         enhanceResult() {
             const btns = document.querySelector('#s-result .res-btns');
             if (!btns) return;
+            btns.querySelector('.va-endless-btn')?.remove();
+            const mode = typeof S !== 'undefined' ? S?.result?.mode : '';
+            if (mode === 'boss_win') {
+                const nextLoop = (Number(S.endlessLoop) || 1) + 1;
+                const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][nextLoop - 1] || String(nextLoop);
+                const endBtn = document.createElement('button');
+                endBtn.type = 'button';
+                endBtn.className = 'btn-gold va-endless-btn';
+                endBtn.innerHTML = `🔥 Descend Deeper · Loop ${roman} <small>(+${(nextLoop - 1) * 35}% HP · +${(nextLoop - 1) * 3} ATK · +Crate)</small>`;
+                endBtn.title = 'Continue this exact run & deck into an escalated Endless Loop! Keep all cards, charms & squad HP + earn +1 Aegis Flask & +1 Espresso Shot.';
+                endBtn.onclick = () => { if (typeof G !== 'undefined') G.startEndlessLoop?.(); };
+                btns.prepend(endBtn);
+            }
             if (!btns.querySelector('.va-res-copy')) {
                 const copyBtn = document.createElement('button');
                 copyBtn.type = 'button';

@@ -13917,7 +13917,13 @@
             { id: 'paper_crown', em: '👑', name: 'Three-Ply Crown Fitting', desc: '+3 Max HP and restore up to 3 HP.', apply: s => { s.hero.maxHp += 3; const heal = Math.min(3, s.hero.maxHp - s.hero.hp); s.hero.hp += heal; return `Max HP +3; restored ${heal} HP.`; } },
             { id: 'supply_roll', em: '🧻', name: 'Emergency Roll Cache', desc: 'Gain +1 Energy at the start of your next battle and clear 2 Stress.', canTake: s => (s._cacheOpeningEnergy || 0) < 2, apply: s => { s._cacheOpeningEnergy = Math.min(2, (s._cacheOpeningEnergy || 0) + 1); const stress = Math.min(2, s.stress || 0); s.stress = Math.max(0, (s.stress || 0) - 2); return `Next battle starts with +1 Energy; cleared ${stress} Stress.`; } },
             { id: 'gut_shop_envelope', em: '💰', name: 'Gut-Shop Envelope', desc: 'Claim 40 ATP from a very generous royal accountant.', apply: s => { s.atp = (s.atp || 0) + 40; return '+40 ATP. The accountant asks no questions.'; } },
-            { id: 'pressure_wager', em: '♨️', name: 'Pressure-Valve Wager', desc: '+60 ATP, but every enemy gains +1 ATK for the rest of this run.', apply: s => { s.atp = (s.atp || 0) + 60; s.enemyAttackBonus = (s.enemyAttackBonus || 0) + 1; return '+60 ATP; enemies gain +1 ATK for this run.'; } },
+            { id: 'pressure_wager', dilemma: true, em: '♨️', name: 'Pressure-Valve Wager', desc: '+60 ATP, but every enemy gains +1 ATK for the rest of this run.', apply: s => { s.atp = (s.atp || 0) + 60; s.enemyAttackBonus = (s.enemyAttackBonus || 0) + 1; return '+60 ATP; enemies gain +1 ATK for this run.'; } },
+            { id: 'blood_porcelain_pact', dilemma: true, em: '🩸', name: 'Blood-Porcelain Pact', desc: 'Pay 4 HP → Claim 1 random unowned Run Charm + 1 🛡 Aegis Flask.', apply: s => { const loss = Math.min(4, Math.max(0, (s.hero?.hp || 1) - 1)); if (s.hero) s.hero.hp -= loss; const owned = new Set(s.charms || []); const pool = Object.keys(RUN_CHARMS || {}).filter(id => !owned.has(id)); let got = '40 ATP (All Charms Owned)'; if (pool.length) { const pick = pool[Math.floor(Math.random() * pool.length)]; s.charms = s.charms || []; s.charms.push(pick); got = RUN_CHARMS[pick]?.name || pick; } else { s.atp = (s.atp || 0) + 40; } if (typeof FieldKit !== 'undefined') { FieldKit.ensure(s); s.supplies.aegis = (s.supplies.aegis || 0) + 1; FieldKit.syncHud(s); } return `Paid ${loss} HP · Claimed ${got} + 1 🛡 Aegis Flask!`; } },
+            { id: 'forged_in_flush', dilemma: true, em: '🔥', name: 'Forged in Flush', desc: 'Smith-Upgrade (★) 2 random deck cards + 1 ⚡ Espresso Shot, but gain +2 Stress.', apply: s => { const cands = (s.deck || []).filter(inst => typeof canPolishCard === 'function' && canPolishCard(inst)); let upped = []; for (let i = 0; i < 2 && cands.length; i++) { const pick = cands.splice(Math.floor(Math.random() * cands.length), 1)[0]; pick.upgraded = true; upped.push(CARDS[pick.cid]?.name || pick.cid); } if (typeof FieldKit !== 'undefined') { FieldKit.ensure(s); s.supplies.espresso = (s.supplies.espresso || 0) + 1; FieldKit.syncHud(s); } s.stress = Math.min(14, (s.stress || 0) + 2); return `${upped.length ? `Upgraded ${upped.join(' & ')} ★` : 'Deck tempered'} · +1 ⚡ Espresso · +2 Stress.`; } },
+            { id: 'cursed_bidet_fountain', dilemma: true, em: '⚖️', name: 'Cursed Bidet Fountain', desc: 'Fully heal & revive Hero + ALL Allies to 100% HP, but enemies gain +1 ATK all run.', apply: s => { if (s.hero) s.hero.hp = s.hero.maxHp; if (typeof PartySurvival !== 'undefined' && Array.isArray(s.companions)) { s.companions.forEach(c => PartySurvival.setAllyHp(c.id, PartySurvival.allyMaxHp(c))); } s.enemyAttackBonus = (s.enemyAttackBonus || 0) + 1; return 'Full Squad restored & revived to 100% HP · Enemies gained +1 ATK!'; } },
+            { id: 'plunger_warlord_oath', dilemma: true, em: '⚔️', name: 'Plunger Warlord’s Oath', desc: 'Gain +2 permanent STR & +1 Opening Energy next fight, but lose 3 Max HP.', canTake: s => (s.hero?.maxHp || 0) > 8, apply: s => { s.hero.str = (s.hero.str || 0) + 2; s.hero.maxHp = Math.max(5, s.hero.maxHp - 3); s.hero.hp = Math.min(s.hero.hp, s.hero.maxHp); s._cacheOpeningEnergy = Math.min(2, (s._cacheOpeningEnergy || 0) + 1); return '+2 permanent STR · +1 Opening Energy · −3 Max HP.'; } },
+            { id: 'smuggler_cistern_crate', dilemma: true, em: '📦', name: 'Smuggler’s Cistern Crate', desc: 'Pay 35 ATP (or +2 Stress if broke) → Full Field Kit Restock (+1 🧪 🔥 🛡 ⚡).', apply: s => { let paid = ''; if ((s.atp || 0) >= 35) { s.atp -= 35; paid = 'Paid 35 ATP'; } else { s.stress = Math.min(14, (s.stress || 0) + 2); paid = 'Smuggler took +2 Stress'; } if (typeof FieldKit !== 'undefined') { FieldKit.ensure(s); ['potion', 'phoenix', 'aegis', 'espresso'].forEach(k => s.supplies[k] = (s.supplies[k] || 0) + 1); FieldKit.syncHud(s); } return `${paid} · +1 🧪 Potion, +1 🔥 Phoenix, +1 🛡 Aegis & +1 ⚡ Espresso!`; } },
+            { id: 'abyssal_overcharge', dilemma: true, em: '⚡', name: 'Abyssal Overcharge', desc: '+1 permanent Max Energy every turn, at the cost of −4 Max HP & +1 Enemy ATK.', canTake: s => (s.hero?.maxHp || 0) > 10 && (s.maxEnergy || 3) < 5, apply: s => { s.maxEnergy = Math.min(5, (s.maxEnergy || 3) + 1); s.hero.maxHp = Math.max(6, s.hero.maxHp - 4); s.hero.hp = Math.min(s.hero.hp, s.hero.maxHp); s.enemyAttackBonus = (s.enemyAttackBonus || 0) + 1; return `+1 Max Energy (${s.maxEnergy}/turn) · −4 Max HP · Enemies +1 ATK!`; } },
         ];
         const RUN_MASTERY_OPTIONS = [
             { id: 'might', icon: '🗡️', name: 'Moonblade Might', stat: '+1 STR · attacks deal +2 damage', accent: '#f3b273', apply: s => { s.hero.str = (s.hero.str || 0) + 1; } },
@@ -16753,10 +16759,20 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!node || S.mapCleared.includes(nodeId) || !G.getAvailableNodes().includes(nodeId)) return;
                 S._riftEventChoices = S._riftEventChoices || {};
                 if (!Array.isArray(S._riftEventChoices[nodeId])) {
-                    const pool = RIFT_EVENT_REWARDS.filter(offer => !offer.canTake || offer.canTake(S));
+                    const eligible = RIFT_EVENT_REWARDS.filter(offer => !offer.canTake || offer.canTake(S));
+                    const dilemmas = eligible.filter(o => o.dilemma);
+                    const boons = eligible.filter(o => !o.dilemma);
                     const choices = [];
-                    while (choices.length < 3 && pool.length) {
-                        choices.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0].id);
+                    // Always guarantee 2 high-stakes Shrine Dilemmas + 2 classic Rift Boons (4 total choices)
+                    while (choices.length < 2 && dilemmas.length) {
+                        choices.push(dilemmas.splice(Math.floor(Math.random() * dilemmas.length), 1)[0].id);
+                    }
+                    while (choices.length < 4 && boons.length) {
+                        choices.push(boons.splice(Math.floor(Math.random() * boons.length), 1)[0].id);
+                    }
+                    const rest = [...dilemmas, ...boons];
+                    while (choices.length < 4 && rest.length) {
+                        choices.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0].id);
                     }
                     S._riftEventChoices[nodeId] = choices;
                     Journey.save();
@@ -16764,7 +16780,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const offers = S._riftEventChoices[nodeId]
                     .map(id => RIFT_EVENT_REWARDS.find(offer => offer.id === id))
                     .filter(offer => offer && (!offer.canTake || offer.canTake(S)));
-                const html = `<div class="rift-event-scene" aria-hidden="true"><img src="assets/porcelain_rift_scene.png" alt="" decoding="async"></div><p style="color:var(--mu);margin-bottom:.65rem;">A royal flush of alternate timelines bubbles up. Choose one run reward; the other possibilities vanish.</p><div class="rift-event-list" role="group" aria-label="Choose one Porcelain Rift reward">${offers.map(offer => `<button type="button" class="pop-btn rift-event-choice" data-rift-offer="${offer.id}" onclick="G.takeRiftEvent('${nodeId}','${offer.id}')" aria-label="${offer.name}: ${offer.desc}"><span class="rift-event-em" aria-hidden="true">${offer.em}</span><strong>${offer.name}</strong><small>${offer.desc}</small></button>`).join('')}</div><p class="rest-choice-note">You can step away and return later; these three offers will stay put.</p>`;
+                const html = `<div class="rift-event-scene" aria-hidden="true"><img src="assets/porcelain_rift_scene.png" alt="" decoding="async"></div><p style="color:var(--mu);margin-bottom:.65rem;">A royal flush of alternate timelines bubbles up. Choose a safe boon—or gamble on a high-stakes Shrine Dilemma.</p><div class="rift-event-list" role="group" aria-label="Choose one Porcelain Rift reward">${offers.map(offer => `<button type="button" class="pop-btn rift-event-choice${offer.dilemma ? ' is-dilemma' : ''}" data-rift-offer="${offer.id}" data-dilemma="${offer.dilemma ? '1' : '0'}" onclick="G.takeRiftEvent('${nodeId}','${offer.id}')" aria-label="${offer.name}: ${offer.desc}"><span class="rift-event-em" aria-hidden="true">${offer.em}</span><strong>${offer.name}${offer.dilemma ? ' <span class="va-dilemma-tag">⚠ SHRINE PACT</span>' : ''}</strong><small>${offer.desc}</small></button>`).join('')}</div><p class="rest-choice-note">You can step away and return later; these four offers will stay put.</p>`;
                 const pop = document.getElementById('game-popover');
                 pop?.classList.add('rift-event-open');
                 G.popShow('🌀 The Porcelain Rift', html, () => { pop?.classList.remove('rift-event-open'); G.buildMap(); }, 'Step Away', true);
@@ -17445,18 +17461,20 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const diffAttack = S._spin ? 0
                     : isPanic ? (5 + Math.floor(depthZones / 2))
                     : (isPalaceFight ? 1 : 3 + Math.floor(depthZones / 2));
-                const ascensionHpScale = diffHpScale * (1 + Legacy.trial()[1]/100 + (ascension >= 1 ? 0.12 : 0) + (ascension >= 4 ? 0.18 : 0));
-                const ascensionAttack = diffAttack + Legacy.trial()[2] + (ascension >= 2 ? 1 : 0) + (ascension >= 5 ? 2 : 0);
-                const enemyOpeningBlock = S._spin ? 0
+                const endlessExtra = S._spin ? 0 : Math.max(0, (Number(S.endlessLoop) || 1) - 1);
+                const ascensionHpScale = diffHpScale * (1 + Legacy.trial()[1]/100 + (ascension >= 1 ? 0.12 : 0) + (ascension >= 4 ? 0.18 : 0)) * (1 + endlessExtra * 0.35);
+                const ascensionAttack = diffAttack + Legacy.trial()[2] + (ascension >= 2 ? 1 : 0) + (ascension >= 5 ? 2 : 0) + endlessExtra * 3;
+                const enemyOpeningBlock = (S._spin ? 0
                     : isPanic ? (isBoss ? 16 : (S._corridorIsElite || isPalaceFight) ? 12 : 6)
-                    : (isBoss ? 12 : (S._corridorIsElite || isPalaceFight) ? 8 : 4);
+                    : (isBoss ? 12 : (S._corridorIsElite || isPalaceFight) ? 8 : 4)) + (S._spin ? 0 : endlessExtra * 4);
                 S._ascensionHpScale = ascensionHpScale;
                 S._ascensionAttack = ascensionAttack;
                 const ascensionBadge = document.getElementById('ascension-fight-badge');
                 if (ascensionBadge) {
-                    ascensionBadge.textContent = `♜ ASC ${ascension}`;
-                    ascensionBadge.classList.toggle('active', ascension > 0);
-                    ascensionBadge.title = ascension > 0 ? ASCENSION_RULES[ascension].detail : 'Royal Standard';
+                    const loopRoman = endlessExtra ? ` · 🔥 LOOP ${['I','II','III','IV','V','VI','VII','VIII','IX','X'][endlessExtra] || (endlessExtra + 1)}` : '';
+                    ascensionBadge.textContent = `♜ ASC ${ascension}${loopRoman}`;
+                    ascensionBadge.classList.toggle('active', ascension > 0 || endlessExtra > 0);
+                    ascensionBadge.title = (ascension > 0 ? ASCENSION_RULES[ascension].detail : 'Royal Standard') + (endlessExtra ? ` · Endless Loop ${endlessExtra + 1} (+${endlessExtra * 35}% HP, +${endlessExtra * 3} ATK)` : '');
                 }
                 Duel.startFight();
                 if (!S._throneApplied) {
@@ -20086,6 +20104,37 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     VeteranArchive.enhanceResult();
                 }
                 G.show('result');
+            },
+
+            // ── ENDLESS ROYAL DESCENT (LOOP II+ STRICTLY INSIDE THE RUN!) ──
+            startEndlessLoop() {
+                if (!S || S._spin) return false;
+                S.endlessLoop = (Number(S.endlessLoop) || 1) + 1;
+                // Preserve permanent side-detour ownership (Koi Palace / Steam Court) while reopening the 3-floor dungeon & Mega Cat!
+                S.mapCleared = (S.mapCleared || []).filter(id => id === 'n14' || id === 'n11');
+                S.mapCurrent = null;
+                S._riftEventChoices = {};
+                S._riftEventResults = {};
+                S._archiveRecorded = false;
+                S._homecomingShown = false;
+                S.result = null;
+                S.stress = Math.max(0, (S.stress || 0) - 4);
+                // Re-consolidate any lingering hand/discard back into the run deck
+                if (Array.isArray(S.hand) && S.hand.length) { S.deck.push(...S.hand); S.hand = []; }
+                if (Array.isArray(S.discard) && S.discard.length) { S.deck.push(...S.discard); S.discard = []; }
+                // Award a Royal Descent Victory Supply Crate (+1 Aegis Flask & +1 Espresso Shot)
+                if (typeof FieldKit !== 'undefined') {
+                    FieldKit.ensure(S);
+                    S.supplies.aegis = (S.supplies.aegis || 0) + 1;
+                    S.supplies.espresso = (S.supplies.espresso || 0) + 1;
+                    FieldKit.syncHud(S);
+                }
+                try { SFX.loot?.(); } catch (_) {}
+                G.show('map');
+                G.buildMap();
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.syncMap();
+                try { Journey.save(); } catch (_) {}
+                return S.endlessLoop;
             },
 
             // ── HALL OF FAME ──

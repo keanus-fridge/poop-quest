@@ -58,7 +58,7 @@ const Journey = {
             afflictions: S.afflictions, heroMasteries: S.heroMasteries, heroClass: S.heroClass,
             members: S.companions.map(c => c.id), weapon: S.weapon, diet: S.dietaryArchetype.tag,
             difficulty:S.difficulty, victories:S.victories, trial:S.trial, heirloom:S.heirloom, visits:S.visits, throne: S._throneLevels, applied: !!S._throneApplied, extraLife: !!S._lastPly,
-            supplies: S.supplies || null, allyVitals: S.allyVitals || null, puzzleKey: !!S._runPuzzleKey,
+            supplies: S.supplies || null, allyVitals: S.allyVitals || null, puzzleKey: !!S._runPuzzleKey, endlessLoop: Math.max(1, Number(S.endlessLoop) || 1),
             rift: S._riftEventChoices?.n2 || [],
             room: corridor ? {
                 name: S._corridorIsBoss ? 'The Mega Cat' : S._corridorEnemy.name, x: charX,
@@ -136,6 +136,7 @@ const Journey = {
         if (v.supplies && typeof v.supplies === 'object') s.supplies = { ...v.supplies };
         if (v.allyVitals && typeof v.allyVitals === 'object') s.allyVitals = JSON.parse(JSON.stringify(v.allyVitals));
         if (v.puzzleKey === true) s._runPuzzleKey = true;
+        s.endlessLoop = Number.isInteger(v.endlessLoop) && v.endlessLoop >= 1 && v.endlessLoop <= 99 ? v.endlessLoop : 1;
         s._weaponChoices = this.weapons(s.heroClass, s.dietaryArchetype);
         if (v.weapon === 'w_secret') s._weaponChoices[2] = this.golden(s.dietaryArchetype);
         check(s._weaponChoices.some(w=>w.id === v.weapon));
@@ -156,7 +157,7 @@ const Journey = {
         }else check(v.bath==null);
         s._lastPly = v.extraLife === true && (s.mapCleared.includes('n10') ||
             (s.mapCurrent==='n10' && v.corridor && v.room.objects.some(ent=>ent.id==='e1' && !ent.active)));
-        if (v.rift.length) s._riftEventChoices.n2 = choices(v.rift, RIFT_EVENT_REWARDS.map(r=>r.id), 3);
+        if (v.rift.length) s._riftEventChoices.n2 = choices(v.rift, RIFT_EVENT_REWARDS.map(r=>r.id), 4);
         if (v.corridor) {
             const node = MAP_DEF.find(n => n.id === s.mapCurrent);
             check(['fight','elite','boss'].includes(node?.type) && !s.mapCleared.includes(s.mapCurrent));
