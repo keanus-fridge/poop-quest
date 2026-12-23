@@ -676,3 +676,14 @@ html.user-reduced-motion #s-fight .f-arena .cb-popnum {
  opacity: 1;
  transform: translate(-50%, 0);
 }
+
+/* Wave XXV: Left-Side Gritty Companion Combat Banter Bubble */
+#s-fight .th-banter.is-ally {
+ right: auto !important;
+ left: 16% !important;
+ border-color: color-mix(in srgb, var(--th-ink, #7ef8c0) 70%, #fff) !important;
+ box-shadow: 0 10px 26px rgba(0, 0, 0, .55), 0 0 18px color-mix(in srgb, var(--th-ink, #7ef8c0) 32%, transparent) !important;
+}
+#s-fight .th-banter.is-ally small {
+ color: var(--th-ink, #7ef8c0) !important;
+}

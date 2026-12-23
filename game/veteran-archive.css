@@ -350,6 +350,28 @@
     font: 500 .76rem/1.4 'Inter', sans-serif;
     color: rgba(236, 226, 206, .82);
 }
+.va-plan-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.va-chaos-btn {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 198, 92, .68);
+    background: linear-gradient(135deg, rgba(164, 52, 138, .48), rgba(224, 132, 42, .42));
+    color: #fff5da;
+    font: 800 .7rem/1.2 'JetBrains Mono', monospace;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(224, 118, 72, .28);
+    transition: transform .13s ease, box-shadow .14s ease;
+}
+.va-chaos-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 18px rgba(255, 184, 84, .48);
+}
 .va-plan-list {
     display: flex;
     flex-direction: column;

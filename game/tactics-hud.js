@@ -4,7 +4,86 @@
 const TacticsHUD = {
     fight: null,
     _banterTimer: 0,
-    stats: { scans: 0, badgesShown: 0, banterShown: 0, lastGrade: null, lastPct: null, bonusAtp: 0 },
+    _allyBanterTimer: 0,
+    stats: { scans: 0, badgesShown: 0, banterShown: 0, allyBanterShown: 0, lastGrade: null, lastPct: null, bonusAtp: 0 },
+
+    // Wave XXV: 7/7 Gritty Bathroom-Badass Companion Combat Banter!
+    allyLines: {
+        'Stray Cat': {
+            ink: '#ffb468',
+            intercept: ['Nice save, Boss—keep that plunger up!', 'Heh, almost ruined my good eyepatch!'],
+            tagIn: ['My turn! Watch how a real alley brawler cuts!', 'Stepping in hot—let’s crack some porcelain!'],
+            revive: ['Nine lives ain’t done yet! Let’s finish this!', 'Ugh… Phoenix Plunger tastes like battery acid. I’m UP!'],
+            phase2: ['Oh great, it evolved. Good thing I brought backup claws!']
+        },
+        'Solara': {
+            ink: '#c88cff',
+            intercept: ['Clean intercept! Cosmic debt logged, Boss.', 'You just saved my duck AND my staff—respect!'],
+            tagIn: ['Astral TP-Staff charged—watch the starlight drop!', 'Tagging in! Let’s fry their armor from orbit!'],
+            revive: ['Not even the abyssal drain keeps an Astral Fox down!', 'Back from the void—now they pay with interest!'],
+            phase2: ['Massive mana spike! Guard up before its Phase II hits!']
+        },
+        'Bramble': {
+            ink: '#7ef8b0',
+            intercept: ['Toilet-seat shield held! Solid cover, Chief!', 'Ha! They hit nothing but porcelain steel!'],
+            tagIn: ['Plunger mace swinging—stand back and watch!', 'Rootwall locked and loaded! Hit me, coward!'],
+            revive: ['Still standing! Takes more than that to crack my seat!', 'Back on my paws—who wants a plunger to the jaw?!'],
+            phase2: ['Big transformation, bigger target! Bring it on!']
+        },
+        'Volt': {
+            ink: '#66e4ff',
+            intercept: ['Shock-absorber online! Good block, Captain!', 'Almost fried my goggles—thanks for the guard!'],
+            tagIn: ['Bidet Arc Cannon primed—fry ’em crispy!', 'Zero-cost thunder incoming! Clear the splash zone!'],
+            revive: ['Jump-started and overcharged! Let’s light ’em up!', 'Circuit restored—100% lethal voltage!'],
+            phase2: ['Reading off-the-charts voltage—brace for Phase II!']
+        },
+        'Pip': {
+            ink: '#78e6d8',
+            intercept: ['Whew! Almost dented my tidekeeper rig—nice catch!', 'Clean block! That kept my powder dry!'],
+            tagIn: ['Spin cycle engaged—time to scrub this floor!', 'Tagging in hot! Let’s wash their buffs away!'],
+            revive: ['Shaken, not flushed! Back in the fight!', 'Phoenix Plunger hits like double espresso—I’m ready!'],
+            phase2: ['Uh-oh, Phase II pressure surge! Keep those shields up!']
+        },
+        'Grit': {
+            ink: '#ff9658',
+            intercept: ['Hah! Barely scratched my iron tusk—solid guard!', 'Good cover! Now let me gore ’em right back!'],
+            tagIn: ['Iron Boar charging through—outta the way!', 'Time to smash some porcelain teeth!'],
+            revive: ['Back on my hooves! Somebody’s getting gored!', 'You thought I was down?! That just made me mad!'],
+            phase2: ['Let it roar! Bigger tusks just snap louder!']
+        },
+        'Vex': {
+            ink: '#a6f070',
+            intercept: ['Heh. Didn’t even smudge my plague mask. Nice block.', 'Smooth intercept, Boss—my turn to poison ’em.'],
+            tagIn: ['Fresh venom on the house—enjoy the rot!', 'Crow’s turn. Let’s watch ’em melt!'],
+            revive: ['Death rejected my paperwork. Back to work!', 'Revived and vicious—time to double the toxin!'],
+            phase2: ['Fascinating mutation… let’s see how it handles venom!']
+        }
+    },
+
+    loopProfile(loopN) {
+        const n = Math.max(1, Number(loopN) || 1);
+        if (n <= 1) return null;
+        const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][n - 1] || String(n);
+        if (n === 2) {
+            return {
+                loop: n, roman, icon: '🔥', short: `🔥 LOOP ${roman} · OVERPRESSURE`,
+                name: 'Overpressure Pipes', bonusAtp: 15, bossP2Str: 0, startStr: 0,
+                desc: 'Loop II Curse (Overpressure Pipes): Foes +35% HP, +3 ATK, +4 Armor · Earn +15 Bonus ATP/win & +50% Score!'
+            };
+        }
+        if (n === 3) {
+            return {
+                loop: n, roman, icon: '⚡', short: `⚡ LOOP ${roman} · CURSED`,
+                name: 'Cursed Porcelain', bonusAtp: 25, bossP2Str: 1, startStr: 0,
+                desc: 'Loop III Curse (Cursed Porcelain): Foes +70% HP, +6 ATK, +8 Armor · Boss Phase II gains +1 extra STR · Earn +25 Bonus ATP/win & +100% Score!'
+            };
+        }
+        return {
+            loop: n, roman, icon: '👑', short: `👑 LOOP ${roman} · ETERNITY`,
+            name: 'Throne of Eternity', bonusAtp: 35, bossP2Str: 1, startStr: n - 3,
+            desc: `Loop ${roman} Curse (Throne of Eternity): Foes +${(n - 1) * 35}% HP, +${(n - 1) * 3} ATK, +${(n - 1) * 4} Armor & +${n - 3} Starting STR · Earn +35 Bonus ATP/win!`
+        };
+    },
 
     lines: {
         'Cat Ninja': {
@@ -181,8 +260,41 @@ const TacticsHUD = {
 
     clearBanter() {
         clearTimeout(this._banterTimer);
+        clearTimeout(this._allyBanterTimer);
         this._banterTimer = 0;
+        this._allyBanterTimer = 0;
         document.querySelectorAll('#s-fight .th-banter').forEach(n => n.remove());
+    },
+
+    allyBanter(ally, kind = 'intercept') {
+        if (typeof Director !== 'undefined' && Director.reduced()) return false;
+        if (S.screen !== 'fight' || S._spin || S._finished || !ally) return false;
+        const arena = document.querySelector('#s-fight .f-arena');
+        if (!arena) return false;
+        const name = typeof ally === 'string' ? ally : (ally.name || 'Ally');
+        const pack = this.allyLines[name] || this.allyLines['Stray Cat'];
+        const pool = pack?.[kind];
+        if (!pool?.length) return false;
+        const text = pool[Math.floor(Math.random() * pool.length)];
+
+        clearTimeout(this._allyBanterTimer);
+        document.querySelectorAll('#s-fight .th-banter.is-ally').forEach(n => n.remove());
+        this.stats.allyBanterShown = (this.stats.allyBanterShown || 0) + 1;
+        const el = document.createElement('aside');
+        el.className = 'th-banter is-ally';
+        el.setAttribute('aria-hidden', 'true');
+        el.style.setProperty('--th-ink', pack.ink || '#7ef8c0');
+        el.innerHTML = `<small>★ ${name}</small><q>“${text}”</q>`;
+        arena.append(el);
+        const dur = 2400;
+        el.animate([
+            { opacity: 0, transform: 'translateY(10px) scale(.88)', easing: 'cubic-bezier(.16,.88,.26,1)' },
+            { offset: .12, opacity: 1, transform: 'translateY(0) scale(1.03)' },
+            { offset: .84, opacity: 1, transform: 'translateY(0) scale(1)', easing: 'ease-in' },
+            { opacity: 0, transform: 'translateY(-8px) scale(.96)' }
+        ], { duration: dur, easing: 'linear', fill: 'forwards' });
+        this._allyBanterTimer = setTimeout(() => el.remove(), dur + 40);
+        return true;
     },
 
     banter(kind = 'intro') {
@@ -364,11 +476,18 @@ const TacticsHUD = {
         this.stats.lastGrade = g.rank;
         this.stats.lastPct = g.pct;
 
-        // Reward S+ / S tactical efficiency with bonus ATP for Monty's Shop!
+        // Reward S+ / S tactical efficiency + Endless Loop II/III+ Curse Bonus ATP!
+        const lp = this.loopProfile(S.endlessLoop);
+        const loopAtp = lp ? lp.bonusAtp : 0;
         if (g.bonusAtp > 0) {
             S.atp = (S.atp || 0) + g.bonusAtp;
             this.stats.bonusAtp += g.bonusAtp;
             G.addLog(`🏆 Rank ${g.rank} Efficiency Bonus: +${g.bonusAtp} ATP!`, 'heal');
+        }
+        if (loopAtp > 0) {
+            S.atp = (S.atp || 0) + loopAtp;
+            this.stats.bonusAtp += loopAtp;
+            G.addLog(`${lp.icon} Loop ${lp.roman} (${lp.name}) Bounty: +${loopAtp} ATP!`, 'heal');
         }
 
         // Record into the Run Tactical Ledger for the End-of-Run Report Card
@@ -380,11 +499,12 @@ const TacticsHUD = {
         if (g.rank === 'S+' || g.rank === 'S') S._runTactics.sRanks++;
 
         const bonusChip = g.bonusAtp ? `<span class="th-bonus-chip">+${g.bonusAtp} ATP ${g.rank} BONUS</span>` : '';
+        const loopChip = loopAtp ? `<span class="th-bonus-chip">+${loopAtp} ATP LOOP ${lp.roman}</span>` : '';
         const el = document.createElement('div');
         el.className = 'th-grade-banner';
         el.style.setProperty('--th-ink', g.ink);
         el.innerHTML = `<span class="th-grade-seal" aria-hidden="true">${g.rank}</span>` +
-            `<span class="th-grade-meta"><strong>Tactical Efficiency · ${g.pct}%${bonusChip}</strong><small>${g.summary}</small></span>`;
+            `<span class="th-grade-meta"><strong>Tactical Efficiency · ${g.pct}%${bonusChip}${loopChip}</strong><small>${g.summary}</small></span>`;
         lootCont.prepend(el);
         SFX.victoryFanfare?.(g.rank);
     },
@@ -1023,11 +1143,48 @@ const TacticsHUD = {
             `<div><span>PARTY BOND</span><b>${bond ? bond[0] : 'Choose 2 Allies'}</b></div>` +
             `${seed ? `<div><span>ACTIVE SEED</span><b>🎲 ${seed}</b></div>` : ''}` +
             `</div>` +
+            `<div class="va-plan-actions">` +
             `<p class="va-plan-note">Your <b>1st dish</b> puts its <b>★ Lead Card</b> on top of your opening Turn 1 hand. Mix up to 3 dishes (or unlocked Wing recipes) to sculpt your starter archetype!</p>` +
+            `<button type="button" class="va-chaos-btn" onclick="TacticsHUD.chaosDraftHouse()" title="Randomly roll 3 available dishes + 2 unlocked Companions for an instant chaos build!">🎲 Chaos Draft Build</button>` +
+            `</div>` +
             `<div class="va-plan-list">${rows}</div></section>`;
         G.popShow('📋 Starting House · Meal & Starter-Deck Planner', html, null, 'Back to Cottage');
         SFX.play?.('click');
         return true;
+    },
+
+    // Wave XXV: 1-Click Starting House Chaos Build Randomizer (rolls 3 dishes + 2 unlocked allies)
+    chaosDraftHouse() {
+        const baseDishes = ['Coffee', 'Taco', 'Salad', 'Pizza', 'Sushi', 'Burger'].filter(d => typeof FOOD_CARDS !== 'undefined' && FOOD_CARDS[d]);
+        const pool = [...baseDishes];
+        if (typeof Progression !== 'undefined') {
+            if (Progression.isUnlocked?.('wing', 'basement')) pool.push('Ghost Jerky', 'Bone Broth');
+            if (Progression.isUnlocked?.('wing', 'rooftop')) pool.push('Sludge Espresso', 'Midnight Moonshine');
+        }
+        const pickedFoods = [];
+        while (pickedFoods.length < 3 && pool.length) {
+            pickedFoods.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+        }
+        S.foods = pickedFoods;
+        // Pick 2 random unlocked companions
+        if (typeof COMPANIONS !== 'undefined') {
+            const unlockedComps = Object.values(COMPANIONS).filter(c => {
+                if (typeof Progression === 'undefined') return true;
+                return Progression.isUnlocked?.('companion', c.id) !== false;
+            });
+            const compPool = [...unlockedComps];
+            const squad = [];
+            while (squad.length < 2 && compPool.length) {
+                squad.push(compPool.splice(Math.floor(Math.random() * compPool.length), 1)[0]);
+            }
+            if (squad.length) { S.companions = squad; S._partyChosen = true; }
+        }
+        try { G.updateHouseStatus?.(); } catch (_) {}
+        try { Progression?.syncHouseUI?.(); } catch (_) {}
+        this.syncHousePrep();
+        this.openHousePlanner();
+        SFX.loot?.();
+        return { foods: [...S.foods], companions: (S.companions || []).map(c => c.name) };
     },
 
     // Smart Tactical Recommendation Badges inside Monty's Shop
@@ -1170,16 +1327,15 @@ const TacticsHUD = {
         }
 
         let loopChip = document.getElementById('map-loop-chip');
-        const loopN = Math.max(1, Number(S.endlessLoop) || 1);
-        if (loopN > 1) {
-            const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][loopN - 1] || String(loopN);
+        const lpMap = this.loopProfile(S.endlessLoop);
+        if (lpMap) {
             if (!loopChip) {
                 loopChip = document.createElement('span');
                 loopChip.id = 'map-loop-chip';
                 tools.prepend(loopChip);
             }
-            loopChip.textContent = `🔥 LOOP ${roman}`;
-            loopChip.title = `Endless Royal Descent Loop ${roman}: Enemies have +${(loopN - 1) * 35}% HP, +${(loopN - 1) * 3} ATK & +${(loopN - 1) * 4} Opening Armor!`;
+            loopChip.textContent = lpMap.short;
+            loopChip.title = lpMap.desc;
         } else {
             loopChip?.remove();
         }
@@ -1456,17 +1612,16 @@ const TacticsHUD = {
             btn.after(helpBtn);
         }
         let fightLoop = document.getElementById('fight-loop-badge');
-        const loopN = Math.max(1, Number(S.endlessLoop) || 1);
-        if (loopN > 1 && !S._spin) {
-            const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][loopN - 1] || String(loopN);
+        const lpFight = !S._spin ? this.loopProfile(S.endlessLoop) : null;
+        if (lpFight) {
             if (!fightLoop) {
                 fightLoop = document.createElement('span');
                 fightLoop.id = 'fight-loop-badge';
                 const ascBadge = document.getElementById('ascension-fight-badge');
                 if (ascBadge) ascBadge.after(fightLoop); else btn.before(fightLoop);
             }
-            fightLoop.textContent = `🔥 LOOP ${roman}`;
-            fightLoop.title = `Endless Royal Descent Loop ${roman}: Enemies have +${(loopN - 1) * 35}% HP, +${(loopN - 1) * 3} ATK & +${(loopN - 1) * 4} Opening Armor!`;
+            fightLoop.textContent = lpFight.short;
+            fightLoop.title = lpFight.desc;
         } else {
             fightLoop?.remove();
         }

@@ -323,6 +323,7 @@ const PartySurvival = {
                 ally.hp = v.hp;
                 sup.phoenix--;
                 G.addLog(`🔥 Phoenix Plunger REVIVED ${ally.name} at ${v.hp}/${v.maxHp} HP!`, 'heal');
+            if (typeof TacticsHUD !== 'undefined') TacticsHUD.allyBanter?.(ally, 'revive');
                 G.spawnFloatingText?.('hero-box', `🔥 ${ally.name} REVIVED!`, 'ft-heal');
                 SFX.phoenixRevive?.();
                 if ((S.charms || []).includes('phoenix_feather') && S.screen === 'fight') {

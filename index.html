@@ -17611,6 +17611,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._tagUsedBy = null;
                 G.stageBattleParty();
                 S.enemy.rainEnergy=false;
+                if (endlessExtra >= 3 && S.enemy?.buffs) S.enemy.buffs.str = (S.enemy.buffs.str || 0) + (endlessExtra - 2);
                 S.block = 0; S.turn = 1; S.energyPenalty = 0; S._blockAnchored = false;
                 document.querySelectorAll('#s-fight .riposte-art.is-playing').forEach(art => art.classList.remove('is-playing'));
                 G.show('fight');
@@ -17960,6 +17961,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 card.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
                 G.animatePartyAttack(ally.id, 'support');
                 G.animateTagIn(ally, card);
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.allyBanter?.(ally, 'tagIn');
                 SFX.cardDraw();
                 return true;
             },
@@ -18348,7 +18350,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                 G.spawnFloatingText('hero-box', `🛡 INTERCEPT +${hasPlume ? '6' : '2'}`, 'ft-block');
                                 if (hasPlume) G.pulseRunCharm?.('phoenix_feather');
                                 G.pulsePartyCompanion?.(guardedAlly.id);
-                                if (typeof TacticsHUD !== 'undefined' && TacticsHUD.fight) TacticsHUD.fight.intercepts = (TacticsHUD.fight.intercepts || 0) + 1;
+                                if (typeof TacticsHUD !== 'undefined' && TacticsHUD.fight) {
+                                    TacticsHUD.fight.intercepts = (TacticsHUD.fight.intercepts || 0) + 1;
+                                    TacticsHUD.allyBanter?.(guardedAlly, 'intercept');
+                                }
                                 const hSpr = document.getElementById('hero-fight-sprite');
                                 const aSpr = document.getElementById('battle-' + guardedAlly.id);
                                 if (hSpr) { hSpr.classList.add('ps-intercepting'); setTimeout(() => hSpr.classList.remove('ps-intercepting'), 520); }

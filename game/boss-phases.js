@@ -601,6 +601,26 @@
                 }
             }
 
+            // Loop III+ Cursed Porcelain modifier: Boss Phase II gains +1 extra STR!
+            const lp = typeof TacticsHUD !== 'undefined' ? TacticsHUD.loopProfile?.(state?.endlessLoop) : null;
+            if (lp && lp.bossP2Str && target?.buffs) {
+                target.buffs.str = (target.buffs.str || 0) + lp.bossP2Str;
+                if (typeof G !== 'undefined') G.addLog(`${lp.icon} ${lp.name}: Phase II Boss gained +${lp.bossP2Str} extra STR!`, 'dmg');
+            }
+
+            // Living squad companion reacts to the Boss Phase II awakening right after cut-in!
+            if (state && Array.isArray(state.companions) && typeof TacticsHUD !== 'undefined' && !isReducedMotion()) {
+                const living = state.companions.filter(c => !(typeof PartySurvival !== 'undefined' && PartySurvival.isKo?.(c.id)));
+                if (living.length) {
+                    const speaker = living[Math.floor(Math.random() * living.length)];
+                    setTimeout(() => {
+                        if (state.screen === 'fight' && !state._finished && state.enemy?.hp > 0) {
+                            TacticsHUD.allyBanter?.(speaker, 'phase2');
+                        }
+                    }, 2250);
+                }
+            }
+
             return profile;
         },
 
