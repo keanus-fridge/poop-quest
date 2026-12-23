@@ -361,6 +361,12 @@ Object.assign(Director, {
             el.textContent=t;
             return el;
         });
+        if (['n6','n8','n9','n10','n11','n12','n13','n14'].includes(id)) {
+            const p2 = document.createElement('b');
+            p2.className = 'th-map-p2';
+            p2.textContent = id === 'n9' ? '⚡ 2-PHASE FINAL BOSS' : '⚡ 2-PHASE BOSS · 📦 CRATE';
+            words.push(p2);
+        }
         brief.replaceChildren(...words);
         document.getElementById('map-footer-hint').textContent=line;
     }

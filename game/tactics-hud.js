@@ -111,6 +111,7 @@ const TacticsHUD = {
             parries: 0,
             bonds: 0,
             overdrives: 0,
+            intercepts: 0,
             lowBantered: false,
             lastBigBanter: 0
         };
@@ -734,21 +735,53 @@ const TacticsHUD = {
         const g = this.computeGrade();
         const prev = badge?.dataset.rank;
         if (!badge) {
-            badge = document.createElement('span');
+            badge = document.createElement('button');
+            badge.type = 'button';
             badge.className = 'th-live-rank';
-            badge.setAttribute('aria-label', 'Live tactical efficiency grade');
+            badge.setAttribute('aria-label', 'Live tactical efficiency grade — click for breakdown');
+            badge.setAttribute('aria-haspopup', 'dialog');
+            badge.onclick = () => this.openEfficiencyModal();
             const turnEl = document.getElementById('hud-turn');
             if (turnEl) turnEl.after(badge); else hud.append(badge);
         }
         badge.style.setProperty('--th-ink', g.ink);
         badge.dataset.rank = g.rank;
-        badge.title = `Live Tactical Efficiency: ${g.pct}% (${g.rank}) — ${g.summary}. Earn S+ (≥95%) for +12 Bonus ATP or S (≥88%) for +6 Bonus ATP!`;
+        badge.title = `Live Tactical Efficiency: ${g.pct}% (${g.rank}) — Click for full breakdown. Earn S+ (≥95%) for +12 Bonus ATP or S (≥88%) for +6 Bonus ATP!`;
         badge.innerHTML = `<b>${g.rank}</b><span>${g.pct}%</span>`;
         if (prev && prev !== g.rank && !(typeof Director !== 'undefined' && Director.reduced())) {
             badge.animate([
                 { transform: 'scale(1.26)' }, { transform: 'scale(0.96)' }, { transform: 'scale(1)' }
             ], { duration: 280, easing: 'cubic-bezier(.16,.88,.26,1)' });
         }
+    },
+
+        // Clickable Live Tactical Mastery Breakdown Popover (Click S+ 100% badge in HUD)
+    openEfficiencyModal() {
+        if (S.screen !== 'fight' || !S.enemy) return false;
+        const g = this.computeGrade();
+        const f = this.fight || { startHp: S.hero?.hp || 15, wastedEnergy: 0, parries: 0, bonds: 0, overdrives: 0, intercepts: 0 };
+        const hpLost = Math.max(0, (f.startHp || 0) - (S.hero?.hp || 0));
+        const isHard = S.difficulty === 'panic';
+        const rulesLine = isHard
+            ? 'PRO HARD · Foes +75% HP · +5 ATK · 3+ unguarded cards add +4/hit · +0.60 Stress/turn · Fury @ 70%'
+            : 'TACTICAL NORMAL · Foes +45% HP · +3 ATK · +4/+8/+12 Armor · 3+ unguarded cards add +2/hit · Fury @ 60%';
+
+        G.popShow(`📊 Live Tactical Mastery · ${g.rank} (${g.pct}%)`,
+            `<section class="th-dossier-modal">` +
+            `<div class="th-ars-grid">` +
+            `<div class="th-ars-box"><h4>🏆 Current Fight Telemetry</h4>` +
+            `<p><b>Grade:</b> <span style="color:${g.ink};font-weight:900">${g.rank} · ${g.pct}%</span> — ${g.summary}</p>` +
+            `<p><b>HP Lost:</b> ${hpLost} · <b>Wasted Energy:</b> ${f.wastedEnergy || 0}⚡</p>` +
+            `<p><b>Riposte Parries:</b> ${f.parries || 0} · <b>Squad Intercepts:</b> ${f.intercepts || 0}</p>` +
+            `<p><b>Overdrives / Limits:</b> ${f.overdrives || 0} · <b>Bond Procs:</b> ${f.bonds || 0}</p>` +
+            `</div>` +
+            `<div class="th-ars-box"><h4>💰 Victory Bonus Thresholds</h4>` +
+            `<p class="th-ars-gold">★ S+ Rank (≥ 95%): +12 Bonus ATP &amp; Mastery Streak</p>` +
+            `<p>★ S Rank (≥ 88%): +6 Bonus ATP</p>` +
+            `<p class="th-ars-mono">Active Difficulty: ${rulesLine}</p>` +
+            `</div></div></section>`, null, 'Back to Fight');
+        SFX.play?.('click');
+        return true;
     },
 
     // Pre-Run Tactical Readiness Strip in House Sidebar (Difficulty, Live Party Bond & Quick Throne Workshop!)
@@ -1091,11 +1124,16 @@ const TacticsHUD = {
             }
         });
 
-        // Collision-free combat hotkeys: I (Enemy Dossier), A (Hero Arsenal), S (Turbo 1.5x toggle), ? / F1 (Hotkey Sheet)
+        // Collision-free hotkeys: Space (Corridor Dash), I (Enemy Dossier), A (Hero Arsenal), S (Turbo 1.5x toggle), ? / F1 (Hotkey Sheet)
         document.addEventListener('keydown', (e) => {
             if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
             const pop = document.getElementById('game-popover');
             if (pop?.matches(':popover-open')) return;
+            if (S.screen === 'corridor' && e.code === 'Space') {
+                e.preventDefault();
+                G.corridorDash?.();
+                return;
+            }
             if (S.screen !== 'fight' || S._ultimateAnimating) return;
             if (document.getElementById('victory-overlay')?.classList.contains('active')) return;
             if (e.code === 'KeyI') { e.preventDefault(); this.openEnemyDossier(); }

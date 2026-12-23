@@ -535,6 +535,57 @@
  box-shadow: 0 14px 28px rgba(0, 0, 0, .62), 0 0 20px rgba(178, 118, 255, .52);
 }
 
+/* Rich Color-Coded Combat Status Chips */
+.fight-status-chip {
+ cursor: help;
+ transition: transform .14s ease, filter .14s ease;
+}
+.fight-status-chip:hover { transform: translateY(-1px); filter: brightness(1.18); }
+.fight-status-chip[data-status="poison"] { background: rgba(34, 148, 66, .34); border-color: #6cff88; color: #d8ffde; }
+.fight-status-chip[data-status="vuln"] { background: rgba(188, 36, 54, .36); border-color: #ff6e7e; color: #ffe0e4; }
+.fight-status-chip[data-status="strength"] { background: rgba(196, 128, 24, .36); border-color: #ffd468; color: #fff4cc; }
+.fight-status-chip[data-status="weak"] { background: rgba(74, 108, 152, .38); border-color: #8cc8ff; color: #e2f2ff; }
+.fight-status-chip[data-status="dizzy"] { background: rgba(132, 62, 186, .38); border-color: #d69eff; color: #f4e4ff; }
+.fight-status-chip[data-status="stomachAche"] { background: rgba(196, 86, 28, .38); border-color: #ff9c5c; color: #ffe8d6; }
+
+/* Clickable Live Rank Meter */
+button.th-live-rank {
+ cursor: pointer;
+ transition: transform .15s ease, box-shadow .15s ease;
+}
+button.th-live-rank:hover {
+ transform: translateY(-1px);
+ box-shadow: 0 0 16px color-mix(in srgb, var(--th-ink, #ffd870) 55%, transparent);
+}
+
+/* Corridor Quick-Dash Convenience Button */
+.corr-ftr { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.corr-dash-btn {
+ flex-shrink: 0;
+ padding: 6px 13px;
+ border-radius: 999px;
+ border: 1px solid rgba(255, 212, 104, .58);
+ background: linear-gradient(135deg, rgba(255, 194, 66, .24), rgba(56, 216, 255, .14));
+ color: #fff4d2;
+ font: 800 11.5px/1.2 'JetBrains Mono', Consolas, monospace;
+ letter-spacing: .04em;
+ cursor: pointer;
+ transition: transform .14s ease, box-shadow .14s ease;
+}
+.corr-dash-btn:hover { transform: translateY(-1px); box-shadow: 0 0 16px rgba(255, 208, 92, .45); }
+.corr-dash-btn kbd {
+ margin-left: 5px; padding: 1px 5px; border-radius: 4px; font-size: 10px;
+ background: rgba(0, 0, 0, .48); border: 1px solid rgba(255, 224, 148, .4); color: #ffe6a6;
+}
+
+/* Map Two-Phase Boss Threat Pill */
+#map-route-brief .th-map-p2 {
+ display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 8px;
+ border-radius: 999px; font: 900 10px/1.2 Consolas, monospace; letter-spacing: .06em;
+ background: linear-gradient(135deg, rgba(255, 72, 92, .34), rgba(255, 204, 72, .24));
+ border: 1px solid rgba(255, 204, 92, .68); color: #fff2cc;
+}
+
 html.user-reduced-motion #hand-area .card .th-pill,
 html.user-reduced-motion #s-fight.th-low-hp .f-arena::before,
 html.user-reduced-motion #s-fight .f-arena .th-forecast,

@@ -13486,6 +13486,7 @@
         </div>
         <div class="corr-ftr">
             <span class="corr-status" id="corr-status">Explore the passage...</span>
+            <button type="button" class="corr-dash-btn" id="btn-corr-dash" onclick="G.corridorDash()" title="Zip straight to the next encounter, cache, or exit door (Space)">⚡ Dash Ahead <kbd>Space</kbd></button>
         </div>
     </div>
 
@@ -17183,6 +17184,22 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     G.startFight(S._corridorIsBoss, ent.id);
                 }, delay);
             },
+            corridorDash() {
+                if (S.screen !== 'corridor' || S._leavingRoom || !Array.isArray(S.corrEnts)) return false;
+                const next = S.corrEnts.filter(e => e.active).sort((a, b) => a.x - b.x)[0];
+                if (!next) return false;
+                charFacing = next.x >= charX ? 1 : -1;
+                charX = Math.max(5, next.x - (next.type === 'enemy' ? 3.2 : 1.5));
+                dispX = charX;
+                isMoving = false;
+                G.updateCorrPlayerPos(0.5);
+                G.checkCorrCollisions();
+                if (next.type !== 'enemy' && S.screen === 'corridor' && !S._leavingRoom) {
+                    G.corridorInteract();
+                }
+                SFX.play?.('click');
+                return true;
+            },
             checkCorrCollisions() {
                 let nearEnt = null;
                 let closestEnemy = null;
@@ -18286,6 +18303,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                 G.spawnFloatingText('hero-box', `🛡 INTERCEPT +${hasPlume ? '6' : '2'}`, 'ft-block');
                                 if (hasPlume) G.pulseRunCharm?.('phoenix_feather');
                                 G.pulsePartyCompanion?.(guardedAlly.id);
+                                if (typeof TacticsHUD !== 'undefined' && TacticsHUD.fight) TacticsHUD.fight.intercepts = (TacticsHUD.fight.intercepts || 0) + 1;
                                 const hSpr = document.getElementById('hero-fight-sprite');
                                 const aSpr = document.getElementById('battle-' + guardedAlly.id);
                                 if (hSpr) { hSpr.classList.add('ps-intercepting'); setTimeout(() => hSpr.classList.remove('ps-intercepting'), 520); }
@@ -20213,15 +20231,25 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             updateFightUI() {
                 Duel.refresh();
                 G.refreshVitals();
-                const statusNames = { poison: 'Poison', weak: 'Weak', vuln: 'Vulnerable', strength: 'Strength', dizzy: 'Dizzy', stomachAche: 'Tummy knot' };
+                const statusMeta = {
+                    poison:      { icon: '☠', name: 'Poison',      tip: n => `Poison ${n}: Deals ${n} damage (ignoring Block) at end of turn, then decreases by 1.` },
+                    weak:        { icon: '💨', name: 'Weak',        tip: n => `Weak ${n}: Attacks deal 25% less damage for ${n} turn${n === 1 ? '' : 's'}.` },
+                    vuln:        { icon: '🎯', name: 'Vulnerable',  tip: n => `Vulnerable ${n}: Takes +50% more damage from all attacks for ${n} turn${n === 1 ? '' : 's'}.` },
+                    strength:    { icon: '⚔', name: 'Strength',    tip: n => `Strength ${n}: Adds +${n} bonus damage to every single hit.` },
+                    dizzy:       { icon: '💫', name: 'Dizzy',       tip: n => `Dizzy ${n}: Next attack deals 30% less damage.` },
+                    stomachAche: { icon: '💢', name: 'Tummy Knot',  tip: () => `Tummy Knot: Next card played adds +2 Stress.` }
+                };
                 for (const [box, buffs] of [['hero', S.hero.buffs], ['enemy', S.enemy.buffs]]) {
                     const row = document.querySelector('#' + box + '-box > .status-icons');
                     const chips = [];
-                    for (const [key, name] of Object.entries(statusNames)) {
-                        if (!(buffs?.[key] > 0)) continue;
+                    for (const [key, meta] of Object.entries(statusMeta)) {
+                        const val = buffs?.[key];
+                        if (!(val > 0)) continue;
                         const chip = document.createElement('span');
                         chip.className = 'fight-status-chip';
-                        chip.textContent = name + ' ' + buffs[key];
+                        chip.dataset.status = key;
+                        chip.textContent = `${meta.icon} ${meta.name} ${val}`;
+                        chip.title = meta.tip(val);
                         chips.push(chip);
                     }
                     row.replaceChildren(...chips);
