@@ -7,7 +7,7 @@ const Cistern={
         ['phoenix','Cinderwing','Keeper of the Lint Trap','Attack + Block + Skill']
     ],
     sheet(kind){
-        return ({hex:'refill',dragon:'deluge',phoenix:'cinderwing',kraken:'riptide-rest'})[kind];
+        return ({hex:'refill',dragon:'deluge',phoenix:'cinderwing',kraken:'riptide-rest',golem:'summon-golem',valkyrie:'summon-valkyrie'})[kind];
     },
     portrait(kind){
         return `<i class="cw-portrait" aria-hidden="true" style="background-image:url('assets/sprites/${this.sheet(kind)}.webp')"></i>`;
@@ -41,11 +41,19 @@ const Cistern={
         const missing=types.filter(t=>!echoes.some(c=>Duel.school(c)===t.toLowerCase()));
         const active=!missing.length&&room&&discard.length;
         const need=!room?'Hand full · play a card first':!discard.length?'No played card in discard':'';
-        const hasKraken = !S._spin && typeof Progression !== 'undefined' && Progression.isUnlocked('summon', 'kraken');
-        const activeLegends = hasKraken
-            ? [...this.legends, ['kraken', 'Drain Kraken', 'Unlocked Abyssal Summon', 'Any 2 echoes']]
-            : this.legends;
-        const hints=['Gain 6–10 Block, up to 4 HP and lose up to 2 Stress.','Shatter Block and strike up to three times.','Revive for free with a bonus spell. Power counts as Skill.','Shatter ALL Block, deal 18–22 dmg & +2 Vulnerable!'];
+        const hasSummon = (id) => !S._spin && typeof Progression !== 'undefined' && Progression.isUnlocked('summon', id);
+        const activeLegends = [...this.legends];
+        const hintMap = {
+            hex: 'Gain 6–10 Block, up to 4 HP and lose up to 2 Stress.',
+            dragon: 'Shatter Block and strike up to three times.',
+            phoenix: 'Revive for free with a bonus spell. Power counts as Skill.',
+            kraken: 'Shatter ALL Block, deal 18–22 dmg & +2 Vulnerable!',
+            golem: '+16 Anchored Block & heal Hero + ALL Allies +3 HP!',
+            valkyrie: '4-hit lightning plunge (24–40 dmg), strip 8 Blk & revive KO Ally!'
+        };
+        if (hasSummon('kraken')) activeLegends.push(['kraken', 'Drain Kraken', 'Unlocked Abyssal Summon', 'Any 2 echoes']);
+        if (hasSummon('golem')) activeLegends.push(['golem', 'Iron Porcelain Golem', 'Unlocked Bastion Summon', 'Any 2 echoes']);
+        if (hasSummon('valkyrie')) activeLegends.push(['valkyrie', 'Plunger Valkyrie', 'Unlocked Celestial Summon', 'Any 2 echoes']);
         const echo=(c,revive)=>{
             const a=CARDS[c.cid];
             return `<button type="button" class="echo" data-${revive?'revive':'echo'}="${c.id}" ${revive&&!ready?'disabled':''}>
@@ -54,7 +62,7 @@ const Cistern={
         const legend=([kind,name,role,rule],n)=>`<button type="button" class="legend-choice ${kind}" data-fuse="${kind}" disabled>
             <span class="cw-stage">${this.portrait(kind)}${guide?'':'<kbd>'+(n+1)+'</kbd>'}</span>
             <strong>${name}</strong><small>${role}</small>
-            <span class="rite">${rule}</span><span class="rite-stats">${hints[n]}</span>
+            <span class="rite">${rule}</span><span class="rite-stats">${hintMap[kind] || ''}</span>
             <span class="cw-outcome"></span></button>`;
         const title=guide?'The Cistern Duel':reversal&&S.enemy.phaseIdx%3===1?'Interrupt Final Eclipse':'Time to d-d-d-drain!';
         const sub=guide?'Play two cards to start a Duel. Your echoes last for this fight.':
@@ -89,13 +97,13 @@ const Cistern={
                     b.disabled=!active;
                     line.textContent=active?'Revive + bonus spell':'Revive with a bonus';
                     hint.textContent=active?'Choose a discard  ›':missing.length?'Need '+missing.join(' + '):need;
-                }else if(k==='kraken'){
+                }else if(['kraken','golem','valkyrie'].includes(k)){
                     if(!ready){
-                        b.disabled=true;hint.textContent='Need two echoes';line.textContent='Shatter ALL Block & +2 Vuln';
+                        b.disabled=true;hint.textContent='Need two echoes';line.textContent=hintMap[k];
                     }else{
-                        const plan=Duel.plan('kraken',pair),r=Duel.predict(plan);
+                        const plan=Duel.plan(k,pair),r=Duel.predict(plan);
                         b.disabled=false;
-                        line.textContent=`${r.damage} dmg · Shatter Block · +2 Vuln`;
+                        line.textContent=k==='golem'?'+16 Anchored Blk · Squad +3♥':k==='valkyrie'?`${r.damage} dmg (4 hits) · Strip 8 Blk`:`${r.damage} dmg · Shatter Block · +2 Vuln`;
                         hint.textContent=this.reaction(r);
                     }
                 }else if(!rec[k]){
@@ -122,9 +130,10 @@ const Cistern={
             b.onclick=()=>move('revive',[discard[i]]);
             b.title=cardDataForInstance(discard[i]).desc;
         });
-        choices[0].onclick=()=>move('hex',pair);
-        choices[1].onclick=()=>move('dragon',pair);
-        if(choices[3])choices[3].onclick=()=>move('kraken',pair);
+        choices.forEach((btn) => {
+            const k = btn.dataset.fuse;
+            if (k && k !== 'phoenix') btn.onclick = () => move(k, pair);
+        });
         const focus=b=>{if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})}};
         const heading=document.getElementById('pop-title');
         const back=()=>{

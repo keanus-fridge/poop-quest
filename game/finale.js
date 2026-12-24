@@ -50,10 +50,18 @@ const Finale={
         const mode=hero?'slam':ally.ultimateMode;
         const {str=0,int=0,agi=0,buffs={}}=S.hero;
         const gold=hero&&S.charms?.includes('golden_plunger');
-        const overkill=hero&&!S._spin&&typeof Progression!=='undefined'&&Progression.isUnlocked('limit','veteran_overkill')&&Progression.read().limitStyle==='veteran_overkill';
+        const activeStyle = hero && !S._spin && typeof Progression !== 'undefined' ? Progression.read().limitStyle : 'paw_slam';
+        const overkill = hero && activeStyle === 'veteran_overkill' && Progression.isUnlocked('limit', 'veteran_overkill');
+        const flushstorm = hero && activeStyle === 'flushstorm' && Progression.isUnlocked('limit', 'flushstorm');
+        const thronefall = hero && activeStyle === 'thronefall' && Progression.isUnlocked('limit', 'thronefall');
         const might=buffs.strength||0;
+        const heroTuple = thronefall
+            ? [1, Math.max(0, 38 + str * 2 + might) + (gold ? 8 : 0), 0, 10, 0]
+            : flushstorm
+                ? [5, Math.max(0, 6 + Math.floor(str * 0.5) + might) + (gold ? 2 : 0), 0, 0, 2]
+                : [1, Math.max(0, (overkill ? 26 : 10) + str * 2 + might) + (gold ? 8 : 0), 0, overkill ? 6 : 0];
         const [shots,base,heal=0,block=0,weaken=0]={
-            slam:[1,Math.max(0,(overkill?26:10)+str*2+might)+(gold?8:0),0,overkill?6:0],
+            slam: heroTuple,
             claws:[5,5+Math.floor(str*.5)+might],
             meteor:[3,6+int+might],
             storm:[5,3+Math.floor(agi*.8)+Math.floor(int*.35),0,0,1],
@@ -69,9 +77,11 @@ const Finale={
             *(S.enemyWeaken>0||(!hero&&e.weak>0)?1.25:1)*(e.vuln>0?1.5:1)
             *(buffs.weak>0?.75:1)*(hero&&buffs.dizzy>0?.7:1)
             *((gold?bad.slice(0,-1):bad).includes('Gut Ache')?.8:1));
+        const heroUltName = thronefall ? 'CATACLYSMIC THRONEFALL' : flushstorm ? 'ABYSSAL FLUSHSTORM' : overkill ? 'VETERAN OVERKILL' : 'PAW-SLAM';
+        const heroUltAccent = thronefall ? '#ff8e3c' : flushstorm ? '#56e8ff' : overkill ? '#ff5e68' : '#ffcd75';
         return {id,hero,duo,ids,key,cost,people,mode,world,path,quip,spell:'finale'+index,
-            name:hero?(overkill?'VETERAN OVERKILL':'PAW-SLAM'):ally.ultimateName,accent:hero?(overkill?'#ff5e68':'#ffcd75'):ally.accent,
-            gold,overkill,raw,shots,heal,block,weaken,support:!shots};
+            name:hero?heroUltName:ally.ultimateName,accent:hero?heroUltAccent:ally.accent,
+            gold,overkill,flushstorm,thronefall,raw,shots,heal,block,weaken,support:!shots};
     },
     // All changes other than the strikes are applied once, even when an
     // early knockout cancels the rest of the sequence.
@@ -90,6 +100,14 @@ const Finale={
         const weak=state.enemyWeaken||0;
         if(p.weaken&&state.enemy.hp>0)state.enemyWeaken=Math.max(weak,p.weaken);
         if(p.overkill&&state.enemy.hp>0)state.enemy.buffs.vuln=(state.enemy.buffs.vuln||0)+1;
+        if(p.flushstorm&&state.enemy.hp>0)state.enemy.buffs.poison=Math.min(12,(state.enemy.buffs.poison||0)+3);
+        if(p.thronefall){
+            if(state.enemy.hp>0){
+                state.enemy.block=0;
+                state.enemy.buffs.vuln=(state.enemy.buffs.vuln||0)+2;
+            }
+            state.stress=Math.max(0,(state.stress||0)-3);
+        }
         if(p.mode==='plague'&&state.enemy.hp>0)state.enemy.buffs.poison=Math.min(12,(state.enemy.buffs.poison||0)+4);
         return {heal,block:p.block,cured,weaken:(state.enemyWeaken||0)>weak?state.enemyWeaken:0};
     },

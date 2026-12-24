@@ -81,6 +81,10 @@ const Progression = {
         { id: 'card_plunger_vendetta', kind: 'card', target: 'plunger_vendetta', name: 'Plunger Vendetta', reqXp: 280, reqWins: 3, reqLabel: '280 XP or 3 Wins', desc: '1⚡ Attack · Deal 6 damage + 3 per 5 missing Party HP (Hero + Allies).' },
         { id: 'charm_phase_breaker', kind: 'charm', target: 'phase_breaker', name: 'Leviathan Fang', reqXp: 280, reqWins: 3, reqLabel: '280 XP or 3 Wins', desc: 'Trinket · Breaking any Boss into Phase II deals 10 bonus damage & grants +1 Energy.' },
         { id: 'card_royal_triage', kind: 'card', target: 'royal_triage', name: 'Royal Triage', reqXp: 420, reqWins: 4, reqLabel: '420 XP or 4 Wins', desc: '2⚡ Skill (RARE) · Restore 4 HP to Hero & 4 HP to every living Ally.' },
+        { id: 'summon_golem', kind: 'summon', target: 'golem', name: 'Iron Porcelain Golem', reqXp: 150, reqWins: 2, reqLabel: '150 XP or 2 Wins', desc: '5th Duel Summon · Any 2 echoes → +16 Anchored Block & heal Hero + ALL living Allies +3 HP!' },
+        { id: 'limit_flushstorm', kind: 'limit', target: 'flushstorm', name: 'Abyssal Flushstorm Limit', reqXp: 260, reqWins: 2, reqLabel: '260 XP or 2 Wins', desc: 'Hero Ultimate · 5-hit storm barrage (30+ dmg), inflicts 3 Poison & 2 Weak!' },
+        { id: 'summon_valkyrie', kind: 'summon', target: 'valkyrie', name: 'Plunger Valkyrie Summon', reqXp: 560, reqWins: 5, reqLabel: '560 XP or 5 Wins', desc: '6th Duel Summon · Any 2 echoes → 4-hit storm spear (28–40 dmg), strips 8 Block & revives a KO Ally (or +1⚡ & Draw 1)!' },
+        { id: 'limit_thronefall', kind: 'limit', target: 'thronefall', name: 'Cataclysmic Thronefall Limit', reqXp: 640, reqWins: 5, reqLabel: '640 XP or 5 Wins', desc: 'Hero Ultimate · 38+ meteor plunger slam, shatters ALL Block, +2 Vuln, +10 Block & −3 Stress!' },
         { id: 'skin_easter_storybook', kind: 'skin', target: 'easter_storybook', easter: true, name: 'Storybook Kitten (Easter Egg)', reqXp: 600, reqWins: 99, reqPuzzles: 3, reqLabel: 'Clear 3 Map Trials or tap Title Logo 5×', desc: 'Secret Classic Skin · +2 Max HP, +2 Turn-1 Block & +20% Bonus ATP every win!' }
     ],
 
@@ -116,7 +120,7 @@ const Progression = {
                 bossKills: Array.isArray(raw.bossKills) ? [...new Set(raw.bossKills)] : [],
                 puzzlesCleared: Array.isArray(raw.puzzlesCleared) ? [...new Set(raw.puzzlesCleared.map(Number))] : [],
                 skin: this.SKINS[raw.skin] ? raw.skin : 'veteran',
-                limitStyle: raw.limitStyle === 'veteran_overkill' ? 'veteran_overkill' : 'paw_slam',
+                limitStyle: ['veteran_overkill', 'flushstorm', 'thronefall'].includes(raw.limitStyle) ? raw.limitStyle : 'paw_slam',
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,
@@ -407,10 +411,10 @@ const Progression = {
         return true;
     },
 
-    toggleLimitStyle() {
+    toggleLimitStyle(target = 'veteran_overkill') {
         const d = this.read();
-        if (!this.isUnlocked('limit', 'veteran_overkill', d)) return false;
-        d.limitStyle = d.limitStyle === 'veteran_overkill' ? 'paw_slam' : 'veteran_overkill';
+        if (!this.isUnlocked('limit', target, d)) return false;
+        d.limitStyle = d.limitStyle === target ? 'paw_slam' : target;
         this.write(d);
         SFX.play?.('click');
         return true;
@@ -1032,12 +1036,12 @@ const Progression = {
         const renderArsenal = () => this.UNLOCKS.filter(u => ['card', 'charm', 'summon', 'limit'].includes(u.kind)).map(u => {
             const ok = this.isUnlocked(u.kind, u.target, d);
             const isLimit = u.kind === 'limit';
-            const armed = isLimit && d.limitStyle === 'veteran_overkill';
+            const armed = isLimit && d.limitStyle === u.target;
             return `<article class="pg-card${ok ? '' : ' locked'}${armed ? ' equipped' : ''}">` +
                 `<div class="pg-card-copy"><strong>${u.name}</strong><small>${u.kind.toUpperCase()}</small></div>` +
                 `<p class="pg-card-desc">${u.desc}</p>` +
                 (isLimit
-                    ? `<button type="button" class="pg-btn${armed ? ' is-on' : ''}" ${ok ? '' : 'disabled'} onclick="Progression.toggleLimitStyle();Progression.openVault('arsenal')">${!ok ? `🔒 ${u.reqLabel}` : armed ? '✓ Armed (Veteran Overkill)' : 'Arm Veteran Overkill'}</button>`
+                    ? `<button type="button" class="pg-btn${armed ? ' is-on' : ''}" ${ok ? '' : 'disabled'} onclick="Progression.toggleLimitStyle('${u.target}');Progression.openVault('arsenal')">${!ok ? `🔒 ${u.reqLabel}` : armed ? `✓ Armed (${u.name.replace(' Limit', '')})` : `Arm ${u.name.replace(' Limit', '')}`}</button>`
                     : `<button type="button" class="pg-btn${ok ? ' is-on' : ''}" disabled>${ok ? '✓ Unlocked in Run Pool' : `🔒 ${u.reqLabel}`}</button>`) +
                 `</article>`;
         }).join('');

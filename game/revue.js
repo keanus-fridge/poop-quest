@@ -50,8 +50,8 @@ const Revue = {
     preload(){
         this.assets ||= new Map();
         const sheets=new Set(Object.values(this.art).map(row=>row[0]).filter(key=>!key.startsWith('coronet-')));
-        const panoramas=['sea-of-porcelain','three-ply-archive','last-laundry','sky-cistern','bg_astral_cistern','vow-knights','vow-sages','vow-ancients'];
-        for(const key of [...sheets,'refill','deluge','cinderwing',...panoramas]){
+        const panoramas=['sea-of-porcelain','three-ply-archive','last-laundry','sky-cistern','bg_astral_cistern','vow-knights','vow-sages','vow-ancients','vow-veterans'];
+        for(const key of [...sheets,'refill','deluge','cinderwing','summon-golem-sheet','summon-valkyrie',...panoramas]){
             if(this.assets.has(key))continue;
             const pic=new Image();
             this.assets.set(key,pic);
@@ -403,11 +403,18 @@ Object.assign(Revue,{
         }
     },
     summon(root,kind){
-        const heal=kind==='hex',figure=root.querySelector('.summon-art');
+        const heal=kind==='hex'||kind==='golem',figure=root.querySelector('.summon-art');
+        const spriteMap={hex:'refill',dragon:'deluge',golem:'summon-golem-sheet',kraken:'riptide-rest',valkyrie:'summon-valkyrie'};
+        const isSheet=['hex','dragon','golem'].includes(kind);
         figure.replaceChildren();
         const art=document.createElement('i');
         art.className='rv-legend';
-        art.style.backgroundImage="url('assets/sprites/"+(heal?'refill':'deluge')+".webp')";
+        art.style.backgroundImage="url('assets/sprites/"+(spriteMap[kind]||'deluge')+".webp')";
+        if(!isSheet){
+            art.style.backgroundSize='contain';
+            art.style.backgroundPosition='center';
+            art.style.backgroundRepeat='no-repeat';
+        }
         figure.append(art);
         root.classList.add('rv-summon');
         const sky=document.createElement('div');
@@ -417,16 +424,26 @@ Object.assign(Revue,{
         root.prepend(sky);
         if(Director.reduced())return;
         const duration=heal?4660:5540;
-        const marks=[0,460,765,1100,1440,1710,2020,2320,2600,2880,3110,3400];
-        const pose=i=> (i%4*100/3)+'% '+(Math.floor(i/4)*50)+'%';
-        // Let Cerulean breathe again on the second and third downbeats.
-        const cells=marks.map((ms,i)=>[ms,i]);
-        cells.push(...(heal?[[3770,2],[4020,1],[4380,0]]:
-            [[3580,9],[3740,10],[3960,7],[4180,8],[4350,9],[4550,10],[4770,11],[5050,1],[5310,0]]));
-        const frames=cells.map(([ms,i])=>({offset:ms/duration,backgroundPosition:pose(i),easing:'steps(1,end)'}));
-        if(!heal)art.dataset.settle=cells.at(-3)[0];
-        art.animate(frames,{duration,fill:'both'});
-        if(!heal)Cinema.spray(figure,art,cells,duration);
+        if(isSheet){
+            const marks=[0,460,765,1100,1440,1710,2020,2320,2600,2880,3110,3400];
+            const pose=i=> (i%4*100/3)+'% '+(Math.floor(i/4)*50)+'%';
+            // Let Cerulean breathe again on the second and third downbeats.
+            const cells=marks.map((ms,i)=>[ms,i]);
+            cells.push(...(heal?[[3770,2],[4020,1],[4380,0]]:
+                [[3580,9],[3740,10],[3960,7],[4180,8],[4350,9],[4550,10],[4770,11],[5050,1],[5310,0]]));
+            const frames=cells.map(([ms,i])=>({offset:ms/duration,backgroundPosition:pose(i),easing:'steps(1,end)'}));
+            if(!heal)art.dataset.settle=cells.at(-3)[0];
+            art.animate(frames,{duration,fill:'both'});
+            if(!heal)Cinema.spray(figure,art,cells,duration);
+        }else{
+            art.animate([
+                {opacity:0,transform:'scale(.62) translateY(7vh)',filter:'brightness(1.8) drop-shadow(0 0 24px #ffe066)'},
+                {offset:.22,opacity:1,transform:'scale(1.06) translateY(-2vh)',filter:'brightness(1.25) drop-shadow(0 12px 24px #000c)'},
+                {offset:.55,opacity:1,transform:'scale(1.12) translate(2vw,-3vh) rotate(-2deg)',filter:'brightness(1.35) drop-shadow(0 0 28px #ffe066)'},
+                {offset:.78,opacity:1,transform:'scale(1.04) translate(0,0)',filter:'brightness(1.1) drop-shadow(0 10px 18px #000c)'},
+                {opacity:1,transform:'scale(1) translateY(0)',filter:'drop-shadow(0 8px 16px #000b)'}
+            ],{duration,fill:'both',easing:'cubic-bezier(.22,.68,.36,1)'});
+        }
         const scene=this.stage(root,[],kind,heal);
         if(heal)scene.img.style.scale='-1 1';
         scene.actor.getAnimations().forEach(a=>a.effect.updateTiming({delay:1640}));

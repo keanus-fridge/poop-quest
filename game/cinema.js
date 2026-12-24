@@ -4,7 +4,8 @@ const Cinema={
     portraits:{
         hero:['knights',0],cat_basic:['knights',1],moss_rabbit:['knights',2],
         star_fox:['sages',0],storm_owl:['sages',1],paper_mouse:['sages',2],
-        dragon:['ancients',0],hex:['ancients',1],phoenix:['ancients',2]
+        iron_boar:['veterans',0],plague_crow:['veterans',1],valkyrie:['veterans',2],golem:['veterans',2],
+        dragon:['ancients',0],hex:['ancients',1],phoenix:['ancients',2],kraken:['ancients',0]
     },
     // The full-size paintings have three 4.5:1 panels. Each window is
     // slightly narrower in height than a panel, even at 4:3 and 21:9.
@@ -177,12 +178,19 @@ const Cinema={
     // starts when Duel has actually resolved the preceding one.
     async summon(scene,plan,i){
         const {stage}=scene;
-        const {fire,revive,dragon,hex,type}=plan;
+        const {fire,revive,dragon,hex,kraken,golem,valkyrie,type}=plan;
         const [spell,ms,delay,peak,angle,size]=dragon?[
             ['tidejaw',1040,2040,-13,15,43],
             ['tidejaw',608,0,10,-16,48],
             ['tidejaw',870,0,-18,28,58]
-        ][i]:hex?['decree',1130,2020,-9,0,50]:
+        ][i]:valkyrie?[
+            ['firefall',820,1650,-16,24,48],
+            ['firefall',430,0,11,-22,46],
+            ['firefall',430,0,-14,22,50],
+            ['firefall',690,0,-20,30,62]
+        ][Math.min(3,i)]:kraken?['tidejaw',1040,1780,-15,18,58]:
+            golem?['aegis',1120,1780,-6,0,58]:
+            hex?['decree',1130,2020,-9,0,50]:
             revive?['seraph',1590,185,0,0,68]:
             type==='attack'?['firefall',980,2140,-15,29,53]:
             type==='block'?['aegis',1040,2080,8,-9,47]:
@@ -198,7 +206,7 @@ const Cinema={
         const motion=points.map(([offset,x,y,s,r])=>({offset,opacity:offset?1:0,
             translate:x+'vw '+y+'vh',transform:'rotate('+r+'deg) scale('+s+')'}));
         if(!support)this.wake(bolt,motion,ms,delay);
-        if(hex||dragon&&last)this.braid(scene,hex?['paper','paper']:['splash','splash'],ms,delay,x,y,peak*.61);
+        if(hex||golem||kraken||(dragon||valkyrie)&&last)this.braid(scene,hex?['paper','paper']:golem?['ward','ward']:valkyrie?['storm','star']:['splash','splash'],ms,delay,x,y,peak*.61);
         if(!revive&&!i)this.reveal(scene,[plan.kind],665);
         if(revive){
             const card=stage.querySelector('.summon-art .folio-panel');
@@ -214,10 +222,10 @@ const Cinema={
         travel.cancel();
         bolt.animate([{opacity:1,transform:motion.at(-1).transform},
             {offset:.56,opacity:.93,transform:'scale(1.19)'},{opacity:0,transform:'scale(1.27)'}],
-            {duration:hex?1060:revive?760:last?655:345}).onfinish=()=>bolt.remove();
+            {duration:hex||golem?1060:revive?760:last?655:345}).onfinish=()=>bolt.remove();
     },
     land(scene,plan,last){
-        const spell=plan.hex?'astral':plan.revive?'lotus':plan.dragon?'breaker':
+        const spell=plan.hex||plan.golem?'astral':plan.revive?'lotus':plan.dragon||plan.kraken?'breaker':plan.valkyrie?'nova':
             ({attack:'nova',block:'astral',skill:'lotus'})[plan.type];
         const pitch={astral:220,lotus:262,breaker:147,nova:165}[spell];
         this.impact(scene,spell,last,pitch,plan.revive?[50,34]:null);

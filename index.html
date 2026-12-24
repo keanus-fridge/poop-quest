@@ -13199,6 +13199,8 @@
     <script src="game/veteran-archive.js"></script>
     <script src="game/gamepad.js"></script>
     <script src="game/daily-seed.js"></script>
+    <link rel="stylesheet" href="game/combo-engine.css">
+    <script src="game/combo-engine.js"></script>
 </head>
 
 <body>
@@ -17451,6 +17453,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (_vo) { _vo.classList.remove('active', 'boss-victory'); _vo.inert = true; }
                 if (typeof BossPhases !== 'undefined') BossPhases.clear();
                 if (typeof FieldKit !== 'undefined') FieldKit.clear();
+                if (typeof ComboEngine !== 'undefined') ComboEngine.resetFight();
                 S._bookDrawn=null;
                 G.applyHeroWeaponArt();
                 S._fightZoneId = zoneId;
@@ -17678,6 +17681,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._turnEnding = false;
                 S._heroWeakTickedThisTurn = false;
                 if (typeof Progression !== 'undefined') Progression.onTurnStart();
+                if (typeof ComboEngine !== 'undefined') ComboEngine.resetTurn();
                 if (typeof PartySurvival !== 'undefined') { PartySurvival.ensure(S); PartySurvival.rollTarget(S); }
                 S.block = 0;
                 if (S.turn === 1 && !S._spin) {
@@ -17966,6 +17970,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 G.animatePartyAttack(ally.id, 'support');
                 G.animateTagIn(ally, card);
                 if (typeof TacticsHUD !== 'undefined') TacticsHUD.allyBanter?.(ally, 'tagIn');
+                if (typeof ComboEngine !== 'undefined') ComboEngine.onSquadAction();
                 SFX.cardDraw();
                 return true;
             },
@@ -18358,6 +18363,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                     TacticsHUD.fight.intercepts = (TacticsHUD.fight.intercepts || 0) + 1;
                                     TacticsHUD.allyBanter?.(guardedAlly, 'intercept');
                                 }
+                                if (typeof ComboEngine !== 'undefined') ComboEngine.onSquadAction();
                                 const hSpr = document.getElementById('hero-fight-sprite');
                                 const aSpr = document.getElementById('battle-' + guardedAlly.id);
                                 if (hSpr) { hSpr.classList.add('ps-intercepting'); setTimeout(() => hSpr.classList.remove('ps-intercepting'), 520); }
@@ -18371,6 +18377,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 Baths.played(card,inst.cid,ctx);
                 Legacy.play(card,ctx);
                 if (typeof Progression !== 'undefined') Progression.onAfterCard(card, ctx);
+                if (!ctx.preview && typeof ComboEngine !== 'undefined') ComboEngine.onCardPlayed(card, card.cost, S);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
                     G.drawCards(inkDraws);

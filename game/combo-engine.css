@@ -1,0 +1,98 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POOP QUEST: SACRED FLUSH — SETUP COMBO ENGINE & HIT-BOX IMPACT VFX
+   ═══════════════════════════════════════════════════════════════════════ */
+#cb-setup-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 auto 5px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--cb-ink, #ffe066) 72%, #fff);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--cb-ink, #ffe066) 24%, #181224), rgba(14, 11, 24, .94));
+    color: #fff6dc;
+    font: 800 .68rem/1.25 'JetBrains Mono', monospace;
+    letter-spacing: .04em;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--cb-ink, #ffe066) 36%, transparent);
+    animation: cbArmedPulse 1.4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes cbArmedPulse {
+    from { box-shadow: 0 0 10px color-mix(in srgb, var(--cb-ink, #ffe066) 28%, transparent); }
+    to { box-shadow: 0 0 20px color-mix(in srgb, var(--cb-ink, #ffe066) 58%, transparent); }
+}
+
+/* Hit-box reticle ring + Clip-path diagonal slash + Callout Tag */
+.cb-combo-burst {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 220px;
+    height: 220px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 46;
+}
+.cb-hitbox-ring {
+    position: absolute;
+    inset: 22px;
+    border-radius: 50%;
+    border: 3px solid var(--cb-ink, #ffe066);
+    box-shadow: 0 0 24px var(--cb-ink, #ffe066), inset 0 0 16px var(--cb-ink, #ffe066);
+    animation: cbRingPop .58s cubic-bezier(.14, .88, .22, 1) forwards;
+}
+.cb-clip-slash {
+    position: absolute;
+    left: -18%;
+    top: 42%;
+    width: 136%;
+    height: 22px;
+    background: linear-gradient(90deg, transparent, #fffdf4 35%, var(--cb-ink, #ffe066) 65%, transparent);
+    clip-path: polygon(0 50%, 16% 0, 100% 42%, 84% 100%);
+    filter: drop-shadow(0 0 14px var(--cb-ink, #ffe066));
+    transform: rotate(-24deg) scaleX(.2);
+    animation: cbSlashCut .46s cubic-bezier(.12, .92, .22, 1) forwards;
+}
+.cb-combo-tag {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    transform: translate(-50%, 0);
+    white-space: nowrap;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(14, 10, 24, .92);
+    border: 1.5px solid var(--cb-ink, #ffe066);
+    color: #fff8e2;
+    font: 900 .76rem/1.2 'Cinzel', serif;
+    letter-spacing: .06em;
+    text-shadow: 0 0 10px var(--cb-ink, #ffe066);
+    animation: cbTagFloat .78s cubic-bezier(.16, .88, .26, 1) forwards;
+}
+@keyframes cbRingPop {
+    0% { opacity: 0; transform: scale(.32); }
+    24% { opacity: 1; transform: scale(1.06); }
+    100% { opacity: 0; transform: scale(1.48); }
+}
+@keyframes cbSlashCut {
+    0% { opacity: 0; transform: rotate(-24deg) scaleX(.15) translateX(-40px); }
+    30% { opacity: 1; transform: rotate(-24deg) scaleX(1.12) translateX(6px); }
+    100% { opacity: 0; transform: rotate(-24deg) scaleX(1.3) translateX(36px); }
+}
+@keyframes cbTagFloat {
+    0% { opacity: 0; transform: translate(-50%, 14px) scale(.82); }
+    22% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+    80% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -30px) scale(.94); }
+}
+
+/* Micro Hit-Stop Recoil Flash */
+#enemy-fight-sprite.cb-hitstop {
+    filter: brightness(2.4) contrast(1.25) drop-shadow(0 0 22px #fff) !important;
+    transform: translateX(10px) scale(1.04) !important;
+    transition: transform .06s ease-out;
+}
+
+html.user-reduced-motion #cb-setup-pill { animation: none !important; }
+html.user-reduced-motion .cb-combo-burst { display: none !important; }

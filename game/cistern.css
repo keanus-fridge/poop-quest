@@ -38,13 +38,27 @@
  box-shadow:inset 0 0 2.8em #0d061d52,0 6px 11px #06091157}
 #duel-table .legend-choice.dragon{background:linear-gradient(165deg,#152f41,#051524)}
 #duel-table .legend-choice.phoenix{--spell:#ffc375;background:linear-gradient(165deg,#492129,#1f1019)}
+#duel-table .legend-choice.kraken{--spell:#8aff66;background:linear-gradient(165deg,#133329,#081915)}
+#duel-table .legend-choice.golem{--spell:#6ce8ff;background:linear-gradient(165deg,#172d3d,#0a1322)}
+#duel-table .legend-choice.valkyrie{--spell:#ffe066;background:linear-gradient(165deg,#3d2b16,#1b1116)}
 #duel-table .cw-stage{display:grid;place-items:center;position:relative;width:100%;height:min(22.5vh,20.8vw);isolation:isolate;
  background:linear-gradient(#0b032031,#1706296b),url('../assets/three-ply-archive.webp') 50% 40% / cover}
 #duel-table .dragon .cw-stage{background:linear-gradient(#04122b18,#0016352e),url('../assets/sea-of-porcelain.webp') center / cover}
 #duel-table .phoenix .cw-stage{background:linear-gradient(#0904212b,#24122033),url('../assets/last-laundry.webp') 25% 35% / cover}
+#duel-table .kraken .cw-stage{background:linear-gradient(#04201a38,#04101970),url('../assets/sea-of-porcelain.webp') 60% 60% / cover}
+#duel-table .golem .cw-stage{background:linear-gradient(#08172644,#070f1d7a),url('../assets/three-ply-archive.webp') 50% 65% / cover}
+#duel-table .valkyrie .cw-stage{background:linear-gradient(#26170538,#16091975),url('../assets/sky-cistern.webp') center / cover}
 #duel-table .cw-stage::after{content:'';position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,#03091a9c);z-index:-1}
 .cw-portrait{display:block;position:relative;aspect-ratio:1;background-size:400% 300%;background-repeat:no-repeat;
  filter:drop-shadow(0 6px 6px #010417d4) drop-shadow(0 0 5px #ffe2af69)}
+#duel-table .legend-choice:is(.kraken,.golem,.valkyrie) .cw-portrait{background-size:contain!important;background-position:center!important;animation:none!important}
+#duel-table .legend-choice.valkyrie .cw-portrait{border:1px solid #ffe06666;border-radius:6px;box-shadow:0 4px 14px #000b,0 0 12px #ffe06633}
+#duel-table:has(.legend-choice:nth-child(4)) .cw-choices{gap:.55em}
+#duel-table:has(.legend-choice:nth-child(4)) .cw-stage{height:min(14.8vh,13.8vw)}
+#duel-table:has(.legend-choice:nth-child(4)) .legend-choice{padding:0 0 .38em;gap:.14em}
+#duel-table:has(.legend-choice:nth-child(4)) .legend-choice strong{font-size:1.22em}
+#duel-table:has(.legend-choice:nth-child(4)) .legend-choice small{font-size:.82em}
+#duel-table:has(.legend-choice:nth-child(4)) .rite-stats{font-size:.86em;padding:.3em .16em;min-height:1.7em}
 #duel-table .cw-stage .cw-portrait{height:100%;width:auto;position:absolute;top:0}
 #duel-table .legend-choice strong{font:700 1.58em/1.14 Georgia,serif;color:var(--spell);margin-top:.13em}
 #duel-table .legend-choice small{font:600 .94em/1.18 'Segoe UI',sans-serif;color:#f3e5d6;min-height:0}

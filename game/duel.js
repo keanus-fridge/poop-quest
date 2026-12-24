@@ -122,22 +122,24 @@ const Duel = {
     // Both the preview and live summon use this specification. No effects
     // are committed by browsing a different echo or a different discard.
     plan(kind,pair){
-        const fire=kind==='phoenix',revive=kind==='revive',kraken=kind==='kraken';
+        const fire=kind==='phoenix',revive=kind==='revive',kraken=kind==='kraken',golem=kind==='golem',valkyrie=kind==='valkyrie';
         const type=fire?this.school(pair[0]):null;
         const dragon=kind==='dragon',hex=kind==='hex';
-        const power=dragon||hex||kraken?this.recipe(pair).power:0;
-        const block=hex?6+power:type==='block'?7:0;
-        const heal=hex?Math.min(4,S.hero.maxHp-S.hero.hp):0;
+        const power=dragon||hex||kraken||golem||valkyrie?this.recipe(pair).power:0;
+        const block=golem?16:hex?6+power:type==='block'?7:0;
+        const heal=golem?Math.min(3,S.hero.maxHp-S.hero.hp):hex?Math.min(4,S.hero.maxHp-S.hero.hp):0;
         const relief=hex||type==='skill'?Math.min(2,S.stress):0;
-        return {kind,type,fire,revive,dragon,hex,kraken,block,heal,relief,
+        const hasKoAlly = valkyrie && typeof PartySurvival !== 'undefined' && (S.companions || []).some(c => PartySurvival.isKo(c.id));
+        return {kind,type,fire,revive,dragon,hex,kraken,golem,valkyrie,block,heal,relief,
             returnCard:fire||revive?pair[0]:null,
-            anchor:type==='block',energy:type==='skill'?1:0,
-            raw:kraken?18+power:dragon?3+power:type==='attack'?7:0,shots:kraken?1:dragon?3:type==='attack'?1:0,
+            anchor:type==='block'||golem,energy:type==='skill'||(valkyrie&&!hasKoAlly)?1:0,
+            raw:valkyrie?6+power:kraken?18+power:dragon?3+power:type==='attack'?7:0,
+            shots:valkyrie?4:kraken?1:dragon?3:type==='attack'?1:0,
             seal:!revive&&S.enemy.name===this.guardian.name,
-            spell:kraken?'wave':dragon?'wave':hex?'ward':revive?'wingroll':({attack:'firebird',skill:'quill',block:'aegis'})[type],
-            title:kraken?'Abyssal Drain Crush':dragon?'Porcelain Deluge':hex?'The Forbidden Refill':revive?'Back from the Drain':
+            spell:valkyrie?'firebird':golem?'aegis':kraken?'wave':dragon?'wave':hex?'ward':revive?'wingroll':({attack:'firebird',skill:'quill',block:'aegis'})[type],
+            title:valkyrie?'Valhalla Plunge':golem?'Porcelain Citadel':kraken?'Abyssal Drain Crush':dragon?'Porcelain Deluge':hex?'The Forbidden Refill':revive?'Back from the Drain':
                 ({attack:'Hot off the Press',block:'Down Comforter',skill:'Static Charge'})[type],
-            name:kraken?'Drain Kraken':dragon?'Cerulean':hex?'Sir Hex':fire?'Cinderwing':CARDS[pair[0].cid].name};
+            name:valkyrie?'Plunger Valkyrie':golem?'Iron Porcelain Golem':kraken?'Drain Kraken':dragon?'Cerulean':hex?'Sir Hex':fire?'Cinderwing':CARDS[pair[0].cid].name};
     },
     support(plan,state){
         state.hero.hp+=plan.heal;
@@ -145,13 +147,30 @@ const Duel = {
         state.stress-=plan.relief;
         if(plan.anchor)state._blockAnchored=true;
         state.energy+=plan.energy;
+        if(plan.golem && typeof PartySurvival !== 'undefined' && state === S) {
+            PartySurvival.livingAllies(state).forEach(c => {
+                const v = PartySurvival.vital(c.id, state);
+                if (v && v.hp < v.maxHp) PartySurvival.setAllyHp(c.id, Math.min(v.maxHp, v.hp + 3), state);
+            });
+        }
+        if(plan.valkyrie && state === S) {
+            const koAlly = typeof PartySurvival !== 'undefined' ? (state.companions || []).find(c => PartySurvival.isKo(c.id)) : null;
+            if (koAlly) {
+                const v = PartySurvival.vital(koAlly.id, state);
+                if (v) PartySurvival.setAllyHp(koAlly.id, Math.max(1, Math.ceil(v.maxHp * 0.4)), state);
+                G.addLog?.(`⚡ Plunger Valkyrie REVIVED ${koAlly.name}!`, 'heal');
+                if (typeof TacticsHUD !== 'undefined') TacticsHUD.allyBanter?.(koAlly, 'revive');
+            } else {
+                G.drawCards?.(1);
+            }
+        }
         if(plan.kraken&&state.enemy.hp>0)state.enemy.buffs.vuln=(state.enemy.buffs.vuln||0)+2;
         if(plan.seal&&state.enemy.hp>0)state.enemy.interrupted=true;
         if(plan.pardon&&state.enemy.hp>0)state.enemy.pardoned=true;
     },
     strike(plan,i,ctx=Folio.live()){
         const e=ctx.S.enemy,hp=e.hp;
-        const strip=(plan.dragon||plan.kraken)&&!i?e.block:0;
+        const strip=(plan.dragon||plan.kraken)&&!i?e.block:plan.valkyrie&&!i?Math.min(8,e.block):0;
         e.block-=strip;
         const guard=e.block;
         G.dealDmg(plan.raw,undefined,ctx);
@@ -179,13 +198,13 @@ const Duel = {
             returnCard&&(S.enemy.hp<=0?'Knockout':CARDS[returnCard.cid].name+' free this turn'),seal&&S.enemy.hp>0&&'Eclipse sealed'].filter(Boolean).join(' · ');
     },
     async invoke(kind, pair) {
-        if (!this.available() || S.duel.echoes.length<2 || !['revive','hex','dragon','phoenix','kraken'].includes(kind)) return false;
+        if (!this.available() || S.duel.echoes.length<2 || !['revive','hex','dragon','phoenix','kraken','golem','valkyrie'].includes(kind)) return false;
         if (!Array.isArray(pair)||!pair.length||!pair.every(c=>c&&S.duel.echoes.some(e=>e.id===c.id && e.cid===c.cid))) return false;
         if(kind==='revive'||kind==='phoenix'){
             if(pair.length!==1||S.hand.length>=10||!S.discard.includes(pair[0]))return false;
             if(kind==='phoenix'&&!this.trinity())return false;
-        }else if(kind==='kraken'){
-            if(pair.length!==2||!(typeof Progression!=='undefined'&&Progression.isUnlocked('summon','kraken')))return false;
+        }else if(['kraken','golem','valkyrie'].includes(kind)){
+            if(pair.length!==2||!(typeof Progression!=='undefined'&&Progression.isUnlocked('summon',kind)))return false;
         }else if(!this.recipe(pair)[kind])return false;
         const plan=this.plan(kind,pair);
         const {revive,fire,title,name}=plan;
@@ -208,6 +227,9 @@ const Duel = {
             <div class="fuse-offerings">${offerings.map(c=>Folio.art(c.cid)).join('')}</div>
             <div class="summon-text"><small>${revive ? 'Card revival' : fire?'Three-card fusion':'Fusion summon'} · ${name}</small>
             <strong>${title}</strong><span>${plan.hex ? 'By decree of the three-ply council!' : plan.dragon ? 'Your water bill has achieved sentience.' :
+                plan.golem ? 'Porcelain fortress online — twin toilet-seat shields raised!' :
+                plan.valkyrie ? 'Celestial lightning plunger descends from the heavens!' :
+                plan.kraken ? 'The ancient drain opens wide — armor shattered!' :
                 fire ? 'One sock in. One legend out.' : 'The warranty covers one resurrection.'}</span></div>`;
         layout.inert = true;
         document.body.append(scene);
@@ -219,9 +241,9 @@ const Duel = {
             scene.querySelector('.summon-text span').textContent = 'Break the silence';
             scene.insertAdjacentHTML('beforeend','<div class="dc-rift"></div>');
         }
-        const ocColor = kind==='kraken'?'#8aff66':kind==='dragon'?'#58e8ff':kind==='phoenix'?'#ff9642':kind==='hex'?'#ff6470':'#ffe284';
+        const ocColor = kind==='kraken'?'#8aff66':kind==='golem'?'#6ce8ff':kind==='valkyrie'?'#ffe066':kind==='dragon'?'#58e8ff':kind==='phoenix'?'#ff9642':kind==='hex'?'#ff6470':'#ffe284';
         try {
-            const stage=fire||revive?Laundry.cast(scene,plan,motion):Revue.summon(scene,kind==='kraken'?'dragon':kind);
+            const stage=fire||revive?Laundry.cast(scene,plan,motion):Revue.summon(scene,kind);
             if(motion){
                 OverdriveCinema?.mount(scene,{
                     label:fire?'TRINITY SUMMON':revive?'CARD REVIVAL':reversal?'COUNTER SUMMON':'ANCIENT SUMMON',
