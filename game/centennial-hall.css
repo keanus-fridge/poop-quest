@@ -1,0 +1,30 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE C (100!) — CENTENNIAL SOVEREIGN MUSEUM & HD CERTIFICATE EXPORTER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ch100-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.ch100-modal { display: grid; gap: .52rem; }
+.ch100-crest {
+    display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: .68rem;
+    padding: .56rem .78rem; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255,212,102,.28), rgba(255,126,184,.15), rgba(12,17,30,.96));
+    border: 1px solid rgba(255,214,120,.65);
+}
+.ch100-seal {
+    width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff2b8, #ffb842 65%, #a85c12);
+    color: #1a0d02; font: 900 1.85rem 'Cinzel', serif; box-shadow: 0 0 22px rgba(255,212,102,.6);
+}
+.ch100-crest strong { display: block; font: 900 .96rem 'Cinzel', serif; color: #fff4c6; }
+.ch100-crest small { font: 600 .66rem 'JetBrains Mono', monospace; color: #d6e4f4; }
+.ch100-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.ch100-tile {
+    display: grid; justify-items: center; gap: .06rem; padding: .44rem .36rem; border-radius: 9px;
+    background: rgba(11,16,28,.9); border: 1px solid rgba(255,214,120,.22);
+}
+.ch100-tile span { font-size: 1rem; }
+.ch100-tile b { font: 900 1.08rem 'Cinzel', serif; color: #ffe58e; }
+.ch100-tile small { font: 600 .6rem 'JetBrains Mono', monospace; color: #b8c8dc; }
+.ch100-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.ch100-btn { padding: .38rem .76rem; border-radius: 8px; border: 1px solid #ffd066; background: linear-gradient(135deg, #ffd066, #ff9a42); color: #1a0f04; font: 800 .7rem 'JetBrains Mono', monospace; cursor: pointer; }
+#ch100-msg { font: 600 .66rem 'JetBrains Mono', monospace; color: #a8bbd2; }
+@media (max-width: 680px) { .ch100-grid { grid-template-columns: repeat(2, 1fr); } }

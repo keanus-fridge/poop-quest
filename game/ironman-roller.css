@@ -1,0 +1,23 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CIII — PRO HARD IRONMAN CONTRACT ROLLER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.im-modal) { width: min(800px, 95vw); max-width: min(800px, 95vw); }
+.im-modal { display: grid; gap: .5rem; }
+.im-hero {
+    display: flex; justify-content: space-between; align-items: center; gap: .6rem;
+    padding: .52rem .72rem; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(255,112,86,.22), rgba(14,20,34,.94));
+    border: 1px solid rgba(255,152,102,.52);
+}
+.im-hero span { display: block; font: 700 .6rem 'JetBrains Mono', monospace; color: #ffba8c; }
+.im-hero strong { font: 900 .96rem 'Cinzel', serif; color: #fff0c8; }
+.im-mult { padding: .3rem .64rem; border-radius: 999px; background: rgba(255,208,102,.2); border: 1px solid #ffd066; font: 800 .72rem 'JetBrains Mono', monospace; color: #ffe694; }
+.im-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
+.im-grid span { display: grid; gap: .14rem; padding: .48rem .6rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); font: 600 .74rem 'Inter', sans-serif; color: #edf3fa; }
+.im-grid b { font: 700 .64rem 'JetBrains Mono', monospace; color: #ffe285; }
+.im-code-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem; padding: .4rem .6rem; border-radius: 8px; background: rgba(8,12,22,.9); border: 1px solid rgba(104,220,255,.26); font: 600 .65rem 'JetBrains Mono', monospace; color: #b4c6dc; }
+.im-code-row code { color: #8ce6ff; font-weight: 800; }
+.im-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; }
+.im-btn { padding: .38rem .74rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.22); background: rgba(16,22,36,.9); color: #eef4fc; font: 800 .7rem 'JetBrains Mono', monospace; cursor: pointer; }
+.im-btn.is-gold { border-color: #ffd066; background: linear-gradient(135deg, #ffd066, #ff9a42); color: #1a0f04; }
+@media (max-width: 640px) { .im-grid { grid-template-columns: 1fr; } }
