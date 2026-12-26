@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXXIII — GRAND PORCELAIN BOSS THEATER (16-BOSS PRACTICE)
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bt-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.bt-modal { display: grid; gap: .5rem; }
+.bt-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.bt-kpis span { display: grid; gap: .08rem; text-align: center; padding: .4rem; border-radius: 9px; background: rgba(12,17,29,.88); border: 1px solid rgba(255,146,104,.28); font: 600 .64rem 'JetBrains Mono', monospace; color: #b9c8db; }
+.bt-kpis b { font: 800 .96rem 'Cinzel', serif; color: #ffba82; }
+.bt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .38rem; max-height: 320px; overflow-y: auto; padding-right: 4px; }
+.bt-card { display: grid; gap: .26rem; padding: .42rem .5rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); }
+.bt-card.is-slain { border-color: rgba(110,242,168,.38); }
+.bt-chead { display: flex; justify-content: space-between; align-items: baseline; gap: .25rem; }
+.bt-chead strong { font: 800 .68rem 'Cinzel', serif; color: #ffe48a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-chead span { font: 700 .56rem 'JetBrains Mono', monospace; color: #ff9c82; flex-shrink: 0; }
+.bt-cmeta { display: flex; justify-content: space-between; font: 600 .58rem 'JetBrains Mono', monospace; color: #aec0d4; }
+.bt-cmeta b { color: #7ef2b2; }
+.bt-spar { padding: .24rem .4rem; border-radius: 6px; border: 1px solid rgba(255,162,102,.48); background: rgba(168,62,36,.28); color: #ffe2c8; font: 800 .62rem 'JetBrains Mono', monospace; cursor: pointer; }
+.bt-spar:hover { background: rgba(255,146,82,.35); color: #fff; }
+@media (max-width: 720px) { .bt-grid { grid-template-columns: repeat(2, 1fr); } }

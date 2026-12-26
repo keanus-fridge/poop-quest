@@ -1,0 +1,25 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXX — LIVE LETHAL & TURN-LINE OPTIMIZER ("COMBAT MATH SOLVER")
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.cc-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.cc-modal { display: grid; gap: .54rem; }
+.cc-verdict {
+    text-align: center; padding: .5rem .72rem; border-radius: 10px;
+    background: rgba(255, 196, 86, .14); border: 1px solid rgba(255, 214, 120, .48);
+    font: 900 .88rem 'Cinzel', serif; color: #ffe89a; letter-spacing: .04em;
+}
+.cc-verdict.is-lethal { background: rgba(235, 58, 72, .22); border-color: #ff6b7a; color: #ffd4d8; }
+.cc-verdict.is-parry { background: rgba(54, 186, 126, .2); border-color: #6ef2a8; color: #ccffe2; }
+.cc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.cc-kpis span { display: grid; gap: .08rem; text-align: center; padding: .4rem; border-radius: 9px; background: rgba(12,17,29,.88); border: 1px solid rgba(255,214,120,.2); font: 600 .64rem 'JetBrains Mono', monospace; color: #b9c8db; }
+.cc-kpis b { font: 800 .94rem 'JetBrains Mono', monospace; color: #ffe58e; }
+.cc-lines { display: grid; gap: .42rem; }
+.cc-line { padding: .5rem .66rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.13); display: grid; gap: .32rem; }
+.cc-line.is-rec { border-color: rgba(114,240,200,.48); background: rgba(16,32,34,.85); }
+.cc-line h4 { margin: 0; font: 700 .74rem 'Cinzel', serif; color: #ffe285; }
+.cc-seq { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem; }
+.cc-step { padding: .22rem .52rem; border-radius: 7px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,214,120,.28); font: 700 .68rem 'JetBrains Mono', monospace; color: #f4efe2; }
+.cc-step em { font-style: normal; color: #72e6ff; }
+.cc-arr { color: #ffd066; font-weight: 900; font-size: .74rem; }
+.cc-empty-seq { font: 500 .72rem 'Inter', sans-serif; color: #9fb0c4; }
+@media (max-width: 640px) { .cc-kpis { grid-template-columns: repeat(2, 1fr); } }

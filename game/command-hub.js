@@ -10,6 +10,7 @@
         // Progression & Builds
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'trees',         cat: 'progression', icon: '🐾', name: 'Companion Skill Trees',     desc: 'Divergent 2-Branch specs for all 9/9 Companions', run: () => CompanionTrees?.openModal?.() },
+        { id: 'duo_matrix',    cat: 'progression', icon: '💞', name: '9×9 Duo Ultimate Matrix',   desc: 'Browse all 36/36 Companion Duos & 1-Click Squad Deploy', run: () => DuoMatrix?.openModal?.() },
         { id: 'armory',        cat: 'progression', icon: '⚒️', name: 'Underground Armory',        desc: 'Pre-socket Starting Rune, Belt Loadout & Pacts', run: () => ArmoryWing?.openModal?.() },
         { id: 'ascension',     cat: 'progression', icon: '🔥', name: 'Ascension Ladder (I–X)',    desc: '10-Tier escalating mastery tracked per Hero Skin', run: () => AscensionLadder?.openSelector?.() },
         { id: 'trophies',      cat: 'progression', icon: '🏆', name: '50-Trophy Hall & Frames',   desc: 'Unlock 50 Trophies & Animated Metallic Card Frames', run: () => TrophyHall?.openModal?.('all') },
@@ -19,6 +20,7 @@
         { id: 'analytics',     cat: 'deck', icon: '📊', name: 'Live Deck Analytics',       desc: 'Mana-Curve Graph, Type Balance & Draft Coach', run: () => DeckAnalytics?.openModal?.() },
         { id: 'synergy_web',   cat: 'deck', icon: '🕸️', name: 'Deck Synergy Web [Y]',      desc: 'Interactive SVG Archetype Graph, Bridges & Orphans', run: () => SynergyWeb?.openModal?.() },
         { id: 'deck_doctor',   cat: 'deck', icon: '🩺', name: 'Dr. Porcelain Deck Doctor', desc: 'Grade Deck S+..D, Upgrade/Purge Priorities & Live Purge', run: () => DeckDoctor?.openModal?.() },
+        { id: 'combat_calc',   cat: 'deck', icon: '🧮', name: 'Lethal & Turn Solver [Alt+L]', desc: 'Exact Subset-Energy Lethal & Full Parry Line Calculator', run: () => CombatCalc?.openModal?.() },
         { id: 'card_mastery',  cat: 'deck', icon: '🌟', name: 'Royal Card Mastery Foils',  desc: 'Lifetime Play Ranks & Gold / ✦ Mythic Prismatic Foils', run: () => CardMastery?.openModal?.() },
         { id: 'blueprints',    cat: 'deck', icon: '📐', name: 'Deck Blueprints Vault',     desc: 'Load 12-card Archetypes or share PQBP: codes', run: () => DeckBlueprints?.openModal?.() },
         { id: 'card_codex',    cat: 'deck', icon: '📚', name: '81-Card Encyclopedia',      desc: 'Search & inspect all 81 cards with bespoke SVG art', run: () => CardCodex?.openModal?.() },
@@ -36,10 +38,12 @@
         { id: 'speed_splits',  cat: 'archive', icon: '⏱️', name: 'Speedrun LiveSplit HUD',    desc: 'Live Floor/Boss Splits, Personal Bests & Gold Splits', run: () => SpeedrunSplits?.openModal?.() },
         { id: 'poster',        cat: 'archive', icon: '🖼️', name: 'HD PNG Victory Poster',     desc: 'Export a crisp 1200×675 gilded run plaque', run: () => VictoryPoster?.openPreview?.() },
         { id: 'archive',       cat: 'archive', icon: '📜', name: 'Veteran Run Archive',       desc: 'Hall of Records, Win Rate, Endless & Copy Builds', run: () => VeteranArchive?.open?.('all') },
+        { id: 'save_vault',    cat: 'archive', icon: '💾', name: 'Portable Save Vault',       desc: 'Checksum PQSV1: Export/Import (Desktop ↔ GitHub Pages)', run: () => SaveVault?.openModal?.() },
 
         // Modes & Sandbox
         { id: 'sovereign_packs', cat: 'modes', icon: '👑', name: '50-Wave Sovereign Packs',  desc: '6 Curated 1-Click Challenge Loadouts (Scoville to Catacombs)', run: () => SovereignPacks?.openModal?.() },
         { id: 'dummy',         cat: 'modes', icon: '🥊', name: 'Sparring Arena Dummy',      desc: 'Zero-risk 999 HP Automaton to test combos & mods!', run: () => TrainingDummy?.enter?.() },
+        { id: 'boss_theater',  cat: 'modes', icon: '🏟️', name: '16-Boss Practice Theater',  desc: 'Mastery Tracker & Zero-Risk Rehearsal vs any Boss!', run: () => BossTheater?.openModal?.() },
         { id: 'hotkey_studio', cat: 'modes', icon: '⌨️', name: 'Hotkey & Accessibility Deck', desc: 'Rebind shortcuts, 1.5× Turbo & High-Contrast Intent', run: () => HotkeyRemapper?.openModal?.() },
         { id: 'weekly',        cat: 'modes', icon: '📅', name: 'Weekly Spire Challenge',    desc: 'Global ISO-Week Seed + 6 Endless Boss Affixes', run: () => WeeklySpire?.openModal?.() },
         { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },
@@ -119,7 +123,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 31 Veteran systems (FF9 Jukebox, Card Mastery, Deck Doctor, 50-Wave Sovereign Packs, Synergy Web & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 35 Veteran systems (Turn Solver, Duo Matrix, Save Vault, Boss Theater, FF9 Jukebox & more)!';
         },
 
         openModal(cat = 'all') {
@@ -135,7 +139,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 31 Veteran systems (e.g. Jukebox, Mastery, Doctor, Sovereign, Synergy, Splits)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 35 Veteran systems (e.g. Solver, Duo, Save Vault, Theater, Jukebox, Mastery)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

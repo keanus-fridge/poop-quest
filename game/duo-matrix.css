@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXXI — 9×9 COMPANION SYNERGY MATRIX & 36/36 DUO ULTIMATES
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dm2-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.dm2-modal { display: grid; gap: .5rem; }
+.dm2-spotlight {
+    padding: .55rem .72rem; border-radius: 11px; display: grid; gap: .3rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--dm2-ink, #ffd066) 18%, rgba(12,17,29,.94)), rgba(10,15,26,.95));
+    border: 1px solid color-mix(in srgb, var(--dm2-ink, #ffd066) 55%, rgba(255,255,255,.12));
+}
+.dm2-sphead { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.dm2-sphead strong { font: 800 .86rem 'Cinzel', serif; color: #fff2c6; }
+.dm2-sphead span { font: 800 .6rem 'JetBrains Mono', monospace; padding: .14rem .42rem; border-radius: 999px; background: rgba(255,255,255,.1); color: #ffe694; }
+.dm2-spotlight p { margin: 0; font: 500 .73rem/1.38 'Inter', sans-serif; color: #dce7f5; }
+.dm2-stats { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem; font: 700 .66rem 'JetBrains Mono', monospace; color: #f2e4bd; }
+.dm2-stats span { padding: .16rem .46rem; border-radius: 6px; background: rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.12); }
+.dm2-deploy { margin-left: auto; padding: .28rem .64rem; border-radius: 7px; border: 1px solid #ffd066; background: linear-gradient(135deg, #ffd066, #ff9b42); color: #1a0f04; font: 800 .68rem 'JetBrains Mono', monospace; cursor: pointer; }
+.dm2-notice { font: 700 .68rem 'JetBrains Mono', monospace; color: #7ef2b2; }
+.dm2-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid rgba(255,214,120,.2); background: rgba(9,13,24,.9); padding: .35rem; }
+.dm2-table { width: 100%; border-collapse: collapse; font: 700 .66rem 'JetBrains Mono', monospace; }
+.dm2-table th, .dm2-table td { padding: .18rem .22rem; text-align: center; border: 1px solid rgba(255,255,255,.06); }
+.dm2-table thead th { color: #ffe285; font-size: .82rem; }
+.dm2-rhead { text-align: left !important; color: #e8e2d4; white-space: nowrap; padding-left: .4rem !important; }
+.dm2-self { color: rgba(255,255,255,.18); }
+.dm2-cell { width: 100%; min-width: 28px; padding: .18rem 0; border-radius: 5px; border: 1px solid transparent; background: rgba(255,255,255,.04); color: #8ea2bc; cursor: pointer; font-size: .74rem; }
+.dm2-cell.is-bespoke { color: #ffd470; background: rgba(255,212,112,.1); }
+.dm2-cell.is-sel { border-color: #72f2b4; background: rgba(114,242,180,.28); color: #fff; box-shadow: 0 0 10px rgba(114,242,180,.45); }
