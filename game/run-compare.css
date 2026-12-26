@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXI — 80-WAVE HALL OF FAME & HEAD-TO-HEAD RUN COMPARE
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rc-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.rc-modal { display: grid; gap: .52rem; }
+.rc-banner {
+    display: grid; gap: .14rem; text-align: center; padding: .5rem .72rem; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(255,208,102,.24), rgba(104,220,255,.14), rgba(12,17,30,.95));
+    border: 1px solid rgba(255,214,120,.55);
+}
+.rc-banner strong { font: 900 .9rem 'Cinzel', serif; color: #fff4c6; }
+.rc-banner span { font: 600 .66rem 'JetBrains Mono', monospace; color: #d6e4f4; }
+.rc-table { width: 100%; border-collapse: collapse; font: 600 .72rem 'JetBrains Mono', monospace; }
+.rc-table th, .rc-table td { padding: .42rem .54rem; border-bottom: 1px solid rgba(255,255,255,.1); text-align: left; }
+.rc-table th { color: #ffe285; font-size: .64rem; text-transform: uppercase; letter-spacing: .05em; }
+.rc-table td b { color: #fff4d2; }
+.rc-up { color: #72f2b4; font-weight: 800; }
+.rc-dn { color: #ff8c8c; font-weight: 800; }
+.rc-eq { color: #9eb4cc; font-weight: 700; }

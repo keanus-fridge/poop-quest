@@ -1,0 +1,21 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CIX — 9/9 GRITTY COMPANION ROSTER & TALENT STUDIO
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.sqs-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.sqs-modal { display: grid; gap: .48rem; }
+.sqs-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
+.sqs-tabs { display: flex; flex-wrap: wrap; gap: .3rem; }
+.sqs-tab { padding: .26rem .56rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(12,17,28,.88); color: #cbd7e7; font: 700 .64rem 'JetBrains Mono', monospace; cursor: pointer; }
+.sqs-tab.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+.sqs-jumps { display: flex; gap: .32rem; }
+.sqs-jumps button { padding: .26rem .58rem; border-radius: 7px; border: 1px solid rgba(255,214,120,.42); background: rgba(255,214,120,.12); color: #fff2c4; font: 700 .64rem 'JetBrains Mono', monospace; cursor: pointer; }
+.sqs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: .4rem; max-height: 345px; overflow-y: auto; padding-right: 4px; }
+.sqs-card { display: grid; gap: .2rem; padding: .46rem .54rem; border-radius: 9px; background: rgba(11,16,28,.92); border: 1px solid color-mix(in srgb, var(--sqs-ink, #ffd066) 34%, rgba(255,255,255,.1)); }
+.sqs-head { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; }
+.sqs-head strong { font: 800 .76rem 'Cinzel', serif; color: var(--sqs-ink, #ffe48a); }
+.sqs-head span { font: 700 .58rem 'JetBrains Mono', monospace; color: #7ef2b2; }
+.sqs-role { font: 700 .61rem 'JetBrains Mono', monospace; color: #9cb4ce; }
+.sqs-card p { margin: 0; font: 500 .65rem/1.34 'Inter', sans-serif; color: #d0dceb; }
+.sqs-foot { font: 600 .6rem 'JetBrains Mono', monospace; color: #b6c8dc; border-top: 1px solid rgba(255,255,255,.07); padding-top: .2rem; }
+.sqs-foot b { color: #ffe48a; }
+@media (max-width: 720px) { .sqs-grid { grid-template-columns: 1fr; } }

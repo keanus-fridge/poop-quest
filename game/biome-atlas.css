@@ -1,0 +1,15 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CX — PORCELAIN WORLD & BIOME HAZARD ATLAS
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ba-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.ba-modal { display: grid; gap: .48rem; }
+.ba-wx { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; padding: .4rem .64rem; border-radius: 9px; background: rgba(14,20,34,.92); border: 1px solid rgba(104,220,255,.32); font: 700 .65rem 'JetBrains Mono', monospace; color: #c8ecff; }
+.ba-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: .38rem; max-height: 355px; overflow-y: auto; padding-right: 4px; }
+.ba-card { display: grid; gap: .18rem; padding: .44rem .52rem; border-radius: 9px; background: rgba(11,16,28,.92); border: 1px solid rgba(255,214,120,.22); }
+.ba-head { display: flex; justify-content: space-between; align-items: baseline; gap: .25rem; }
+.ba-head strong { font: 800 .72rem 'Cinzel', serif; color: #ffe48a; }
+.ba-head span { font: 700 .56rem 'JetBrains Mono', monospace; color: #7ce8ff; background: rgba(104,220,255,.12); padding: .08rem .32rem; border-radius: 999px; flex-shrink: 0; }
+.ba-prop { font: 700 .63rem/1.32 'JetBrains Mono', monospace; color: #7ef2b2; }
+.ba-meta { font: 500 .64rem/1.32 'Inter', sans-serif; color: #d4e0ee; }
+.ba-card small { font: 500 .6rem 'Inter', sans-serif; color: #9db2ca; }
+@media (max-width: 720px) { .ba-grid { grid-template-columns: 1fr; } }

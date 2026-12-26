@@ -14,6 +14,7 @@
         { id: 'skin_wardrobe', cat: 'progression', icon: '🎭', name: 'Hero Skin Wardrobe (5/5)',  desc: 'Compare Live Portraits, Perks, Ascension & 1-Click Equip', run: () => SkinWardrobe?.openModal?.() },
         { id: 'loadout_presets', cat: 'progression', icon: '🧳', name: '4-Slot Loadout Presets',  desc: 'Save & 1-Click Swap Skin + Weapon + Duo + Ultimate + Frame', run: () => LoadoutPresets?.openModal?.() },
         { id: 'trees',         cat: 'progression', icon: '🐾', name: 'Companion Skill Trees',     desc: 'Divergent 2-Branch specs for all 9/9 Companions', run: () => CompanionTrees?.openModal?.() },
+        { id: 'squad_studio',  cat: 'progression', icon: '🐾', name: '9/9 Companion Roster Studio', desc: 'Compare All 9 Companions, HP, Specs, Affinity & Roles', run: () => SquadStudio?.openModal?.('all') },
         { id: 'duo_matrix',    cat: 'progression', icon: '💞', name: '9×9 Duo Ultimate Matrix',   desc: 'Browse all 36/36 Companion Duos & 1-Click Squad Deploy', run: () => DuoMatrix?.openModal?.() },
         { id: 'armory',        cat: 'progression', icon: '⚒️', name: 'Underground Armory',        desc: 'Pre-socket Starting Rune, Belt Loadout & Pacts', run: () => ArmoryWing?.openModal?.() },
         { id: 'ascension',     cat: 'progression', icon: '🔥', name: 'Ascension Ladder (I–X)',    desc: '10-Tier escalating mastery tracked per Hero Skin', run: () => AscensionLadder?.openSelector?.() },
@@ -43,6 +44,7 @@
         { id: 'diet_lab',      cat: 'deck', icon: '🍽️', name: 'Diet & Bristol Stance Lab', desc: 'Simulate House/Basement/Rooftop Meals & Apply Meal Plan', run: () => DietLab?.openModal?.() },
         { id: 'bounties',      cat: 'deck', icon: '🎯', name: 'Monty’s Bounty Board',      desc: 'Accept 6 live In-Run Side Quests for instant loot', run: () => BountyBoard?.openBoard?.(S) },
         { id: 'black_market',  cat: 'deck', icon: '🎩', name: 'Monty’s Black Market',      desc: 'Cursed Mystery Chest, Blood-for-Gold & Card Cloner', run: () => BlackMarket?.openModal?.(S) },
+        { id: 'shop_advisor',  cat: 'deck', icon: '🛒', name: 'Shop Value & ROI Advisor',  desc: 'Rank Best ATP Spends & Highlight Set-Completing Charms', run: () => ShopAdvisor?.openModal?.(S) },
 
         // Archives, Lore & Replay
         { id: 'lore',          cat: 'archive', icon: '📖', name: 'Lore & 9/9 Affinity Bonds', desc: '45 Campfire Story Cutscenes & 6 World Chronicles', run: () => AffinityCodex?.openModal?.('bonds') },
@@ -50,6 +52,8 @@
         { id: 'field_manual',  cat: 'archive', icon: '📘', name: 'Combat Field Manual [H]',   desc: 'Pro-Tip Strategy Chapters & 5 Tactical Drills (+XP)', run: () => FieldManual?.openModal?.() },
         { id: 'keyword_glossary', cat: 'archive', icon: '📖', name: '18-Term Keyword Glossary', desc: 'Exact Combat Math Formulas, Multipliers & Stacking Rules', run: () => KeywordGlossary?.openModal?.() },
         { id: 'event_codex',   cat: 'archive', icon: '❓', name: '12-Event Mystery Almanac',  desc: 'All 12 Mystery Rooms & 36 Risk/Safe/Magic Branch Outcomes', run: () => EventCodex?.openModal?.() },
+        { id: 'biome_atlas',   cat: 'archive', icon: '🗺️', name: '9-Biome & Hazard Atlas',    desc: 'All 9 Dungeon Biomes, 8 Arena Props [B] & 4 Weather Fronts', run: () => BiomeAtlas?.openModal?.() },
+        { id: 'run_compare',   cat: 'archive', icon: '⚖️', name: 'Head-to-Head Run Compare',  desc: 'Benchmark Live Run vs Career Peak with Delta Badges', run: () => RunCompare?.openModal?.(S) },
         { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
         { id: 'battle_chronicle', cat: 'archive', icon: '📜', name: 'Full Combat Log+ & Filter', desc: 'Searchable 200-Line Timestamped Log + Copy Transcript', run: () => BattleChronicle?.openModal?.('all') },
         { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
@@ -147,7 +151,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 59 Veteran systems across Acts I–XIV (DPS Lab, Field Triage, Event Almanac, Loadout Presets & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 63 Veteran systems across 82 Giga-Waves (Shop ROI, 9/9 Squad, Biome Atlas, Run Compare & more)!';
         },
 
         openModal(cat = 'all') {
@@ -163,7 +167,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 59 Veteran systems (e.g. DPS Lab, Triage, Almanac, Presets, Wave C, Jukebox)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 63 Veteran systems (e.g. Shop ROI, Squad, Biome, Compare, Wave C, Jukebox)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

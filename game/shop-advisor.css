@@ -1,0 +1,21 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CVIII — MONTY'S SHOP VALUE & ECONOMY ROI ADVISOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.sa-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.sa-modal { display: grid; gap: .5rem; }
+.sa-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem;
+    padding: .5rem .7rem; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,208,102,.2), rgba(14,20,34,.94));
+    border: 1px solid rgba(255,214,120,.48);
+}
+.sa-top strong { font: 800 .84rem 'Cinzel', serif; color: #fff2be; }
+.sa-top span { font: 700 .66rem 'JetBrains Mono', monospace; color: #7ce8ff; }
+.sa-list { display: grid; gap: .36rem; }
+.sa-row { display: grid; gap: .18rem; padding: .44rem .58rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(110,242,168,.3); }
+.sa-row.is-short { border-color: rgba(255,255,255,.12); opacity: .76; }
+.sa-rhead { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; }
+.sa-rhead strong { font: 800 .74rem 'Cinzel', serif; color: #ffe48a; }
+.sa-rhead span { font: 700 .64rem 'JetBrains Mono', monospace; color: #7ef2b2; }
+.sa-row small { font: 500 .66rem/1.36 'Inter', sans-serif; color: #cedae8; }
+.sa-sets { padding: .42rem .62rem; border-radius: 8px; background: rgba(255,214,120,.08); border: 1px solid rgba(255,214,120,.24); font: 600 .67rem 'JetBrains Mono', monospace; color: #f4e2b8; }
