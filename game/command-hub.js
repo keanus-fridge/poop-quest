@@ -26,6 +26,7 @@
         { id: 'trees',         cat: 'progression', icon: '🐾', name: 'Companion Skill Trees',     desc: 'Divergent 2-Branch specs for all 9/9 Companions', run: () => CompanionTrees?.openModal?.() },
         { id: 'squad_studio',  cat: 'progression', icon: '🐾', name: '9/9 Companion Roster Studio', desc: 'Compare All 9 Companions, HP, Specs, Affinity & Roles', run: () => SquadStudio?.openModal?.('all') },
         { id: 'squad_matchup', cat: 'progression', icon: '🤝', name: 'Squad Role Coverage Advisor', desc: '4-Pillar Active Duo Analysis & Top 3 Partner Recommendations', run: () => SquadMatchup?.openModal?.(S) },
+        { id: 'companion_banter_lab', cat: 'progression', icon: '💞', name: '9/9 Affinity Bond Tracker', desc: 'Live Rank 1→5 Campfire Bond Progress Across All 9 Companions', run: () => CompanionBanterLab?.openModal?.() },
         { id: 'duo_matrix',    cat: 'progression', icon: '💞', name: '9×9 Duo Ultimate Matrix',   desc: 'Browse all 36/36 Companion Duos & 1-Click Squad Deploy', run: () => DuoMatrix?.openModal?.() },
         { id: 'armory',        cat: 'progression', icon: '⚒️', name: 'Underground Armory',        desc: 'Pre-socket Starting Rune, Belt Loadout & Pacts', run: () => ArmoryWing?.openModal?.() },
         { id: 'ascension',     cat: 'progression', icon: '🔥', name: 'Ascension Ladder (I–X)',    desc: '10-Tier escalating mastery tracked per Hero Skin', run: () => AscensionLadder?.openSelector?.() },
@@ -74,6 +75,8 @@
         { id: 'synergy_finder', cat: 'deck', icon: '🧬', name: 'God-Roll Synergy Finder',   desc: '6-Pillar Win-Condition Blueprints (Weapon × Rune × Set × Duo)', run: () => SynergyFinder?.openModal?.('burst') },
         { id: 'black_market',  cat: 'deck', icon: '🎩', name: 'Monty’s Black Market',      desc: 'Cursed Mystery Chest, Blood-for-Gold & Card Cloner', run: () => BlackMarket?.openModal?.(S) },
         { id: 'shop_advisor',  cat: 'deck', icon: '🛒', name: 'Shop Value & ROI Advisor',  desc: 'Rank Best ATP Spends & Highlight Set-Completing Charms', run: () => ShopAdvisor?.openModal?.(S) },
+        { id: 'shop_budget',   cat: 'deck', icon: '💰', name: 'Monty’s ATP Budget Cart',   desc: 'Simulate Exact Shop Purchases, Vampiric Tax & Power Gain', run: () => ShopBudget?.openModal?.() },
+        { id: 'poise_calculator', cat: 'deck', icon: '🛡️', name: 'Boss Poise-Break Planner', desc: 'Visually Shatter 3→6 Boss Poise Shields & Verify Stagger!', run: () => PoiseCalculator?.openModal?.() },
 
         // Archives, Lore & Replay
         { id: 'lore',          cat: 'archive', icon: '📖', name: 'Lore & 9/9 Affinity Bonds', desc: '45 Campfire Story Cutscenes & 6 World Chronicles', run: () => AffinityCodex?.openModal?.('bonds') },
@@ -119,6 +122,7 @@
         { id: 'hotkey_studio', cat: 'modes', icon: '⌨️', name: 'Hotkey & Accessibility Deck', desc: 'Rebind shortcuts, 1.5× Turbo & High-Contrast Intent', run: () => HotkeyRemapper?.openModal?.() },
         { id: 'combat_shortcuts', cat: 'modes', icon: '⚡', name: 'Speedrun Cheat-Sheet [Alt+H]', desc: 'All 16 Combat, Arena, Speedrun & Hub Keyboard Shortcuts', run: () => CombatShortcuts?.openModal?.() },
         { id: 'weekly',        cat: 'modes', icon: '📅', name: 'Weekly Spire Challenge',    desc: 'Global ISO-Week Seed + 6 Endless Boss Affixes', run: () => WeeklySpire?.openModal?.() },
+        { id: 'daily_prep',    cat: 'modes', icon: '🗞️', name: 'Daily Mutator Briefing',    desc: 'Today’s Live Daily Seed, Active Mutator & Pro Hard Counter', run: () => DailyPrep?.openModal?.() },
         { id: 'seed_studio',   cat: 'modes', icon: '🌱', name: 'Curated Seed Studio',       desc: 'Hash-Preview Custom Seeds + 6 Iconic Challenge Seeds', run: () => SeedStudio?.openModal?.() },
         { id: 'ironman_roller', cat: 'modes', icon: '🎲', name: 'Ironman Contract Roller',  desc: 'Infinite Randomizer Loadouts + Shareable PQIC1: Codes', run: () => IronmanRoller?.openModal?.() },
         { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },

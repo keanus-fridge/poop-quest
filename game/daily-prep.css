@@ -1,0 +1,33 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXIV (ACT XXVIII · SEASON II) — DAILY MUTATOR BRIEFING ROOM
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dp-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.dp-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.dp-hero {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 11px 13px; border-radius: 11px;
+    background: linear-gradient(125deg, #241528, #121d31 58%, #0e2824);
+    border: 1px solid #ffd25a;
+}
+.dp-hero strong { display: block; font-size: 14px; color: #ffe38c; }
+.dp-hero span { font-size: 11px; color: #cbd8f0; }
+.dp-hero b { color: #5df2a2; }
+.dp-go {
+    background: linear-gradient(90deg, #ffd25a, #ff9d47); color: #16100a; border: none;
+    border-radius: 8px; padding: 6px 12px; font-size: 11px; font-weight: 900; cursor: pointer;
+}
+.dp-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    max-height: 365px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.dp-card {
+    background: #101624; border: 1px solid #293855; border-radius: 9px; padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 4px;
+}
+.dp-card.today { border-color: #5df2a2; background: linear-gradient(180deg, #10241f, #0d141d); }
+.dp-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.dp-head strong { font-size: 13px; color: #ffe38c; }
+.dp-head span { font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #5df2a2; color: #0a1b14; }
+.dp-card p { margin: 0; font-size: 11px; color: #dce7fa; line-height: 1.3; }
+.dp-tip { font-size: 11px; color: #7ae6ff; line-height: 1.3; }
