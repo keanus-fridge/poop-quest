@@ -174,7 +174,7 @@
                 ? `⚔️ ${wName} · ${info.tag}`
                 : `⚔️ ${wName} ${info.tag} (${ev.pts}/${nextReq})`;
 
-            const hdr = document.querySelector('#s-fight .f-hdr-left') || document.querySelector('#s-fight .f-hdr');
+            const hdr = document.querySelector('#s-fight .f-top') || document.querySelector('#s-fight .f-hdr-left') || document.querySelector('#s-fight .f-hdr') || document.querySelector('#s-fight .f-arena');
             if (hdr && state.screen === 'fight') {
                 let chip = document.getElementById('we-evo-chip');
                 if (!chip) {

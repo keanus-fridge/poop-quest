@@ -1,0 +1,31 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LVI — CURSED RELICS & RELIC FUSION FORGE MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rf-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.rf-modal { display: grid; gap: .72rem; }
+.rf-step h4 { margin: 0 0 .4rem; font: 800 .76rem 'Cinzel', serif; color: #ffd478; text-transform: uppercase; letter-spacing: .04em; }
+.rf-charms { display: flex; flex-wrap: wrap; gap: .38rem; }
+.rf-charm {
+    padding: .34rem .62rem; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18); background: rgba(14, 19, 30, .82); color: #dce6f2;
+    font: 700 .72rem 'Inter', sans-serif; cursor: pointer;
+}
+.rf-charm.is-on { border-color: #ffd066; background: rgba(255, 208, 102, .24); color: #fff6dc; box-shadow: 0 0 12px rgba(255,208,102,.32); }
+.rf-empty { margin: 0; font: 500 .74rem 'Inter', sans-serif; color: #aebcc9; }
+.rf-hybs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.rf-hyb {
+    padding: .62rem .72rem; border-radius: 10px; display: grid; gap: .26rem;
+    border: 1px solid color-mix(in srgb, var(--rf-ink, #ff6e54) 40%, rgba(255,255,255,.12));
+    background: linear-gradient(140deg, color-mix(in srgb, var(--rf-ink, #ff6e54) 12%, #111624), rgba(9, 13, 22, .95));
+}
+.rf-hyb.is-owned { box-shadow: 0 0 0 1px var(--rf-ink, #ffd066), 0 6px 18px rgba(0,0,0,.4); }
+.rf-hyb strong { font: 800 .84rem 'Cinzel', serif; color: var(--rf-ink, #ffd066); }
+.rf-boon { font: 600 .72rem/1.35 'Inter', sans-serif; color: #9effcc; }
+.rf-curse { font: 600 .7rem/1.35 'Inter', sans-serif; color: #ff9a94; }
+.rf-forge-btn {
+    margin-top: .24rem; padding: .36rem .62rem; border-radius: 7px;
+    border: 1px solid var(--rf-ink, #ffd066); background: rgba(255, 212, 118, .16);
+    color: #fff4d2; font: 800 .7rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.rf-forge-btn:disabled { opacity: .48; cursor: not-allowed; }
+@media (max-width: 720px) { .rf-hybs { grid-template-columns: 1fr; } }

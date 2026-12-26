@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LIV — INTERACTIVE TURN REPLAY THEATER & TIMELINE SCRUBBER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.tr-modal) {
+    width: min(820px, 95vw);
+    max-width: min(820px, 95vw);
+}
+.tr-modal { display: grid; gap: .64rem; }
+.tr-stage {
+    padding: .75rem .9rem; border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--tr-ink, #74dcff) 55%, rgba(255,255,255,.16));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tr-ink, #74dcff) 14%, #101624), rgba(8, 12, 20, .96));
+    display: grid; gap: .36rem;
+}
+.tr-stage-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.tr-badge {
+    padding: .18rem .52rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--tr-ink, #74dcff) 24%, #0c121e);
+    border: 1px solid var(--tr-ink, #74dcff); color: #fff6dc;
+    font: 800 .64rem 'JetBrains Mono', monospace;
+}
+.tr-turn { font: 700 .68rem 'JetBrains Mono', monospace; color: #b8c8da; }
+.tr-title { font: 800 1.02rem 'Cinzel', serif; color: #fff4d2; }
+.tr-detail { margin: 0; font: 500 .76rem/1.4 'Inter', sans-serif; color: #d8e2ee; }
+.tr-snap {
+    display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap;
+    padding-top: .36rem; border-top: 1px solid rgba(255,255,255,.1);
+    font: 600 .74rem 'JetBrains Mono', monospace; color: #d4e0ee;
+}
+.tr-controls { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.tr-btn {
+    padding: .34rem .64rem; border-radius: 7px; border: 1px solid rgba(255, 212, 118, .38);
+    background: rgba(16, 22, 34, .9); color: #ffe494; font: 700 .7rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.tr-btn:hover { background: rgba(255, 208, 102, .18); }
+.tr-slider { flex: 1 1 200px; accent-color: #ffd066; cursor: pointer; }
+.tr-list {
+    display: grid; gap: .26rem; max-height: 220px; overflow-y: auto; padding-right: 4px;
+}
+.tr-row {
+    display: grid; grid-template-columns: 38px 1fr auto; gap: .5rem; align-items: center; text-align: left;
+    padding: .34rem .54rem; border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.08); background: rgba(12, 16, 26, .72); color: #d8e2ee;
+    font: 500 .72rem 'Inter', sans-serif; cursor: pointer;
+}
+.tr-row span, .tr-row small { font: 700 .66rem 'JetBrains Mono', monospace; color: #9eb0c4; }
+.tr-row.is-cur { border-color: #ffd066; background: rgba(255, 208, 102, .16); color: #fff6dc; }

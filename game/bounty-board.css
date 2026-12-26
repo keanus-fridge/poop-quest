@@ -1,0 +1,24 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LVII — MONTY'S IN-RUN BOUNTY BOARD MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bb-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.bb-modal { display: grid; gap: .64rem; }
+.bb-sub { margin: 0; font: 500 .76rem/1.4 'Inter', sans-serif; color: #d0dae6; }
+.bb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.bb-card {
+    padding: .62rem .72rem; border-radius: 10px; display: grid; gap: .28rem;
+    border: 1px solid rgba(255,255,255,.14); background: rgba(12, 17, 28, .86);
+}
+.bb-card.is-cur { border-color: #ffd066; background: linear-gradient(135deg, rgba(255, 208, 102, .16), rgba(12, 16, 26, .95)); }
+.bb-card.is-done { border-color: rgba(114, 248, 178, .55); opacity: .78; }
+.bb-top { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.bb-top strong { font: 800 .8rem 'Cinzel', serif; color: #fff4d2; }
+.bb-top span { font: 700 .66rem 'JetBrains Mono', monospace; color: #ffe078; }
+.bb-card small { font: 500 .72rem/1.35 'Inter', sans-serif; color: #c8d4e2; }
+.bb-btn {
+    margin-top: .18rem; padding: .34rem .58rem; border-radius: 7px;
+    border: 1px solid rgba(255, 212, 118, .48); background: rgba(255, 212, 118, .15);
+    color: #fff6dc; font: 800 .68rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.bb-btn:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 720px) { .bb-grid { grid-template-columns: 1fr; } }

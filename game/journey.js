@@ -61,7 +61,7 @@ const Journey = {
             afflictions: S.afflictions, heroMasteries: S.heroMasteries, heroClass: S.heroClass,
             members: S.companions.map(c => c.id), weapon: S.weapon, diet: S.dietaryArchetype.tag,
             difficulty:S.difficulty, victories:S.victories, trial:S.trial, heirloom:S.heirloom, visits:S.visits, throne: S._throneLevels, applied: !!S._throneApplied, extraLife: !!S._lastPly,
-            supplies: S.supplies || null, allyVitals: S.allyVitals || null, puzzleKey: !!S._runPuzzleKey, endlessLoop: Math.max(1, Number(S.endlessLoop) || 1), runSeed: S.runSeed || null, weaponEvo: S.weaponEvo || null,
+            supplies: S.supplies || null, allyVitals: S.allyVitals || null, puzzleKey: !!S._runPuzzleKey, endlessLoop: Math.max(1, Number(S.endlessLoop) || 1), runSeed: S.runSeed || null, weaponEvo: S.weaponEvo || null, fusedRelics: Array.isArray(S.fusedRelics) ? S.fusedRelics.slice() : [],
             rift: S._riftEventChoices?.n2 || [],
             room: corridor ? {
                 name: S._corridorIsBoss ? 'The Mega Cat' : S._corridorEnemy.name, x: charX,
@@ -140,6 +140,7 @@ const Journey = {
         if (v.supplies && typeof v.supplies === 'object') s.supplies = { ...v.supplies };
         if (v.allyVitals && typeof v.allyVitals === 'object') s.allyVitals = JSON.parse(JSON.stringify(v.allyVitals));
         if (v.weaponEvo && typeof v.weaponEvo === 'object') s.weaponEvo = { tier: Math.max(1, Math.min(3, Number(v.weaponEvo.tier) || 1)), pts: Math.max(0, Number(v.weaponEvo.pts) || 0) };
+        if (Array.isArray(v.fusedRelics)) s.fusedRelics = v.fusedRelics.filter(id => ['abyssal_crown', 'plague_furnace', 'vampiric_plunger', 'chronos_cistern'].includes(id));
         if (v.puzzleKey === true) s._runPuzzleKey = true;
         s.endlessLoop = Number.isInteger(v.endlessLoop) && v.endlessLoop >= 1 && v.endlessLoop <= 99 ? v.endlessLoop : 1;
         s.runSeed = typeof v.runSeed === 'string' && /^[A-Za-z0-9_-]{1,24}$/.test(v.runSeed) ? v.runSeed : '';

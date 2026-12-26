@@ -184,6 +184,7 @@
             }
             btn.textContent = `🏛️ Colosseum (${best}/15)`;
             btn.title = 'In-Run Colosseum Portal: Challenge all 15 Painted Two-Phase Bosses back-to-back for massive XP & Supply Crates!';
+            if (typeof BountyBoard !== 'undefined') BountyBoard.syncMapButton(S, tools);
         }
     };
 

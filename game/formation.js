@@ -174,6 +174,8 @@
                 if (typeof BreakGauge !== 'undefined' && state.enemy._weaknesses?.includes('combo')) {
                     BreakGauge.shave(1, 'combo', state);
                 }
+                if (typeof TurnReplay !== 'undefined') TurnReplay.record('assist', `🤝 Dual-Ally Assist (${names})`, `+${dealt} DMG & +${assistBlk} Block`, state);
+                if (typeof BountyBoard !== 'undefined') BountyBoard.onEvent('assist', 1, state);
                 return { dmg: dealt, blk: assistBlk, names };
             }
             return null;

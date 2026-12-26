@@ -397,6 +397,8 @@ const TacticsHUD = {
         if (typeof CompanionTrees !== 'undefined') CompanionTrees.onParry(S);
         if (typeof WeaponEvolution !== 'undefined') WeaponEvolution.gainMastery(1, 'Perfect Parry', S);
         if (typeof UXPolish !== 'undefined') UXPolish.rumble('parry');
+        if (typeof TurnReplay !== 'undefined') TurnReplay.record('parry', '🛡 Perfect Parry!', 'Full incoming damage negated & Riposte armed!', S);
+        if (typeof BountyBoard !== 'undefined') BountyBoard.onEvent('parry', 1, S);
     },
 
     syncDanger() {
@@ -896,7 +898,7 @@ const TacticsHUD = {
             `<p class="th-ars-mono">🎴 Draw: ${(S.deck || []).length} · ✋ Hand: ${(S.hand || []).length} · 🗑 Discard: ${(S.discard || []).length} · ⚡ ${avgCost} Avg</p>` +
             supLine +
             `</div>` +
-            `<div class="th-ars-box"><h4>✨ Run Charms (${charms.length}) ${typeof CharmSynergies !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:6px" onclick="CharmSynergies.openCodex()">✨ Sets</button>' : ''}</h4>${typeof CharmSynergies !== 'undefined' ? CharmSynergies.hudHtml(S) : ''}${charms.length ? `<ul>${charms.join('')}</ul>` : '<p class="muted">None equipped yet — visit Monty’s Shop or win fights!</p>'}</div>` +
+            `<div class="th-ars-box"><h4>✨ Run Charms (${charms.length}) ${typeof CharmSynergies !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:6px" onclick="CharmSynergies.openCodex()">✨ Sets</button>' : ''}${typeof RelicFusion !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:4px" onclick="RelicFusion.openModal(S)">⚗️ Fuse</button>' : ''}${typeof TurnReplay !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:4px" onclick="TurnReplay.openModal()">🎬 Replay</button>' : ''}</h4>${typeof CharmSynergies !== 'undefined' ? CharmSynergies.hudHtml(S) : ''}${charms.length ? `<ul>${charms.join('')}</ul>` : '<p class="muted">None equipped yet — visit Monty’s Shop or win fights!</p>'}</div>` +
             `<div class="th-ars-box"><h4>🌀 Rift Boons (${boons.length})</h4>${boons.length ? `<ul>${boons.join('')}</ul>` : '<p class="muted">No Rift Boons active — clear Elites or Rift nodes!</p>'}</div>` +
             `</div></section>`, null, S.screen === 'map' ? 'Back to Map' : 'Back to Fight');
         SFX.play?.('click');

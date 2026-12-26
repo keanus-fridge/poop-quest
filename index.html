@@ -13243,6 +13243,14 @@
     <script src="game/trophy-hall.js"></script>
     <link rel="stylesheet" href="game/perf-guard.css">
     <script src="game/perf-guard.js"></script>
+    <link rel="stylesheet" href="game/turn-replay.css">
+    <script src="game/turn-replay.js"></script>
+    <link rel="stylesheet" href="game/sewer-weather.css">
+    <script src="game/sewer-weather.js"></script>
+    <link rel="stylesheet" href="game/relic-fusion.css">
+    <script src="game/relic-fusion.js"></script>
+    <link rel="stylesheet" href="game/bounty-board.css">
+    <script src="game/bounty-board.js"></script>
 </head>
 
 <body>
@@ -17760,6 +17768,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof Formation !== 'undefined') Formation.onTurnStart(S);
                 if (typeof CompanionTrees !== 'undefined') CompanionTrees.onTurnStart(S);
                 if (typeof Constellation !== 'undefined') Constellation.onTurnStart(S);
+                if (typeof SewerWeather !== 'undefined') SewerWeather.onTurnStart(S);
+                if (typeof RelicFusion !== 'undefined') RelicFusion.onTurnStart(S);
                 if (typeof ComboEngine !== 'undefined') ComboEngine.resetTurn();
                 if (typeof PartySurvival !== 'undefined') { PartySurvival.ensure(S); PartySurvival.rollTarget(S); }
                 S.block = 0;
@@ -17826,6 +17836,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (S.turn === 1 && !S._spin && typeof Constellation !== 'undefined') Constellation.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof WeaponEvolution !== 'undefined') WeaponEvolution.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof ArmoryWing !== 'undefined') ArmoryWing.onFightStart(S);
+                if (S.turn === 1 && !S._spin && typeof TurnReplay !== 'undefined') TurnReplay.reset(S);
+                if (S.turn === 1 && !S._spin && typeof SewerWeather !== 'undefined') SewerWeather.rollForNode(S.mapCurrent, S);
+                if (S.turn === 1 && !S._spin && typeof RelicFusion !== 'undefined') RelicFusion.onFightStart(S);
                 if(S.enemy.rainEnergy){
                     S.energy++; S.enemy.rainEnergy=false;
                     G.addLog('Rain Check cashed in · +1 Energy','heal');
@@ -18481,6 +18494,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!ctx.preview && typeof CompanionTrees !== 'undefined') CompanionTrees.onAfterCard(card, S);
                 if (!ctx.preview && typeof Constellation !== 'undefined') Constellation.onAfterCard(card, S);
                 if (!ctx.preview && typeof WeaponEvolution !== 'undefined') WeaponEvolution.onAfterCard(card, S);
+                if (!ctx.preview && typeof SewerWeather !== 'undefined') SewerWeather.onAfterCard(card, S);
+                if (!ctx.preview && typeof RelicFusion !== 'undefined') RelicFusion.onAfterCard(card, S);
+                if (!ctx.preview && typeof TurnReplay !== 'undefined') TurnReplay.record('card', card.name, card.desc || '', S);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
                     G.drawCards(inkDraws);
@@ -18521,7 +18537,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     }
                     const outBlk = defBlk(amount);
                     const fmBlk = typeof Formation !== 'undefined' ? Formation.adjustBlock(outBlk, S) : outBlk;
-                    return typeof AscensionLadder !== 'undefined' ? AscensionLadder.adjustBlock(fmBlk, S) : fmBlk;
+                    const wxBlk = typeof SewerWeather !== 'undefined' ? SewerWeather.adjustBlock(fmBlk, S) : fmBlk;
+                    return typeof AscensionLadder !== 'undefined' ? AscensionLadder.adjustBlock(wxBlk, S) : wxBlk;
                 };
 
                 switch (card.sp) {
@@ -19117,7 +19134,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             if (S.bristolStance === 'pebble' || S.dietaryArchetype?.tag === 'COMPACTED BULK') { blkV = Math.round(blkV * 1.5); G.addLog('🛡 Pebble Carapace: +50% Block gained!', 'blk'); }
                             const rawBlk = defBlk(blkV);
                             const fmBlk = typeof Formation !== 'undefined' ? Formation.adjustBlock(rawBlk, S) : rawBlk;
-                            const totalBlk = typeof AscensionLadder !== 'undefined' ? AscensionLadder.adjustBlock(fmBlk, S) : fmBlk;
+                            const wxBlk = typeof SewerWeather !== 'undefined' ? SewerWeather.adjustBlock(fmBlk, S) : fmBlk;
+                            const totalBlk = typeof AscensionLadder !== 'undefined' ? AscensionLadder.adjustBlock(wxBlk, S) : wxBlk;
                             S.block += totalBlk;
                             G.updateBristol(-0.3);
                             G.spawnFloatingText('+' + totalBlk + ' BLK', window.innerWidth * 0.4, window.innerHeight * 0.4, '#7ab8ff');
@@ -19385,7 +19403,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!S._spin && typeof Formation !== 'undefined') {
                     finalRaw = Formation.scaleAttack(finalRaw, card, S);
                 }
-                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0) + (typeof CompanionTrees !== 'undefined' ? CompanionTrees.extraPierce(S) : 0) + (typeof Constellation !== 'undefined' ? Constellation.extraPierce() : 0) + (typeof WeaponEvolution !== 'undefined' ? WeaponEvolution.extraPierce(S) : 0);
+                if (!S._spin && typeof SewerWeather !== 'undefined') {
+                    finalRaw = SewerWeather.adjustAttack(finalRaw, card, S);
+                }
+                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0) + (typeof CompanionTrees !== 'undefined' ? CompanionTrees.extraPierce(S) : 0) + (typeof Constellation !== 'undefined' ? Constellation.extraPierce() : 0) + (typeof WeaponEvolution !== 'undefined' ? WeaponEvolution.extraPierce(S) : 0) + (typeof SewerWeather !== 'undefined' ? SewerWeather.extraPierce(S) : 0) + (typeof RelicFusion !== 'undefined' ? RelicFusion.extraPierce(S) : 0);
                 const abs = Math.min(Math.max(0, S.enemy.block - pierce), finalRaw);
                 const finalDmg = finalRaw - abs;
                 const hpDamage = Math.min(S.enemy.hp, finalDmg);
@@ -20185,6 +20206,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   if (typeof CharmSynergies !== 'undefined') CharmSynergies.onFightWon(S, atpGain);
                   if (typeof CompanionTrees !== 'undefined') CompanionTrees.onFightWon(S);
                   if (typeof Constellation !== 'undefined') Constellation.onFightWon(S);
+                  if (typeof RelicFusion !== 'undefined') RelicFusion.onFightWon(S);
+                  if (typeof BountyBoard !== 'undefined') {
+                      if ((S.turn || 1) <= 3) BountyBoard.onEvent('swiftWin', 1, S);
+                      if (typeof TacticsHUD !== 'undefined' && TacticsHUD.fight && Math.max(0, TacticsHUD.fight.startHp - (S.hero?.hp || 0)) === 0) BountyBoard.onEvent('flawless', 1, S);
+                  }
                   
                   const mintHeal = (S.charms?.includes('victory_mint') ? 2 : 0) + (S._throneVictoryHeal || 0);
                   const actualWinHeal = Math.min(mintHeal, Math.max(0, S.hero.maxHp - S.hero.hp));

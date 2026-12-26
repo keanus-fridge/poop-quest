@@ -217,6 +217,8 @@
                 if (typeof CharmSynergies !== 'undefined') CharmSynergies.onComboFired(st);
                 if (typeof BreakGauge !== 'undefined') BreakGauge.onComboFinisher(cur, st);
                 if (typeof WeaponEvolution !== 'undefined') WeaponEvolution.gainMastery(1, 'Combo Finisher', st);
+                if (typeof TurnReplay !== 'undefined') TurnReplay.record('combo', `${cur.icon} ${cur.name}`, parts.join(' · '), st);
+                if (typeof BountyBoard !== 'undefined') BountyBoard.onEvent('combo', 1, st);
             }
 
             // 2. Check 4-Card Overdrive Chain (once per turn -> +1 Refunded Energy!)

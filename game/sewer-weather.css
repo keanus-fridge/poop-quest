@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LV — DYNAMIC SEWER TIDE & DUNGEON WEATHER OVERLAY & CHIP
+   ═══════════════════════════════════════════════════════════════════════ */
+.sw-weather-chip {
+    display: inline-flex; align-items: center; gap: .26rem;
+    padding: .18rem .5rem; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--sw-ink, #9cc2d8) 55%, rgba(255,255,255,.14));
+    background: color-mix(in srgb, var(--sw-ink, #9cc2d8) 14%, rgba(10, 14, 22, .88));
+    color: var(--sw-ink, #dce8f2);
+    font: 700 .65rem/1 'JetBrains Mono', monospace;
+    cursor: pointer; white-space: nowrap;
+}
+.sw-weather-chip:hover { filter: brightness(1.18); }
+
+.sw-weather-fx {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
+}
+.sw-weather-fx[data-weather="high_tide"] {
+    background: linear-gradient(180deg, rgba(64, 206, 255, .04) 40%, rgba(44, 180, 235, .16) 100%);
+}
+.sw-weather-fx[data-weather="scalding_steam"] {
+    background: radial-gradient(ellipse at 50% 85%, rgba(255, 134, 62, .16), transparent 68%);
+}
+.sw-weather-fx[data-weather="acid_drizzle"] {
+    background: repeating-linear-gradient(-72deg, transparent 0 38px, rgba(125, 255, 102, .06) 38px 40px);
+}
+html.user-reduced-motion .sw-weather-fx { display: none; }
+
+#game-popover:has(.sw-modal) { width: min(640px, 94vw); max-width: min(640px, 94vw); }
+.sw-modal { display: grid; gap: .58rem; }
+.sw-sub { margin: 0; font: 500 .76rem/1.4 'Inter', sans-serif; color: #cfd8e4; }
+.sw-list { display: grid; gap: .42rem; }
+.sw-row {
+    padding: .52rem .72rem; border-radius: 9px; display: grid; gap: .18rem;
+    border: 1px solid rgba(255,255,255,.12); background: rgba(12, 17, 28, .75); opacity: .74;
+}
+.sw-row.is-on {
+    opacity: 1; border-color: var(--sw-ink, #5ee8ff);
+    background: linear-gradient(125deg, color-mix(in srgb, var(--sw-ink, #5ee8ff) 18%, #101624), rgba(10, 14, 22, .95));
+}
+.sw-row strong { font: 800 .8rem 'Cinzel', serif; color: var(--sw-ink, #5ee8ff); }
+.sw-row small { font: 500 .72rem/1.35 'Inter', sans-serif; color: #e8e2d4; }

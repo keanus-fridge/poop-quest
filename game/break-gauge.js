@@ -145,6 +145,8 @@
                 this._triggerBreak(foe);
                 if (typeof WeaponEvolution !== 'undefined') WeaponEvolution.gainMastery(2, 'Poise Break', state);
                 if (typeof UXPolish !== 'undefined') UXPolish.rumble('stagger');
+                if (typeof TurnReplay !== 'undefined') TurnReplay.record('stagger', `💥 ${foe.name} STAGGERED!`, '+35% DMG & next turn skipped!', state);
+                if (typeof BountyBoard !== 'undefined') BountyBoard.onEvent('stagger', 1, state);
                 return true;
             }
             this.render();
