@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXX (ACT XVIII) — 16-BOSS PHASE II METAMORPHOSIS GALLERY
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bpc-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.bpc-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.bpc-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.bpc-pills, .bpc-phase-sw { display: flex; gap: 6px; flex-wrap: wrap; }
+.bpc-pill, .bpc-sw {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.bpc-pill.on, .bpc-sw.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.bpc-sw.on.p2 { background: linear-gradient(90deg, #ff5f6d, #ffc371); color: #160c10; border-color: #ff9c7a; }
+.bpc-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    max-height: 390px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.bpc-card {
+    background: linear-gradient(180deg, #131a29, #0d121d); border: 1px solid #2a3954; border-radius: 10px;
+    padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+}
+.bpc-card.is-p2 { border-color: #9e4756; box-shadow: inset 0 0 18px rgba(255, 86, 108, 0.10); }
+.bpc-top { display: flex; gap: 10px; align-items: center; }
+.bpc-thumb {
+    width: 58px; height: 58px; flex: 0 0 58px; border-radius: 8px; border: 1px solid #354767;
+    background-color: #090d16; background-position: 0 0; background-repeat: no-repeat;
+    image-rendering: auto;
+}
+.bpc-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bpc-name { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.bpc-name strong { font-size: 13px; color: #f6e7c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bpc-hp { font-size: 11px; font-weight: 800; color: #ff8e8e; white-space: nowrap; }
+.bpc-sub { font-size: 11px; color: #9db2d3; }
+.bpc-sub b { color: #ffd25a; }
+.bpc-wks { display: flex; gap: 5px; flex-wrap: wrap; }
+.bpc-wk {
+    font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+    background: #1d2a42; color: #7ae6ff; border: 1px solid #355880;
+}
+.bpc-moves { margin: 0; padding-left: 16px; font-size: 11px; color: #d0dcf2; display: flex; flex-direction: column; gap: 2px; }
+.bpc-foot { display: flex; justify-content: flex-end; }
+.bpc-spar {
+    background: #1b2840; color: #ffd25a; border: 1px solid #594a22; border-radius: 7px;
+    padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.bpc-spar:hover { background: #ffd25a; color: #111622; }

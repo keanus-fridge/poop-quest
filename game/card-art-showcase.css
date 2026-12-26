@@ -1,0 +1,58 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXII (ACT XVIII) — 81-CARD CINEMA THEATER & SVG PROP STUDIO
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.cas-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.cas-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.cas-stage {
+    display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 12px;
+    background: radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--cas-ink) 20%, #101624), #0c111d 68%);
+    border: 1px solid color-mix(in srgb, var(--cas-ink) 55%, #2a3954);
+}
+.cas-stage-vis {
+    position: relative; width: 132px; height: 104px; flex: 0 0 132px; border-radius: 10px;
+    background: #080c15; border: 1px solid #2b3a55; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+}
+.cas-stage-prop { width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; }
+.cas-stage-prop svg { width: 100%; height: 100%; filter: drop-shadow(0 0 10px var(--cas-ink)); }
+.cas-stage-prop.pop { animation: casPop 0.45s cubic-bezier(.22, 1.32, .36, 1); }
+@keyframes casPop {
+    0% { transform: scale(0.55) rotate(-14deg); opacity: 0.3; }
+    60% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); }
+}
+.cas-stamp {
+    position: absolute; bottom: 4px; right: 6px; font-size: 10px; font-weight: 900;
+    color: var(--cas-ink); text-shadow: 0 1px 4px #000; letter-spacing: 0.5px;
+}
+.cas-stage-info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.cas-shead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cas-shead strong { font-size: 16px; color: #fff0c8; }
+.cas-shead span { font-size: 12px; font-weight: 800; color: #7ae6ff; }
+.cas-stag { font-size: 12px; color: #d5e2f7; }
+.cas-specs { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: #9db2d3; }
+.cas-specs b { color: #ffd25a; }
+.cas-play {
+    align-self: flex-start; background: linear-gradient(90deg, #ffd25a, #ff9d47); color: #141210;
+    border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 900; cursor: pointer;
+}
+.cas-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.cas-pill {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 4px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.cas-pill.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.cas-grid {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px;
+    max-height: 235px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.cas-tile {
+    background: #101726; border: 1px solid #263552; border-radius: 8px; padding: 6px 5px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    color: #d9e5f9;
+}
+.cas-tile.on, .cas-tile:hover { border-color: var(--cas-ink); background: #182238; }
+.cas-ico { width: 38px; height: 34px; display: flex; align-items: center; justify-content: center; }
+.cas-ico svg { width: 100%; height: 100%; }
+.cas-tname { font-size: 10px; font-weight: 700; text-align: center; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }

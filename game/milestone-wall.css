@@ -1,0 +1,37 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXIII (ACT XVIII) — 75-SYSTEM SOVEREIGN COMMAND MATRIX
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.mw-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.mw-shell { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.mw-banner {
+    padding: 11px 14px; border-radius: 12px;
+    background: linear-gradient(120deg, #1b172c, #11192a 60%, #10242d);
+    border: 1px solid #c99d3b; display: flex; flex-direction: column; gap: 8px;
+}
+.mw-btop { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mw-btop strong { font-size: 14px; color: #ffe184; }
+.mw-btop span { font-size: 11px; font-weight: 800; color: #5df2a2; letter-spacing: 0.4px; }
+.mw-bar { height: 9px; border-radius: 999px; background: #0a0f1a; border: 1px solid #2e3e5e; overflow: hidden; }
+.mw-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd25a, #5ce2ff, #5df2a2); border-radius: 999px; }
+.mw-kpis { display: flex; flex-wrap: wrap; gap: 6px; }
+.mw-kpis span {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #0d1422; border: 1px solid #2b3b5a; color: #dbe6fa;
+}
+.mw-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    max-height: 330px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.mw-dom {
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 7px;
+}
+.mw-dom h4 { margin: 0; font-size: 12px; color: #ffd25a; }
+.mw-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.mw-chip {
+    background: #172136; color: #e2ecff; border: 1px solid #2c3e60; border-radius: 7px;
+    padding: 5px 7px; font-size: 11px; font-weight: 700; text-align: left; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mw-chip:hover { background: #ffd25a; color: #111622; border-color: #ffe494; }
