@@ -33,6 +33,7 @@
         { id: 'unlock_radar',  cat: 'progression', icon: '📡', name: 'Next-Unlock Radar',         desc: 'Live Distance to Closest Vault Items, Stars & Foils', run: () => UnlockRadar?.openModal?.() },
         { id: 'weapon_evo',    cat: 'progression', icon: '⚔️', name: 'Weapon Evolution Tree',     desc: 'Track mid-run Mk I → Mk II → ✦ ASCENDED progress', run: () => WeaponEvolution?.openModal?.() },
         { id: 'weapon_codex',  cat: 'progression', icon: '🗡️', name: '7-Weapon Arsenal Codex',    desc: 'Inspect all 7 Starting Weapons, Tiers & 1-Click Equip', run: () => WeaponCodex?.openModal?.(S) },
+        { id: 'weapon_matchups', cat: 'progression', icon: '⚖️', name: '7-Weapon Asc X Tiers',     desc: 'Compare Safety, Burst, Poise & Asc X Viability Across All 7', run: () => WeaponMatchups?.openModal?.('ascX') },
         { id: 'pantheon_codex', cat: 'progression', icon: '⚡', name: 'Pantheon & Overdrive Shrine', desc: '8 Summons, 4 Tier-9 Resonances & 6 Armable Ultimates', run: () => PantheonCodex?.openModal?.('summons') },
 
         // Deck & Modes
@@ -44,6 +45,7 @@
         { id: 'dps_lab',       cat: 'deck', icon: '🔬', name: 'DPS Scaling & Crit Lab',    desc: 'Interactive Sliders for STR/Multi-Hit/Vuln/Stagger/Momentum', run: () => DpsLab?.openModal?.() },
         { id: 'status_lab',    cat: 'deck', icon: '⚗️', name: 'Status, Stance & Form Lab', desc: 'Simulate Bristol Stances, Squad Formations, DoTs & Live Sync', run: () => StatusLab?.openModal?.() },
         { id: 'energy_planner', cat: 'deck', icon: '⚡', name: 'Energy Curve & Tempo Lab',  desc: 'Mana-Bucket Histogram, 4-Card Overdrive Odds & Bottlenecks', run: () => EnergyPlanner?.openModal?.(S) },
+        { id: 'stress_guard',  cat: 'deck', icon: '🌡️', name: 'Stress Meltdown Forecaster', desc: '5-Turn Bristol & Pro Hard Stress Curve + Cleanse Cadence', run: () => StressGuard?.openModal?.() },
         { id: 'poison_burn_calc', cat: 'deck', icon: '☠️', name: '5-Turn DoT Lethal Solver', desc: 'Multi-Turn Poison/Burn Decay, Venom Rupture & Lethal Turn', run: () => PoisonBurnCalc?.openModal?.() },
         { id: 'combo_trainer', cat: 'deck', icon: '🔥', name: '8-Combo Live Sparring Dojo', desc: 'Pre-Deals Any Setup → Finisher Hand Into 999 HP Sparring', run: () => ComboTrainer?.openModal?.() },
         { id: 'triage_planner', cat: 'deck', icon: '🩺', name: 'Field Triage Commander',   desc: 'Manage Finite Supplies · Out-of-Combat Heal & Ally Revive', run: () => TriagePlanner?.openModal?.(S) },
@@ -97,6 +99,7 @@
         { id: 'run_summary_card', cat: 'archive', icon: '🏆', name: '100th-Wave Build Plaque', desc: 'Export 1200×675 HD Loadout PNG & Shareable PQFULL1: Code', run: () => RunSummaryCard?.openModal?.(S) },
         { id: 'archive',       cat: 'archive', icon: '📜', name: 'Veteran Run Archive',       desc: 'Hall of Records, Win Rate, Endless & Copy Builds', run: () => VeteranArchive?.open?.('all') },
         { id: 'save_vault',    cat: 'archive', icon: '💾', name: 'Portable Save Vault',       desc: 'Checksum PQSV1: Export/Import (Desktop ↔ GitHub Pages)', run: () => SaveVault?.openModal?.() },
+        { id: 'archive_export', cat: 'archive', icon: '🧾', name: 'Career Telemetry Exporter', desc: '1-Click Full-Career Markdown & JSON Dossier Clipboard Export', run: () => ArchiveExport?.openModal?.() },
         { id: 'decade_chronicle', cat: 'archive', icon: '🏛️', name: '10-Act Chronicle (62 Waves)', desc: 'Interactive Decade Tour Across All 10 Acts & 43 Systems', run: () => DecadeChronicle?.openModal?.() },
 
         // Modes & Sandbox
@@ -104,6 +107,7 @@
         { id: 'dummy',         cat: 'modes', icon: '🥊', name: 'Sparring Arena Dummy',      desc: 'Zero-risk 999 HP Automaton to test combos & mods!', run: () => TrainingDummy?.enter?.() },
         { id: 'parry_dojo',    cat: 'modes', icon: '🛡️', name: 'Parry & QTE Reflex Dojo',   desc: 'Live 60fps Timing Bar Mini-Game · 3 Speed Tiers & Streaks', run: () => ParryDojo?.openModal?.() },
         { id: 'tactical_puzzles', cat: 'modes', icon: '🧩', name: '6 Pro Hard Lethal Puzzles', desc: 'Solve 3-Energy Lethal, Poise & Strip Scenarios (+35 XP Each)', run: () => TacticalPuzzles?.openModal?.(0) },
+        { id: 'draft_simulator', cat: 'modes', icon: '🎴', name: '3-Card Draft Pick Trainer', desc: 'Practice Pro Hard Synergy Draft Picks With Live IQ Scoring', run: () => DraftSimulator?.openModal?.(S, true) },
         { id: 'boss_theater',  cat: 'modes', icon: '🏟️', name: '16-Boss Practice Theater',  desc: 'Mastery Tracker & Zero-Risk Rehearsal vs any Boss!', run: () => BossTheater?.openModal?.() },
         { id: 'arena_director', cat: 'modes', icon: '🎬', name: 'Arena Sandbox Director',    desc: 'Pick Biome + Weather + Boss & Launch Custom Zero-Risk Duels', run: () => ArenaDirector?.openModal?.() },
         { id: 'gauntlet_builder', cat: 'modes', icon: '🏗️', name: 'Custom Gauntlet Architect', desc: 'Compose 1–5 Boss Playlists, Weather & PQGB1: Codes', run: () => GauntletBuilder?.openModal?.() },
