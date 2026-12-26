@@ -94,6 +94,7 @@
             this.clearTargetBox();
             this.syncPill();
             this.highlightHand();
+            if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.resetFight();
         },
 
         resetTurn() {
@@ -169,9 +170,11 @@
                 }
 
                 let dealtBonus = 0;
-                const rawDmg = cur.venomDetonate
+                const momMult = typeof ImpactPhysics !== 'undefined' ? ImpactPhysics.comboMultiplier() : 1;
+                const baseRawDmg = cur.venomDetonate
                     ? Math.max(cur.bonusDmg, Number(st.enemy.buffs?.poison) || 0)
                     : cur.bonusDmg;
+                const rawDmg = baseRawDmg > 0 ? Math.round(baseRawDmg * momMult) : 0;
                 if (rawDmg > 0 && st.enemy.hp > 0 && (card.type === 'attack' || cur.finisher === 'attack')) {
                     const preHp = st.enemy.hp;
                     const preBlk = st.enemy.block || 0;
@@ -209,6 +212,7 @@
                     G.spawnFloatingText?.('enemy-box', `${cur.icon} ${cur.name}!`, 'ft-damage');
                 }
                 this.fx(cur, this._turnChain);
+                if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.onComboFinisher(cur, dealtBonus);
             }
 
             // 2. Check 4-Card Overdrive Chain (once per turn -> +1 Refunded Energy!)

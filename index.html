@@ -13201,6 +13201,8 @@
     <script src="game/daily-seed.js"></script>
     <link rel="stylesheet" href="game/combo-engine.css">
     <script src="game/combo-engine.js"></script>
+    <link rel="stylesheet" href="game/impact-physics.css">
+    <script src="game/impact-physics.js"></script>
 </head>
 
 <body>
@@ -17454,6 +17456,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof BossPhases !== 'undefined') BossPhases.clear();
                 if (typeof FieldKit !== 'undefined') FieldKit.clear();
                 if (typeof ComboEngine !== 'undefined') ComboEngine.resetFight();
+                if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.resetFight();
                 S._bookDrawn=null;
                 G.applyHeroWeaponArt();
                 S._fightZoneId = zoneId;
@@ -19148,6 +19151,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     return;
                 }
                 if (hpDamage>0) Dojo.mute();
+                if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.onHit(hpDamage, abs, card);
                 G.checkBossPhaseTransition();
                 G.syncEnemyIntent();
 
@@ -19940,6 +19944,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                       lootCont.appendChild(div);
                   });
                   if (typeof TacticsHUD !== 'undefined') TacticsHUD.onVictory(lootCont);
+                  if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.syncMomentumHUD();
                   if (typeof Progression !== 'undefined') Progression.onFightWon(S.enemy, lootCont);
 
                   if (S._pendingLevelUps > 0) {

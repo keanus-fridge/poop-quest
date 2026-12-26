@@ -378,6 +378,7 @@ const TacticsHUD = {
             G.addLog(`🛡 Iron Counter Mutator: Parry restored +${heal} HP & +1 Limit Charge!`, 'heal');
         }
         this.banter('parry');
+        if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.onParry();
     },
 
     syncDanger() {
