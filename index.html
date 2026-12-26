@@ -13263,6 +13263,14 @@
     <script src="game/weekly-spire.js"></script>
     <link rel="stylesheet" href="game/affinity-codex.css">
     <script src="game/affinity-codex.js"></script>
+    <link rel="stylesheet" href="game/command-hub.css">
+    <script src="game/command-hub.js"></script>
+    <link rel="stylesheet" href="game/intent-coach.css">
+    <script src="game/intent-coach.js"></script>
+    <link rel="stylesheet" href="game/milestone-toast.css">
+    <script src="game/milestone-toast.js"></script>
+    <link rel="stylesheet" href="game/card-codex.css">
+    <script src="game/card-codex.js"></script>
 </head>
 
 <body>
@@ -20933,6 +20941,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof ComboEngine !== 'undefined') ComboEngine.highlightHand();
                 if (typeof BreakGauge !== 'undefined') { BreakGauge.render(); BreakGauge.highlightHand(); }
                 if (typeof BiomeProps !== 'undefined') BiomeProps.render();
+                if (typeof IntentCoach !== 'undefined') IntentCoach.syncHud(S);
             },
             addLog(msg, cls = '') {
                 BattleBook.event(msg,cls);

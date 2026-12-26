@@ -993,6 +993,7 @@ const Progression = {
             }
             l.textContent = '📖 Lore';
         }
+        if (typeof CommandHub !== 'undefined') CommandHub.syncHouseButton();
         if (typeof Constellation !== 'undefined') {
             let conBtn = document.getElementById('pg-house-constellation-btn');
             if (!conBtn) {

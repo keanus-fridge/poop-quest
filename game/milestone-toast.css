@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXVI — JRPG MILESTONE & ACHIEVEMENT TOAST RIBBON
+   ═══════════════════════════════════════════════════════════════════════ */
+.mt-ribbon {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 99992; pointer-events: none;
+    display: flex; align-items: center; gap: .62rem;
+    padding: .52rem 1.05rem; border-radius: 12px;
+    border: 1px solid var(--mt-ink, #ffd466);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mt-ink, #ffd466) 22%, #121624), rgba(8, 11, 18, .96));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .65), 0 0 22px color-mix(in srgb, var(--mt-ink, #ffd466) 35%, transparent);
+    animation: mtSlideIn .28s cubic-bezier(.16, .88, .26, 1) both;
+}
+.mt-ico { font-size: 1.35rem; line-height: 1; }
+.mt-copy { display: grid; gap: .08rem; }
+.mt-copy strong { font: 800 .84rem 'Cinzel', serif; color: var(--mt-ink, #ffe488); letter-spacing: .04em; }
+.mt-copy small { font: 500 .7rem 'Inter', sans-serif; color: #e8e2d4; }
+@keyframes mtSlideIn {
+    from { opacity: 0; transform: translate(-50%, -18px) scale(.94); }
+    to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+html.user-reduced-motion .mt-ribbon { animation: none; }

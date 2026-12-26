@@ -57,6 +57,7 @@
             if (newRank > prevRank) {
                 const st = COMP_STORIES[compId];
                 G.addLog?.(`💖 AFFINITY RANK UP · ${st.icon} ${st.name} reached Rank ${newRank}/5! New Campfire Story unlocked!`, 'heal');
+                if (typeof MilestoneToast !== 'undefined') MilestoneToast.push(`AFFINITY RANK ${newRank}/5 · ${st.name}!`, 'New Campfire Bond Story unlocked in Lore Codex!', '💖', st.ink);
             }
             return map[compId];
         },

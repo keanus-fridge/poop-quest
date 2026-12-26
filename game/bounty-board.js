@@ -97,6 +97,7 @@
                 c.payout(state);
                 G.addLog?.(`🎯 BOUNTY CLAIMED · ${c.name.toUpperCase()}! Earned ${c.rewardLabel}!`, 'heal');
                 G.spawnFloatingText?.('hero-box', `🎯 BOUNTY CLAIMED!`, 'ft-heal');
+                if (typeof MilestoneToast !== 'undefined') MilestoneToast.push(`BOUNTY CLAIMED · ${c.name}!`, `Earned ${c.rewardLabel}`, '🎯', '#ffd466');
                 SFX.play?.('loot');
                 this.syncMapButton(state);
                 return true;

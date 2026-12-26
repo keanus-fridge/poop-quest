@@ -1,0 +1,29 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXV — LIVE ENEMY TELEGRAPH COUNTERPLAY COACH & THREAT PILL
+   ═══════════════════════════════════════════════════════════════════════ */
+.ic-threat-pill {
+    display: inline-flex; align-items: center; gap: .25rem;
+    padding: .18rem .52rem; border-radius: 999px;
+    border: 1px solid rgba(130, 232, 200, .55); background: rgba(18, 42, 36, .88); color: #a8ffe0;
+    font: 800 .64rem/1 'JetBrains Mono', monospace; cursor: pointer; white-space: nowrap;
+}
+.ic-threat-pill[data-tone="danger"] {
+    border-color: rgba(255, 102, 102, .75); background: rgba(68, 16, 22, .92); color: #ffb4b4;
+}
+.ic-threat-pill[data-tone="stagger"] {
+    border-color: #ffe066; background: rgba(74, 52, 12, .92); color: #fff2a8;
+}
+.ic-threat-pill[data-tone="parry"] {
+    border-color: #68f0b8; background: rgba(14, 52, 42, .92); color: #b8ffe4;
+}
+#game-popover:has(.ic-modal) { width: min(680px, 94vw); max-width: min(680px, 94vw); }
+.ic-modal { display: grid; gap: .62rem; }
+.ic-banner {
+    padding: .62rem .8rem; border-radius: 10px; display: grid; gap: .22rem;
+    border: 1px solid rgba(255, 212, 118, .4); background: rgba(14, 20, 32, .92);
+}
+.ic-banner[data-tone="danger"] { border-color: rgba(255, 98, 98, .7); background: rgba(52, 14, 20, .92); }
+.ic-banner[data-tone="parry"]  { border-color: rgba(104, 240, 184, .65); background: rgba(12, 40, 34, .92); }
+.ic-banner strong { font: 800 .9rem 'Cinzel', serif; color: #fff4d2; }
+.ic-banner span { font: 600 .72rem 'JetBrains Mono', monospace; color: #c8d6e4; }
+.ic-tips { margin: 0; padding-left: 1.15rem; display: grid; gap: .38rem; font: 500 .78rem/1.45 'Inter', sans-serif; color: #eee8da; }

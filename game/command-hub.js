@@ -1,0 +1,142 @@
+// ═══════════════════════════════════════════════════════════════════════
+// POOP QUEST: SACRED FLUSH — VETERAN'S CUT (WAVE LXIV — ACT IV)
+// UNIVERSAL COMMAND HUB & QUICK-LAUNCHER ([K] / CTRL+K)
+// Instant 1-Click Access to All Progression, Deck, Archive & Sandbox Tools
+// ═══════════════════════════════════════════════════════════════════════
+(function () {
+    'use strict';
+
+    const ACTIONS = [
+        // Progression & Builds
+        { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
+        { id: 'trees',         cat: 'progression', icon: '🐾', name: 'Companion Skill Trees',     desc: 'Divergent 2-Branch specs for all 9/9 Companions', run: () => CompanionTrees?.openModal?.() },
+        { id: 'armory',        cat: 'progression', icon: '⚒️', name: 'Underground Armory',        desc: 'Pre-socket Starting Rune, Belt Loadout & Pacts', run: () => ArmoryWing?.openModal?.() },
+        { id: 'ascension',     cat: 'progression', icon: '🔥', name: 'Ascension Ladder (I–X)',    desc: '10-Tier escalating mastery tracked per Hero Skin', run: () => AscensionLadder?.openSelector?.() },
+        { id: 'trophies',      cat: 'progression', icon: '🏆', name: '50-Trophy Hall & Frames',   desc: 'Unlock 50 Trophies & Animated Metallic Card Frames', run: () => TrophyHall?.openModal?.('all') },
+        { id: 'weapon_evo',    cat: 'progression', icon: '⚔️', name: 'Weapon Evolution Tree',     desc: 'Track mid-run Mk I → Mk II → ✦ ASCENDED progress', run: () => WeaponEvolution?.openModal?.() },
+
+        // Deck & Modes
+        { id: 'analytics',     cat: 'deck', icon: '📊', name: 'Live Deck Analytics',       desc: 'Mana-Curve Graph, Type Balance & Draft Coach', run: () => DeckAnalytics?.openModal?.() },
+        { id: 'blueprints',    cat: 'deck', icon: '📐', name: 'Deck Blueprints Vault',     desc: 'Load 12-card Archetypes or share PQBP: codes', run: () => DeckBlueprints?.openModal?.() },
+        { id: 'card_codex',    cat: 'deck', icon: '📚', name: '81-Card Encyclopedia',      desc: 'Search & inspect all 81 cards with bespoke SVG art', run: () => CardCodex?.openModal?.() },
+        { id: 'sealed',        cat: 'deck', icon: '🎴', name: 'Sealed Gauntlet Draft',     desc: 'Draft a custom 12-card deck from scratch (+45 ATP)', run: () => SealedDraft?.start?.(S) },
+        { id: 'fusion',        cat: 'deck', icon: '⚗️', name: 'Cursed Relic Fusion Forge', desc: 'Fuse 2 Run Charms into 1 Mythic Hybrid Relic', run: () => RelicFusion?.openModal?.(S) },
+        { id: 'bounties',      cat: 'deck', icon: '🎯', name: 'Monty’s Bounty Board',      desc: 'Accept 6 live In-Run Side Quests for instant loot', run: () => BountyBoard?.openBoard?.(S) },
+
+        // Archives, Lore & Replay
+        { id: 'lore',          cat: 'archive', icon: '📖', name: 'Lore & 9/9 Affinity Bonds', desc: '45 Campfire Story Cutscenes & 6 World Chronicles', run: () => AffinityCodex?.openModal?.('bonds') },
+        { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
+        { id: 'poster',        cat: 'archive', icon: '🖼️', name: 'HD PNG Victory Poster',     desc: 'Export a crisp 1200×675 gilded run plaque', run: () => VictoryPoster?.openPreview?.() },
+        { id: 'archive',       cat: 'archive', icon: '📜', name: 'Veteran Run Archive',       desc: 'Hall of Records, Win Rate, Endless & Copy Builds', run: () => VeteranArchive?.open?.('all') },
+
+        // Modes & Sandbox
+        { id: 'weekly',        cat: 'modes', icon: '📅', name: 'Weekly Spire Challenge',    desc: 'Global ISO-Week Seed + 6 Endless Boss Affixes', run: () => WeeklySpire?.openModal?.() },
+        { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },
+        { id: 'mods',          cat: 'modes', icon: '🧩', name: 'JSON Card/Boss Mod Lab',    desc: 'Author, import & playtest custom Cards & Bosses', run: () => ModSandbox?.openModal?.() },
+        { id: 'perf',          cat: 'modes', icon: '⚡', name: 'Performance Quality Seal',  desc: 'Live sub-8ms FPS & Frame-Budget Audit', run: () => PerfGuard?.openModal?.() }
+    ];
+
+    const CommandHub = {
+        ACTIONS,
+        _bound: false,
+        stats: { opens: 0, launches: 0 },
+
+        bindHotkey() {
+            if (this._bound) return;
+            this._bound = true;
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target?.tagName || '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea') return;
+                if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey || (!e.altKey && !e.shiftKey && !document.getElementById('game-popover')?.matches(':popover-open')))) {
+                    if (e.ctrlKey || e.metaKey) e.preventDefault();
+                    this.openModal();
+                }
+            });
+        },
+
+        launch(id) {
+            const act = ACTIONS.find(a => a.id === id);
+            if (!act) return false;
+            this.stats.launches++;
+            try { act.run(); } catch (_) { return false; }
+            return true;
+        },
+
+        filter(query = '', cat = 'all') {
+            const q = String(query || '').trim().toLowerCase();
+            return ACTIONS.filter(a => (cat === 'all' || a.cat === cat) && (!q || `${a.name} ${a.desc} ${a.cat}`.toLowerCase().includes(q)));
+        },
+
+        renderGrid(query = '', cat = 'all') {
+            const list = this.filter(query, cat);
+            if (!list.length) return `<p class="chub-empty">No matching tools found for "${query}".</p>`;
+            return list.map(a =>
+                `<button type="button" class="chub-item" data-cat="${a.cat}" onclick="CommandHub.launch('${a.id}')">` +
+                `<span class="chub-ico">${a.icon}</span>` +
+                `<span class="chub-copy"><strong>${a.name}</strong><small>${a.desc}</small></span></button>`
+            ).join('');
+        },
+
+        syncSearch(val) {
+            const modal = document.querySelector('#game-popover .chub-modal');
+            if (!modal) return;
+            const cat = modal.dataset.cat || 'all';
+            const grid = modal.querySelector('.chub-grid');
+            if (grid) grid.innerHTML = this.renderGrid(val, cat);
+        },
+
+        setCat(cat) {
+            const modal = document.querySelector('#game-popover .chub-modal');
+            if (!modal) return;
+            modal.dataset.cat = cat;
+            modal.querySelectorAll('.chub-tab').forEach(b => b.classList.toggle('is-on', b.dataset.c === cat));
+            const q = modal.querySelector('.chub-search')?.value || '';
+            const grid = modal.querySelector('.chub-grid');
+            if (grid) grid.innerHTML = this.renderGrid(q, cat);
+        },
+
+        syncHouseButton() {
+            const bar = document.querySelector('#s-house .room-quick-bar');
+            if (!bar) return;
+            let btn = document.getElementById('pg-house-hub-btn');
+            if (!btn) {
+                btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'pg-house-hub-btn';
+                btn.className = 'rq-btn chub-house-btn';
+                btn.onclick = () => this.openModal();
+                bar.prepend(btn);
+            }
+            btn.textContent = '⚡ Hub [K]';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 20 Veteran systems (Constellation, Trees, Armory, 81-Card Codex, Weekly Spire, 2P Co-Op & Mod Lab)!';
+        },
+
+        openModal(cat = 'all') {
+            if (typeof G === 'undefined' || typeof G.popShow !== 'function') return false;
+            this.stats.opens++;
+            const tabs = [
+                { id: 'all', lbl: `All (${ACTIONS.length})` },
+                { id: 'progression', lbl: '⚔️ Progression' },
+                { id: 'deck', lbl: '🎴 Deck & Forge' },
+                { id: 'archive', lbl: '📜 Lore & Replay' },
+                { id: 'modes', lbl: '🧩 Modes & Lab' }
+            ].map(t => `<button type="button" class="chub-tab${cat === t.id ? ' is-on' : ''}" data-c="${t.id}" onclick="CommandHub.setCat('${t.id}')">${t.lbl}</button>`).join('');
+
+            G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
+                `<section class="chub-modal" data-cat="${cat}">` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 20 Veteran systems (e.g. Constellation, Codex, Blueprints, 2P, Mods)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-tabs">${tabs}</div>` +
+                `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
+                `</section>`, null, 'Close Hub');
+            SFX.play?.('click');
+            return true;
+        }
+    };
+
+    window.CommandHub = CommandHub;
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => CommandHub.bindHotkey(), { once: true });
+    } else {
+        CommandHub.bindHotkey();
+    }
+})();

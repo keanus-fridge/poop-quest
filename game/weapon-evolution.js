@@ -96,6 +96,7 @@
                 const wName = this.weaponObj(state)?.name || 'Weapon';
                 G.addLog?.(`⚔️ WEAPON EVOLVED · ${wName} → ${info.tag}! (${info.desc})`, 'heal');
                 G.spawnFloatingText?.('hero-box', `⚔️ ${info.tag} EVOLVED!`, 'ft-heal');
+                if (typeof MilestoneToast !== 'undefined') MilestoneToast.push(`WEAPON EVOLVED · ${info.tag}!`, `${wName}: ${info.desc}`, '⚔️', info.ink);
                 if (typeof ImpactPhysics !== 'undefined') {
                     ImpactPhysics.spawnBurst('hero', info.ink, 36, { power: 1.3, hex: true });
                     ImpactPhysics.popNumber('hero', `⚔️ ${wName.toUpperCase()} ${info.tag}!`, 'crit', info.ink);

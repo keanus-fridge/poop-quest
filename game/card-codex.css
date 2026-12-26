@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXVII — GRAND 81-CARD ENCYCLOPEDIA MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ccx-modal) { width: min(960px, 96vw); max-width: min(960px, 96vw); }
+.ccx-modal { display: grid; gap: .6rem; }
+.ccx-search {
+    width: 100%; box-sizing: border-box; padding: .46rem .72rem; border-radius: 9px;
+    border: 1px solid rgba(255, 212, 118, .35); background: rgba(8, 12, 20, .92); color: #fff4d2;
+    font: 600 .76rem 'Inter', sans-serif;
+}
+.ccx-tabs { display: flex; flex-wrap: wrap; gap: .34rem; }
+.ccx-tab {
+    padding: .28rem .62rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(14, 19, 30, .8); color: #ced8e6; font: 700 .68rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.ccx-tab.is-on { background: #ffd066; color: #1a1004; border-color: #fff2b8; }
+.ccx-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .46rem;
+    max-height: 390px; overflow-y: auto; padding-right: 4px;
+}
+.ccx-card {
+    display: grid; grid-template-columns: 54px 1fr; gap: .5rem; align-items: center;
+    padding: .48rem .56rem; border-radius: 9px;
+    border: 1px solid color-mix(in srgb, var(--ccx-ink, #ffd066) 40%, rgba(255,255,255,.12));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--ccx-ink, #ffd066) 11%, #111624), rgba(10, 14, 22, .95));
+}
+.ccx-art {
+    width: 54px; height: 54px; border-radius: 8px; display: grid; place-items: center;
+    background: radial-gradient(circle, color-mix(in srgb, var(--ccx-ink, #ffd066) 28%, #161828), #090c14);
+    border: 1px solid color-mix(in srgb, var(--ccx-ink, #ffd066) 40%, transparent);
+    overflow: hidden;
+}
+.ccx-svg { width: 44px; height: 44px; }
+.ccx-body { display: grid; gap: .12rem; min-width: 0; }
+.ccx-head { display: flex; justify-content: space-between; align-items: center; gap: .3rem; }
+.ccx-head strong { font: 800 .74rem 'Cinzel', serif; color: #fff4d2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ccx-head span { font: 800 .7rem 'JetBrains Mono', monospace; color: #ffe078; flex: none; }
+.ccx-meta { font: 700 .56rem 'JetBrains Mono', monospace; color: var(--ccx-ink, #9ec0d8); letter-spacing: .04em; }
+.ccx-body p { margin: 0; font: 500 .66rem/1.3 'Inter', sans-serif; color: #d6e0ec; }
+.ccx-empty { grid-column: 1 / -1; text-align: center; color: #aebcc9; font: 600 .78rem 'Inter', sans-serif; padding: 1rem; }
+@media (max-width: 820px) { .ccx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .ccx-grid { grid-template-columns: 1fr; } }
