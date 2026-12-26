@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCVIII — FULL COMBAT CHRONICLE & EVENT FILTER ("BATTLE LOG+")
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bc-modal) { width: min(840px, 95vw); max-width: min(840px, 95vw); }
+.bc-modal { display: grid; gap: .48rem; }
+.bc-top { display: grid; grid-template-columns: 1fr auto; gap: .45rem; }
+.bc-search { padding: .42rem .66rem; border-radius: 8px; border: 1px solid rgba(255,214,120,.34); background: rgba(9,13,22,.94); color: #fff4d2; font: 600 .74rem 'Inter', sans-serif; }
+.bc-exp { padding: .42rem .72rem; border-radius: 8px; border: 1px solid rgba(255,214,120,.5); background: rgba(255,214,120,.14); color: #fff2c4; font: 700 .68rem 'JetBrains Mono', monospace; cursor: pointer; }
+.bc-tabs { display: flex; flex-wrap: wrap; gap: .3rem; }
+.bc-tab { padding: .26rem .56rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(12,17,28,.88); color: #cbd7e7; font: 700 .64rem 'JetBrains Mono', monospace; cursor: pointer; }
+.bc-tab.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+.bc-list { display: grid; gap: .26rem; max-height: 280px; overflow-y: auto; padding-right: 4px; }
+.bc-row { display: grid; grid-template-columns: 98px 1fr; gap: .45rem; padding: .34rem .5rem; border-radius: 7px; background: rgba(11,16,28,.9); border-left: 3px solid #68dcff; font: 600 .68rem/1.34 'JetBrains Mono', monospace; color: #e2ecf6; }
+.bc-row.is-combo { border-left-color: #ffd066; }
+.bc-row.is-heal { border-left-color: #72f2b4; }
+.bc-row.is-boss { border-left-color: #ff6e6e; }
+.bc-t { color: #95abc4; font-size: .62rem; }
+.bc-empty { text-align: center; color: #9eb2c8; padding: 1rem; font: 500 .74rem 'Inter', sans-serif; }
+.bc-status { font: 600 .64rem 'JetBrains Mono', monospace; color: #a4b8ce; }

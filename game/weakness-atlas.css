@@ -1,0 +1,21 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCVI — TACTICAL POISE & WEAKNESS ATLAS (24/24 ENEMIES & BOSSES)
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.wa-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.wa-modal { display: grid; gap: .48rem; }
+.wa-tabs { display: flex; flex-wrap: wrap; gap: .32rem; }
+.wa-tab { padding: .28rem .58rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(12,17,28,.88); color: #cbd7e7; font: 700 .64rem 'JetBrains Mono', monospace; cursor: pointer; }
+.wa-tab.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+.wa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .38rem; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+.wa-card { display: grid; gap: .22rem; padding: .44rem .54rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); }
+.wa-card.is-boss { border-color: rgba(255,168,92,.32); }
+.wa-chead { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; }
+.wa-chead strong { font: 800 .72rem 'Cinzel', serif; color: #ffe48a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-pips { font: 800 .66rem 'JetBrains Mono', monospace; color: #ffcf66; letter-spacing: 1px; flex-shrink: 0; }
+.wa-sub { font: 600 .59rem 'JetBrains Mono', monospace; color: #9db0c8; }
+.wa-wrow { display: flex; flex-wrap: wrap; gap: .26rem; }
+.wa-wtag { padding: .1rem .38rem; border-radius: 999px; border: 1px solid; background: rgba(255,255,255,.04); font: 800 .58rem 'JetBrains Mono', monospace; }
+.wa-cnt { display: flex; flex-wrap: wrap; gap: .22rem; }
+.wa-cnt em { font-style: normal; padding: .1rem .34rem; border-radius: 5px; background: rgba(255,255,255,.06); color: #c4d2e4; font: 600 .58rem 'JetBrains Mono', monospace; }
+.wa-cnt em.is-in { background: rgba(46,168,108,.26); color: #a8ffd4; border: 1px solid rgba(110,242,168,.45); }
+@media (max-width: 720px) { .wa-grid { grid-template-columns: 1fr; } }

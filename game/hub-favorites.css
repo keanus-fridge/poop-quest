@@ -1,0 +1,21 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCIX — 70-WAVE SOVEREIGN FAVORITES DOCK & HUB CUSTOMIZER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.hf-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.hf-modal { display: grid; gap: .48rem; }
+.hf-banner {
+    display: grid; gap: .12rem; text-align: center; padding: .48rem .7rem; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,208,102,.24), rgba(114,240,200,.14), rgba(12,18,32,.95));
+    border: 1px solid rgba(255,214,120,.55);
+}
+.hf-banner strong { font: 900 .88rem 'Cinzel', serif; color: #fff4c4; }
+.hf-banner span { font: 600 .65rem 'JetBrains Mono', monospace; color: #d6e4f4; }
+.hf-dock { display: flex; flex-wrap: wrap; gap: .36rem; padding: .46rem .56rem; border-radius: 10px; background: rgba(14,20,34,.92); border: 1px solid rgba(114,240,200,.34); }
+.hf-qbtn { padding: .34rem .64rem; border-radius: 8px; border: 1px solid #ffd066; background: linear-gradient(135deg, rgba(255,208,102,.22), rgba(255,142,66,.16)); color: #fff4cc; font: 800 .68rem 'JetBrains Mono', monospace; cursor: pointer; }
+.hf-qbtn:hover { background: rgba(255,208,102,.34); }
+.hf-phead { font: 700 .72rem 'Cinzel', serif; color: #ffe285; }
+.hf-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: .34rem; max-height: 230px; overflow-y: auto; padding-right: 4px; }
+.hf-pick { text-align: left; min-height: 30px; padding: .34rem .5rem; border-radius: 7px; border: 1px solid rgba(255,255,255,.12); background: rgba(11,16,28,.9); color: #cedae8; font: 600 .64rem/1.2 'JetBrains Mono', monospace; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hf-pick.is-on { border-color: #ffd066; background: rgba(255,208,102,.18); color: #fff4c8; }
+.hf-empty { font: 600 .7rem 'JetBrains Mono', monospace; color: #a8bbd2; }
+@media (max-width: 720px) { .hf-picker { grid-template-columns: 1fr; } }

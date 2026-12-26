@@ -139,6 +139,7 @@ const Progression = {
                 a11y: raw.a11y && typeof raw.a11y === 'object' ? { ...raw.a11y } : { highContrastIntent: false, reducedShake: false },
                 manualSolved: Array.isArray(raw.manualSolved) ? [...new Set(raw.manualSolved)] : [],
                 cardMastery: raw.cardMastery && typeof raw.cardMastery === 'object' ? { ...raw.cardMastery } : {},
+                hubPins: Array.isArray(raw.hubPins) ? raw.hubPins.slice(0, 12) : [],
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,

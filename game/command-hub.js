@@ -8,7 +8,9 @@
 
     const ACTIONS = [
         // Progression & Builds
+        { id: 'hub_favorites', cat: 'progression', icon: '⭐', name: 'Pinned Favorites Dock',     desc: '70-Wave Quick-Launch Dock · Pin up to 12 Favorite Tools', run: () => HubFavorites?.openModal?.() },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
+        { id: 'skin_wardrobe', cat: 'progression', icon: '🎭', name: 'Hero Skin Wardrobe (5/5)',  desc: 'Compare Live Portraits, Perks, Ascension & 1-Click Equip', run: () => SkinWardrobe?.openModal?.() },
         { id: 'trees',         cat: 'progression', icon: '🐾', name: 'Companion Skill Trees',     desc: 'Divergent 2-Branch specs for all 9/9 Companions', run: () => CompanionTrees?.openModal?.() },
         { id: 'duo_matrix',    cat: 'progression', icon: '💞', name: '9×9 Duo Ultimate Matrix',   desc: 'Browse all 36/36 Companion Duos & 1-Click Squad Deploy', run: () => DuoMatrix?.openModal?.() },
         { id: 'armory',        cat: 'progression', icon: '⚒️', name: 'Underground Armory',        desc: 'Pre-socket Starting Rune, Belt Loadout & Pacts', run: () => ArmoryWing?.openModal?.() },
@@ -29,6 +31,7 @@
         { id: 'card_mastery',  cat: 'deck', icon: '🌟', name: 'Royal Card Mastery Foils',  desc: 'Lifetime Play Ranks & Gold / ✦ Mythic Prismatic Foils', run: () => CardMastery?.openModal?.() },
         { id: 'blueprints',    cat: 'deck', icon: '📐', name: 'Deck Blueprints Vault',     desc: 'Load 12-card Archetypes or share PQBP: codes', run: () => DeckBlueprints?.openModal?.() },
         { id: 'card_codex',    cat: 'deck', icon: '📚', name: '81-Card Encyclopedia',      desc: 'Search & inspect all 81 cards with bespoke SVG art', run: () => CardCodex?.openModal?.() },
+        { id: 'weakness_atlas', cat: 'deck', icon: '🎯', name: '24-Foe Weakness Atlas',    desc: 'Poise Shields, Weaknesses & Live In-Deck Counter Matches', run: () => WeaknessAtlas?.openModal?.('all') },
         { id: 'sealed',        cat: 'deck', icon: '🎴', name: 'Sealed Gauntlet Draft',     desc: 'Draft a custom 12-card deck from scratch (+45 ATP)', run: () => SealedDraft?.start?.(S) },
         { id: 'fusion',        cat: 'deck', icon: '⚗️', name: 'Cursed Relic Fusion Forge', desc: 'Fuse 2 Run Charms into 1 Mythic Hybrid Relic', run: () => RelicFusion?.openModal?.(S) },
         { id: 'charm_compendium', cat: 'deck', icon: '💍', name: 'Relic & Charm Compendium', desc: 'All 19 Charms, 6 Sets, 4 Hybrids & Live Set Simulator', run: () => CharmCompendium?.openModal?.() },
@@ -41,6 +44,7 @@
         { id: 'jukebox',       cat: 'archive', icon: '🎵', name: 'FF9 Chapel Jukebox [J]',    desc: 'Audition & Pin 12 FF9 Lofi Themes + 8 Summon Motifs', run: () => Jukebox?.openModal?.() },
         { id: 'field_manual',  cat: 'archive', icon: '📘', name: 'Combat Field Manual [H]',   desc: 'Pro-Tip Strategy Chapters & 5 Tactical Drills (+XP)', run: () => FieldManual?.openModal?.() },
         { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
+        { id: 'battle_chronicle', cat: 'archive', icon: '📜', name: 'Full Combat Log+ & Filter', desc: 'Searchable 200-Line Timestamped Log + Copy Transcript', run: () => BattleChronicle?.openModal?.('all') },
         { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
         { id: 'battle_graph',  cat: 'archive', icon: '📉', name: 'Battle Telemetry Graph',    desc: 'Live Per-Turn Hero vs Enemy HP Sparkline & Efficiency %', run: () => BattleGraph?.openModal?.() },
         { id: 'speed_splits',  cat: 'archive', icon: '⏱️', name: 'Speedrun LiveSplit HUD',    desc: 'Live Floor/Boss Splits, Personal Bests & Gold Splits', run: () => SpeedrunSplits?.openModal?.() },
@@ -135,7 +139,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 47 Veteran systems across Acts I–XI (Rune Lab, Battle Graph, Seed Studio, Weapon Codex & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 51 Veteran systems across 70 Giga-Waves (Favorites, Weakness Atlas, Wardrobe, Log+ & more)!';
         },
 
         openModal(cat = 'all') {
@@ -151,7 +155,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 47 Veteran systems (e.g. Rune Lab, Battle Graph, Seed Studio, Weapon Codex)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 51 Veteran systems (e.g. Favorites, Atlas, Wardrobe, Log+, Jukebox, Solver)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

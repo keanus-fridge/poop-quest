@@ -1,0 +1,25 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCVII — ROYAL THRONE WARDROBE & HERO SKIN COMPARATOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.swd-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.swd-modal { display: grid; gap: .45rem; }
+.swd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .44rem; max-height: 380px; overflow-y: auto; padding-right: 4px; }
+.swd-card {
+    display: grid; gap: .28rem; padding: .5rem .6rem; border-radius: 10px;
+    background: rgba(11,16,28,.92); border: 1px solid rgba(255,214,120,.24);
+}
+.swd-card.is-cur { border-color: #72f2b4; background: rgba(24,84,58,.24); box-shadow: 0 0 14px rgba(114,242,180,.26); }
+.swd-card.is-lock { opacity: .72; }
+.swd-head { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: .55rem; }
+.swd-port { width: 56px; height: 56px; object-fit: cover; border-radius: 9px; border: 1px solid var(--swd-glow, #ffd066); background: rgba(0,0,0,.4); }
+.swd-meta { display: grid; gap: .08rem; }
+.swd-meta strong { font: 800 .8rem 'Cinzel', serif; color: #ffe58e; }
+.swd-meta span { font: 700 .58rem 'JetBrains Mono', monospace; color: #7ce8ff; }
+.swd-meta small { font: 600 .62rem 'JetBrains Mono', monospace; color: #ffba7c; }
+.swd-perk { margin: 0; font: 700 .69rem/1.36 'Inter', sans-serif; color: #c6ffe2; }
+.swd-lore { margin: 0; font: 500 .64rem/1.34 'Inter', sans-serif; color: #b8c8dc; }
+.swd-foot { display: flex; justify-content: flex-end; margin-top: auto; }
+.swd-eq { padding: .28rem .64rem; border-radius: 7px; border: 1px solid #ffd066; background: linear-gradient(135deg, #ffd066, #ff9c42); color: #1a0f04; font: 800 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.swd-badge { padding: .22rem .54rem; border-radius: 999px; background: rgba(255,255,255,.07); font: 700 .62rem 'JetBrains Mono', monospace; color: #b8c8dc; }
+.swd-badge.is-cur { background: rgba(62,186,120,.26); color: #a8ffd4; border: 1px solid rgba(110,242,168,.45); }
+@media (max-width: 680px) { .swd-grid { grid-template-columns: 1fr; } }
