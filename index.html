@@ -13207,6 +13207,8 @@
     <script src="game/charm-synergies.js"></script>
     <link rel="stylesheet" href="game/card-forge.css">
     <script src="game/card-forge.js"></script>
+    <link rel="stylesheet" href="game/break-gauge.css">
+    <script src="game/break-gauge.js"></script>
 </head>
 
 <body>
@@ -17466,6 +17468,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof FieldKit !== 'undefined') FieldKit.clear();
                 if (typeof ComboEngine !== 'undefined') ComboEngine.resetFight();
                 if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.resetFight();
+                if (typeof BreakGauge !== 'undefined' && S.enemy) BreakGauge.initEnemy(S.enemy);
                 S._bookDrawn=null;
                 G.applyHeroWeaponArt();
                 S._fightZoneId = zoneId;
@@ -18397,6 +18400,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof CharmSynergies !== 'undefined') CharmSynergies.onAfterCard(card, ctx);
                 if (!ctx.preview && typeof ComboEngine !== 'undefined') ComboEngine.onCardPlayed(card, card.cost, S);
                 if (typeof CardForge !== 'undefined') CardForge.onCardPlayed(inst, card, ctx);
+                if (!ctx.preview && typeof BreakGauge !== 'undefined') BreakGauge.onCardPlayed(inst, card, card.cost, S);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
                     G.drawCards(inkDraws);
@@ -19150,6 +19154,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         if (!ctx.preview) G.spawnFloatingText('enemy-box', '+5 VOID CRIT', 'ft-damage');
                     }
                 }
+                if (!S._spin && typeof BreakGauge !== 'undefined' && BreakGauge.isStaggered(S.enemy)) {
+                    finalRaw = Math.round(finalRaw * 1.35);
+                }
                 const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0);
                 const abs = Math.min(Math.max(0, S.enemy.block - pierce), finalRaw);
                 const finalDmg = finalRaw - abs;
@@ -19382,6 +19389,20 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     S.enemy.block = 0;
                     G.checkBossPhaseTransition();
                     G.syncEnemyIntent();
+
+                    if (!S._spin && typeof BreakGauge !== 'undefined' && BreakGauge.consumeStaggerOnEnemyTurn(S)) {
+                        setTimeout(() => {
+                            if(S.enemy!==turnOwner||S.turn!==endingTurn||S.screen!=='fight'||!S._turnEnding||S._finished)return;
+                            if (S.enemy.buffs.weak > 0) S.enemy.buffs.weak--;
+                            S._blockAnchored = false;
+                            G.syncEnemyIntent();
+                            S.turn++;
+                            S.hand.forEach(c => S.discard.push(c));
+                            S.hand = [];
+                            G.startPlayerTurn();
+                        }, Director.reduced() ? 0 : 280);
+                        return;
+                    }
 
                     const phase = G.nextEnemyMove(S.enemy.hp);
                     if (phase.interrupted) S.enemy.interrupted = false;
@@ -20624,6 +20645,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 G.syncEnemyIntent();
                 if (typeof TacticsHUD !== 'undefined') TacticsHUD.sync();
                 if (typeof ComboEngine !== 'undefined') ComboEngine.highlightHand();
+                if (typeof BreakGauge !== 'undefined') { BreakGauge.render(); BreakGauge.highlightHand(); }
             },
             addLog(msg, cls = '') {
                 BattleBook.event(msg,cls);

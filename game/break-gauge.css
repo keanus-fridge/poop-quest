@@ -1,0 +1,81 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POOP QUEST: SACRED FLUSH — WAVE XXXII ENEMY POISE & STAGGER BREAK-GAUGE
+   ═══════════════════════════════════════════════════════════════════════ */
+#bg-poise-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 3px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(10, 14, 28, .82);
+    border: 1px solid rgba(114, 214, 255, .34);
+    font: 700 .62rem/1.2 'JetBrains Mono', monospace;
+    color: #d8ecff;
+}
+#bg-poise-row.is-broken {
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(64, 206, 255, .28), rgba(24, 14, 42, .94));
+    border-color: #6ce8ff;
+    box-shadow: 0 0 14px rgba(108, 232, 255, .48);
+    animation: bgStaggerPulse .9s ease-in-out infinite alternate;
+}
+@keyframes bgStaggerPulse {
+    from { box-shadow: 0 0 10px rgba(108, 232, 255, .36); }
+    to { box-shadow: 0 0 22px rgba(108, 232, 255, .72); }
+}
+.bg-pips { display: inline-flex; align-items: center; gap: 3px; }
+.bg-pips b { color: #8be8ff; margin-right: 2px; }
+.bg-pip {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    border: 1px solid rgba(139, 232, 255, .55);
+    background: rgba(139, 232, 255, .1);
+    transition: background .15s, box-shadow .15s;
+}
+.bg-pip.on {
+    background: #72e8ff;
+    box-shadow: 0 0 7px #72e8ff;
+}
+.bg-weaks { display: inline-flex; align-items: center; gap: 4px; }
+.bg-weak-tag {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--bg-ink, #ffe066) 20%, #110d1e);
+    border: 1px solid color-mix(in srgb, var(--bg-ink, #ffe066) 62%, transparent);
+    color: #fff8e4;
+    font: 800 .56rem/1.15 'JetBrains Mono', monospace;
+}
+.bg-stagger-pill {
+    font: 900 .64rem/1.2 'Cinzel', serif;
+    letter-spacing: .05em;
+    color: #dffbff;
+    text-shadow: 0 0 10px #6ce8ff;
+}
+
+/* Staggered enemy sprite visual cue */
+#enemy-fight-sprite.bg-staggered-spr {
+    filter: drop-shadow(0 0 16px #6ce8ff) saturate(.8) !important;
+}
+
+/* Hand card Weakness / Break chip (bottom-right corner so it never overlaps top Combo chip!) */
+.bg-card-weak {
+    position: absolute;
+    right: 5px;
+    bottom: 22px;
+    z-index: 8;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--bg-ink, #6ce8ff) 36%, #140f24), #0b0816);
+    border: 1px solid var(--bg-ink, #6ce8ff);
+    color: #fff9ea;
+    font: 900 .52rem/1.15 'JetBrains Mono', monospace;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .75);
+    pointer-events: none;
+}
+
+html.user-reduced-motion #bg-poise-row.is-broken { animation: none !important; }

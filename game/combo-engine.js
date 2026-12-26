@@ -214,6 +214,7 @@
                 this.fx(cur, this._turnChain);
                 if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.onComboFinisher(cur, dealtBonus);
                 if (typeof CharmSynergies !== 'undefined') CharmSynergies.onComboFired(st);
+                if (typeof BreakGauge !== 'undefined') BreakGauge.onComboFinisher(cur, st);
             }
 
             // 2. Check 4-Card Overdrive Chain (once per turn -> +1 Refunded Energy!)

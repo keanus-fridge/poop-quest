@@ -132,6 +132,7 @@ const Finale={
             }
         }
         if(p.mode==='plague'&&state.enemy.hp>0)state.enemy.buffs.poison=Math.min(12,(state.enemy.buffs.poison||0)+4);
+        if(p.shots>0&&state===S&&!state._spin&&typeof BreakGauge!=='undefined')BreakGauge.onOverdriveHit(state);
         return {heal,block:p.block,cured,weaken:(state.enemyWeaken||0)>weak?state.enemyWeaken:0};
     },
     predict(p){

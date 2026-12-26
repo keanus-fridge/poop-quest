@@ -174,6 +174,7 @@ const Duel = {
             }
         }
         if(plan.kraken&&state.enemy.hp>0)state.enemy.buffs.vuln=(state.enemy.buffs.vuln||0)+2;
+        if(plan.shots>0&&state===S&&!state._spin&&typeof BreakGauge!=='undefined')BreakGauge.onOverdriveHit(state);
         if(plan.seal&&state.enemy.hp>0)state.enemy.interrupted=true;
         if(plan.pardon&&state.enemy.hp>0)state.enemy.pardoned=true;
     },

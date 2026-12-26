@@ -1233,9 +1233,10 @@ const TacticsHUD = {
             return;
         }
         const strike = G.enemyStrike(G.nextEnemyMove());
+        const staggered = !S._spin && typeof BreakGauge !== 'undefined' && BreakGauge.isStaggered(S.enemy);
         const targetAlly = typeof PartySurvival !== 'undefined' ? PartySurvival.currentTarget() : null;
-        const heroLethal = !targetAlly && !!(strike && (strike.damage >= S.hero.hp || (strike.damage > 0 && S.stress >= 15)));
-        const allyLethal = !!targetAlly && !!(strike && strike.damage >= targetAlly.hp);
+        const heroLethal = !staggered && !targetAlly && !!(strike && (strike.damage >= S.hero.hp || (strike.damage > 0 && S.stress >= 15)));
+        const allyLethal = !staggered && !!targetAlly && !!(strike && strike.damage >= targetAlly.hp);
         const crownReady = typeof Crown !== 'undefined' && !!Crown.pair();
         const reqCharge = S.bristolStance === 'log' ? 3 : 4;
         const limitReady = !S.pounceUsedThisTurn && (S.pounceCharge || 0) >= reqCharge;
@@ -1502,6 +1503,10 @@ const TacticsHUD = {
             const cb = ComboEngine.previewBonus(card, cost, S);
             if (cb) parts.push(`${cb.setup.icon} ${cb.setup.name} (${cb.tag})`);
             ComboEngine.showTargetBox(card, cost, tone);
+        }
+        if (!S._spin && typeof BreakGauge !== 'undefined' && S.enemy && !S.enemy._staggered) {
+            const wk = BreakGauge.matchesCard(card, inst, cost, S.enemy);
+            if (wk) parts.push(S.enemy._poise <= 1 ? '💥 BREAKS POISE!' : `🛡 −1 POISE`);
         }
         if (p.accident) { tone = 'danger'; parts.push('⚠ STRESS OVERFLOW'); }
 
