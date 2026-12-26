@@ -1,0 +1,37 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXVIII — DR. PORCELAIN'S LIVE DECK DOCTOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dd-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.dd-modal { display: grid; gap: .5rem; }
+.dd-hero {
+    display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: .65rem;
+    padding: .5rem .72rem; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(114,240,200,.14), rgba(14,20,34,.92));
+    border: 1px solid rgba(114,240,200,.36);
+}
+.dd-grade {
+    width: 58px; height: 58px; display: grid; place-items: center; border-radius: 12px;
+    background: linear-gradient(135deg, #ffd066, #ff8f3e); color: #1a0f04;
+    font: 900 1.45rem 'Cinzel', serif; box-shadow: 0 0 18px rgba(255,208,102,.45);
+}
+.dd-hcopy { display: grid; gap: .16rem; }
+.dd-hcopy strong { font: 800 .9rem 'Cinzel', serif; color: #fff2c8; }
+.dd-hcopy small { font: 500 .7rem 'JetBrains Mono', monospace; color: #c4d6e8; }
+.dd-pillars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .38rem; }
+.dd-pil { padding: .4rem .46rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); display: grid; gap: .14rem; }
+.dd-pil.is-ok { border-color: rgba(102,240,164,.45); }
+.dd-pil.is-warn { border-color: rgba(255,168,92,.45); }
+.dd-pil strong { font: 700 .66rem 'Cinzel', serif; color: #ffe48a; }
+.dd-pil span { font: 800 .74rem 'JetBrains Mono', monospace; color: #f6f2e8; }
+.dd-pil small { font: 500 .6rem/1.28 'Inter', sans-serif; color: #b4c3d6; }
+.dd-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .46rem; }
+.dd-box { padding: .5rem .64rem; border-radius: 10px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,214,120,.2); }
+.dd-box h4 { margin: 0 0 .32rem; font: 700 .74rem 'Cinzel', serif; color: #ffe285; }
+.dd-box ul { margin: 0; padding-left: 1rem; display: grid; gap: .28rem; font: 500 .7rem/1.35 'Inter', sans-serif; color: #dce6f2; }
+.dd-box li { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.dd-pbtn { flex-shrink: 0; padding: .18rem .46rem; border-radius: 6px; border: 1px solid rgba(255,134,134,.55); background: rgba(150,32,40,.38); color: #ffd0d0; font: 700 .62rem 'JetBrains Mono', monospace; cursor: pointer; }
+.dd-bosses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.dd-boss { display: grid; gap: .08rem; padding: .38rem .55rem; border-radius: 8px; background: rgba(14,19,32,.88); border: 1px solid rgba(255,168,92,.32); font: 600 .68rem 'JetBrains Mono', monospace; color: #ffd4a8; }
+.dd-boss.is-ok { border-color: rgba(102,240,164,.45); color: #a8ffd0; }
+.dd-boss b { color: #f6efe0; font-size: .7rem; }
+@media (max-width: 720px) { .dd-pillars, .dd-cols, .dd-bosses { grid-template-columns: 1fr; } }

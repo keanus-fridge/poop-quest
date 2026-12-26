@@ -12,6 +12,7 @@
         { id: 'splits',    label: '⏱️ Speedrun LiveSplit HUD',   def: 'Alt+KeyT',   run: () => SpeedrunSplits?.toggle?.() },
         { id: 'dps',       label: '📈 Live Damage Meter',        def: 'KeyV',       run: () => DamageMeter?.openModal?.() },
         { id: 'manual',    label: '📘 Combat Field Manual',      def: 'KeyH',       run: () => FieldManual?.openModal?.() },
+        { id: 'jukebox',   label: '🎵 FF9 Chapel Jukebox',       def: 'KeyJ',       run: () => Jukebox?.openModal?.() },
         { id: 'codex',     label: '📚 81-Card Encyclopedia',     def: 'KeyC',       run: () => CardCodex?.openModal?.() },
         { id: 'sparring',  label: '🥊 Sparring Arena Dummy',     def: 'F9',         run: () => TrainingDummy?.enter?.() }
     ];

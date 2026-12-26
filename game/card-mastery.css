@@ -1,0 +1,25 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXVII — ROYAL CARD MASTERY RANKS & PRESTIGE FOIL AURA
+   ═══════════════════════════════════════════════════════════════════════ */
+.cm-badge {
+    position: absolute; top: 5px; left: 5px; z-index: 9; pointer-events: none;
+    padding: 1px 5px; border-radius: 999px;
+    background: rgba(8, 12, 22, .88); border: 1px solid var(--cm-ink, #ffd066);
+    color: var(--cm-ink, #ffd066); font: 800 .54rem 'JetBrains Mono', monospace;
+}
+#hand-area .card.cm-foil-3 { box-shadow: 0 0 14px rgba(255, 224, 102, .45), inset 0 0 12px rgba(255, 224, 102, .2); }
+#hand-area .card.cm-foil-4 { box-shadow: 0 0 18px rgba(255, 144, 232, .62), inset 0 0 16px rgba(140, 230, 255, .28); }
+
+#game-popover:has(.cm-modal) { width: min(780px, 95vw); max-width: min(780px, 95vw); }
+.cm-modal { display: grid; gap: .52rem; }
+.cm-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.cm-kpis span { display: grid; gap: .08rem; text-align: center; padding: .4rem; border-radius: 9px; background: rgba(12,17,29,.88); border: 1px solid rgba(255,214,120,.22); font: 600 .64rem 'JetBrains Mono', monospace; color: #b9c8da; }
+.cm-kpis b { font: 800 1rem 'Cinzel', serif; color: #ffe48a; }
+.cm-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; padding: .36rem .6rem; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); font: 700 .64rem 'JetBrains Mono', monospace; color: #d6e1f0; }
+.cm-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+.cm-row { padding: .42rem .55rem; border-radius: 8px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); display: grid; gap: .26rem; }
+.cm-rhead { display: flex; justify-content: space-between; gap: .4rem; font: 700 .7rem 'JetBrains Mono', monospace; color: #f4efe3; }
+.cm-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; }
+.cm-bar i { display: block; height: 100%; border-radius: 999px; }
+.cm-empty { grid-column: 1 / -1; text-align: center; color: #b5c4d6; font: 500 .76rem 'Inter', sans-serif; padding: 1.1rem; }
+@media (max-width: 640px) { .cm-kpis { grid-template-columns: repeat(2, 1fr); } .cm-list { grid-template-columns: 1fr; } }

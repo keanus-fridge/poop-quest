@@ -13286,6 +13286,14 @@
     <script src="game/hotkey-remapper.js"></script>
     <link rel="stylesheet" href="game/field-manual.css">
     <script src="game/field-manual.js"></script>
+    <link rel="stylesheet" href="game/jukebox.css">
+    <script src="game/jukebox.js"></script>
+    <link rel="stylesheet" href="game/card-mastery.css">
+    <script src="game/card-mastery.js"></script>
+    <link rel="stylesheet" href="game/deck-doctor.css">
+    <script src="game/deck-doctor.js"></script>
+    <link rel="stylesheet" href="game/sovereign-packs.css">
+    <script src="game/sovereign-packs.js"></script>
 </head>
 
 <body>
@@ -18488,6 +18496,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._cardImpact = { hits: 0, damage: 0, blocked: 0, strikes: [] };
                 G.applyBoonBeforeCard(card);
                 G.applyCard(card);
+                if (!S._spin && typeof CardMastery !== 'undefined') CardMastery.recordPlay(inst?.cid || card?.cid);
                 if (card.type === 'block') {
                     S.playedGuard = true;
                     Regent.arm(ctx);
@@ -20961,6 +20970,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof BreakGauge !== 'undefined') { BreakGauge.render(); BreakGauge.highlightHand(); }
                 if (typeof BiomeProps !== 'undefined') BiomeProps.render();
                 if (typeof IntentCoach !== 'undefined') IntentCoach.syncHud(S);
+                if (typeof CardMastery !== 'undefined') CardMastery.decorateHand();
             },
             addLog(msg, cls = '') {
                 BattleBook.event(msg,cls);

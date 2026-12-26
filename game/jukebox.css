@@ -1,0 +1,39 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXVI — ROYAL CHAPEL FF9 JUKEBOX & ADAPTIVE SOUNDSCAPE MIXER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.jb-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.jb-modal { display: grid; gap: .5rem; }
+.jb-now {
+    display: grid; grid-template-columns: 1fr 140px auto; align-items: center; gap: .6rem;
+    padding: .52rem .72rem; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(255, 208, 102, .14), rgba(14, 20, 36, .92));
+    border: 1px solid rgba(255, 214, 120, .38);
+}
+.jb-now-info { display: grid; gap: .08rem; }
+.jb-now-info span { font: 800 .58rem 'JetBrains Mono', monospace; color: #ffd470; letter-spacing: .1em; }
+.jb-now-info strong { font: 800 .9rem 'Cinzel', serif; color: #fff4d2; }
+.jb-now-info small { font: 500 .66rem 'Inter', sans-serif; color: #c4d2e4; }
+.jb-eq { display: flex; align-items: flex-end; gap: 3px; height: 34px; padding: 3px 5px; border-radius: 7px; background: rgba(6,10,18,.75); border: 1px solid rgba(255,214,120,.2); }
+.jb-eq i { flex: 1; display: block; border-radius: 2px; background: linear-gradient(180deg, #ffe98a, #ff8b42); transition: height .2s ease; }
+.jb-eq.is-live i { animation: jbEqPulse 1.1s ease-in-out infinite alternate; }
+@keyframes jbEqPulse { from { transform: scaleY(.45); opacity: .75; } to { transform: scaleY(1); opacity: 1; } }
+.jb-ctrl { display: flex; gap: .34rem; flex-wrap: wrap; }
+.jb-cbtn { padding: .34rem .58rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(14,20,34,.9); color: #dce6f4; font: 700 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.jb-cbtn.is-on { border-color: #72f0b8; color: #c8ffea; background: rgba(34,128,96,.25); }
+.jb-cbtn.is-hot { border-color: #ff8c52; color: #ffd8c2; background: rgba(176,58,28,.3); }
+.jb-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .36rem; max-height: 230px; overflow-y: auto; padding-right: 4px; }
+.jb-track { display: grid; grid-template-columns: 1fr 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: rgba(11,16,28,.88); overflow: hidden; }
+.jb-track.is-cur { border-color: #ffd066; background: rgba(255,208,102,.14); }
+.jb-tplay { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: .32rem; text-align: left; padding: .36rem .42rem; background: none; border: 0; color: inherit; cursor: pointer; }
+.jb-tico { font-size: .95rem; text-align: center; }
+.jb-tcopy { display: grid; gap: .06rem; min-width: 0; }
+.jb-tcopy strong { font: 700 .7rem 'Cinzel', serif; color: #ffe694; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jb-tcopy small { font: 500 .6rem 'JetBrains Mono', monospace; color: #b7c5d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jb-pin { border: 0; border-left: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.22); color: #b4c2d4; cursor: pointer; font-size: .72rem; }
+.jb-pin.is-on { background: rgba(255,208,102,.28); color: #fff4c4; }
+.jb-motif-box { padding: .46rem .62rem; border-radius: 9px; background: rgba(10,15,26,.86); border: 1px solid rgba(200,152,255,.26); display: grid; gap: .34rem; }
+.jb-motif-box h4 { margin: 0; font: 700 .7rem 'Cinzel', serif; color: #dfc0ff; }
+.jb-motifs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .32rem; }
+.jb-motif { padding: .3rem .42rem; border-radius: 7px; border: 1px solid rgba(200,152,255,.32); background: rgba(24,18,42,.85); color: #efe4ff; font: 700 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.jb-motif.is-last, .jb-motif:hover { border-color: #ffd066; background: rgba(255,208,102,.18); color: #fff4cc; }
+@media (max-width: 720px) { .jb-now { grid-template-columns: 1fr; } .jb-tracks { grid-template-columns: 1fr; } .jb-motifs { grid-template-columns: repeat(2, 1fr); } }

@@ -1,0 +1,30 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXIX — 50-WAVE SOVEREIGN MILESTONE HALL & CHALLENGE RUN PACKS
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.sp-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.sp-modal { display: grid; gap: .52rem; }
+.sp-banner {
+    display: grid; gap: .16rem; text-align: center; padding: .52rem .75rem; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(255,208,102,.22), rgba(255,120,196,.14), rgba(14,20,36,.94));
+    border: 1px solid rgba(255,214,120,.55);
+}
+.sp-banner strong { font: 900 .92rem 'Cinzel', serif; color: #fff2be; letter-spacing: .04em; }
+.sp-banner span { font: 600 .66rem 'JetBrains Mono', monospace; color: #dbe6f4; }
+.sp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .46rem; }
+.sp-card {
+    display: grid; gap: .34rem; padding: .5rem .58rem; border-radius: 10px;
+    background: rgba(11,16,28,.9); border: 1px solid color-mix(in srgb, var(--sp-ink, #ffd066) 40%, rgba(255,255,255,.1));
+}
+.sp-chead { display: flex; justify-content: space-between; align-items: center; gap: .3rem; }
+.sp-chead strong { font: 800 .74rem 'Cinzel', serif; color: var(--sp-ink, #ffe48a); }
+.sp-chead span { font: 800 .56rem 'JetBrains Mono', monospace; padding: .12rem .34rem; border-radius: 999px; background: rgba(255,255,255,.08); color: #e8eef6; }
+.sp-card p { margin: 0; font: 500 .67rem/1.34 'Inter', sans-serif; color: #cbd7e6; }
+.sp-meta { display: flex; flex-wrap: wrap; gap: .26rem; font: 700 .6rem 'JetBrains Mono', monospace; color: #ffe69a; }
+.sp-meta span { padding: .1rem .34rem; border-radius: 5px; background: rgba(255,214,120,.08); }
+.sp-go {
+    margin-top: auto; padding: .34rem .5rem; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--sp-ink, #ffd066); background: color-mix(in srgb, var(--sp-ink, #ffd066) 18%, rgba(10,14,24,.9));
+    color: #fff6dc; font: 800 .67rem 'JetBrains Mono', monospace;
+}
+.sp-go:hover { filter: brightness(1.18); }
+@media (max-width: 740px) { .sp-grid { grid-template-columns: 1fr; } }
