@@ -301,6 +301,7 @@
                 endBtn.onclick = () => { if (typeof G !== 'undefined') G.startEndlessLoop?.(); };
                 btns.prepend(endBtn);
             }
+            if (typeof Catacombs !== 'undefined') Catacombs.enhanceResult(btns);
             if (!btns.querySelector('.va-res-copy')) {
                 const copyBtn = document.createElement('button');
                 copyBtn.type = 'button';

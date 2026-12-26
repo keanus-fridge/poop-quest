@@ -39,7 +39,10 @@
         'Gut Goblin':             { poise: 2, weak: ['poison', 'pierce'] },
         'Tummy Troll':            { poise: 3, weak: ['poison', 'heavy'] },
         'Cramp Demon':            { poise: 3, weak: ['pierce', 'heavy'] },
-        'Pip':                    { poise: 3, weak: ['spice', 'combo'] }
+        'Pip':                    { poise: 3, weak: ['spice', 'combo'] },
+        'Cryptic Pipe Lich':      { poise: 4, weak: ['spice', 'pierce'] },
+        'Dread Sump Sovereign':   { poise: 5, weak: ['poison', 'heavy'] },
+        'Emperor Clog':           { poise: 6, weak: ['heavy', 'combo'] }
     };
 
     const BreakGauge = {

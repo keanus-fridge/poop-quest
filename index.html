@@ -13211,6 +13211,8 @@
     <script src="game/break-gauge.js"></script>
     <link rel="stylesheet" href="game/formation.css">
     <script src="game/formation.js"></script>
+    <link rel="stylesheet" href="game/catacombs.css">
+    <script src="game/catacombs.js"></script>
 </head>
 
 <body>
@@ -17648,6 +17650,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (sphincterBanner) sphincterBanner.style.display = S.stress >= 15 ? 'block' : 'none';
                 const fightScreen = document.getElementById('s-fight');
                 if (fightScreen) {
+                    fightScreen.classList.toggle('catacomb-fight', (S._catacombStage || 0) > 0);
                     fightScreen.classList.toggle('elite-battle', !!S.enemy.isElite);
                     const cfg = enemyVisual || {};
                     fightScreen.style.setProperty('--fight-portrait', cfg.art ? `url('${cfg.art}')` : 'none');
@@ -19069,6 +19072,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
             },
             checkBossPhaseTransition() {
+                if (typeof Catacombs !== 'undefined' && S.enemy?._catacombBoss && Catacombs.checkSuperbossPhase(S.enemy)) {
+                    return true;
+                }
                 if (typeof PartySurvival !== 'undefined' && S.enemy && !S.enemy.isBoss && PartySurvival.checkBossPhase(S.enemy)) {
                     return true;
                 }
@@ -20109,6 +20115,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   overlay.classList.remove('active');
                   overlay.classList.remove('boss-victory');
                   
+                  if (S._catacombStage > 0 && typeof Catacombs !== 'undefined') {
+                      Catacombs.advanceStage();
+                      return;
+                  }
                   if (S._gauntlet && typeof Progression !== 'undefined') {
                       Progression.advanceGauntlet();
                       return;

@@ -28,6 +28,7 @@ const Ambiance = {
             const corr = document.getElementById('s-corridor');
             const node = screen === 'fight' ? fight : corr;
             const id = S.mapCurrent;
+            if ((S._catacombStage || 0) > 0 || id === 'n15') return 'catacombs';
             if (id === 'n14') return 'palace';
             if (id === 'n11') return 'baths';
             if (id === 'n10') return 'hush';
@@ -50,6 +51,7 @@ const Ambiance = {
 
     biomeColor(biome) {
         return ({
+            catacombs: '#ff4868',
             palace: '#ffcf74',
             throne: '#ffb258',
             garden: '#ff9cc6',
