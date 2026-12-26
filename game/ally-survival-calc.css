@@ -1,0 +1,130 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXXVIII — ALLY INTERCEPT, TARGET SPLIT & REVIVE CALCULATOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.asc-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.asc-shell { display: grid; gap: .66rem; }
+.asc-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .58rem;
+    padding: .68rem .86rem;
+    border-radius: 10px;
+    border: 1px solid rgba(114, 224, 194, .34);
+    background: rgba(12, 18, 30, .92);
+}
+.asc-field {
+    display: grid;
+    gap: .26rem;
+    font: 600 .72rem/1.25 'Inter', sans-serif;
+    color: #d6e4f2;
+}
+.asc-field b { color: #ffe08a; }
+.asc-field input[type="range"] { width: 100%; accent-color: #6cecb8; }
+.asc-row {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .42rem;
+}
+.asc-forms { display: flex; gap: .28rem; }
+.asc-chip {
+    padding: .34rem .58rem;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .06);
+    color: #cedce8;
+    font: 700 .66rem/1 'Inter', sans-serif;
+    cursor: pointer;
+}
+.asc-chip.is-on {
+    border-color: rgba(84, 240, 166, .72);
+    background: rgba(18, 84, 56, .52);
+    color: #92ffce;
+}
+.asc-btn {
+    padding: .36rem .68rem;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 206, 108, .55);
+    background: rgba(88, 62, 18, .62);
+    color: #fff0c4;
+    font: 700 .66rem/1 'Inter', sans-serif;
+    cursor: pointer;
+}
+.asc-btn.is-alt {
+    border-color: rgba(114, 212, 255, .52);
+    background: rgba(18, 56, 82, .6);
+    color: #c2ecff;
+}
+.asc-btn:hover, .asc-chip:hover { filter: brightness(1.16); }
+.asc-verdict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .52rem .78rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(16, 22, 36, .9);
+    font: 500 .72rem/1.35 'Inter', sans-serif;
+    color: #eaf2fb;
+}
+.asc-badge {
+    padding: .2rem .5rem;
+    border-radius: 999px;
+    font: 700 .64rem/1 'JetBrains Mono', monospace;
+}
+.asc-badge.is-safe { border: 1px solid rgba(84, 240, 166, .68); color: #86ffc6; background: rgba(16, 86, 54, .45); }
+.asc-badge.is-save { border: 1px solid rgba(114, 212, 255, .72); color: #9ae4ff; background: rgba(18, 60, 88, .5); }
+.asc-badge.is-risk { border: 1px solid rgba(255, 98, 114, .75); color: #ff9ba6; background: rgba(102, 22, 34, .52); }
+.asc-units {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .54rem;
+    grid-auto-rows: max-content;
+    align-content: start;
+}
+.asc-unit {
+    display: grid;
+    gap: .32rem;
+    padding: .68rem .76rem;
+    border-radius: 10px;
+    border: 1px solid rgba(84, 238, 166, .35);
+    background: linear-gradient(155deg, rgba(16, 30, 38, .92), rgba(10, 15, 24, .95));
+}
+.asc-unit.is-ko {
+    border-color: rgba(255, 98, 114, .72);
+    background: linear-gradient(155deg, rgba(58, 18, 26, .92), rgba(14, 14, 22, .96));
+}
+.asc-u-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .35rem;
+}
+.asc-u-head strong { font: 700 .78rem/1.2 'Cinzel', serif; color: #ffefca; }
+.asc-u-head span { font: 700 .64rem/1 'JetBrains Mono', monospace; color: #ffbe9e; }
+.asc-unit.is-ko .asc-u-head span { color: #ff8e9c; }
+.asc-role { font: 600 .64rem/1.2 'JetBrains Mono', monospace; color: #9ec0d8; }
+.asc-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+}
+.asc-track > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #52e6a4, #ffd866);
+}
+.asc-unit.is-ko .asc-track > i { background: #ff5868; }
+.asc-hp { font: 600 .72rem/1.2 'JetBrains Mono', monospace; color: #d8e6f4; }
+.asc-hp b { color: #8affce; }
+.asc-unit.is-ko .asc-hp b { color: #ff9ba6; }
+@media (max-width: 720px) {
+    .asc-controls, .asc-units { grid-template-columns: 1fr; }
+}

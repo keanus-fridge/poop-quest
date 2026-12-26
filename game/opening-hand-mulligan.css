@@ -1,0 +1,115 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXXVII — TURN-1 OPENING HAND & KEEP/MULLIGAN SIMULATOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ohm-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.ohm-shell {
+    display: grid;
+    gap: .68rem;
+}
+.ohm-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+    padding: .68rem .88rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 206, 108, .36);
+    background: linear-gradient(125deg, rgba(22, 30, 48, .94), rgba(10, 15, 24, .96));
+}
+.ohm-kpis { display: grid; gap: .34rem; }
+.ohm-kpis strong { font: 700 .9rem/1.2 'Cinzel', serif; color: #ffefca; }
+.ohm-grade { color: #8affce; }
+.ohm-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .36rem;
+    font: 700 .66rem/1 'JetBrains Mono', monospace;
+}
+.ohm-pills span {
+    padding: .22rem .5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .06);
+    color: #dbe8f5;
+}
+.ohm-pills span.is-keep { border-color: rgba(84, 240, 166, .65); color: #86ffc6; background: rgba(16, 86, 54, .45); }
+.ohm-pills span.is-trim { border-color: rgba(255, 208, 92, .65); color: #ffe288; background: rgba(92, 68, 16, .45); }
+.ohm-pills span.is-cut { border-color: rgba(255, 98, 114, .65); color: #ff9ba6; background: rgba(98, 22, 32, .45); }
+.ohm-actions { display: flex; flex-wrap: wrap; gap: .42rem; }
+.ohm-btn {
+    padding: .44rem .78rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 202, 102, .62);
+    background: linear-gradient(125deg, rgba(104, 68, 20, .92), rgba(52, 32, 14, .95));
+    color: #fff0c8;
+    font: 700 .71rem/1.2 'Inter', sans-serif;
+    cursor: pointer;
+}
+.ohm-btn.is-alt {
+    border-color: rgba(114, 224, 198, .55);
+    background: linear-gradient(125deg, rgba(20, 74, 64, .92), rgba(14, 38, 36, .95));
+    color: #c2ffec;
+}
+.ohm-btn:hover { filter: brightness(1.16); }
+.ohm-hand {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .52rem;
+}
+.ohm-card {
+    display: grid;
+    gap: .42rem;
+    justify-items: center;
+    text-align: center;
+    padding: .78rem .52rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: linear-gradient(160deg, rgba(18, 28, 44, .94), rgba(10, 15, 26, .97));
+    color: #f4f7fc;
+    cursor: pointer;
+    transition: transform .12s ease, border-color .12s ease;
+}
+.ohm-card:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.ohm-card.is-keep {
+    border-color: rgba(84, 240, 166, .68);
+    background: linear-gradient(160deg, rgba(18, 52, 42, .94), rgba(10, 18, 24, .97));
+}
+.ohm-card.is-mull {
+    border-color: rgba(255, 114, 122, .65);
+    background: linear-gradient(160deg, rgba(56, 22, 28, .92), rgba(14, 16, 24, .96));
+    opacity: .84;
+}
+.ohm-cost {
+    padding: .2rem .5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 214, 108, .55);
+    background: rgba(96, 68, 16, .48);
+    color: #ffe48c;
+    font: 700 .72rem/1 'JetBrains Mono', monospace;
+}
+.ohm-name { font: 700 .78rem/1.25 'Cinzel', serif; color: #fff6e2; }
+.ohm-type { font: 600 .6rem/1 'JetBrains Mono', monospace; color: #9db8d2; letter-spacing: .06em; }
+.ohm-flag {
+    margin-top: .16rem;
+    padding: .2rem .48rem;
+    border-radius: 999px;
+    font: 700 .6rem/1 'JetBrains Mono', monospace;
+}
+.ohm-card.is-keep .ohm-flag { color: #84ffc4; border: 1px solid rgba(84, 240, 166, .55); background: rgba(16, 86, 54, .45); }
+.ohm-card.is-mull .ohm-flag { color: #ff9ea6; border: 1px solid rgba(255, 114, 122, .55); background: rgba(96, 24, 34, .45); }
+.ohm-note {
+    margin: 0;
+    padding: .48rem .72rem;
+    border-radius: 8px;
+    border-left: 3px solid #f0be58;
+    background: rgba(255, 255, 255, .05);
+    font: 500 .71rem/1.38 'Inter', sans-serif;
+    color: #d6e2ef;
+}
+@media (max-width: 760px) {
+    .ohm-hand { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
