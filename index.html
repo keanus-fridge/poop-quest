@@ -13221,6 +13221,14 @@
     <script src="game/boss-rush.js"></script>
     <link rel="stylesheet" href="game/biome-props.css">
     <script src="game/biome-props.js"></script>
+    <link rel="stylesheet" href="game/pantheon-resonance.css">
+    <script src="game/pantheon-resonance.js"></script>
+    <link rel="stylesheet" href="game/companion-trees.css">
+    <script src="game/companion-trees.js"></script>
+    <link rel="stylesheet" href="game/constellation.css">
+    <script src="game/constellation.js"></script>
+    <link rel="stylesheet" href="game/qte-ring.css">
+    <script src="game/qte-ring.js"></script>
 </head>
 
 <body>
@@ -17714,6 +17722,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof Progression !== 'undefined') Progression.onTurnStart();
                 if (typeof CharmSynergies !== 'undefined') CharmSynergies.onTurnStart(S);
                 if (typeof Formation !== 'undefined') Formation.onTurnStart(S);
+                if (typeof CompanionTrees !== 'undefined') CompanionTrees.onTurnStart(S);
+                if (typeof Constellation !== 'undefined') Constellation.onTurnStart(S);
                 if (typeof ComboEngine !== 'undefined') ComboEngine.resetTurn();
                 if (typeof PartySurvival !== 'undefined') { PartySurvival.ensure(S); PartySurvival.rollTarget(S); }
                 S.block = 0;
@@ -17776,6 +17786,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S.energyPenalty = 0;
                 if (S.turn === 1 && !S._spin && typeof CharmSynergies !== 'undefined') CharmSynergies.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof MapEvents !== 'undefined') MapEvents.onFightStart(S);
+                if (S.turn === 1 && !S._spin && typeof CompanionTrees !== 'undefined') CompanionTrees.onFightStart(S);
+                if (S.turn === 1 && !S._spin && typeof Constellation !== 'undefined') Constellation.onFightStart(S);
                 if(S.enemy.rainEnergy){
                     S.energy++; S.enemy.rainEnergy=false;
                     G.addLog('Rain Check cashed in · +1 Energy','heal');
@@ -18390,7 +18402,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         if (guardedAlly) {
                             S._interceptUsedThisTurn = true;
                             const hasPlume = (S.charms || []).includes('phoenix_feather');
-                            const fmIntBonus = typeof Formation !== 'undefined' ? Formation.interceptBonus(S) : 0;
+                            const fmIntBonus = (typeof Formation !== 'undefined' ? Formation.interceptBonus(S) : 0)
+                                + (typeof CompanionTrees !== 'undefined' ? CompanionTrees.interceptBonus(S) : 0)
+                                + (typeof Constellation !== 'undefined' ? Constellation.interceptBonus() : 0);
                             const totalIntBlk = 2 + (hasPlume ? 4 : 0) + fmIntBonus;
                             S.block += totalIntBlk;
                             if (hasPlume) G.drawCards(1);
@@ -18422,6 +18436,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof CardForge !== 'undefined') CardForge.onCardPlayed(inst, card, ctx);
                 if (!ctx.preview && typeof BreakGauge !== 'undefined') BreakGauge.onCardPlayed(inst, card, card.cost, S);
                 if (!ctx.preview && typeof Formation !== 'undefined') Formation.onCardPlayed(card, S);
+                if (!ctx.preview && typeof CompanionTrees !== 'undefined') CompanionTrees.onAfterCard(card, S);
+                if (!ctx.preview && typeof Constellation !== 'undefined') Constellation.onAfterCard(card, S);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
                     G.drawCards(inkDraws);
@@ -19189,7 +19205,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!S._spin && typeof Formation !== 'undefined') {
                     finalRaw = Formation.scaleAttack(finalRaw, card, S);
                 }
-                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0);
+                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0) + (typeof CompanionTrees !== 'undefined' ? CompanionTrees.extraPierce(S) : 0) + (typeof Constellation !== 'undefined' ? Constellation.extraPierce() : 0);
                 const abs = Math.min(Math.max(0, S.enemy.block - pierce), finalRaw);
                 const finalDmg = finalRaw - abs;
                 const hpDamage = Math.min(S.enemy.hp, finalDmg);
@@ -19986,6 +20002,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   }
                   S.atp = (S.atp || 0) + atpGain;
                   if (typeof CharmSynergies !== 'undefined') CharmSynergies.onFightWon(S, atpGain);
+                  if (typeof CompanionTrees !== 'undefined') CompanionTrees.onFightWon(S);
+                  if (typeof Constellation !== 'undefined') Constellation.onFightWon(S);
                   
                   const mintHeal = (S.charms?.includes('victory_mint') ? 2 : 0) + (S._throneVictoryHeal || 0);
                   const actualWinHeal = Math.min(mintHeal, Math.max(0, S.hero.maxHp - S.hero.hp));

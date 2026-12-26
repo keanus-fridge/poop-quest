@@ -171,9 +171,10 @@
 
                 let dealtBonus = 0;
                 const momMult = typeof ImpactPhysics !== 'undefined' ? ImpactPhysics.comboMultiplier() : 1;
-                const baseRawDmg = cur.venomDetonate
+                const conW3 = (typeof Constellation !== 'undefined' && Constellation.has('w3')) ? 2 : 0;
+                const baseRawDmg = (cur.venomDetonate
                     ? Math.max(cur.bonusDmg, Number(st.enemy.buffs?.poison) || 0)
-                    : cur.bonusDmg;
+                    : cur.bonusDmg) + (cur.bonusDmg > 0 || cur.venomDetonate ? conW3 : 0);
                 const rawDmg = baseRawDmg > 0 ? Math.round(baseRawDmg * momMult) : 0;
                 if (rawDmg > 0 && st.enemy.hp > 0 && (card.type === 'attack' || cur.finisher === 'attack')) {
                     const preHp = st.enemy.hp;

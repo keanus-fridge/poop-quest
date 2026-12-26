@@ -80,6 +80,7 @@ const Cistern={
             </div>`}
             <p id="duel-notice" aria-live="polite">Higher base Energy powers up Sir Hex and Cerulean. All three summons cost 0 Energy.</p>
             <div class="cw-choices">${activeLegends.map(legend).join('')}</div>
+            ${!guide && typeof PantheonResonance !== 'undefined' ? PantheonResonance.renderBar(ready) : ''}
             <section class="revive-pile"><strong>Back from the Drain</strong>
             <span>${guide?'You can also spend your Duel to return one played card from discard. It costs 0 for this turn.':'Pick a discard to return for 0 Energy this turn. This spends your Duel.'}</span>
             ${guide?'':`<div>${need||discard.map(c=>echo(c,true)).join('')}</div>`}</section></div>

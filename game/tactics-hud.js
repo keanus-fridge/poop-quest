@@ -380,6 +380,7 @@ const TacticsHUD = {
         this.banter('parry');
         if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.onParry();
         if (typeof CharmSynergies !== 'undefined') CharmSynergies.onParry(S);
+        if (typeof CompanionTrees !== 'undefined') CompanionTrees.onParry(S);
     },
 
     syncDanger() {
@@ -873,7 +874,7 @@ const TacticsHUD = {
             `<p><b>${arch.name}</b> (${arch.tag}) — ${arch.desc}</p>` +
             (S._throneBlessingSummary ? `<p class="th-ars-gold">👑 Throne Perks: ${S._throneBlessingSummary}</p>` : '') +
             `</div>` +
-            `<div class="th-ars-box"><h4>🐾 Party &amp; Deck Curve</h4>` +
+            `<div class="th-ars-box"><h4>🐾 Party &amp; Deck Curve ${typeof CompanionTrees !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:6px" onclick="CompanionTrees.openModal()">🐾 Trees</button>' : ''}${typeof Constellation !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:4px" onclick="Constellation.openModal()">✨ Stars</button>' : ''}</h4>` +
             `<div class="th-ars-pills">${alliesHtml}</div>` +
             `<p>${bond ? `★ Bond <b>${bond[0]}</b>: ${bond[1]}` : 'No active Party Bond'}</p>` +
             `<p class="th-ars-mono">🎴 Draw: ${(S.deck || []).length} · ✋ Hand: ${(S.hand || []).length} · 🗑 Discard: ${(S.discard || []).length} · ⚡ ${avgCost} Avg</p>` +

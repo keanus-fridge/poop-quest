@@ -268,6 +268,13 @@ const Finale={
                     kind:p.duo?'duo':'limit'
                 });
                 SFX.play('ultimateCharge',.75);
+                if(typeof QTERing!=='undefined'){
+                    QTERing.prompt(root,()=>{
+                        p.raw=Math.round((p.raw||0)*1.25);
+                        S.energy=(S.energy||0)+1;
+                        G.addLog?.('⚡ PERFECT OVERDRIVE BOOST! (+25% Ultimate DMG & +1⚡ Energy!)','heal');
+                    },760);
+                }
                 await wait(p.duo?2550:2280);
             }else await wait(85);
             const contacts=Math.max(1,p.shots);
@@ -303,6 +310,7 @@ const Finale={
             }
             await wait(scene?1520:130);
         }finally{
+            if(typeof QTERing!=='undefined')QTERing.clear();
             OverdriveCinema?.clear(root);
             Revue.clear(root);
             root.getAnimations({subtree:true}).forEach(a=>a.cancel());

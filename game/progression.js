@@ -126,6 +126,8 @@ const Progression = {
                 skin: this.SKINS[raw.skin] ? raw.skin : 'veteran',
                 limitStyle: ['veteran_overkill', 'flushstorm', 'thronefall', 'void_requiem', 'solar_supernova'].includes(raw.limitStyle) ? raw.limitStyle : 'paw_slam',
                 ascPerSkin: raw.ascPerSkin && typeof raw.ascPerSkin === 'object' ? { ...raw.ascPerSkin } : {},
+                compSpecs: raw.compSpecs && typeof raw.compSpecs === 'object' ? { ...raw.compSpecs } : {},
+                constellation: Array.isArray(raw.constellation) ? [...new Set(raw.constellation)] : [],
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,
@@ -911,6 +913,33 @@ const Progression = {
         contractBtn.textContent = daily.clearedToday ? '☠️ Contracts' : '📅 Contracts';
         contractBtn.title = 'In-game Run Contracts: Daily Veteran Contract, 3-Boss Gauntlet & Custom Mutator Sandbox!';
         if (typeof AscensionLadder !== 'undefined') AscensionLadder.syncHouseButton();
+        if (typeof Constellation !== 'undefined') {
+            let conBtn = document.getElementById('pg-house-constellation-btn');
+            if (!conBtn) {
+                conBtn = document.createElement('button');
+                conBtn.type = 'button';
+                conBtn.id = 'pg-house-constellation-btn';
+                conBtn.className = 'rq-btn pg-skin-btn';
+                conBtn.onclick = () => Constellation.openModal();
+                bar.append(conBtn);
+            }
+            const left = Constellation.pointsLeft();
+            conBtn.textContent = left > 0 ? `✨ Stars (${left})` : '✨ Stars';
+            conBtn.title = '18-Node Hero Talent Constellation Star-Chart (1 Star per 100 Veteran XP · Free Respec)!';
+        }
+        if (typeof CompanionTrees !== 'undefined') {
+            let ctBtn = document.getElementById('pg-house-trees-btn');
+            if (!ctBtn) {
+                ctBtn = document.createElement('button');
+                ctBtn.type = 'button';
+                ctBtn.id = 'pg-house-trees-btn';
+                ctBtn.className = 'rq-btn pg-skin-btn';
+                ctBtn.onclick = () => CompanionTrees.openModal();
+                bar.append(ctBtn);
+            }
+            ctBtn.textContent = '🐾 Trees';
+            ctBtn.title = 'Divergent Skill Trees for all 7/7 Companions!';
+        }
         this.applySkinVisuals();
     },
 

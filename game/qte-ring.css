@@ -1,0 +1,65 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POOP QUEST: SACRED FLUSH — WAVE XLIII FF8/FF9 OVERDRIVE TIMING RING
+   ═══════════════════════════════════════════════════════════════════════ */
+.qte-ring-wrap {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: 170px;
+    height: 170px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+}
+.qte-target-ring {
+    position: absolute;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    border: 3px solid #ffe066;
+    box-shadow: 0 0 18px rgba(255, 224, 102, .72), inset 0 0 12px rgba(255, 224, 102, .35);
+}
+.qte-shrink-ring {
+    position: absolute;
+    width: 164px;
+    height: 164px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 14px #6ce8ff;
+    animation: qteShrink .76s linear forwards;
+}
+@keyframes qteShrink {
+    0% { transform: scale(1); opacity: .25; }
+    25% { opacity: 1; }
+    100% { transform: scale(.38); opacity: .95; }
+}
+.qte-lbl {
+    position: absolute;
+    bottom: -14px;
+    white-space: nowrap;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(12, 8, 22, .94);
+    border: 1.5px solid #ffe066;
+    color: #fff6dc;
+    font: 900 .66rem/1.15 'JetBrains Mono', monospace;
+    letter-spacing: .05em;
+    box-shadow: 0 0 14px rgba(255, 224, 102, .45);
+}
+.qte-ring-wrap.is-perfect .qte-target-ring {
+    border-color: #7dff66;
+    transform: scale(1.25);
+    box-shadow: 0 0 32px #7dff66;
+    transition: transform .16s, border-color .16s;
+}
+.qte-ring-wrap.is-perfect .qte-shrink-ring { display: none; }
+.qte-ring-wrap.is-perfect .qte-lbl {
+    border-color: #7dff66;
+    color: #caffc0;
+    background: rgba(10, 32, 16, .95);
+}
+html.user-reduced-motion .qte-ring-wrap { display: none !important; }
