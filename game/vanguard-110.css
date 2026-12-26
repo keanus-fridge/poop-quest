@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXXIX (ACT XXII · SEASON II) — 110-WAVE / 91-SYSTEM VANGUARD HALL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.v110-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.v110-shell { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.v110-hero {
+    padding: 12px 14px; border-radius: 12px;
+    background: linear-gradient(125deg, #1b1730, #102033 58%, #102b24);
+    border: 1px solid #5ce2ff; display: flex; flex-direction: column; gap: 8px;
+}
+.v110-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.v110-top strong { font-size: 14px; color: #ffe38c; }
+.v110-top span { font-size: 11px; font-weight: 900; color: #5df2a2; }
+.v110-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.v110-pills span {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #0d1422; border: 1px solid #2b3c5d; color: #dce7fa;
+}
+.v110-box {
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 11px 13px;
+    display: flex; flex-direction: column; gap: 9px;
+}
+.v110-box h4 { margin: 0; font-size: 12px; color: #ffd25a; }
+.v110-bars { display: flex; flex-direction: column; gap: 8px; }
+.v110-bar { display: flex; flex-direction: column; gap: 4px; }
+.v110-bhead { display: flex; justify-content: space-between; font-size: 12px; color: #dce7fa; }
+.v110-bhead b { color: #5ce2ff; }
+.v110-track { width: 100%; height: 8px; border-radius: 999px; background: #090e19; border: 1px solid #263552; overflow: hidden; }
+.v110-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd25a, #5ce2ff, #5df2a2); }
+.v110-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.v110-btn {
+    background: #17233a; color: #eef4ff; border: 1px solid #32466a; border-radius: 8px;
+    padding: 8px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.v110-btn:hover { background: #ffd25a; color: #111622; }

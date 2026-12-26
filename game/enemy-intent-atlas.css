@@ -1,0 +1,31 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXXVI (ACT XXII · SEASON II) — ENEMY INTENT & TELEGRAPH ATLAS
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.eia-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.eia-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.eia-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.eia-pill {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 5px 12px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.eia-pill.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.eia-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    max-height: 395px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.eia-card {
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 5px;
+}
+.eia-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.eia-head strong { font-size: 13px; color: #f6e7c4; }
+.eia-head span { font-size: 11px; font-weight: 800; color: #ff8e8e; }
+.eia-sub { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #95abc9; }
+.eia-tags { display: flex; gap: 4px; }
+.eia-tag { font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
+.eia-tag.red { background: #4a1c24; color: #ff8e98; border: 1px solid #a83c4b; }
+.eia-tag.purp { background: #2c1b47; color: #cfa2ff; border: 1px solid #7644ba; }
+.eia-tag.gold { background: #3b2d12; color: #ffd25a; border: 1px solid #967428; }
+.eia-moves { margin: 0; padding-left: 16px; font-size: 11px; color: #d5e2f7; display: flex; flex-direction: column; gap: 2px; }
+.eia-tip { margin: 2px 0 0; font-size: 11px; color: #7ae6ff; line-height: 1.3; }
