@@ -50,8 +50,8 @@ const Revue = {
     preload(){
         this.assets ||= new Map();
         const sheets=new Set(Object.values(this.art).map(row=>row[0]).filter(key=>!key.startsWith('coronet-')));
-        const panoramas=['sea-of-porcelain','three-ply-archive','last-laundry','sky-cistern','bg_astral_cistern','vow-knights','vow-sages','vow-ancients','vow-veterans'];
-        for(const key of [...sheets,'refill','deluge','cinderwing','summon-golem-sheet','summon-valkyrie',...panoramas]){
+        const panoramas=['sea-of-porcelain','three-ply-archive','last-laundry','sky-cistern','bg_astral_cistern','vow-knights','vow-sages','vow-ancients','vow-veterans','vow-pantheon'];
+        for(const key of [...sheets,'refill','deluge','cinderwing','summon-golem-sheet','summon-seraph-sheet','summon-valkyrie','summon-kraken','summon-behemoth',...panoramas]){
             if(this.assets.has(key))continue;
             const pic=new Image();
             this.assets.set(key,pic);
@@ -403,9 +403,9 @@ Object.assign(Revue,{
         }
     },
     summon(root,kind){
-        const heal=kind==='hex'||kind==='golem',figure=root.querySelector('.summon-art');
-        const spriteMap={hex:'refill',dragon:'deluge',golem:'summon-golem-sheet',kraken:'riptide-rest',valkyrie:'summon-valkyrie'};
-        const isSheet=['hex','dragon','golem'].includes(kind);
+        const heal=kind==='hex'||kind==='golem'||kind==='seraph',figure=root.querySelector('.summon-art');
+        const spriteMap={hex:'refill',dragon:'deluge',golem:'summon-golem-sheet',seraph:'summon-seraph-sheet',kraken:'summon-kraken',valkyrie:'summon-valkyrie',behemoth:'summon-behemoth'};
+        const isSheet=['hex','dragon','golem','seraph'].includes(kind);
         figure.replaceChildren();
         const art=document.createElement('i');
         art.className='rv-legend';

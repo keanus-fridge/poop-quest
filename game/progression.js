@@ -85,6 +85,10 @@ const Progression = {
         { id: 'limit_flushstorm', kind: 'limit', target: 'flushstorm', name: 'Abyssal Flushstorm Limit', reqXp: 260, reqWins: 2, reqLabel: '260 XP or 2 Wins', desc: 'Hero Ultimate · 5-hit storm barrage (30+ dmg), inflicts 3 Poison & 2 Weak!' },
         { id: 'summon_valkyrie', kind: 'summon', target: 'valkyrie', name: 'Plunger Valkyrie Summon', reqXp: 560, reqWins: 5, reqLabel: '560 XP or 5 Wins', desc: '6th Duel Summon · Any 2 echoes → 4-hit storm spear (28–40 dmg), strips 8 Block & revives a KO Ally (or +1⚡ & Draw 1)!' },
         { id: 'limit_thronefall', kind: 'limit', target: 'thronefall', name: 'Cataclysmic Thronefall Limit', reqXp: 640, reqWins: 5, reqLabel: '640 XP or 5 Wins', desc: 'Hero Ultimate · 38+ meteor plunger slam, shatters ALL Block, +2 Vuln, +10 Block & −3 Stress!' },
+        { id: 'limit_void_requiem', kind: 'limit', target: 'void_requiem', name: 'Void Siphon Requiem Limit', reqXp: 360, reqWins: 3, reqLabel: '360 XP or 3 Wins', desc: 'Hero Ultimate · 24 + 2×INT astral drain, strips 10 Block, heals Hero & ALL living Allies +5 HP & +1 Energy!' },
+        { id: 'summon_seraph', kind: 'summon', target: 'seraph', name: 'Sovereign Bidet Seraph', reqXp: 380, reqWins: 3, reqLabel: '380 XP or 3 Wins', desc: '7th Duel Summon · Any 2 echoes → Cleanse ALL Hero debuffs & −4 Stress, +12 Block, +1 Energy & +2 STR!' },
+        { id: 'summon_behemoth', kind: 'summon', target: 'behemoth', name: 'Obsidian Sewer Behemoth', reqXp: 720, reqWins: 6, reqLabel: '720 XP or 6 Wins', desc: '8th Duel Summon · Any 2 echoes → 2-hit volcanic cleave (30–46 dmg!), +3 Poison, +2 Weak & arms 🔥 Oil & Spark!' },
+        { id: 'limit_solar_supernova', kind: 'limit', target: 'solar_supernova', name: 'Solar Porcelain Supernova Limit', reqXp: 800, reqWins: 6, reqLabel: '800 XP or 6 Wins', desc: 'Hero Ultimate · 3-hit meteor trinity (45+ dmg!), shatters ALL Block, +2 Vuln, +2 Weak, +3 Poison & +12 Anchored Block!' },
         { id: 'skin_easter_storybook', kind: 'skin', target: 'easter_storybook', easter: true, name: 'Storybook Kitten (Easter Egg)', reqXp: 600, reqWins: 99, reqPuzzles: 3, reqLabel: 'Clear 3 Map Trials or tap Title Logo 5×', desc: 'Secret Classic Skin · +2 Max HP, +2 Turn-1 Block & +20% Bonus ATP every win!' }
     ],
 
@@ -120,7 +124,7 @@ const Progression = {
                 bossKills: Array.isArray(raw.bossKills) ? [...new Set(raw.bossKills)] : [],
                 puzzlesCleared: Array.isArray(raw.puzzlesCleared) ? [...new Set(raw.puzzlesCleared.map(Number))] : [],
                 skin: this.SKINS[raw.skin] ? raw.skin : 'veteran',
-                limitStyle: ['veteran_overkill', 'flushstorm', 'thronefall'].includes(raw.limitStyle) ? raw.limitStyle : 'paw_slam',
+                limitStyle: ['veteran_overkill', 'flushstorm', 'thronefall', 'void_requiem', 'solar_supernova'].includes(raw.limitStyle) ? raw.limitStyle : 'paw_slam',
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,
@@ -972,7 +976,7 @@ const Progression = {
         const d = this.read();
         const unlockedCount = this.UNLOCKS.filter(u => this.isUnlocked(u.kind, u.target, d)).length;
         const nextLocked = this.UNLOCKS.find(u => !this.isUnlocked(u.kind, u.target, d));
-        const maxXp = 480;
+        const maxXp = 800;
         const pct = Math.min(100, Math.round((d.xp / maxXp) * 100));
 
         const renderSkins = () => {

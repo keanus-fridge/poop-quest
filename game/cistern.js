@@ -7,7 +7,7 @@ const Cistern={
         ['phoenix','Cinderwing','Keeper of the Lint Trap','Attack + Block + Skill']
     ],
     sheet(kind){
-        return ({hex:'refill',dragon:'deluge',phoenix:'cinderwing',kraken:'riptide-rest',golem:'summon-golem',valkyrie:'summon-valkyrie'})[kind];
+        return ({hex:'refill',dragon:'deluge',phoenix:'cinderwing',kraken:'summon-kraken',golem:'summon-golem',valkyrie:'summon-valkyrie',seraph:'summon-seraph',behemoth:'summon-behemoth'})[kind];
     },
     portrait(kind){
         return `<i class="cw-portrait" aria-hidden="true" style="background-image:url('assets/sprites/${this.sheet(kind)}.webp')"></i>`;
@@ -49,11 +49,15 @@ const Cistern={
             phoenix: 'Revive for free with a bonus spell. Power counts as Skill.',
             kraken: 'Shatter ALL Block, deal 18–22 dmg & +2 Vulnerable!',
             golem: '+16 Anchored Block & heal Hero + ALL Allies +3 HP!',
-            valkyrie: '4-hit lightning plunge (24–40 dmg), strip 8 Blk & revive KO Ally!'
+            valkyrie: '4-hit lightning plunge (24–40 dmg), strip 8 Blk & revive KO Ally!',
+            seraph: 'Cleanse ALL debuffs & −4 Stress, +12 Blk, +1⚡ & +2 STR!',
+            behemoth: '2-hit molten cleave (30–46 dmg), +3 Poison, +2 Weak & 🔥 Combo!'
         };
         if (hasSummon('kraken')) activeLegends.push(['kraken', 'Drain Kraken', 'Unlocked Abyssal Summon', 'Any 2 echoes']);
         if (hasSummon('golem')) activeLegends.push(['golem', 'Iron Porcelain Golem', 'Unlocked Bastion Summon', 'Any 2 echoes']);
         if (hasSummon('valkyrie')) activeLegends.push(['valkyrie', 'Plunger Valkyrie', 'Unlocked Celestial Summon', 'Any 2 echoes']);
+        if (hasSummon('seraph')) activeLegends.push(['seraph', 'Bidet Seraph', 'Unlocked Sanctuary Summon', 'Any 2 echoes']);
+        if (hasSummon('behemoth')) activeLegends.push(['behemoth', 'Sewer Behemoth', 'Unlocked Volcanic Summon', 'Any 2 echoes']);
         const echo=(c,revive)=>{
             const a=CARDS[c.cid];
             return `<button type="button" class="echo" data-${revive?'revive':'echo'}="${c.id}" ${revive&&!ready?'disabled':''}>
@@ -97,13 +101,13 @@ const Cistern={
                     b.disabled=!active;
                     line.textContent=active?'Revive + bonus spell':'Revive with a bonus';
                     hint.textContent=active?'Choose a discard  ›':missing.length?'Need '+missing.join(' + '):need;
-                }else if(['kraken','golem','valkyrie'].includes(k)){
+                }else if(['kraken','golem','valkyrie','seraph','behemoth'].includes(k)){
                     if(!ready){
                         b.disabled=true;hint.textContent='Need two echoes';line.textContent=hintMap[k];
                     }else{
                         const plan=Duel.plan(k,pair),r=Duel.predict(plan);
                         b.disabled=false;
-                        line.textContent=k==='golem'?'+16 Anchored Blk · Squad +3♥':k==='valkyrie'?`${r.damage} dmg (4 hits) · Strip 8 Blk`:`${r.damage} dmg · Shatter Block · +2 Vuln`;
+                        line.textContent=k==='golem'?'+16 Anchored Blk · Squad +3♥':k==='seraph'?'Cleanse · +12 Blk · +1⚡ · +2 STR':k==='behemoth'?`${r.damage} dmg (2 hits) · +3 Psn · 🔥`:k==='valkyrie'?`${r.damage} dmg (4 hits) · Strip 8 Blk`:`${r.damage} dmg · Shatter Block · +2 Vuln`;
                         hint.textContent=this.reaction(r);
                     }
                 }else if(!rec[k]){

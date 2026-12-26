@@ -1411,6 +1411,7 @@ const TacticsHUD = {
     clearPreview() {
         document.querySelector('#s-fight .f-arena .th-forecast')?.remove();
         document.getElementById('hp-bar-preview')?.remove();
+        if (typeof ComboEngine !== 'undefined') ComboEngine.clearTargetBox();
     },
 
     previewCard(cardEl) {
@@ -1487,6 +1488,11 @@ const TacticsHUD = {
             hpWrap.append(seg);
         }
         if (p.bond) parts.push('★ BOND');
+        if (typeof ComboEngine !== 'undefined') {
+            const cb = ComboEngine.previewBonus(card, cost, S);
+            if (cb) parts.push(`${cb.setup.icon} ${cb.setup.name} (${cb.tag})`);
+            ComboEngine.showTargetBox(card, cost, tone);
+        }
         if (p.accident) { tone = 'danger'; parts.push('⚠ STRESS OVERFLOW'); }
 
         const pill = document.createElement('div');

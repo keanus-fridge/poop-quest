@@ -18103,7 +18103,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     if(stance==='deluge' && changed)G.triggerLiquidPurge(ctx);
                     return;
                 }
-                if(delta && S.screen==='fight' && changed) Director.stance(badge,desc);
+                if(delta && S.screen==='fight' && changed) {
+                    Director.stance(badge,desc);
+                    if (typeof ComboEngine !== 'undefined') ComboEngine.onStanceShift();
+                }
                 if (stance==='deluge' && changed) G.triggerLiquidPurge();
                 G.renderBristolUI(stance, name, badge, desc);
             },
@@ -20469,11 +20472,19 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     const reqCharge = S.bristolStance === 'log' ? 3 : 4;
                     const charge = Math.max(0, Math.min(reqCharge, S.pounceCharge || 0));
                     const pounceUsed = !!S.pounceUsedThisTurn;
+                    const heroPlan = typeof Finale !== 'undefined' && S.enemy ? Finale.plan('hero') : null;
+                    const ultFull = heroPlan?.name || 'PAW-SLAM';
+                    const ultShort = ultFull === 'SOLAR PORCELAIN SUPERNOVA' ? 'SUPERNOVA'
+                        : ultFull === 'CATACLYSMIC THRONEFALL' ? 'THRONEFALL'
+                        : ultFull === 'VOID SIPHON REQUIEM' ? 'VOID REQUIEM'
+                        : ultFull === 'ABYSSAL FLUSHSTORM' ? 'FLUSHSTORM'
+                        : ultFull === 'VETERAN OVERKILL' ? 'OVERKILL' : 'PAW-SLAM';
                     pounceButton.disabled = pounceUsed || charge < reqCharge || S._turnEnding || S._ultimateAnimating || Object.keys(S._cardPlayLocks || {}).length > 0 || S.enemy.hp <= 0;
                     pounceButton.classList.toggle('ready', !pounceButton.disabled);
-                    pounceButton.textContent = pounceUsed ? 'PAW-SLAM USED' : `PAW-SLAM ${charge}/${reqCharge}`;
-                    pounceButton.title = pounceUsed ? 'Paw-Slam is spent until your next turn.' : `Play ${reqCharge} cards in one turn to charge Paw-Slam. Press P when ready.`;
-                    pounceButton.setAttribute('aria-label', pounceUsed ? 'Paw-Slam used this turn' : `Paw-Slam charge ${charge} of ${reqCharge}${charge === reqCharge ? ', ready. Press P to unleash the ultimate art.' : ''}`);
+                    if (heroPlan?.accent) pounceButton.style.setProperty('--ult-accent', heroPlan.accent);
+                    pounceButton.textContent = pounceUsed ? `${ultShort} USED` : `${ultShort} ${charge}/${reqCharge}`;
+                    pounceButton.title = pounceUsed ? `${ultFull} is spent until your next turn.` : `Play ${reqCharge} cards in one turn to charge ${ultFull}. Press P when ready.`;
+                    pounceButton.setAttribute('aria-label', pounceUsed ? `${ultFull} used this turn` : `${ultFull} charge ${charge} of ${reqCharge}${charge === reqCharge ? ', ready. Press P to unleash the ultimate art.' : ''}`);
                 }
                 G.updatePartyUltimateDock();
                 G.updateBristol(0);
@@ -20592,6 +20603,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
                 G.syncEnemyIntent();
                 if (typeof TacticsHUD !== 'undefined') TacticsHUD.sync();
+                if (typeof ComboEngine !== 'undefined') ComboEngine.highlightHand();
             },
             addLog(msg, cls = '') {
                 BattleBook.event(msg,cls);
