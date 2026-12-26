@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXVI (ACT XXIX · SEASON II) — STATUS & MULTIPLIER MATRIX
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dm8-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.dm8-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.dm8-formula {
+    background: linear-gradient(120deg, #21182e, #102033); border: 1px solid #ffd25a; border-radius: 10px;
+    padding: 9px 12px; font-size: 11px; color: #e2ecff; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.dm8-formula strong { color: #ffe38c; }
+.dm8-formula code { background: #090e19; padding: 2px 7px; border-radius: 6px; color: #5ce2ff; font-weight: 800; }
+.dm8-formula b { color: #5df2a2; }
+.dm8-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    max-height: 365px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.dm8-card {
+    background: #101624; border: 1px solid #293855; border-radius: 9px; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 4px;
+}
+.dm8-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.dm8-head strong { font-size: 13px; color: #ffe38c; }
+.dm8-val { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #192944; color: #5df2a2; }
+.dm8-sub { display: flex; justify-content: space-between; font-size: 10px; color: #95abc9; }
+.dm8-sub b { color: #7ae6ff; }
+.dm8-card p { margin: 0; font-size: 11px; color: #cbd8f0; line-height: 1.3; }

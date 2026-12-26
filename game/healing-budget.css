@@ -1,0 +1,34 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXV (ACT XXIX · SEASON II) — NO-AUTO-HEAL SURVIVAL BUDGET
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.hb-shell) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.hb-shell { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.hb-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.hb-kpis div {
+    background: #101624; border: 1px solid #293855; border-radius: 9px; padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 2px;
+}
+.hb-kpis div.ok { border-color: #46c88e; }
+.hb-kpis div.warn { border-color: #e06363; }
+.hb-kpis strong { font-size: 17px; color: #ffe184; }
+.hb-kpis div.ok strong { color: #5df2a2; }
+.hb-kpis div.warn strong { color: #ff8e8e; }
+.hb-kpis span { font-size: 10px; color: #95abc9; }
+.hb-sliders {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 10px 12px;
+}
+.hb-sliders label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #d1def4; }
+.hb-sliders b { color: #5ce2ff; }
+.hb-sliders input[type="range"] { width: 100%; accent-color: #5df2a2; }
+.hb-verdict {
+    background: #2b181f; border: 1px solid #c85064; border-radius: 9px; padding: 9px 12px;
+    font-size: 12px; font-weight: 800; color: #ffd0d8;
+}
+.hb-verdict.ok { background: #10241f; border-color: #46c88e; color: #b7ffda; }
+.hb-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.hb-acts button {
+    background: #18243c; color: #ffe38c; border: 1px solid #4e4322; border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.hb-acts button:hover { background: #ffd25a; color: #111622; }
