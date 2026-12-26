@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CVII — 4-SLOT FULL VETERAN LOADOUT PRESETS
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.lp-modal) { width: min(840px, 95vw); max-width: min(840px, 95vw); }
+.lp-modal { display: grid; gap: .5rem; }
+.lp-sub { padding: .42rem .64rem; border-radius: 9px; background: rgba(14,20,34,.9); border: 1px solid rgba(255,214,120,.28); font: 600 .7rem 'JetBrains Mono', monospace; color: #dbe6f4; }
+.lp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .44rem; }
+.lp-card { display: grid; gap: .34rem; padding: .52rem .62rem; border-radius: 10px; background: rgba(11,16,28,.92); border: 1px solid rgba(255,214,120,.32); }
+.lp-card.is-empty { border-style: dashed; border-color: rgba(255,255,255,.18); }
+.lp-head { display: flex; justify-content: space-between; align-items: baseline; gap: .35rem; }
+.lp-head strong { font: 800 .78rem 'Cinzel', serif; color: #ffe58e; }
+.lp-head span { font: 700 .58rem 'JetBrains Mono', monospace; color: #7ce8ff; }
+.lp-card p { margin: 0; font: 500 .68rem/1.36 'Inter', sans-serif; color: #b8c8dc; }
+.lp-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .24rem; font: 600 .65rem 'JetBrains Mono', monospace; color: #dce7f5; }
+.lp-meta span { padding: .18rem .38rem; border-radius: 6px; background: rgba(255,255,255,.05); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-acts { display: flex; gap: .36rem; justify-content: flex-end; margin-top: auto; }
+.lp-btn { padding: .3rem .62rem; border-radius: 7px; border: 1px solid rgba(255,255,255,.22); background: rgba(16,22,36,.9); color: #eef4fc; font: 800 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.lp-btn.is-gold { border-color: #ffd066; background: linear-gradient(135deg, #ffd066, #ff9a42); color: #1a0f04; }
+@media (max-width: 660px) { .lp-grid { grid-template-columns: 1fr; } }

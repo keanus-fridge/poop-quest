@@ -1,0 +1,24 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CV — FIELD TRIAGE & EMERGENCY SUPPLY COMMANDER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.tp-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.tp-modal { display: grid; gap: .5rem; }
+.tp-risk { display: grid; gap: .12rem; padding: .48rem .68rem; border-radius: 10px; border: 1px solid; font: 600 .68rem 'JetBrains Mono', monospace; }
+.tp-risk strong { font: 800 .84rem 'Cinzel', serif; }
+.tp-risk.is-ok { background: rgba(42,162,108,.18); border-color: #72f2b4; color: #ccffe2; }
+.tp-risk.is-warn { background: rgba(255,196,86,.16); border-color: #ffd066; color: #fff0b8; }
+.tp-risk.is-crit { background: rgba(215,52,66,.22); border-color: #ff7278; color: #ffd4d6; }
+.tp-belt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.tp-belt span { display: grid; gap: .06rem; text-align: center; padding: .4rem; border-radius: 9px; background: rgba(12,17,29,.88); border: 1px solid rgba(255,214,120,.22); font: 600 .62rem 'JetBrains Mono', monospace; color: #b9c8db; }
+.tp-belt b { font: 800 .96rem 'Cinzel', serif; color: #ffe58e; }
+.tp-units { display: grid; gap: .38rem; }
+.tp-unit { display: grid; grid-template-columns: 1fr 180px auto; align-items: center; gap: .6rem; padding: .48rem .62rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.13); }
+.tp-unit.is-ko { border-color: rgba(255,104,104,.55); background: rgba(62,16,22,.6); }
+.tp-unit strong { display: block; font: 800 .78rem 'Cinzel', serif; color: #ffe48a; }
+.tp-unit span { font: 600 .66rem 'JetBrains Mono', monospace; color: #cfe0f2; }
+.tp-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.tp-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6ef2a8, #68dcff); }
+.tp-btn { padding: .3rem .62rem; border-radius: 7px; border: 1px solid #72f2b4; background: rgba(42,162,108,.26); color: #d8ffea; font: 800 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.tp-btn.is-rev { border-color: #ff9c52; background: rgba(196,86,34,.32); color: #ffe2cc; }
+.tp-tag { font: 700 .62rem 'JetBrains Mono', monospace; color: #9cb2ca; }
+@media (max-width: 680px) { .tp-belt { grid-template-columns: repeat(2, 1fr); } .tp-unit { grid-template-columns: 1fr; } }

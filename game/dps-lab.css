@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CIV — INTERACTIVE DAMAGE FORMULA & CRIT MULTIPLIER SANDBOX
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dpsl-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.dpsl-modal { display: grid; gap: .5rem; }
+.dpsl-hero {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem;
+    padding: .54rem .74rem; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(255,126,72,.22), rgba(14,20,34,.94));
+    border: 1px solid rgba(255,196,102,.52);
+}
+.dpsl-hero strong { display: block; font: 900 1.28rem 'Cinzel', serif; color: #fff2be; }
+.dpsl-hero small { font: 600 .66rem 'JetBrains Mono', monospace; color: #d8e6f4; }
+.dpsl-verd { padding: .28rem .6rem; border-radius: 999px; background: rgba(255,208,102,.18); border: 1px solid #ffd066; font: 800 .64rem 'JetBrains Mono', monospace; color: #ffe694; }
+.dpsl-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
+.dpsl-sliders label { display: grid; gap: .22rem; padding: .44rem .58rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); font: 600 .68rem 'JetBrains Mono', monospace; color: #d2deec; }
+.dpsl-sliders b { color: #ffe58e; }
+.dpsl-sliders input[type=range] { width: 100%; accent-color: #ffd066; }
+.dpsl-togs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .38rem; }
+.dpsl-tog { padding: .38rem .46rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(12,17,28,.88); color: #cbd7e7; font: 700 .65rem 'JetBrains Mono', monospace; cursor: pointer; }
+.dpsl-tog.is-on { border-color: #72f2b4; background: rgba(42,162,108,.26); color: #d4ffea; }
+.dpsl-tog.is-bad { border-color: #ff7878; background: rgba(180,44,44,.28); color: #ffd0d0; }
+.dpsl-mom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: .42rem .6rem; border-radius: 9px; background: rgba(10,15,26,.9); border: 1px solid rgba(255,214,120,.22); font: 700 .68rem 'JetBrains Mono', monospace; color: #ffe285; }
+.dpsl-mom div { display: flex; gap: .32rem; }
+.dpsl-mbtn { padding: .24rem .54rem; border-radius: 6px; border: 1px solid rgba(255,255,255,.18); background: rgba(18,24,38,.9); color: #d6e2f0; font: 800 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.dpsl-mbtn.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+@media (max-width: 680px) { .dpsl-sliders, .dpsl-togs { grid-template-columns: 1fr; } }

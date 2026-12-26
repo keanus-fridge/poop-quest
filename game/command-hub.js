@@ -12,6 +12,7 @@
         { id: 'centennial_hall', cat: 'progression', icon: '🏆', name: 'Wave C (100!) Museum',    desc: 'Centennial Inventory Wall & 1200×675 HD Certificate PNG', run: () => CentennialHall?.openModal?.() },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'skin_wardrobe', cat: 'progression', icon: '🎭', name: 'Hero Skin Wardrobe (5/5)',  desc: 'Compare Live Portraits, Perks, Ascension & 1-Click Equip', run: () => SkinWardrobe?.openModal?.() },
+        { id: 'loadout_presets', cat: 'progression', icon: '🧳', name: '4-Slot Loadout Presets',  desc: 'Save & 1-Click Swap Skin + Weapon + Duo + Ultimate + Frame', run: () => LoadoutPresets?.openModal?.() },
         { id: 'trees',         cat: 'progression', icon: '🐾', name: 'Companion Skill Trees',     desc: 'Divergent 2-Branch specs for all 9/9 Companions', run: () => CompanionTrees?.openModal?.() },
         { id: 'duo_matrix',    cat: 'progression', icon: '💞', name: '9×9 Duo Ultimate Matrix',   desc: 'Browse all 36/36 Companion Duos & 1-Click Squad Deploy', run: () => DuoMatrix?.openModal?.() },
         { id: 'armory',        cat: 'progression', icon: '⚒️', name: 'Underground Armory',        desc: 'Pre-socket Starting Rune, Belt Loadout & Pacts', run: () => ArmoryWing?.openModal?.() },
@@ -27,6 +28,8 @@
         { id: 'synergy_web',   cat: 'deck', icon: '🕸️', name: 'Deck Synergy Web [Y]',      desc: 'Interactive SVG Archetype Graph, Bridges & Orphans', run: () => SynergyWeb?.openModal?.() },
         { id: 'deck_doctor',   cat: 'deck', icon: '🩺', name: 'Dr. Porcelain Deck Doctor', desc: 'Grade Deck S+..D, Upgrade/Purge Priorities & Live Purge', run: () => DeckDoctor?.openModal?.() },
         { id: 'combat_calc',   cat: 'deck', icon: '🧮', name: 'Lethal & Turn Solver [Alt+L]', desc: 'Exact Subset-Energy Lethal & Full Parry Line Calculator', run: () => CombatCalc?.openModal?.() },
+        { id: 'dps_lab',       cat: 'deck', icon: '🔬', name: 'DPS Scaling & Crit Lab',    desc: 'Interactive Sliders for STR/Multi-Hit/Vuln/Stagger/Momentum', run: () => DpsLab?.openModal?.() },
+        { id: 'triage_planner', cat: 'deck', icon: '🩺', name: 'Field Triage Commander',   desc: 'Manage Finite Supplies · Out-of-Combat Heal & Ally Revive', run: () => TriagePlanner?.openModal?.(S) },
         { id: 'draw_odds',     cat: 'deck', icon: '🎲', name: 'Live Draw Odds [Alt+O]',    desc: 'Exact Hypergeometric Next-Hand Block & Card Probabilities', run: () => DrawOdds?.openModal?.(S) },
         { id: 'rune_sandbox',  cat: 'deck', icon: '💎', name: 'Rune Forge Mutator Lab',    desc: 'Simulate 81 Cards × Etched (+) × 6 Runes + Sparring Test', run: () => RuneSandbox?.openModal?.() },
         { id: 'card_mastery',  cat: 'deck', icon: '🌟', name: 'Royal Card Mastery Foils',  desc: 'Lifetime Play Ranks & Gold / ✦ Mythic Prismatic Foils', run: () => CardMastery?.openModal?.() },
@@ -46,6 +49,7 @@
         { id: 'jukebox',       cat: 'archive', icon: '🎵', name: 'FF9 Chapel Jukebox [J]',    desc: 'Audition & Pin 12 FF9 Lofi Themes + 8 Summon Motifs', run: () => Jukebox?.openModal?.() },
         { id: 'field_manual',  cat: 'archive', icon: '📘', name: 'Combat Field Manual [H]',   desc: 'Pro-Tip Strategy Chapters & 5 Tactical Drills (+XP)', run: () => FieldManual?.openModal?.() },
         { id: 'keyword_glossary', cat: 'archive', icon: '📖', name: '18-Term Keyword Glossary', desc: 'Exact Combat Math Formulas, Multipliers & Stacking Rules', run: () => KeywordGlossary?.openModal?.() },
+        { id: 'event_codex',   cat: 'archive', icon: '❓', name: '12-Event Mystery Almanac',  desc: 'All 12 Mystery Rooms & 36 Risk/Safe/Magic Branch Outcomes', run: () => EventCodex?.openModal?.() },
         { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
         { id: 'battle_chronicle', cat: 'archive', icon: '📜', name: 'Full Combat Log+ & Filter', desc: 'Searchable 200-Line Timestamped Log + Copy Transcript', run: () => BattleChronicle?.openModal?.('all') },
         { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
@@ -143,7 +147,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 55 Veteran systems (Wave C [100!] Centennial Museum, Diet Lab, Keyword Glossary, Ironman Roller & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 59 Veteran systems across Acts I–XIV (DPS Lab, Field Triage, Event Almanac, Loadout Presets & more)!';
         },
 
         openModal(cat = 'all') {
@@ -159,7 +163,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 55 Veteran systems (e.g. Wave C, Diet, Glossary, Ironman, Jukebox, Solver)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 59 Veteran systems (e.g. DPS Lab, Triage, Almanac, Presets, Wave C, Jukebox)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

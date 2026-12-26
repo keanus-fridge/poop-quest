@@ -140,6 +140,7 @@ const Progression = {
                 manualSolved: Array.isArray(raw.manualSolved) ? [...new Set(raw.manualSolved)] : [],
                 cardMastery: raw.cardMastery && typeof raw.cardMastery === 'object' ? { ...raw.cardMastery } : {},
                 hubPins: Array.isArray(raw.hubPins) ? raw.hubPins.slice(0, 12) : [],
+                loadoutPresets: Array.isArray(raw.loadoutPresets) ? raw.loadoutPresets.slice(0, 4) : [],
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,

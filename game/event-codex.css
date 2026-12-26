@@ -1,0 +1,18 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CVI — MYSTERY ROOM (?) 12-EVENT ALMANAC & 36-CHOICE GUIDE
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ec-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.ec-modal { display: grid; gap: .48rem; }
+.ec-search { width: 100%; box-sizing: border-box; padding: .44rem .68rem; border-radius: 8px; border: 1px solid rgba(255,214,120,.36); background: rgba(9,13,22,.94); color: #fff4d2; font: 600 .74rem 'Inter', sans-serif; }
+.ec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: .42rem; max-height: 350px; overflow-y: auto; padding-right: 4px; }
+.ec-card { display: grid; gap: .24rem; padding: .48rem .58rem; border-radius: 9px; background: rgba(11,16,28,.92); border: 1px solid color-mix(in srgb, var(--ec-ink, #ffd066) 34%, rgba(255,255,255,.1)); }
+.ec-head { display: flex; justify-content: space-between; align-items: baseline; gap: .35rem; }
+.ec-head strong { font: 800 .76rem 'Cinzel', serif; color: var(--ec-ink, #ffe48a); }
+.ec-head span { font: 700 .58rem 'JetBrains Mono', monospace; color: #b8c8dc; background: rgba(255,255,255,.07); padding: .08rem .34rem; border-radius: 999px; flex-shrink: 0; }
+.ec-story { margin: 0; font: 500 .65rem/1.34 'Inter', sans-serif; color: #c4d3e4; }
+.ec-choices { margin: 0; padding-left: .95rem; display: grid; gap: .2rem; font: 500 .64rem/1.32 'Inter', sans-serif; color: #dce7f5; }
+.ec-choices li.is-risk b { color: #ff9c78; }
+.ec-choices li.is-magic b { color: #d8a8ff; }
+.ec-choices li.is-safe b { color: #7ef2b2; }
+.ec-empty { grid-column: 1 / -1; text-align: center; color: #9eb2c8; padding: 1rem; font: 500 .74rem 'Inter', sans-serif; }
+@media (max-width: 700px) { .ec-grid { grid-template-columns: 1fr; } }
