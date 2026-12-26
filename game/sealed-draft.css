@@ -1,0 +1,36 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LVIII — SEALED GAUNTLET DRAFT MODE MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.sd-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.sd-modal { display: grid; gap: .7rem; }
+.sd-sub { margin: 0; font: 500 .76rem/1.4 'Inter', sans-serif; color: #d0dae6; }
+.sd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .58rem; }
+.sd-card {
+    display: grid; gap: .32rem; align-content: start; text-align: left;
+    padding: .68rem .76rem; border-radius: 10px;
+    border: 1px solid rgba(255, 212, 118, .32);
+    background: linear-gradient(150deg, rgba(20, 28, 42, .94), rgba(10, 14, 22, .98));
+    color: #f0ece2; cursor: pointer;
+    transition: transform .14s ease, border-color .14s ease;
+}
+.sd-card:hover { transform: translateY(-3px); border-color: #ffd470; box-shadow: 0 10px 22px rgba(0, 0, 0, .45); }
+.sd-type-attack { border-top: 3px solid #ff7a58; }
+.sd-type-block  { border-top: 3px solid #68dcff; }
+.sd-type-skill, .sd-type-power { border-top: 3px solid #72f0b8; }
+.sd-head { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.sd-head strong { font: 800 .86rem 'Cinzel', serif; color: #fff4d2; }
+.sd-head span { font: 800 .76rem 'JetBrains Mono', monospace; color: #ffe078; }
+.sd-type { font: 700 .62rem 'JetBrains Mono', monospace; color: #9cb4ca; letter-spacing: .05em; }
+.sd-card p { margin: 0; font: 500 .73rem/1.38 'Inter', sans-serif; color: #dce4ee; }
+.sd-tray {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .34rem;
+    padding: .5rem .68rem; border-radius: 9px;
+    background: rgba(10, 15, 24, .82); border: 1px solid rgba(255,255,255,.12);
+    font: 600 .72rem 'Inter', sans-serif; color: #ced8e6;
+}
+.sd-tray span {
+    padding: .18rem .46rem; border-radius: 999px;
+    background: rgba(255, 212, 118, .16); border: 1px solid rgba(255, 212, 118, .35);
+    color: #ffe69a; font: 700 .66rem 'JetBrains Mono', monospace;
+}
+@media (max-width: 720px) { .sd-grid { grid-template-columns: 1fr; } }

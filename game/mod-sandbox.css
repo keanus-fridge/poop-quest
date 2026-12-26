@@ -1,0 +1,28 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LX — CUSTOM CARD & BOSS JSON MOD SANDBOX MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ms-modal) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.ms-modal { display: grid; gap: .65rem; }
+.ms-sub { margin: 0; font: 500 .76rem/1.4 'Inter', sans-serif; color: #d0dae6; }
+.ms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .62rem; }
+.ms-col { display: grid; gap: .38rem; }
+.ms-col h4 { margin: 0; font: 800 .78rem 'Cinzel', serif; color: #ffd478; text-transform: uppercase; }
+.ms-ta {
+    width: 100%; box-sizing: border-box; padding: .52rem .62rem; border-radius: 8px;
+    border: 1px solid rgba(255, 212, 118, .28); background: rgba(8, 12, 20, .92); color: #9effcc;
+    font: 500 .72rem/1.4 'JetBrains Mono', monospace; resize: vertical;
+}
+.ms-btn {
+    padding: .42rem .72rem; border-radius: 8px; border: 1px solid #ffd066;
+    background: rgba(255, 208, 102, .2); color: #fff6dc; font: 800 .72rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.ms-btn-boss { border-color: #ff6e54; background: rgba(255, 110, 84, .22); }
+.ms-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap;
+    font: 600 .74rem 'JetBrains Mono', monospace; color: #cfe0ee;
+}
+.ms-reset {
+    padding: .3rem .62rem; border-radius: 7px; border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.06); color: #d4deea; font: 700 .68rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+@media (max-width: 720px) { .ms-grid { grid-template-columns: 1fr; } }

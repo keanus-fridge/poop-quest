@@ -951,6 +951,26 @@ const Progression = {
         if (typeof AscensionLadder !== 'undefined') AscensionLadder.syncHouseButton();
         if (typeof ArmoryWing !== 'undefined') ArmoryWing.syncHouseButton();
         if (typeof TrophyHall !== 'undefined') TrophyHall.syncHouseButton();
+        if (typeof CoopHotseat !== 'undefined') {
+            let b = document.getElementById('pg-house-coop-btn');
+            if (!b) {
+                b = document.createElement('button');
+                b.type = 'button'; b.id = 'pg-house-coop-btn'; b.className = 'rq-btn pg-skin-btn';
+                b.onclick = () => CoopHotseat.openModal();
+                bar.append(b);
+            }
+            b.textContent = CoopHotseat.enabled ? '🤝 2P ON' : '🤝 2P Co-Op';
+        }
+        if (typeof ModSandbox !== 'undefined') {
+            let m = document.getElementById('pg-house-mod-btn');
+            if (!m) {
+                m = document.createElement('button');
+                m.type = 'button'; m.id = 'pg-house-mod-btn'; m.className = 'rq-btn pg-skin-btn';
+                m.onclick = () => ModSandbox.openModal();
+                bar.append(m);
+            }
+            m.textContent = '🧩 Mod Lab';
+        }
         if (typeof Constellation !== 'undefined') {
             let conBtn = document.getElementById('pg-house-constellation-btn');
             if (!conBtn) {
