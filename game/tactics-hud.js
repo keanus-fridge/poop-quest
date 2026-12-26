@@ -1364,6 +1364,7 @@ const TacticsHUD = {
         } else {
             seedChip?.remove();
         }
+        if (typeof MapEvents !== 'undefined') MapEvents.syncMapButton(tools);
         if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
     },
 

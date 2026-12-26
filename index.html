@@ -13213,6 +13213,8 @@
     <script src="game/formation.js"></script>
     <link rel="stylesheet" href="game/catacombs.css">
     <script src="game/catacombs.js"></script>
+    <link rel="stylesheet" href="game/map-events.css">
+    <script src="game/map-events.js"></script>
 </head>
 
 <body>
@@ -17765,6 +17767,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S.energy = Math.max(0, S.maxEnergy - (S.energyPenalty || 0)) + supplyCacheEnergy + boonOpeningEnergy;
                 S.energyPenalty = 0;
                 if (S.turn === 1 && !S._spin && typeof CharmSynergies !== 'undefined') CharmSynergies.onFightStart(S);
+                if (S.turn === 1 && !S._spin && typeof MapEvents !== 'undefined') MapEvents.onFightStart(S);
                 if(S.enemy.rainEnergy){
                     S.energy++; S.enemy.rainEnergy=false;
                     G.addLog('Rain Check cashed in · +1 Energy','heal');
