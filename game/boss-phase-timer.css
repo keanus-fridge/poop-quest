@@ -1,0 +1,153 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXX (170!) — BOSS PHASE-TRANSITION THRESHOLD & BURST-WINDOW TIMER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bpt-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.bpt-shell {
+    display: grid;
+    gap: .72rem;
+}
+.bpt-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .62rem;
+    padding: .68rem .85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 206, 108, .28);
+    background: rgba(12, 18, 28, .9);
+}
+.bpt-field {
+    display: grid;
+    gap: .28rem;
+    font: 600 .72rem/1.25 'Inter', sans-serif;
+    color: #d6e2ef;
+}
+.bpt-field b { color: #ffe08a; }
+.bpt-field.bpt-wide { grid-column: 1 / -1; }
+.bpt-select {
+    width: 100%;
+    padding: .42rem .58rem;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 208, 118, .35);
+    background: #0d1522;
+    color: #f4f7fc;
+    font: 600 .76rem/1.2 'Inter', sans-serif;
+}
+.bpt-field input[type="range"] {
+    width: 100%;
+    accent-color: #f4c15e;
+}
+.bpt-stage {
+    display: grid;
+    gap: .68rem;
+    padding: .85rem .95rem;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 198, 96, .34);
+    background: linear-gradient(135deg, rgba(22, 18, 32, .94), rgba(10, 15, 24, .96));
+}
+.bpt-stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+.bpt-stage-head strong {
+    font: 700 .88rem/1.25 'Cinzel', serif;
+    color: #ffefc4;
+}
+.bpt-badge {
+    padding: .28rem .64rem;
+    border-radius: 999px;
+    font: 700 .72rem/1 'JetBrains Mono', monospace;
+    border: 1px solid rgba(255, 255, 255, .2);
+}
+.bpt-badge.is-safe { border-color: rgba(82, 238, 162, .65); color: #84ffc4; background: rgba(16, 86, 54, .45); }
+.bpt-badge.is-shift { border-color: rgba(255, 198, 72, .7); color: #ffdc78; background: rgba(102, 66, 12, .5); }
+.bpt-badge.is-overkill { border-color: rgba(255, 92, 114, .75); color: #ff98a6; background: rgba(108, 22, 34, .52); }
+.bpt-hpbar {
+    position: relative;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .18);
+    overflow: visible;
+    margin: .9rem 0 .25rem;
+}
+.bpt-hp-after {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 7px 0 0 7px;
+    background: linear-gradient(90deg, #b83244, #e45c52);
+    transition: width .16s ease;
+}
+.bpt-hp-dmg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(45deg, rgba(255, 214, 96, .88), rgba(255, 214, 96, .88) 6px, rgba(255, 124, 52, .85) 6px, rgba(255, 124, 52, .85) 12px);
+    transition: left .16s ease, width .16s ease;
+}
+.bpt-tick {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 3px;
+    background: #ffe066;
+    box-shadow: 0 0 8px rgba(255, 224, 102, .85);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+.bpt-tick span {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 700 .64rem/1 'JetBrains Mono', monospace;
+    color: #ffe484;
+    white-space: nowrap;
+}
+.bpt-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem .9rem;
+    font: 600 .72rem/1.3 'JetBrains Mono', monospace;
+    color: #cfe0f0;
+}
+.bpt-stats b { color: #ffe498; }
+.bpt-advice {
+    margin: 0;
+    padding: .52rem .72rem;
+    border-radius: 8px;
+    border-left: 3px solid #f2c056;
+    background: rgba(255, 255, 255, .05);
+    font: 500 .76rem/1.4 'Inter', sans-serif;
+    color: #eaf0f8;
+}
+.bpt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.bpt-btn {
+    padding: .46rem .88rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 204, 106, .6);
+    background: linear-gradient(125deg, rgba(110, 72, 22, .92), rgba(56, 36, 16, .94));
+    color: #fff0c8;
+    font: 700 .74rem/1.2 'Inter', sans-serif;
+    cursor: pointer;
+}
+.bpt-btn.is-alt {
+    border-color: rgba(154, 184, 214, .4);
+    background: rgba(22, 32, 48, .88);
+    color: #d6e4f2;
+}
+.bpt-btn:hover { filter: brightness(1.16); }
+@media (max-width: 700px) {
+    .bpt-controls { grid-template-columns: 1fr; }
+}

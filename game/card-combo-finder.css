@@ -1,0 +1,126 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXIX — LIVE DECK COMBO SCANNER & MISSING-PIECE DETECTOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ccf-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.ccf-shell {
+    display: grid;
+    gap: .65rem;
+}
+.ccf-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    padding: .62rem .85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(114, 232, 182, .35);
+    background: linear-gradient(125deg, rgba(16, 38, 34, .92), rgba(14, 19, 30, .94));
+}
+.ccf-meta {
+    display: grid;
+    gap: .32rem;
+}
+.ccf-meta strong {
+    font: 700 .86rem/1.2 'Cinzel', serif;
+    color: #eafaf2;
+}
+.ccf-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    font: 700 .68rem/1 'JetBrains Mono', monospace;
+}
+.ccf-pills span {
+    padding: .24rem .5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .06);
+    color: #d8e2ee;
+}
+.ccf-pills span.is-armed { border-color: rgba(84, 240, 166, .55); color: #7dffbe; background: rgba(22, 92, 58, .35); }
+.ccf-pills span.is-partial { border-color: rgba(255, 212, 94, .55); color: #ffe07e; background: rgba(96, 72, 16, .35); }
+.ccf-pills span.is-missing { border-color: rgba(160, 178, 198, .35); color: #aebccb; }
+.ccf-dojo-btn {
+    padding: .46rem .82rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 196, 102, .55);
+    background: linear-gradient(120deg, rgba(112, 62, 18, .9), rgba(62, 34, 14, .94));
+    color: #ffe8b0;
+    font: 700 .72rem/1.2 'Inter', sans-serif;
+    cursor: pointer;
+}
+.ccf-dojo-btn:hover { filter: brightness(1.16); }
+.ccf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .52rem;
+    max-height: 365px;
+    overflow-y: auto;
+    padding-right: 4px;
+    grid-auto-rows: max-content;
+    align-content: start;
+}
+.ccf-card {
+    display: grid;
+    gap: .28rem;
+    padding: .56rem .7rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(13, 19, 29, .86);
+    text-align: left;
+}
+.ccf-card.is-armed {
+    border-color: rgba(82, 238, 162, .52);
+    background: linear-gradient(135deg, rgba(16, 48, 36, .88), rgba(10, 18, 26, .92));
+}
+.ccf-card.is-partial {
+    border-color: rgba(255, 206, 86, .48);
+    background: linear-gradient(135deg, rgba(48, 38, 14, .88), rgba(10, 18, 26, .92));
+}
+.ccf-card.is-missing {
+    opacity: .76;
+}
+.ccf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem;
+}
+.ccf-head strong {
+    font: 700 .8rem/1.2 'Inter', sans-serif;
+    color: #f4f7fb;
+}
+.ccf-badge {
+    padding: .18rem .42rem;
+    border-radius: 999px;
+    font: 700 .62rem/1 'JetBrains Mono', monospace;
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #c8d6e4;
+    white-space: nowrap;
+}
+.ccf-card.is-armed .ccf-badge { border-color: rgba(82, 238, 162, .65); color: #84ffc4; background: rgba(18, 92, 58, .4); }
+.ccf-card.is-partial .ccf-badge { border-color: rgba(255, 206, 86, .65); color: #ffe084; background: rgba(94, 68, 16, .4); }
+.ccf-pieces {
+    display: grid;
+    gap: .14rem;
+    font: 500 .68rem/1.28 'Inter', sans-serif;
+    color: #d2dee9;
+}
+.ccf-pieces b { color: #ffd984; }
+.ccf-reward {
+    font: 600 .66rem/1.22 'JetBrains Mono', monospace;
+    color: #9be8d0;
+}
+.ccf-hint {
+    font: 600 .66rem/1.2 'Inter', sans-serif;
+    color: #b7c8da;
+}
+.ccf-card.is-armed .ccf-hint { color: #7dffbe; }
+.ccf-card.is-partial .ccf-hint { color: #ffd875; }
+@media (max-width: 700px) {
+    .ccf-grid { grid-template-columns: 1fr; }
+}
