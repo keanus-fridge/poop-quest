@@ -885,7 +885,7 @@ const TacticsHUD = {
             mutHtml +
             `</div></div>` +
             `<div class="th-ars-grid">` +
-            `<div class="th-ars-box"><h4>🗡 Weapon &amp; Archetype ${typeof WeaponEvolution !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:6px" onclick="WeaponEvolution.openModal()">⚔️ Evo</button>' : ''}${typeof ArmoryWing !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:4px" onclick="ArmoryWing.openModal()">⚒️ Armory</button>' : ''}</h4>` +
+            `<div class="th-ars-box"><h4>🗡 Weapon &amp; Archetype ${typeof WeaponEvolution !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:6px" onclick="WeaponEvolution.openModal()">⚔️ Evo</button>' : ''}${typeof ArmoryWing !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:4px" onclick="ArmoryWing.openModal()">⚒️ Armory</button>' : ''}${typeof TrophyHall !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:4px" onclick="TrophyHall.openModal()">🏆 50</button>' : ''}${typeof PerfGuard !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:4px" onclick="PerfGuard.openModal()">⚡ Perf</button>' : ''}</h4>` +
             `<p><b>${weapon?.name || 'Battle Plunger'}</b> — ${weapon?.passive || 'Reliable combat stance.'}</p>` +
             `<p><b>${arch.name}</b> (${arch.tag}) — ${arch.desc}</p>` +
             (S._throneBlessingSummary ? `<p class="th-ars-gold">👑 Throne Perks: ${S._throneBlessingSummary}</p>` : '') +

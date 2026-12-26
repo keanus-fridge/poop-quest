@@ -1,0 +1,30 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LIII — PERFORMANCE AUDIT & QUALITY SEAL MODAL STYLES
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.pg-perf-modal) {
+    width: min(680px, 94vw);
+    max-width: min(680px, 94vw);
+}
+.pg-perf-modal { display: grid; gap: .68rem; }
+.pg-perf-seal {
+    padding: .5rem .75rem; border-radius: 9px; text-align: center;
+    font: 800 .8rem 'JetBrains Mono', monospace; letter-spacing: .06em;
+}
+.pg-perf-seal.is-ok {
+    background: rgba(62, 212, 134, .18); border: 1px solid rgba(114, 248, 178, .55); color: #9effcc;
+}
+.pg-perf-seal.is-warn {
+    background: rgba(255, 168, 66, .18); border: 1px solid rgba(255, 186, 92, .55); color: #ffe09a;
+}
+.pg-perf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .48rem; }
+.pg-perf-grid span {
+    padding: .54rem .62rem; border-radius: 9px; text-align: center;
+    background: rgba(12, 18, 28, .85); border: 1px solid rgba(255, 255, 255, .12);
+    font: 600 .7rem 'Inter', sans-serif; color: #c4d0de;
+}
+.pg-perf-grid span b {
+    display: block; font: 800 1.04rem 'JetBrains Mono', monospace; color: #ffe084; margin-bottom: .14rem;
+}
+.pg-perf-note {
+    margin: 0; font: 500 .74rem/1.45 'Inter', sans-serif; color: #d0dae6;
+}

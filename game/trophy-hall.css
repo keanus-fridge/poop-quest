@@ -1,0 +1,90 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LII — 50-TROPHY ACHIEVEMENT HALL & ANIMATED METALLIC CARD FRAMES
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.th-hall-modal) {
+    width: min(960px, 96vw);
+    max-width: min(960px, 96vw);
+}
+.th-hall-modal { display: grid; gap: .62rem; }
+.th-hall-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .46rem .7rem; border-radius: 9px;
+    background: rgba(14, 19, 30, .88); border: 1px solid rgba(255, 212, 118, .28);
+    font: 600 .78rem 'Inter', sans-serif; color: #ece6d8;
+}
+.th-hall-head b { color: #ffe078; }
+.th-hall-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.th-hall-fill { height: 100%; background: linear-gradient(90deg, #ffd066, #ff78c8); border-radius: 999px; }
+
+.th-frames-wrap h4 {
+    margin: 0 0 .36rem; font: 800 .74rem 'Cinzel', serif; color: #ffd478; letter-spacing: .04em; text-transform: uppercase;
+}
+.th-frames-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .38rem; }
+.th-frame-btn {
+    display: grid; gap: .16rem; text-align: left; padding: .44rem .52rem; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.14); background: rgba(12, 17, 28, .82); color: #eef2f8; cursor: pointer;
+}
+.th-frame-btn.is-on {
+    border-color: var(--fr-ink, #ffd466);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--fr-ink, #ffd466) 22%, #141a28), rgba(10, 14, 22, .96));
+    box-shadow: 0 0 0 1px var(--fr-ink, #ffd466), 0 4px 14px rgba(0,0,0,.38);
+}
+.th-frame-btn.is-locked { opacity: .48; cursor: not-allowed; }
+.th-frame-btn strong { font: 700 .7rem/1.2 'Inter', sans-serif; color: var(--fr-ink, #ffe084); }
+.th-frame-btn small { font: 500 .62rem/1.25 'Inter', sans-serif; color: #c4ceda; }
+
+.th-cat-tabs { display: flex; flex-wrap: wrap; gap: .34rem; }
+.th-cat-tab {
+    padding: .28rem .62rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(14, 19, 30, .75); color: #ced8e6; font: 700 .68rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.th-cat-tab.is-on { background: #ffd066; color: #1a1004; border-color: #fff2b8; }
+
+.th-tr-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem;
+    max-height: 300px; overflow-y: auto; padding-right: 4px;
+}
+.th-tr-card {
+    display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: .48rem;
+    padding: .44rem .58rem; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.1); background: rgba(12, 16, 26, .66); opacity: .62;
+}
+.th-tr-card.is-got {
+    opacity: 1; border-color: rgba(255, 212, 118, .48);
+    background: linear-gradient(125deg, rgba(255, 206, 98, .14), rgba(14, 18, 28, .92));
+}
+.th-tr-ico { font-size: 1.15rem; text-align: center; }
+.th-tr-copy { display: grid; gap: .1rem; min-width: 0; }
+.th-tr-copy strong { font: 700 .74rem/1.2 'Inter', sans-serif; color: #fff4d2; }
+.th-tr-copy small { font: 500 .65rem/1.3 'Inter', sans-serif; color: #c6d0de; }
+.th-tr-tag { font: 800 .58rem 'JetBrains Mono', monospace; color: #9ab0c8; letter-spacing: .05em; }
+.th-tr-card.is-got .th-tr-tag { color: #ffe078; }
+
+/* ── UNLOCKABLE ANIMATED METALLIC CARD FRAMES ON #hand-area .card ── */
+@keyframes frameShimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.14); }
+}
+html[data-card-frame="gilded"] #s-fight #hand-area .card {
+    border-color: #ffd466 !important;
+    box-shadow: 0 0 0 1px rgba(255, 212, 102, .45), inset 0 0 14px rgba(255, 212, 102, .22);
+}
+html[data-card-frame="crimson"] #s-fight #hand-area .card {
+    border-color: #ff5c42 !important;
+    box-shadow: 0 0 0 1px rgba(255, 92, 66, .52), inset 0 0 16px rgba(255, 72, 42, .24);
+}
+html[data-card-frame="astral"] #s-fight #hand-area .card {
+    border-color: #b888ff !important;
+    box-shadow: 0 0 0 1px rgba(132, 224, 255, .48), inset 0 0 16px rgba(184, 136, 255, .26);
+}
+html[data-card-frame="obsidian"] #s-fight #hand-area .card {
+    border-color: #ff78d4 !important;
+    box-shadow: 0 0 0 1px rgba(255, 212, 102, .55), 0 0 14px rgba(255, 120, 212, .32), inset 0 0 18px rgba(255, 212, 102, .22);
+}
+html:not(.user-reduced-motion)[data-card-frame]:not([data-card-frame="default"]) #s-fight #hand-area .card:not(.unafford) {
+    animation: frameShimmer 2.8s ease-in-out infinite;
+}
+@media (max-width: 780px) {
+    .th-frames-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .th-tr-grid { grid-template-columns: 1fr; }
+}

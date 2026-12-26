@@ -131,6 +131,7 @@ const Progression = {
                 compSpecs: raw.compSpecs && typeof raw.compSpecs === 'object' ? { ...raw.compSpecs } : {},
                 constellation: Array.isArray(raw.constellation) ? [...new Set(raw.constellation)] : [],
                 armory: raw.armory && typeof raw.armory === 'object' ? { ...raw.armory } : { rune: 'none', belt: 'standard', pact: 'none' },
+                cardFrame: typeof raw.cardFrame === 'string' ? raw.cardFrame : 'default',
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,
@@ -949,6 +950,7 @@ const Progression = {
         contractBtn.title = 'In-game Run Contracts: Daily Veteran Contract, 3-Boss Gauntlet & Custom Mutator Sandbox!';
         if (typeof AscensionLadder !== 'undefined') AscensionLadder.syncHouseButton();
         if (typeof ArmoryWing !== 'undefined') ArmoryWing.syncHouseButton();
+        if (typeof TrophyHall !== 'undefined') TrophyHall.syncHouseButton();
         if (typeof Constellation !== 'undefined') {
             let conBtn = document.getElementById('pg-house-constellation-btn');
             if (!conBtn) {
