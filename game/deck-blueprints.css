@@ -1,0 +1,37 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXI — DECK BLUEPRINT SAVER & ARCHETYPE IMPORTER MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bp-modal) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.bp-modal { display: grid; gap: .66rem; }
+.bp-head {
+    display: flex; justify-content: space-between; align-items: center; gap: .7rem; flex-wrap: wrap;
+    font: 500 .76rem 'Inter', sans-serif; color: #d0dae6;
+}
+.bp-save-btn { padding: .38rem .76rem !important; font-size: .72rem !important; }
+.bp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.bp-card {
+    padding: .62rem .72rem; border-radius: 10px; display: grid; gap: .28rem;
+    border: 1px solid color-mix(in srgb, var(--bp-ink, #ffd066) 44%, rgba(255,255,255,.12));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--bp-ink, #ffd066) 12%, #111624), rgba(10, 14, 22, .95));
+}
+.bp-top { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.bp-top strong { font: 800 .84rem 'Cinzel', serif; color: var(--bp-ink, #ffd066); }
+.bp-top span { font: 700 .66rem 'JetBrains Mono', monospace; color: #b8c8da; }
+.bp-card small { font: 500 .72rem/1.35 'Inter', sans-serif; color: #dce4ee; }
+.bp-acts { display: flex; gap: .38rem; margin-top: .18rem; }
+.bp-btn {
+    padding: .34rem .62rem; border-radius: 7px; border: 1px solid rgba(255, 212, 118, .48);
+    background: rgba(255, 212, 118, .16); color: #fff6dc; font: 800 .68rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.bp-del {
+    padding: .34rem .52rem; border-radius: 7px; border: 1px solid rgba(255, 100, 100, .4);
+    background: rgba(255, 80, 80, .14); color: #ffb4b4; font: 800 .68rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.bp-imp-row { display: flex; gap: .45rem; flex-wrap: wrap; }
+.bp-in {
+    flex: 1 1 260px; padding: .38rem .58rem; border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.2); background: rgba(8, 12, 20, .92); color: #9effcc;
+    font: 500 .7rem 'JetBrains Mono', monospace;
+}
+.bp-msg { font: 600 .72rem 'JetBrains Mono', monospace; color: #ffe078; }
+@media (max-width: 720px) { .bp-grid { grid-template-columns: 1fr; } }

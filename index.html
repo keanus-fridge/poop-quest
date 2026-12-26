@@ -13257,6 +13257,12 @@
     <script src="game/coop-hotseat.js"></script>
     <link rel="stylesheet" href="game/mod-sandbox.css">
     <script src="game/mod-sandbox.js"></script>
+    <link rel="stylesheet" href="game/deck-blueprints.css">
+    <script src="game/deck-blueprints.js"></script>
+    <link rel="stylesheet" href="game/weekly-spire.css">
+    <script src="game/weekly-spire.js"></script>
+    <link rel="stylesheet" href="game/affinity-codex.css">
+    <script src="game/affinity-codex.js"></script>
 </head>
 
 <body>
@@ -17776,6 +17782,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof Constellation !== 'undefined') Constellation.onTurnStart(S);
                 if (typeof SewerWeather !== 'undefined') SewerWeather.onTurnStart(S);
                 if (typeof RelicFusion !== 'undefined') RelicFusion.onTurnStart(S);
+                if (typeof WeeklySpire !== 'undefined') WeeklySpire.onTurnStart(S);
                 if (typeof ComboEngine !== 'undefined') ComboEngine.resetTurn();
                 if (typeof PartySurvival !== 'undefined') { PartySurvival.ensure(S); PartySurvival.rollTarget(S); }
                 S.block = 0;
@@ -17846,6 +17853,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (S.turn === 1 && !S._spin && typeof SewerWeather !== 'undefined') SewerWeather.rollForNode(S.mapCurrent, S);
                 if (S.turn === 1 && !S._spin && typeof RelicFusion !== 'undefined') RelicFusion.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof CoopHotseat !== 'undefined') CoopHotseat.onFightStart(S);
+                if (S.turn === 1 && !S._spin && typeof WeeklySpire !== 'undefined') WeeklySpire.rollForFight(S);
                 if(S.enemy.rainEnergy){
                     S.energy++; S.enemy.rainEnergy=false;
                     G.addLog('Rain Check cashed in · +1 Energy','heal');
@@ -18503,6 +18511,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!ctx.preview && typeof WeaponEvolution !== 'undefined') WeaponEvolution.onAfterCard(card, S);
                 if (!ctx.preview && typeof SewerWeather !== 'undefined') SewerWeather.onAfterCard(card, S);
                 if (!ctx.preview && typeof RelicFusion !== 'undefined') RelicFusion.onAfterCard(card, S);
+                if (!ctx.preview && typeof WeeklySpire !== 'undefined') WeeklySpire.onAfterCard(card, S);
                 if (!ctx.preview && typeof TurnReplay !== 'undefined') TurnReplay.record('card', card.name, card.desc || '', S);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
@@ -20215,6 +20224,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   if (typeof Constellation !== 'undefined') Constellation.onFightWon(S);
                   if (typeof RelicFusion !== 'undefined') RelicFusion.onFightWon(S);
                   if (typeof CoopHotseat !== 'undefined') CoopHotseat.onFightWon(S);
+                  if (typeof WeeklySpire !== 'undefined') WeeklySpire.onFightWon(S);
+                  if (typeof AffinityCodex !== 'undefined') AffinityCodex.onFightWon(S);
                   if (typeof BountyBoard !== 'undefined') {
                       if ((S.turn || 1) <= 3) BountyBoard.onEvent('swiftWin', 1, S);
                       if (typeof TacticsHUD !== 'undefined' && TacticsHUD.fight && Math.max(0, TacticsHUD.fight.startHp - (S.hero?.hp || 0)) === 0) BountyBoard.onEvent('flawless', 1, S);

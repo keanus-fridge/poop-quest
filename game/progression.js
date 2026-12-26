@@ -132,6 +132,8 @@ const Progression = {
                 constellation: Array.isArray(raw.constellation) ? [...new Set(raw.constellation)] : [],
                 armory: raw.armory && typeof raw.armory === 'object' ? { ...raw.armory } : { rune: 'none', belt: 'standard', pact: 'none' },
                 cardFrame: typeof raw.cardFrame === 'string' ? raw.cardFrame : 'default',
+                blueprints: Array.isArray(raw.blueprints) ? raw.blueprints.slice(0, 4) : [],
+                affinity: raw.affinity && typeof raw.affinity === 'object' ? { ...raw.affinity } : {},
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,
@@ -970,6 +972,26 @@ const Progression = {
                 bar.append(m);
             }
             m.textContent = '🧩 Mod Lab';
+        }
+        if (typeof WeeklySpire !== 'undefined') {
+            let w = document.getElementById('pg-house-weekly-btn');
+            if (!w) {
+                w = document.createElement('button');
+                w.type = 'button'; w.id = 'pg-house-weekly-btn'; w.className = 'rq-btn pg-skin-btn';
+                w.onclick = () => WeeklySpire.openModal();
+                bar.append(w);
+            }
+            w.textContent = '📅 Weekly';
+        }
+        if (typeof AffinityCodex !== 'undefined') {
+            let l = document.getElementById('pg-house-lore-btn');
+            if (!l) {
+                l = document.createElement('button');
+                l.type = 'button'; l.id = 'pg-house-lore-btn'; l.className = 'rq-btn pg-skin-btn';
+                l.onclick = () => AffinityCodex.openModal('bonds');
+                bar.append(l);
+            }
+            l.textContent = '📖 Lore';
         }
         if (typeof Constellation !== 'undefined') {
             let conBtn = document.getElementById('pg-house-constellation-btn');

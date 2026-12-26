@@ -1,0 +1,54 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXIII — LORE CODEX & COMPANION AFFINITY STORY CUTSCENES
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ac-modal),
+#game-popover:has(.ac-scene-modal) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.ac-modal, .ac-scene-modal { display: grid; gap: .66rem; }
+.ac-tabs { display: flex; gap: .45rem; }
+.ac-tab {
+    padding: .36rem .74rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.18);
+    background: rgba(14, 19, 30, .8); color: #ced8e6; font: 800 .72rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.ac-tab.is-on { background: #ffd066; color: #1a1004; border-color: #fff2b8; }
+
+.ac-bond-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .48rem; }
+.ac-bond-card {
+    padding: .58rem .68rem; border-radius: 10px; display: grid; gap: .22rem; text-align: left;
+    border: 1px solid color-mix(in srgb, var(--ac-ink, #ffd066) 44%, rgba(255,255,255,.14));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--ac-ink, #ffd066) 14%, #111624), rgba(10, 14, 22, .96));
+    cursor: pointer; transition: transform .14s ease;
+}
+.ac-bond-card:hover { transform: translateY(-2px); border-color: var(--ac-ink, #ffd066); }
+.ac-bond-top { display: flex; justify-content: space-between; align-items: center; gap: .35rem; }
+.ac-bond-top strong { font: 800 .8rem 'Cinzel', serif; color: var(--ac-ink, #ffd066); }
+.ac-bond-top span { font: 700 .72rem 'Inter', sans-serif; color: #ffe066; }
+.ac-bond-card small { font: 500 .66rem/1.35 'Inter', sans-serif; color: #ccd6e4; }
+
+.ac-lore-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.ac-lore-card {
+    padding: .62rem .74rem; border-radius: 10px; display: grid; gap: .24rem;
+    border: 1px solid rgba(255, 212, 118, .28); background: rgba(12, 17, 28, .86);
+}
+.ac-lore-card strong { font: 800 .82rem 'Cinzel', serif; color: #ffe084; }
+.ac-lore-card p { margin: 0; font: 500 .73rem/1.42 'Inter', sans-serif; color: #dce4ee; }
+
+.ac-scene-head {
+    display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap;
+    font: 600 .76rem 'Inter', sans-serif; color: #dce4ee;
+}
+.ac-back-btn {
+    padding: .3rem .62rem; border-radius: 7px; border: 1px solid rgba(255, 212, 118, .44);
+    background: rgba(255, 212, 118, .16); color: #fff6dc; font: 700 .68rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.ac-scene-list { display: grid; gap: .44rem; }
+.ac-scene {
+    padding: .56rem .72rem; border-radius: 9px; display: grid; gap: .2rem;
+    border: 1px solid rgba(255,255,255,.1); background: rgba(12, 16, 26, .68); opacity: .58;
+}
+.ac-scene.is-open {
+    opacity: 1; border-color: color-mix(in srgb, var(--ac-ink, #ffd066) 55%, rgba(255,255,255,.14));
+    background: linear-gradient(125deg, color-mix(in srgb, var(--ac-ink, #ffd066) 15%, #111624), rgba(10, 14, 22, .95));
+}
+.ac-scene strong { font: 800 .74rem 'JetBrains Mono', monospace; color: var(--ac-ink, #ffd066); }
+.ac-scene p { margin: 0; font: 500 .76rem/1.42 'Inter', sans-serif; color: #f2ece0; }
+@media (max-width: 720px) { .ac-bond-grid, .ac-lore-grid { grid-template-columns: 1fr; } }

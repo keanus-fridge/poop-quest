@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXII — ENDLESS SPIRE AFFIXES & WEEKLY COMMUNITY CHALLENGE MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ws-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.ws-modal { display: grid; gap: .66rem; }
+.ws-banner {
+    display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap;
+    padding: .7rem .84rem; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 198, 92, .18), rgba(14, 19, 32, .94));
+    border: 1px solid rgba(255, 212, 118, .45);
+}
+.ws-banner h4 { margin: 0 0 .22rem; font: 800 .9rem 'Cinzel', serif; color: #ffe48a; }
+.ws-banner p { margin: 0; font: 500 .74rem/1.4 'Inter', sans-serif; color: #e4eaf2; }
+.ws-go-btn { padding: .46rem .88rem !important; font-size: .74rem !important; }
+.ws-sub { font: 600 .74rem 'Inter', sans-serif; color: #b8c8da; }
+.ws-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .46rem; }
+.ws-aff {
+    padding: .54rem .64rem; border-radius: 9px; display: grid; gap: .18rem;
+    border: 1px solid rgba(255,255,255,.12); background: rgba(12, 17, 28, .8); opacity: .76;
+}
+.ws-aff.is-week {
+    opacity: 1; border-color: var(--ws-ink, #ffd066);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--ws-ink, #ffd066) 20%, #121826), rgba(10, 14, 22, .95));
+}
+.ws-aff strong { font: 800 .76rem 'Cinzel', serif; color: var(--ws-ink, #ffd066); }
+.ws-aff small { font: 500 .68rem/1.35 'Inter', sans-serif; color: #dce4ee; }
+@media (max-width: 720px) { .ws-grid { grid-template-columns: 1fr; } }
