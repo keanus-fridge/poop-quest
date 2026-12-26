@@ -1,0 +1,54 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXVIII (ACT XX) — PRO HARD BOSS MATCHUP & COUNTER-DECK RECOMMENDER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bbl-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.bbl-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.bbl-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bbl-top label { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: #ffd25a; }
+.bbl-top select {
+    background: #141c2e; color: #f4e6c2; border: 1px solid #35496d; border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; font-weight: 700;
+}
+.bbl-spar {
+    background: linear-gradient(90deg, #ffd25a, #ff9647); color: #15100c; border: none;
+    border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 900; cursor: pointer;
+}
+.bbl-hero {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 11px;
+    background: linear-gradient(90deg, #161f33, #0e1422); border: 1px solid #334669;
+}
+.bbl-grade {
+    width: 120px; flex: 0 0 120px; text-align: center; padding: 8px 6px; border-radius: 10px;
+    background: #0a0f1a; border: 2px solid #ffd25a; display: flex; flex-direction: column; gap: 2px;
+}
+.bbl-grade span { font-size: 28px; font-weight: 900; line-height: 1; color: #ffd25a; }
+.bbl-grade.g-Sp { border-color: #5df2a2; }
+.bbl-grade.g-Sp span { color: #5df2a2; }
+.bbl-grade small { font-size: 9px; font-weight: 800; color: #9ab0d4; }
+.bbl-kpis { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.bbl-kpis div {
+    background: #0d1320; border: 1px solid #263552; border-radius: 8px; padding: 7px 8px;
+    display: flex; flex-direction: column; gap: 2px;
+}
+.bbl-kpis strong { font-size: 13px; color: #f6e7c4; }
+.bbl-kpis span { font-size: 10px; color: #95abc9; }
+.bbl-cols { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; }
+.bbl-box {
+    background: #101624; border: 1px solid #273754; border-radius: 10px; padding: 10px 11px;
+    display: flex; flex-direction: column; gap: 7px;
+}
+.bbl-box h4 { margin: 0; font-size: 12px; color: #ffd25a; }
+.bbl-recs { display: flex; flex-direction: column; gap: 5px; }
+.bbl-rec {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 6px 8px; border-radius: 7px; background: #151e31; border: 1px solid #293a5a;
+}
+.bbl-rec.on { border-color: #46c88e; background: #102521; }
+.bbl-rec strong { display: block; font-size: 12px; color: #eef3ff; }
+.bbl-rec small { font-size: 10px; color: #9eb3d6; }
+.bbl-tag { font-size: 10px; font-weight: 900; color: #ffd25a; white-space: nowrap; }
+.bbl-rec.on .bbl-tag { color: #5df2a2; }
+.bbl-plan { display: flex; flex-direction: column; gap: 8px; }
+.bbl-plan div { background: #141d2f; border: 1px solid #263755; border-radius: 8px; padding: 8px 9px; display: flex; flex-direction: column; gap: 3px; }
+.bbl-plan span { font-size: 10px; font-weight: 800; color: #7ae6ff; text-transform: uppercase; }
+.bbl-plan strong { font-size: 12px; color: #edf2ff; line-height: 1.35; }

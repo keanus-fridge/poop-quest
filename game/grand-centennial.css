@@ -1,0 +1,38 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXXI (ACT XX — 102ND GIGA-WAVE!) — 100+ GRAND CENTENNIAL CROWN HALL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.gc100-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.gc100-shell { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.gc100-hero {
+    padding: 12px 14px; border-radius: 12px;
+    background: linear-gradient(125deg, #2b1d0b, #1a122e 52%, #0c2628);
+    border: 2px solid #ffd25a; box-shadow: 0 0 24px rgba(255, 210, 90, 0.18);
+    display: flex; flex-direction: column; gap: 8px;
+}
+.gc100-htop { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gc100-htop strong { font-size: 15px; color: #ffe89e; }
+.gc100-htop span { font-size: 11px; font-weight: 900; color: #5df2a2; letter-spacing: 0.5px; }
+.gc100-track { width: 100%; height: 11px; border-radius: 999px; background: #080d17; border: 1px solid #ffd25a; overflow: hidden; }
+.gc100-track i { display: block; height: 100%; background: linear-gradient(90deg, #ff9647, #ffd25a, #5ce2ff, #5df2a2); }
+.gc100-certbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: #cbd9f2; }
+.gc100-cert {
+    background: linear-gradient(90deg, #ffd25a, #ff9d47); color: #16100a; border: none;
+    border-radius: 8px; padding: 6px 12px; font-size: 11px; font-weight: 900; cursor: pointer;
+}
+.gc100-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.gc100-tile {
+    background: #101624; border: 1px solid #2b3c5d; border-radius: 10px; padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 2px;
+}
+.gc100-tile span { font-size: 18px; line-height: 1.1; }
+.gc100-tile strong { font-size: 14px; color: #ffe38c; }
+.gc100-tile small { font-size: 10px; color: #9db2d3; }
+.gc100-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.gc100-btn {
+    background: #17233a; color: #eef4ff; border: 1px solid #32466a; border-radius: 8px;
+    padding: 7px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.gc100-btn:hover { background: #ffd25a; color: #111622; border-color: #ffe38c; }

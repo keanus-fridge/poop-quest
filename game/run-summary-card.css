@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXIX (ACT XX — 100TH GIGA-WAVE!) — SHAREABLE BUILD CARD EXPORTER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rsc-shell) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.rsc-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.rsc-prev {
+    border-radius: 11px; overflow: hidden; border: 1px solid #c99d3b; background: #090d17;
+    max-height: 360px; display: flex; justify-content: center;
+}
+.rsc-prev img { width: 100%; height: auto; max-height: 360px; object-fit: contain; display: block; }
+.rsc-code-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: #101624; border: 1px solid #283856; border-radius: 8px; padding: 8px 11px;
+}
+.rsc-code-row code { font-size: 12px; color: #5df2a2; font-weight: 800; }
+.rsc-code-row span { font-size: 11px; color: #9db2d3; }
+.rsc-acts { display: flex; gap: 9px; flex-wrap: wrap; }
+.rsc-btn {
+    flex: 1; background: #18233a; color: #edf2ff; border: 1px solid #304469; border-radius: 8px;
+    padding: 9px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.rsc-btn.gold { background: linear-gradient(90deg, #ffd25a, #ff9d47); color: #16100a; border: none; }

@@ -1,0 +1,30 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXX (ACT XX — 101ST GIGA-WAVE!) — LIVE ARENA SANDBOX DIRECTOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ad-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.ad-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.ad-box {
+    background: #101624; border: 1px solid #283856; border-radius: 10px; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+}
+.ad-box h4 { margin: 0; font-size: 12px; color: #ffd25a; }
+.ad-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.ad-pill {
+    background: #151e31; color: #d1def5; border: 1px solid #2c3e60; border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.ad-pill.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.ad-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ad-row select {
+    flex: 1; min-width: 240px; background: #141c2e; color: #f6e7c4; border: 1px solid #35496d;
+    border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+}
+.ad-fx {
+    background: #18253d; color: #7ae6ff; border: 1px solid #314b73; border-radius: 8px;
+    padding: 7px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.ad-fx:hover { background: #5ce2ff; color: #0c1722; }
+.ad-go {
+    background: linear-gradient(90deg, #ffd25a, #5ce2ff, #5df2a2); color: #0d131a; border: none;
+    border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 900; cursor: pointer;
+}
