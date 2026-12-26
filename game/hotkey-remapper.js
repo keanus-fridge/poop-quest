@@ -15,6 +15,7 @@
         { id: 'jukebox',   label: '🎵 FF9 Chapel Jukebox',       def: 'KeyJ',       run: () => Jukebox?.openModal?.() },
         { id: 'calc',      label: '🧮 Lethal & Turn Solver',     def: 'Alt+KeyL',   run: () => CombatCalc?.openModal?.() },
         { id: 'photo',     label: '📸 Cinematic Photo Studio',   def: 'Alt+KeyP',   run: () => PhotoMode?.openModal?.() },
+        { id: 'odds',      label: '🎲 Live Draw Odds',           def: 'Alt+KeyO',   run: () => DrawOdds?.openModal?.(S) },
         { id: 'codex',     label: '📚 81-Card Encyclopedia',     def: 'KeyC',       run: () => CardCodex?.openModal?.() },
         { id: 'sparring',  label: '🥊 Sparring Arena Dummy',     def: 'F9',         run: () => TrainingDummy?.enter?.() }
     ];

@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XC — DUNGEON ARCHITECT · CUSTOM BOSS GAUNTLET BUILDER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.gb-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.gb-modal { display: grid; gap: .46rem; }
+.gb-lineup {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .38rem;
+    padding: .42rem .6rem; border-radius: 9px;
+    background: rgba(14,20,34,.92); border: 1px solid rgba(255,214,120,.34);
+    font: 700 .7rem 'Cinzel', serif; color: #ffe48a;
+}
+.gb-picks { display: flex; flex-wrap: wrap; gap: .28rem; }
+.gb-pick { padding: .16rem .44rem; border-radius: 999px; background: rgba(255,208,102,.18); border: 1px solid rgba(255,208,102,.48); font: 700 .62rem 'JetBrains Mono', monospace; color: #fff4cc; }
+.gb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; max-height: 185px; overflow-y: auto; padding-right: 4px; }
+.gb-boss { text-align: left; display: grid; gap: .08rem; padding: .34rem .46rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: rgba(11,16,28,.9); color: #dce6f4; cursor: pointer; }
+.gb-boss.is-on { border-color: #72f2b4; background: rgba(34,132,92,.24); }
+.gb-boss strong { font: 700 .66rem 'Cinzel', serif; color: #ffe48a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gb-boss small { font: 600 .58rem 'JetBrains Mono', monospace; color: #aebfd4; }
+.gb-mods { display: grid; gap: .34rem; padding: .42rem .58rem; border-radius: 9px; background: rgba(10,15,26,.88); border: 1px solid rgba(255,255,255,.12); }
+.gb-mods label { display: block; margin-bottom: .22rem; font: 700 .64rem 'JetBrains Mono', monospace; color: #ffe285; }
+.gb-chips { display: flex; flex-wrap: wrap; gap: .26rem; }
+.gb-chip { padding: .2rem .48rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(16,22,36,.9); color: #cfdbe9; font: 700 .61rem 'JetBrains Mono', monospace; cursor: pointer; }
+.gb-chip.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+.gb-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.gb-code { padding: .28rem .55rem; border-radius: 7px; background: rgba(6,10,18,.92); border: 1px solid rgba(104,220,255,.32); font: 700 .66rem 'JetBrains Mono', monospace; color: #8ce6ff; }
+.gb-go { padding: .38rem .78rem; border-radius: 8px; border: 1px solid #ffd066; background: linear-gradient(135deg, #ffd066, #ff8f42); color: #1a0f04; font: 800 .7rem 'JetBrains Mono', monospace; cursor: pointer; }
+@media (max-width: 720px) { .gb-grid { grid-template-columns: repeat(2, 1fr); } }

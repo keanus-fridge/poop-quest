@@ -1,0 +1,21 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCI — GRAND 10-ACT CHRONICLE (62 GIGA-WAVES!)
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dc-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.dc-modal { display: grid; gap: .5rem; }
+.dc-banner {
+    display: grid; gap: .16rem; text-align: center; padding: .5rem .72rem; border-radius: 11px;
+    background: linear-gradient(135deg, rgba(255,208,102,.24), rgba(114,240,200,.14), rgba(14,20,36,.95));
+    border: 1px solid rgba(255,214,120,.58);
+}
+.dc-banner strong { font: 900 .9rem 'Cinzel', serif; color: #fff4c4; }
+.dc-banner span { font: 600 .64rem 'JetBrains Mono', monospace; color: #d8e5f4; }
+.dc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; max-height: 330px; overflow-y: auto; padding-right: 4px; }
+.dc-act { display: grid; gap: .22rem; padding: .44rem .56rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,214,120,.2); }
+.dc-ahead { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; }
+.dc-ahead strong { font: 800 .72rem 'Cinzel', serif; color: #ffe48a; }
+.dc-ahead span { font: 700 .58rem 'JetBrains Mono', monospace; color: #7ce8ff; flex-shrink: 0; }
+.dc-act p { margin: 0; font: 500 .65rem/1.34 'Inter', sans-serif; color: #cbd7e6; }
+.dc-go { justify-self: end; padding: .22rem .54rem; border-radius: 6px; border: 1px solid rgba(255,214,120,.45); background: rgba(255,214,120,.12); color: #fff2c2; font: 700 .62rem 'JetBrains Mono', monospace; cursor: pointer; }
+.dc-go:hover { background: rgba(255,208,102,.26); }
+@media (max-width: 680px) { .dc-grid { grid-template-columns: 1fr; } }

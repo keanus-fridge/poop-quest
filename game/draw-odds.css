@@ -1,0 +1,18 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXXIX — LIVE CARD DRAW PROBABILITY FORECASTER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.do-modal) { width: min(800px, 95vw); max-width: min(800px, 95vw); }
+.do-modal { display: grid; gap: .5rem; }
+.do-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.do-kpis span { display: grid; gap: .08rem; text-align: center; padding: .42rem; border-radius: 9px; background: rgba(12,17,29,.88); border: 1px solid rgba(104,220,255,.28); font: 600 .64rem 'JetBrains Mono', monospace; color: #b9c8db; }
+.do-kpis b { font: 800 1.02rem 'Cinzel', serif; color: #7ce8ff; }
+.do-sub { padding: .4rem .62rem; border-radius: 8px; background: rgba(255,214,120,.08); border: 1px solid rgba(255,214,120,.22); font: 600 .68rem 'JetBrains Mono', monospace; color: #f2dfb6; }
+.do-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .38rem; max-height: 290px; overflow-y: auto; padding-right: 4px; }
+.do-row { padding: .4rem .54rem; border-radius: 8px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); display: grid; gap: .24rem; }
+.do-rhead { display: flex; justify-content: space-between; font: 700 .68rem 'JetBrains Mono', monospace; color: #f4efe3; }
+.do-rhead em { font-style: normal; color: #9eb4ce; font-size: .62rem; }
+.do-rhead span { color: #7ef2b2; }
+.do-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; }
+.do-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #68dcff, #72f2b4); }
+.do-empty { grid-column: 1 / -1; text-align: center; color: #aebed2; padding: 1rem; font: 500 .74rem 'Inter', sans-serif; }
+@media (max-width: 640px) { .do-kpis { grid-template-columns: repeat(2, 1fr); } .do-list { grid-template-columns: 1fr; } }

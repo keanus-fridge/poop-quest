@@ -1,0 +1,22 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXXVIII — GRAND PANTHEON & OVERDRIVE SHRINE
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.pcx-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.pcx-modal { display: grid; gap: .5rem; }
+.pcx-tabs { display: flex; flex-wrap: wrap; gap: .36rem; }
+.pcx-tab { padding: .3rem .68rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(12,17,28,.88); color: #ced9e8; font: 700 .67rem 'JetBrains Mono', monospace; cursor: pointer; }
+.pcx-tab.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+.pcx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+.pcx-card {
+    display: grid; gap: .26rem; padding: .48rem .58rem; border-radius: 10px;
+    background: rgba(11,16,28,.9); border: 1px solid color-mix(in srgb, var(--pcx-ink, #ffd066) 36%, rgba(255,255,255,.1));
+}
+.pcx-card.is-armed { border-color: #72f2b4; background: rgba(24,78,56,.26); }
+.pcx-chead { display: flex; justify-content: space-between; align-items: baseline; gap: .35rem; }
+.pcx-chead strong { font: 800 .76rem 'Cinzel', serif; color: var(--pcx-ink, #ffe48a); }
+.pcx-chead span { font: 800 .58rem 'JetBrains Mono', monospace; color: #e2ebf6; background: rgba(255,255,255,.08); padding: .1rem .36rem; border-radius: 999px; }
+.pcx-pair { font: 700 .65rem 'JetBrains Mono', monospace; color: #ffe58e; }
+.pcx-card p { margin: 0; font: 500 .68rem/1.36 'Inter', sans-serif; color: #d2deec; }
+.pcx-btn { margin-top: auto; padding: .28rem .52rem; border-radius: 7px; border: 1px solid rgba(255,214,120,.38); background: rgba(255,214,120,.1); color: #fff2c4; font: 700 .64rem 'JetBrains Mono', monospace; cursor: pointer; }
+.pcx-btn.is-on { border-color: #72f2b4; background: rgba(54,180,118,.28); color: #d4ffea; }
+@media (max-width: 680px) { .pcx-grid { grid-template-columns: 1fr; } }

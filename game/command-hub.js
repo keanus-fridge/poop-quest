@@ -16,12 +16,14 @@
         { id: 'trophies',      cat: 'progression', icon: '🏆', name: '50-Trophy Hall & Frames',   desc: 'Unlock 50 Trophies & Animated Metallic Card Frames', run: () => TrophyHall?.openModal?.('all') },
         { id: 'career_passport', cat: 'progression', icon: '🪪', name: 'Veteran Career Passport',  desc: 'Sovereign Completion % Crest & 9-Act Telemetry Card', run: () => CareerPassport?.openModal?.() },
         { id: 'weapon_evo',    cat: 'progression', icon: '⚔️', name: 'Weapon Evolution Tree',     desc: 'Track mid-run Mk I → Mk II → ✦ ASCENDED progress', run: () => WeaponEvolution?.openModal?.() },
+        { id: 'pantheon_codex', cat: 'progression', icon: '⚡', name: 'Pantheon & Overdrive Shrine', desc: '8 Summons, 4 Tier-9 Resonances & 6 Armable Ultimates', run: () => PantheonCodex?.openModal?.('summons') },
 
         // Deck & Modes
         { id: 'analytics',     cat: 'deck', icon: '📊', name: 'Live Deck Analytics',       desc: 'Mana-Curve Graph, Type Balance & Draft Coach', run: () => DeckAnalytics?.openModal?.() },
         { id: 'synergy_web',   cat: 'deck', icon: '🕸️', name: 'Deck Synergy Web [Y]',      desc: 'Interactive SVG Archetype Graph, Bridges & Orphans', run: () => SynergyWeb?.openModal?.() },
         { id: 'deck_doctor',   cat: 'deck', icon: '🩺', name: 'Dr. Porcelain Deck Doctor', desc: 'Grade Deck S+..D, Upgrade/Purge Priorities & Live Purge', run: () => DeckDoctor?.openModal?.() },
         { id: 'combat_calc',   cat: 'deck', icon: '🧮', name: 'Lethal & Turn Solver [Alt+L]', desc: 'Exact Subset-Energy Lethal & Full Parry Line Calculator', run: () => CombatCalc?.openModal?.() },
+        { id: 'draw_odds',     cat: 'deck', icon: '🎲', name: 'Live Draw Odds [Alt+O]',    desc: 'Exact Hypergeometric Next-Hand Block & Card Probabilities', run: () => DrawOdds?.openModal?.(S) },
         { id: 'card_mastery',  cat: 'deck', icon: '🌟', name: 'Royal Card Mastery Foils',  desc: 'Lifetime Play Ranks & Gold / ✦ Mythic Prismatic Foils', run: () => CardMastery?.openModal?.() },
         { id: 'blueprints',    cat: 'deck', icon: '📐', name: 'Deck Blueprints Vault',     desc: 'Load 12-card Archetypes or share PQBP: codes', run: () => DeckBlueprints?.openModal?.() },
         { id: 'card_codex',    cat: 'deck', icon: '📚', name: '81-Card Encyclopedia',      desc: 'Search & inspect all 81 cards with bespoke SVG art', run: () => CardCodex?.openModal?.() },
@@ -42,11 +44,13 @@
         { id: 'poster',        cat: 'archive', icon: '🖼️', name: 'HD PNG Victory Poster',     desc: 'Export a crisp 1200×675 gilded run plaque', run: () => VictoryPoster?.openPreview?.() },
         { id: 'archive',       cat: 'archive', icon: '📜', name: 'Veteran Run Archive',       desc: 'Hall of Records, Win Rate, Endless & Copy Builds', run: () => VeteranArchive?.open?.('all') },
         { id: 'save_vault',    cat: 'archive', icon: '💾', name: 'Portable Save Vault',       desc: 'Checksum PQSV1: Export/Import (Desktop ↔ GitHub Pages)', run: () => SaveVault?.openModal?.() },
+        { id: 'decade_chronicle', cat: 'archive', icon: '🏛️', name: '10-Act Chronicle (62 Waves)', desc: 'Interactive Decade Tour Across All 10 Acts & 43 Systems', run: () => DecadeChronicle?.openModal?.() },
 
         // Modes & Sandbox
         { id: 'sovereign_packs', cat: 'modes', icon: '👑', name: '50-Wave Sovereign Packs',  desc: '6 Curated 1-Click Challenge Loadouts (Scoville to Catacombs)', run: () => SovereignPacks?.openModal?.() },
         { id: 'dummy',         cat: 'modes', icon: '🥊', name: 'Sparring Arena Dummy',      desc: 'Zero-risk 999 HP Automaton to test combos & mods!', run: () => TrainingDummy?.enter?.() },
         { id: 'boss_theater',  cat: 'modes', icon: '🏟️', name: '16-Boss Practice Theater',  desc: 'Mastery Tracker & Zero-Risk Rehearsal vs any Boss!', run: () => BossTheater?.openModal?.() },
+        { id: 'gauntlet_builder', cat: 'modes', icon: '🏗️', name: 'Custom Gauntlet Architect', desc: 'Compose 1–5 Boss Playlists, Weather & PQGB1: Codes', run: () => GauntletBuilder?.openModal?.() },
         { id: 'hotkey_studio', cat: 'modes', icon: '⌨️', name: 'Hotkey & Accessibility Deck', desc: 'Rebind shortcuts, 1.5× Turbo & High-Contrast Intent', run: () => HotkeyRemapper?.openModal?.() },
         { id: 'weekly',        cat: 'modes', icon: '📅', name: 'Weekly Spire Challenge',    desc: 'Global ISO-Week Seed + 6 Endless Boss Affixes', run: () => WeeklySpire?.openModal?.() },
         { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },
@@ -127,7 +131,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 39 Veteran systems (Relic Vault, Route Planner, Photo Studio, Career Passport & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 43 Veteran systems across Acts I–X (Pantheon Shrine, Draw Odds, Gauntlet Architect, 10-Act Chronicle & more)!';
         },
 
         openModal(cat = 'all') {
@@ -143,7 +147,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 39 Veteran systems (e.g. Relic, Route, Photo, Passport, Solver, Jukebox)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 43 Veteran systems (e.g. Pantheon, Draw Odds, Gauntlet, Chronicle, Jukebox)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');
