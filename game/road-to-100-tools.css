@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXLIII (ACT XXIII · SEASON II) — 95/100 VETERAN SYSTEMS BOARD
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.r100-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.r100-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.r100-hero {
+    padding: 12px 14px; border-radius: 12px;
+    background: linear-gradient(125deg, #271625, #111e33 58%, #0e2a23);
+    border: 1px solid #ffd25a; display: flex; flex-direction: column; gap: 8px;
+}
+.r100-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.r100-top strong { font-size: 14px; color: #ffe38c; }
+.r100-top span { font-size: 11px; font-weight: 900; color: #5df2a2; }
+.r100-track { width: 100%; height: 10px; border-radius: 999px; background: #090e19; border: 1px solid #2e4060; overflow: hidden; }
+.r100-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff7d5a, #ffd25a, #5ce2ff, #5df2a2); }
+.r100-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.r100-pills span {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #0d1422; border: 1px solid #2b3c5d; color: #dce7fa;
+}
+.r100-list { display: flex; flex-direction: column; gap: 7px; }
+.r100-row {
+    background: #101624; border: 1px solid #283856; border-radius: 9px; padding: 8px 11px;
+    display: flex; flex-direction: column; gap: 3px;
+}
+.r100-rhead { display: flex; justify-content: space-between; align-items: center; }
+.r100-rhead strong { font-size: 12px; color: #ffd25a; }
+.r100-rhead span { font-size: 10px; font-weight: 800; color: #5df2a2; }
+.r100-row p { margin: 0; font-size: 11px; color: #c7d6ee; }
+.r100-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.r100-btn {
+    background: #17233a; color: #eef4ff; border: 1px solid #32466a; border-radius: 8px;
+    padding: 8px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.r100-btn:hover { background: #ffd25a; color: #111622; }

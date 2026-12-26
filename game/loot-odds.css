@@ -1,0 +1,18 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXLI (ACT XXIII · SEASON II) — ECONOMY & DROP-RATE ALMANAC
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.lo-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.lo-shell { display: flex; flex-direction: column; gap: 9px; width: 100%; max-height: 430px; overflow-y: auto; padding-right: 4px; }
+.lo-box {
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 7px;
+}
+.lo-box h4 { margin: 0; font-size: 12px; color: #ffd25a; }
+.lo-list { display: flex; flex-direction: column; gap: 5px; }
+.lo-row {
+    display: grid; grid-template-columns: 205px 96px 1fr; gap: 10px; align-items: center;
+    background: #151e31; border: 1px solid #263755; border-radius: 7px; padding: 6px 9px; font-size: 11px;
+}
+.lo-row strong { color: #f6e7c4; }
+.lo-row b { color: #5df2a2; text-align: center; background: #0c1720; padding: 2px 6px; border-radius: 6px; }
+.lo-row span { color: #b9cae6; }

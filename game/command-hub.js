@@ -16,6 +16,7 @@
         { id: 'grand_centennial', cat: 'progression', icon: '👑', name: '100+ Giga-Wave Crown Hall', desc: 'Acts I–XX Grand Finale Inventory & 1200×675 Crown PNG', run: () => GrandCentennial?.openModal?.() },
         { id: 'season2_hub',   cat: 'progression', icon: '🔥', name: 'Season II Vanguard Portal', desc: 'Act XXI · 106 Giga-Waves, Contracts & Archetype Trials', run: () => Season2Hub?.openModal?.() },
         { id: 'vanguard_110',  cat: 'progression', icon: '⚡', name: '110-Wave / 91-System Hall', desc: 'Act XXII · Live 91-Tool Distribution & Season II Milestones', run: () => Vanguard110?.openModal?.() },
+        { id: 'road_to_100_tools', cat: 'progression', icon: '🔥', name: '95/100 Systems Countdown', desc: 'Act XXIII · 114 Giga-Waves & Only 5 Tools to 100!', run: () => RoadTo100Tools?.openModal?.() },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'skin_wardrobe', cat: 'progression', icon: '🎭', name: 'Hero Skin Wardrobe (5/5)',  desc: 'Compare Live Portraits, Perks, Ascension & 1-Click Equip', run: () => SkinWardrobe?.openModal?.() },
         { id: 'loadout_presets', cat: 'progression', icon: '🧳', name: '4-Slot Loadout Presets',  desc: 'Save & 1-Click Swap Skin + Weapon + Duo + Ultimate + Frame', run: () => LoadoutPresets?.openModal?.() },
@@ -59,6 +60,7 @@
         { id: 'bounties',      cat: 'deck', icon: '🎯', name: 'Monty’s Bounty Board',      desc: 'Accept 6 live In-Run Side Quests for instant loot', run: () => BountyBoard?.openBoard?.(S) },
         { id: 'boss_bounties', cat: 'deck', icon: '📜', name: '12 Royal Boss Contracts',   desc: 'Pin 3 Active Boss Execution Challenges for +XP & +ATP', run: () => BossBounties?.openModal?.('all', S) },
         { id: 'deck_archetypes', cat: 'deck', icon: '🧭', name: '6 Pro Hard Archetypes',   desc: 'Live Deck Match % + 1-Click Core Hand Sparring Loader', run: () => DeckArchetypes?.openModal?.(S) },
+        { id: 'synergy_finder', cat: 'deck', icon: '🧬', name: 'God-Roll Synergy Finder',   desc: '6-Pillar Win-Condition Blueprints (Weapon × Rune × Set × Duo)', run: () => SynergyFinder?.openModal?.('burst') },
         { id: 'black_market',  cat: 'deck', icon: '🎩', name: 'Monty’s Black Market',      desc: 'Cursed Mystery Chest, Blood-for-Gold & Card Cloner', run: () => BlackMarket?.openModal?.(S) },
         { id: 'shop_advisor',  cat: 'deck', icon: '🛒', name: 'Shop Value & ROI Advisor',  desc: 'Rank Best ATP Spends & Highlight Set-Completing Charms', run: () => ShopAdvisor?.openModal?.(S) },
 
@@ -77,6 +79,7 @@
         { id: 'biome_atlas',   cat: 'archive', icon: '🗺️', name: '9-Biome & Hazard Atlas',    desc: 'All 9 Dungeon Biomes, 8 Arena Props [B] & 4 Weather Fronts', run: () => BiomeAtlas?.openModal?.() },
         { id: 'run_compare',   cat: 'archive', icon: '⚖️', name: 'Head-to-Head Run Compare',  desc: 'Benchmark Live Run vs Career Peak with Delta Badges', run: () => RunCompare?.openModal?.(S) },
         { id: 'difficulty_matrix', cat: 'archive', icon: '📊', name: 'Difficulty Scaling Matrix', desc: 'Exact HP/ATK/Armor/Stress Math Across Normal, Hard & Asc I–X', run: () => DifficultyMatrix?.openModal?.() },
+        { id: 'loot_odds',     cat: 'archive', icon: '📦', name: 'Economy & Drop-Rate Guide', desc: 'Draft Rarity Weights, Shop Rates, Boss Crates & Floor IV Gate', run: () => LootOdds?.openModal?.() },
         { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
         { id: 'battle_chronicle', cat: 'archive', icon: '📜', name: 'Full Combat Log+ & Filter', desc: 'Searchable 200-Line Timestamped Log + Copy Transcript', run: () => BattleChronicle?.openModal?.('all') },
         { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
@@ -91,6 +94,7 @@
         // Modes & Sandbox
         { id: 'sovereign_packs', cat: 'modes', icon: '👑', name: '50-Wave Sovereign Packs',  desc: '6 Curated 1-Click Challenge Loadouts (Scoville to Catacombs)', run: () => SovereignPacks?.openModal?.() },
         { id: 'dummy',         cat: 'modes', icon: '🥊', name: 'Sparring Arena Dummy',      desc: 'Zero-risk 999 HP Automaton to test combos & mods!', run: () => TrainingDummy?.enter?.() },
+        { id: 'parry_dojo',    cat: 'modes', icon: '🛡️', name: 'Parry & QTE Reflex Dojo',   desc: 'Live 60fps Timing Bar Mini-Game · 3 Speed Tiers & Streaks', run: () => ParryDojo?.openModal?.() },
         { id: 'boss_theater',  cat: 'modes', icon: '🏟️', name: '16-Boss Practice Theater',  desc: 'Mastery Tracker & Zero-Risk Rehearsal vs any Boss!', run: () => BossTheater?.openModal?.() },
         { id: 'arena_director', cat: 'modes', icon: '🎬', name: 'Arena Sandbox Director',    desc: 'Pick Biome + Weather + Boss & Launch Custom Zero-Risk Duels', run: () => ArenaDirector?.openModal?.() },
         { id: 'gauntlet_builder', cat: 'modes', icon: '🏗️', name: 'Custom Gauntlet Architect', desc: 'Compose 1–5 Boss Playlists, Weather & PQGB1: Codes', run: () => GauntletBuilder?.openModal?.() },

@@ -1,0 +1,37 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXL (ACT XXIII · SEASON II) — PARRY & QTE REFLEX DOJO
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.pd-shell) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.pd-shell { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.pd-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pd-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pd-pill {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 5px 12px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.pd-pill.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.pd-stats { display: flex; gap: 12px; font-size: 12px; color: #9db2d3; }
+.pd-stats b { color: #5df2a2; }
+.pd-arena {
+    background: radial-gradient(circle at 50% 35%, #192238, #0d121e 72%);
+    border: 1px solid #35496d; border-radius: 12px; padding: 20px 18px;
+    display: flex; flex-direction: column; gap: 14px; align-items: center;
+}
+.pd-track {
+    position: relative; width: 100%; height: 34px; border-radius: 999px;
+    background: #080c15; border: 2px solid #2b3e60; overflow: hidden;
+}
+.pd-sweet {
+    position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(255,210,90,0.35), rgba(93,242,162,0.85), rgba(255,210,90,0.35));
+    border-left: 2px solid #ffd25a; border-right: 2px solid #ffd25a;
+}
+.pd-needle {
+    position: absolute; top: -2px; bottom: -2px; width: 6px; transform: translateX(-50%);
+    background: #ffffff; box-shadow: 0 0 12px #5ce2ff, 0 0 6px #ffffff; border-radius: 4px;
+}
+.pd-msg { font-size: 13px; font-weight: 800; color: #ffe184; text-align: center; }
+.pd-hit {
+    background: linear-gradient(90deg, #ffd25a, #5ce2ff, #5df2a2); color: #0c121a; border: none;
+    border-radius: 10px; padding: 11px 24px; font-size: 14px; font-weight: 900; cursor: pointer;
+}

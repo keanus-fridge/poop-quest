@@ -1,0 +1,31 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXLII (ACT XXIII · SEASON II) — CROSS-SYSTEM SYNERGY FINDER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.sf-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.sf-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.sf-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.sf-pill {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.sf-pill.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.sf-banner {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 13px; border-radius: 10px;
+    background: linear-gradient(120deg, #211730, #112233); border: 1px solid #ffd25a;
+}
+.sf-banner strong { font-size: 14px; color: #ffe38c; }
+.sf-banner span { font-size: 11px; font-weight: 800; color: #5df2a2; }
+.sf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.sf-slot {
+    background: #101624; border: 1px solid #293855; border-radius: 9px; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 4px;
+}
+.sf-slot span { font-size: 11px; font-weight: 800; color: #7ae6ff; }
+.sf-slot strong { font-size: 13px; color: #f6e7c4; }
+.sf-foot { display: flex; gap: 9px; }
+.sf-go {
+    flex: 1; background: #18243c; color: #ffe38c; border: 1px solid #4e4322; border-radius: 8px;
+    padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.sf-go:hover { background: #ffd25a; color: #111622; }
