@@ -1,0 +1,36 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXLIX (ACT XXV · SEASON II) — 6 PRO HARD TACTICAL PUZZLES
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.tp6-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.tp6-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.tp6-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tp6-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tp6-tab {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.tp6-tab.ok { border-color: #46c88e; color: #6effb8; }
+.tp6-tab.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.tp6-prog { font-size: 12px; color: #9db2d3; }
+.tp6-prog b { color: #5df2a2; }
+.tp6-card {
+    background: #101624; border: 1px solid #293855; border-radius: 11px; padding: 13px 15px;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.tp6-card h4 { margin: 0; font-size: 15px; color: #ffe38c; }
+.tp6-card p { margin: 0; font-size: 13px; color: #dce7fa; line-height: 1.45; }
+.tp6-choices { display: flex; flex-direction: column; gap: 7px; }
+.tp6-ch {
+    display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 9px;
+    background: #162035; border: 1px solid #2c3f63; color: #eef4ff; text-align: left;
+    font-size: 12px; cursor: pointer;
+}
+.tp6-ch:hover { border-color: #ffd25a; background: #1e2b45; }
+.tp6-ch span {
+    width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; background: #ffd25a;
+    color: #111622; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+}
+.tp6-fb {
+    padding: 9px 12px; border-radius: 8px; background: #102620; border: 1px solid #46c88e;
+    font-size: 12px; font-weight: 700; color: #b7ffda; line-height: 1.4;
+}

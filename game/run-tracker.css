@@ -1,0 +1,36 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLI (ACT XXV · SEASON II) — CAMPAIGN & 3-KEY FLOOR IV RADAR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rtk-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.rtk-shell { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.rtk-hero {
+    padding: 12px 14px; border-radius: 12px;
+    background: linear-gradient(125deg, #251428, #111c30 58%, #0f2626);
+    border: 1px solid #ffd25a; display: flex; flex-direction: column; gap: 8px;
+}
+.rtk-htop { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rtk-htop strong { font-size: 14px; color: #ffe38c; }
+.rtk-htop span { font-size: 11px; font-weight: 900; color: #5df2a2; }
+.rtk-track { width: 100%; height: 9px; border-radius: 999px; background: #090e19; border: 1px solid #2e4060; overflow: hidden; }
+.rtk-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff7d5a, #ffd25a, #5df2a2); }
+.rtk-kpis { display: flex; gap: 6px; flex-wrap: wrap; }
+.rtk-kpis span {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #0d1422; border: 1px solid #2b3c5d; color: #dce7fa;
+}
+.rtk-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.rtk-key {
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 10px 11px;
+    display: flex; flex-direction: column; gap: 4px;
+}
+.rtk-key.on { border-color: #46c88e; background: linear-gradient(180deg, #10241f, #0d141d); }
+.rtk-key strong { font-size: 13px; color: #f6e7c4; }
+.rtk-key span { font-size: 11px; color: #a7badb; }
+.rtk-key b { font-size: 10px; font-weight: 900; color: #95abc9; margin-top: 2px; }
+.rtk-key.on b { color: #5df2a2; }
+.rtk-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rtk-acts button {
+    background: #18243c; color: #ffe38c; border: 1px solid #4e4322; border-radius: 8px;
+    padding: 8px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.rtk-acts button:hover { background: #ffd25a; color: #111622; }

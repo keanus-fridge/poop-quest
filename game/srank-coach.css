@@ -1,0 +1,38 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CL [150!] (ACT XXV · SEASON II) — S+ RANK EFFICIENCY COACH
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.src-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.src-shell { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.src-hero {
+    display: flex; align-items: center; gap: 13px; padding: 11px 13px; border-radius: 11px;
+    background: linear-gradient(90deg, #1a1830, #0f1626); border: 1px solid #35496d;
+}
+.src-rank {
+    width: 116px; flex: 0 0 116px; text-align: center; padding: 9px 6px; border-radius: 10px;
+    background: #090e19; border: 2px solid #ffd25a; display: flex; flex-direction: column; gap: 2px;
+}
+.src-rank span { font-size: 32px; font-weight: 900; line-height: 1; color: #ffd25a; }
+.src-rank.r-Sp { border-color: #5df2a2; }
+.src-rank.r-Sp span { color: #5df2a2; }
+.src-rank small { font-size: 10px; font-weight: 800; color: #9db2d3; }
+.src-kpis { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.src-kpis div {
+    background: #0d1320; border: 1px solid #263552; border-radius: 8px; padding: 8px;
+    display: flex; flex-direction: column; gap: 2px;
+}
+.src-kpis div.ok { border-color: #46c88e; }
+.src-kpis strong { font-size: 15px; color: #ffe184; }
+.src-kpis div.ok strong { color: #5df2a2; }
+.src-kpis span { font-size: 10px; color: #95abc9; }
+.src-sliders {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 11px 13px;
+}
+.src-sliders label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #d1def4; }
+.src-sliders b { color: #5ce2ff; }
+.src-sliders input[type="range"] { width: 100%; accent-color: #ffd25a; }
+.src-tip {
+    background: #131c2e; border: 1px solid #4f4421; border-radius: 9px; padding: 9px 12px;
+    font-size: 12px; color: #dfe9fb; line-height: 1.4;
+}
+.src-tip b { color: #ffd25a; }
