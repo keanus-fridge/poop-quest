@@ -17,6 +17,7 @@
 
         // Deck & Modes
         { id: 'analytics',     cat: 'deck', icon: '📊', name: 'Live Deck Analytics',       desc: 'Mana-Curve Graph, Type Balance & Draft Coach', run: () => DeckAnalytics?.openModal?.() },
+        { id: 'synergy_web',   cat: 'deck', icon: '🕸️', name: 'Deck Synergy Web [Y]',      desc: 'Interactive SVG Archetype Graph, Bridges & Orphans', run: () => SynergyWeb?.openModal?.() },
         { id: 'blueprints',    cat: 'deck', icon: '📐', name: 'Deck Blueprints Vault',     desc: 'Load 12-card Archetypes or share PQBP: codes', run: () => DeckBlueprints?.openModal?.() },
         { id: 'card_codex',    cat: 'deck', icon: '📚', name: '81-Card Encyclopedia',      desc: 'Search & inspect all 81 cards with bespoke SVG art', run: () => CardCodex?.openModal?.() },
         { id: 'sealed',        cat: 'deck', icon: '🎴', name: 'Sealed Gauntlet Draft',     desc: 'Draft a custom 12-card deck from scratch (+45 ATP)', run: () => SealedDraft?.start?.(S) },
@@ -26,13 +27,16 @@
 
         // Archives, Lore & Replay
         { id: 'lore',          cat: 'archive', icon: '📖', name: 'Lore & 9/9 Affinity Bonds', desc: '45 Campfire Story Cutscenes & 6 World Chronicles', run: () => AffinityCodex?.openModal?.('bonds') },
+        { id: 'field_manual',  cat: 'archive', icon: '📘', name: 'Combat Field Manual [H]',   desc: 'Pro-Tip Strategy Chapters & 5 Tactical Drills (+XP)', run: () => FieldManual?.openModal?.() },
         { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
         { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
+        { id: 'speed_splits',  cat: 'archive', icon: '⏱️', name: 'Speedrun LiveSplit HUD',    desc: 'Live Floor/Boss Splits, Personal Bests & Gold Splits', run: () => SpeedrunSplits?.openModal?.() },
         { id: 'poster',        cat: 'archive', icon: '🖼️', name: 'HD PNG Victory Poster',     desc: 'Export a crisp 1200×675 gilded run plaque', run: () => VictoryPoster?.openPreview?.() },
         { id: 'archive',       cat: 'archive', icon: '📜', name: 'Veteran Run Archive',       desc: 'Hall of Records, Win Rate, Endless & Copy Builds', run: () => VeteranArchive?.open?.('all') },
 
         // Modes & Sandbox
         { id: 'dummy',         cat: 'modes', icon: '🥊', name: 'Sparring Arena Dummy',      desc: 'Zero-risk 999 HP Automaton to test combos & mods!', run: () => TrainingDummy?.enter?.() },
+        { id: 'hotkey_studio', cat: 'modes', icon: '⌨️', name: 'Hotkey & Accessibility Deck', desc: 'Rebind shortcuts, 1.5× Turbo & High-Contrast Intent', run: () => HotkeyRemapper?.openModal?.() },
         { id: 'weekly',        cat: 'modes', icon: '📅', name: 'Weekly Spire Challenge',    desc: 'Global ISO-Week Seed + 6 Endless Boss Affixes', run: () => WeeklySpire?.openModal?.() },
         { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },
         { id: 'mods',          cat: 'modes', icon: '🧩', name: 'JSON Card/Boss Mod Lab',    desc: 'Author, import & playtest custom Cards & Bosses', run: () => ModSandbox?.openModal?.() },
@@ -111,7 +115,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 20 Veteran systems (Constellation, Trees, Armory, 81-Card Codex, Weekly Spire, 2P Co-Op & Mod Lab)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 27 Veteran systems (Synergy Web, LiveSplit HUD, Hotkeys, Field Manual, Constellation, 81-Card Codex & Mod Lab)!';
         },
 
         openModal(cat = 'all') {
@@ -127,7 +131,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 20 Veteran systems (e.g. Constellation, Codex, Blueprints, 2P, Mods)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 27 Veteran systems (e.g. Synergy, Splits, Hotkeys, Manual, Constellation, Codex)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

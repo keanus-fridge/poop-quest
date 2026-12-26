@@ -13278,6 +13278,14 @@
     <script src="game/black-market.js"></script>
     <link rel="stylesheet" href="game/training-dummy.css">
     <script src="game/training-dummy.js"></script>
+    <link rel="stylesheet" href="game/synergy-web.css">
+    <script src="game/synergy-web.js"></script>
+    <link rel="stylesheet" href="game/speedrun-splits.css">
+    <script src="game/speedrun-splits.js"></script>
+    <link rel="stylesheet" href="game/hotkey-remapper.css">
+    <script src="game/hotkey-remapper.js"></script>
+    <link rel="stylesheet" href="game/field-manual.css">
+    <script src="game/field-manual.js"></script>
 </head>
 
 <body>
@@ -20504,6 +20512,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 Legacy.result(r);
                 if (typeof TacticsHUD !== 'undefined') TacticsHUD.onResult();
                 if (typeof Progression !== 'undefined') Progression.onResult();
+                if (typeof SpeedrunSplits !== 'undefined' && SpeedrunSplits.running) SpeedrunSplits.finishRun(r.mode === 'boss_win' || r.mode === 'win');
                 if (typeof VeteranArchive !== 'undefined') {
                     VeteranArchive.record(S);
                     VeteranArchive.enhanceResult();

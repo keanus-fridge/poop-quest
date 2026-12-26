@@ -14,6 +14,7 @@
         enter() {
             if (typeof S === 'undefined' || typeof G === 'undefined') return false;
             document.getElementById('game-popover')?.hidePopover?.();
+            document.getElementById('pq-homecoming')?.close?.();
             if (!this.active) {
                 this._snapshot = {
                     screen: S.screen,

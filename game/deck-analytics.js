@@ -141,7 +141,9 @@
                 `</div>` +
                 `<h4 style="margin-top:.55rem">🧭 Build Archetype Radar</h4><div class="da-arch-row">${archHtml}</div>` +
                 `</div></div>` +
-                `<div class="da-tips"><h4>💡 Smart Draft Coach</h4><ul>${a.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` +
+                `<div class="da-tips"><h4>💡 Smart Draft Coach</h4><ul>${a.tips.map(t => `<li>${t}</li>`).join('')}</ul>` +
+                (typeof SynergyWeb !== 'undefined' ? `<div style="margin-top:.45rem;display:flex;justify-content:flex-end"><button type="button" class="da-arch-chip is-hot" style="cursor:pointer" onclick="SynergyWeb.openModal()">🕸️ Open Interactive Synergy Web →</button></div>` : '') +
+                `</div>` +
                 `</section>`, null, 'Close Analytics');
             SFX.play?.('click');
             return true;

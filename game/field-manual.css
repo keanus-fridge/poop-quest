@@ -1,0 +1,45 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXV — VETERAN PRO-TIPS & INTERACTIVE COMBAT FIELD MANUAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.fm-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.fm-modal { display: grid; gap: .62rem; }
+.fm-tabs { display: flex; flex-wrap: wrap; gap: .34rem; }
+.fm-tab {
+    padding: .32rem .64rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.16); background: rgba(13,18,30,.86); color: #cdd8e8;
+    font: 700 .67rem 'JetBrains Mono', monospace;
+}
+.fm-tab.is-on { background: #ffd066; color: #190f04; border-color: #fff2b8; }
+.fm-chapter {
+    padding: .75rem .88rem; border-radius: 11px;
+    background: rgba(11,16,28,.9); border: 1px solid rgba(255,214,120,.26);
+    display: grid; gap: .55rem;
+}
+.fm-chapter h3 { margin: 0; font: 800 .94rem 'Cinzel', serif; color: #ffe58e; }
+.fm-bullets { margin: 0; padding-left: 1.1rem; display: grid; gap: .42rem; font: 500 .78rem/1.48 'Inter', sans-serif; color: #e2e9f4; }
+.fm-bullets b { color: #ffd978; }
+.fm-cta { display: flex; justify-content: flex-end; }
+.fm-jump {
+    padding: .42rem .78rem; border-radius: 8px; cursor: pointer;
+    border: 1px solid rgba(114,240,200,.55); background: rgba(44,148,120,.26); color: #d6fff2;
+    font: 700 .72rem 'JetBrains Mono', monospace;
+}
+.fm-quizzes { display: grid; gap: .44rem; max-height: 325px; overflow-y: auto; padding-right: 4px; }
+.fm-qcard {
+    padding: .62rem .72rem; border-radius: 10px;
+    background: rgba(12,17,29,.9); border: 1px solid rgba(255,255,255,.14);
+    display: grid; gap: .4rem;
+}
+.fm-qcard.is-solved { border-color: rgba(110,242,168,.48); background: rgba(18,34,28,.82); }
+.fm-qhead { display: flex; justify-content: space-between; font: 700 .72rem 'JetBrains Mono', monospace; color: #ffe285; }
+.fm-qprompt { margin: 0; font: 600 .76rem/1.4 'Inter', sans-serif; color: #f2ede2; }
+.fm-qopts { display: grid; gap: .32rem; }
+.fm-qbtn {
+    text-align: left; padding: .42rem .6rem; border-radius: 8px; cursor: pointer;
+    border: 1px solid rgba(255,214,120,.3); background: rgba(20,27,44,.9); color: #e7eef8;
+    font: 600 .72rem/1.35 'Inter', sans-serif;
+}
+.fm-qbtn:hover { border-color: #ffd066; background: rgba(255,208,102,.15); }
+.fm-qfb { margin: 0; font: 600 .72rem/1.38 'Inter', sans-serif; padding: .38rem .55rem; border-radius: 7px; }
+.fm-qfb.is-ok { background: rgba(54,180,112,.2); color: #9effc8; border: 1px solid rgba(110,242,168,.4); }
+.fm-qfb.is-bad { background: rgba(210,64,64,.2); color: #ffc0c0; border: 1px solid rgba(255,112,112,.4); }

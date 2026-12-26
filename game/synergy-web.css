@@ -1,0 +1,41 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXII — INTERACTIVE DECK SYNERGY WEB VISUALIZER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.sw-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.sw-modal { display: grid; gap: .44rem; }
+.sw-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.sw-kpis span {
+    display: grid; gap: .08rem; padding: .34rem .45rem; border-radius: 9px; text-align: center;
+    background: rgba(12, 17, 29, .86); border: 1px solid rgba(255, 214, 120, .2);
+    font: 600 .64rem 'JetBrains Mono', monospace; color: #b8c6d8;
+}
+.sw-kpis b { font: 800 .96rem 'Cinzel', serif; color: #ffe58f; }
+.sw-canvas-wrap {
+    border-radius: 12px; border: 1px solid rgba(255, 214, 120, .26);
+    background: radial-gradient(circle at 50% 50%, rgba(22, 30, 52, .92), rgba(7, 10, 18, .98));
+    padding: .22rem; overflow: hidden;
+}
+.sw-svg { width: 100%; height: auto; display: block; max-height: 248px; }
+.sw-hub-node, .sw-card-node { cursor: pointer; transition: filter .15s ease; }
+.sw-hub-node:hover, .sw-card-node:hover { filter: drop-shadow(0 0 8px rgba(255, 224, 120, .85)); }
+.sw-inspector {
+    padding: .58rem .72rem; border-radius: 10px;
+    background: rgba(12, 18, 30, .9); border: 1px solid rgba(104, 220, 255, .28);
+    display: grid; gap: .38rem;
+}
+.sw-insp-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font: 700 .78rem 'Cinzel', serif; color: #f6efe0; }
+.sw-insp-head span { font: 600 .66rem 'JetBrains Mono', monospace; color: #9db2cc; }
+.sw-chips { display: flex; flex-wrap: wrap; gap: .32rem; }
+.sw-chip {
+    padding: .18rem .48rem; border-radius: 999px; font: 700 .66rem 'JetBrains Mono', monospace;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 214, 120, .35); color: #f4efe3;
+}
+.sw-chip.is-orphan { border-color: #ff6e6e; color: #ffb8b8; }
+.sw-chip.is-dim { opacity: .65; }
+.sw-tip { margin: 0; font: 500 .74rem/1.4 'Inter', sans-serif; color: #d6e2f0; }
+.sw-orphan-bar {
+    padding: .42rem .66rem; border-radius: 8px;
+    background: rgba(255, 208, 102, .08); border: 1px solid rgba(255, 208, 102, .25);
+    font: 600 .7rem 'JetBrains Mono', monospace; color: #f2dfb2;
+}
+@media (max-width: 640px) { .sw-kpis { grid-template-columns: repeat(2, 1fr); } }
