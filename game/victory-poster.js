@@ -115,17 +115,17 @@
             ctx.fillRect(68, 184, 1064, 128);
             ctx.strokeRect(68, 184, 1064, 128);
 
-            const drawField = (label, val, x, y, color = '#f6f2e8') => {
+            const drawField = (label, val, x, y, color = '#f6f2e8', maxW = 300) => {
                 ctx.fillStyle = '#92b4c8';
                 ctx.font = '700 14px "JetBrains Mono", monospace';
                 ctx.fillText(label, x, y);
                 ctx.fillStyle = color;
-                ctx.font = '700 24px "Inter", sans-serif';
-                ctx.fillText(String(val).slice(0, 34), x, y + 32);
+                ctx.font = '700 22px "Inter", sans-serif';
+                ctx.fillText(String(val).slice(0, 38), x, y + 32, maxW);
             };
-            drawField('HERO SKIN', e.skin, 96, 224, '#ffd878');
-            drawField('ARMAMENT', e.weapon, 446, 224, '#8ae8ff');
-            drawField('VANGUARD SQUAD', e.companions, 806, 224, '#92f8b8');
+            drawField('HERO SKIN', e.skin, 96, 224, '#ffd878', 290);
+            drawField('ARMAMENT', e.weapon, 412, 224, '#8ae8ff', 385);
+            drawField('VANGUARD SQUAD', e.companions, 824, 224, '#92f8b8', 280);
 
             // 5. Four KPI Telemetry Cards
             const kpis = [
