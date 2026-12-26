@@ -307,6 +307,7 @@ const Finale={
                 if(extra.heal||extra.block)this.bless(scene,extra);
                 OverdriveCinema?.burst(root,p.accent,true,0.52,0.48);
                 SFX.play('ultimateImpact',p.support?.42:.82);
+                if(typeof UXPolish!=='undefined')UXPolish.rumble('ultimate');
             }
             await wait(scene?1520:130);
         }finally{

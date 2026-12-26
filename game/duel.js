@@ -270,6 +270,7 @@ const Duel = {
                 Director.tone(80,53,.54,.24);
                 Director.tone(330,1320,.58,.13,.23);
             } else SFX.play('ultimateCharge', .72);
+            if(typeof Soundscape!=='undefined') Soundscape.playSummonMotif?.(kind);
             if (stage) await Cinema.summon(stage,plan,0);
             if(S.enemy!==enemy||S.screen!=='fight'||S._finished)return false;
             scene.classList.add('landed');

@@ -13233,6 +13233,12 @@
     <script src="game/weapon-evolution.js"></script>
     <link rel="stylesheet" href="game/armory-wing.css">
     <script src="game/armory-wing.js"></script>
+    <link rel="stylesheet" href="game/victory-poster.css">
+    <script src="game/victory-poster.js"></script>
+    <link rel="stylesheet" href="game/deck-analytics.css">
+    <script src="game/deck-analytics.js"></script>
+    <link rel="stylesheet" href="game/ux-polish.css">
+    <script src="game/ux-polish.js"></script>
 </head>
 
 <body>
@@ -19381,6 +19387,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const hpDamage = Math.min(S.enemy.hp, finalDmg);
                 S.enemy.block -= abs; S.enemy.hp = Math.max(0, S.enemy.hp - finalDmg);
                 S.totalDmg = (S.totalDmg || 0) + hpDamage;
+                if (!ctx.preview && finalDmg >= 15 && typeof UXPolish !== 'undefined') UXPolish.rumble('heavy');
                 if(ctx.preview){
                     if (hpDamage>0 && Dojo.soloActive() && S.enemy.notes)S.enemy.notes--;
                     S._cardImpact.hits++;
@@ -20248,6 +20255,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                           <div class="reward-pass-row"><button type="button" class="reward-pass" id="reward-pass" aria-pressed="false" onclick="G.passVictoryReward()">P   ·   Take 12 ATP instead</button></div>
                       `;
                       lootCont.appendChild(rewardWrap);
+                      if (typeof DeckAnalytics !== 'undefined') DeckAnalytics.decorateDraft(rewardWrap, S);
                   }
                   if (boonChoices.length) {
                       const boonWrap = document.createElement('section');

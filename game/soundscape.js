@@ -33,6 +33,49 @@ const Soundscape = {
     nextNoteTime: 0,
     lookaheadTimer: null,
     stats: { notesPlayed: 0, sfxPlayed: 0, transitions: 0 },
+    adaptive: { comboHarp: false, lowHpCello: false, phase2Brass: false, lastMotif: null, motifCount: 0 },
+
+    // Wave XLVIII: 8 Bespoke FF9 Summon Leitmotifs (MIDI intervals relative to D4=62)
+    SUMMON_MOTIFS: {
+        hex:      [0, 3, 7, 10, 14],
+        dragon:   [0, 5, 7, 12, 17],
+        phoenix:  [4, 7, 11, 14, 19],
+        kraken:   [0, 1, 6, 7, 12],
+        golem:    [-5, 0, 7, 12, 7],
+        valkyrie: [0, 4, 7, 11, 16, 19],
+        seraph:   [7, 11, 14, 19, 23, 26],
+        behemoth: [-7, -5, 0, 3, 6, 12]
+    },
+
+    syncAdaptiveStems(state = (typeof S !== 'undefined' ? S : null)) {
+        const inFight = !!(state && state.screen === 'fight' && !state._finished);
+        const comboHarp = inFight && typeof ComboEngine !== 'undefined' && !!ComboEngine.armed();
+        const lowHpCello = inFight && !!state.hero && state.hero.maxHp > 0 && (state.hero.hp / state.hero.maxHp) <= 0.4;
+        const phase2Brass = inFight && !!(state.enemy?.phaseTwo || (state.enemy?._catacombPhase || 1) >= 2 || this.intensity > 0);
+        this.adaptive.comboHarp = comboHarp;
+        this.adaptive.lowHpCello = lowHpCello;
+        this.adaptive.phase2Brass = phase2Brass;
+        return this.adaptive;
+    },
+
+    adaptiveState() {
+        this.syncAdaptiveStems();
+        return { ...this.adaptive };
+    },
+
+    playSummonMotif(kind = 'hex') {
+        const seq = this.SUMMON_MOTIFS[kind] || this.SUMMON_MOTIFS.hex;
+        this.adaptive.lastMotif = kind;
+        this.adaptive.motifCount++;
+        if (!this.ctx || this.ctx.state !== 'running' || !this.musicEnabled) return true;
+        const base = 62;
+        const now = this.ctx.currentTime + 0.02;
+        seq.forEach((semi, idx) => {
+            this.playMusicBox(base + semi, now + idx * 0.075, 0.45, 0.055);
+            this.playLute(base + semi - 12, now + idx * 0.075, 0.38, 0.04);
+        });
+        return true;
+    },
 
     midiToHz(midi) {
         return 440 * Math.pow(2, (midi - 69) / 12);
@@ -772,6 +815,19 @@ const Soundscape = {
             this.playMusicBox(root + 24, t, 0.35, 0.032);
         } else if (theme.accent === 'koto' && beat === spb - 1 && bar === 3) {
             [12, 14, 17, 19].forEach((n, idx) => this.playLute(root + n, t + idx * 0.045, 0.42, 0.042));
+        }
+
+        // 9. Wave XLVIII Adaptive Multi-Stem Layering (Combo Harp, Low-HP Cello & Phase II Brass Swell!)
+        const ad = this.syncAdaptiveStems();
+        if (ad.comboHarp && (beat === 2 || beat === 6 || beat === 10 || beat === 14)) {
+            const arpNotes = [12, 16, 19, 24];
+            this.playMusicBox(root + arpNotes[Math.floor(beat / 4) % arpNotes.length], t, stepDur * 1.8, 0.034);
+        }
+        if (ad.lowHpCello && (beat === 3 || beat === 7 || beat === 11 || beat === 15)) {
+            this.playCelloBass(root + (beat % 8 === 3 ? 0 : 7), t, stepDur * 0.9, 0.064);
+        }
+        if (ad.phase2Brass && beat === 0 && (bar % 2 === 0)) {
+            this.playPad([root, root + 7, root + 12], t, stepDur * spb * 0.85, 0.046);
         }
     },
 

@@ -1,0 +1,18 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XLIX — VISUAL PNG RUN VICTORY POSTER MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.vp-modal) {
+    width: min(880px, 95vw);
+    max-width: min(880px, 95vw);
+}
+.vp-modal { display: grid; gap: .68rem; }
+.vp-img {
+    width: 100%; height: auto; border-radius: 10px;
+    border: 1px solid rgba(255, 212, 118, .42);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .55);
+}
+.vp-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap;
+}
+.vp-bar small { font: 500 .76rem 'Inter', sans-serif; color: #cad4e0; }
+.vp-dl-btn { padding: .48rem .95rem !important; font-size: .78rem !important; }

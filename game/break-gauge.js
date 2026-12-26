@@ -144,6 +144,7 @@
             if (foe._poise <= 0) {
                 this._triggerBreak(foe);
                 if (typeof WeaponEvolution !== 'undefined') WeaponEvolution.gainMastery(2, 'Poise Break', state);
+                if (typeof UXPolish !== 'undefined') UXPolish.rumble('stagger');
                 return true;
             }
             this.render();

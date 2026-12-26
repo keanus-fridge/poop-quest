@@ -240,7 +240,10 @@
                     `<div class="va-line">${esc(r.skin)} · <b>${esc(r.weapon)}</b> · Squad: ${esc(squad)} · ${r.deckCount} cards</div>` +
                     `<div class="va-sub">${esc(r.killer)} · ${r.floors} floors · ${r.parries || 0} Parries${r.durationSec ? ` · ⏱ ${this.formatDuration(r.durationSec)}` : ''}${r.avgPct ? ` · ${r.avgPct}% Mastery` : ''}${esc(charms)}</div>` +
                     `</div>` +
+                    `<div style="display:flex;gap:4px;flex-wrap:wrap">` +
                     `<button type="button" class="va-copy-btn" onclick="VeteranArchive.copyBuild('${esc(r.id)}',this)" title="Copy formatted build card to clipboard">📋 Copy</button>` +
+                    `${typeof VictoryPoster !== 'undefined' ? `<button type="button" class="va-copy-btn" onclick="VictoryPoster.openPreview(VeteranArchive.read().find(x=>x.id==='${esc(r.id)}'))" title="Generate & download HD 1200×675 PNG Victory Poster">🖼️ Poster</button>` : ''}` +
+                    `</div>` +
                     `</article>`;
             }).join('');
         },
@@ -309,6 +312,14 @@
                 copyBtn.textContent = '📋 Copy Build';
                 copyBtn.onclick = () => this.copyBuild(null, copyBtn);
                 btns.append(copyBtn);
+            }
+            if (!btns.querySelector('.va-res-poster') && typeof VictoryPoster !== 'undefined') {
+                const pBtn = document.createElement('button');
+                pBtn.type = 'button';
+                pBtn.className = 'btn-ghost va-res-poster';
+                pBtn.textContent = '🖼️ PNG Poster';
+                pBtn.onclick = () => VictoryPoster.openPreview();
+                btns.append(pBtn);
             }
             if (!btns.querySelector('.va-res-open')) {
                 const openBtn = document.createElement('button');
