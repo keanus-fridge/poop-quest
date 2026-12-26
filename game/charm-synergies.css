@@ -47,11 +47,16 @@
     box-shadow: 0 0 10px color-mix(in srgb, var(--cs-ink, #ffe066) 48%, transparent);
 }
 
-/* Charm Set Codex Modal */
-.cs-codex-modal { display: grid; gap: 10px; text-align: left; }
+/* Charm Set Codex Modal (Panoramic 3x2 — zero vertical clipping!) */
+#game-popover:has(.cs-codex-modal) {
+    width: min(980px, 94vw);
+    max-width: min(980px, 94vw);
+}
+#game-popover:has(.cs-codex-modal) #pop-body { max-height: 76vh; overflow-y: auto; }
+.cs-codex-modal { display: grid; gap: 8px; text-align: left; }
 .cs-codex-intro { margin: 0; font: 500 .78rem/1.35 'Segoe UI', sans-serif; color: #d8e2f0; }
 .cs-codex-intro b { color: #ffe066; }
-.cs-codex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.cs-codex-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .cs-codex-card {
     display: grid;
     gap: 5px;

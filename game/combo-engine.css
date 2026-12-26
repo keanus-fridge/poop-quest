@@ -193,7 +193,11 @@
     70% { transform: translate(-3px, 2px); }
 }
 
-/* Combo Codex Popover Modal */
+/* Combo Codex Popover Modal (Wide Panoramic Layout) */
+#game-popover:has(.cb-codex-modal) {
+    width: min(860px, 94vw);
+    max-width: min(860px, 94vw);
+}
 .cb-codex-modal { display: grid; gap: 10px; }
 .cb-codex-stats {
     display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
