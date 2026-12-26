@@ -22,6 +22,7 @@ const Shop = {
             ['maxhp','Iron Stomach','three_ply_bastion',coin.maxhp,'Gain 5 max HP and heal 5',''],
             ['purge','Colon Cleanse','clean_sweep',coin.purge,'Remove one card',''],
             ['polish','Porcelain Etching','sacred_ink',CARD_POLISH_COST,'Add 2 damage or Block',''],
+            ...(typeof CardForge!=='undefined'&&CardForge.eligibleCards(S).length?[['rune','🔮 Elemental Rune Forge','sacred_ink',35,'Socket 1 of 6 Elemental Runes onto any un-runed card','']]:[]),
             ['fuse','Resonance Forge','celestial_flush',coin.fuse,count?count+' ready to fuse':'Browse recipes',''],
             ...(charm?[['charm',charm.name,this.charm,coin.charm,charm.desc,S.charms.includes(this.charm)?'Equipped':'']]:[]),
             ...(canReroll?[['reroll','Reroll Charm','coins',coin.reroll,'Rotate Monty’s trinket stock to a fresh unlocked Charm','']]:[])
@@ -142,6 +143,8 @@ const Shop = {
         }else if(kind==='polish'){
             if(!selected||!canPolishCard(selected))return;
             selected.upgraded=true;receipt=cardDataForInstance(selected).name+' etched.';
+        }else if(kind==='rune'&&typeof CardForge!=='undefined'){
+            CardForge.openModal({mode:'shop'});return;
         }else if(kind==='charm'){
             S.charms.push(this.charm);receipt=item[1]+' equipped.';
             if(this.charm==='victory_mint')S.hero.hp=Math.min(S.hero.maxHp,S.hero.hp+2);
@@ -197,5 +200,21 @@ const Shop = {
             [440,554,659,880].forEach((n,i)=>Director.tone(n,n,.56,.08,.105*i));
             setTimeout(()=>flare.remove(),Director.reduced()?430:1150);
         }
+    },
+    openFromForge(){
+        if(!this.node)return;
+        this.tab='stock';this.selected=null;
+        const html=`<section id="pq-shop">
+            <section id="shop-keeper">
+                <div id="shop-balance">${Loot.image('coins')}<b id="shop-atp-count"></b></div>
+                <span class="shop-actor" aria-hidden="true"></span>
+                <b>Monty Rinse</b>
+                <small id="shop-stats"></small>
+                <div id="shop-msg" role="status">“Runes fused fresh! Anything else?”</div>
+            </section>
+            <section id="shop-counter"><div id="shop-items"></div></section>
+        </section>`;
+        G.popShow('The Gut Shop',html,()=>{G.buildMap();},'Leave Shop');
+        this.render();
     }
 };

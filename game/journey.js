@@ -107,7 +107,7 @@ const Journey = {
         for (const pile of ['deck','hand','discard']) {
             check(Array.isArray(v[pile]) && v[pile].length <= 128);
             s[pile] = v[pile].map(item => {
-                const {id,cid,upgraded,masteryUses,boonInfused} = item;
+                const {id,cid,upgraded,masteryUses,boonInfused,rune} = item;
                 check(typeof cid === 'string' && Object.hasOwn(CARDS, cid) && typeof id === 'string' &&
                     /^c\d{1,8}$/.test(id) && Number(id.slice(1)) < v.nextId && !ids.has(id));
                 ids.add(id);
@@ -115,6 +115,7 @@ const Journey = {
                 if (upgraded === true) card.upgraded = true;
                 if (range(masteryUses)) card.masteryUses = masteryUses;
                 if (boonInfused === 'sacred_ink') card.boonInfused = boonInfused;
+                if (['ember','venom','aegis','surge','pierce','siphon'].includes(rune)) card.rune = rune;
                 return card;
             });
         }

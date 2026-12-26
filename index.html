@@ -13205,6 +13205,8 @@
     <script src="game/impact-physics.js"></script>
     <link rel="stylesheet" href="game/charm-synergies.css">
     <script src="game/charm-synergies.js"></script>
+    <link rel="stylesheet" href="game/card-forge.css">
+    <script src="game/card-forge.js"></script>
 </head>
 
 <body>
@@ -13871,13 +13873,15 @@
             const bondMastered = !!partyBond && (S?.heroMasteries || []).includes(partyBond.id);
             const sacredInk = inst.boonInfused === 'sacred_ink';
             const inkDraws = sacredInk ? (G.activeBoonResonances().some(r => r.id === 'glyph_engine') ? 2 : 1) : 0;
-            const desc = [base.desc, inst.upgraded ? `+2 ${bonusLabel} (Porcelain Etching)` : '', masteryNote, bondMastered ? partyBond.note : '', sacredInk ? `Sacred Ink: +2 damage and draw ${inkDraws} when played` : ''].filter(Boolean).join(' · ');
+            const runeObj = typeof CardForge !== 'undefined' ? CardForge.runeOf(inst) : null;
+            const desc = [base.desc, inst.upgraded ? `+2 ${bonusLabel} (Porcelain Etching)` : '', masteryNote, bondMastered ? partyBond.note : '', sacredInk ? `Sacred Ink: +2 damage and draw ${inkDraws} when played` : '', runeObj ? `${runeObj.icon} ${runeObj.name}: ${runeObj.desc}` : ''].filter(Boolean).join(' · ');
             return {
                 ...base,
                 name: `${base.name}${inst.upgraded ? ' +' : ''}${sacredInk ? ' ✦' : ''}`,
                 val: Number.isFinite(Number(base.val)) ? Number(base.val) + (inst.upgraded ? 2 : 0) + masteryLevel + (sacredInk ? 2 : 0) : base.val,
                 desc,
                 upgraded: !!inst.upgraded,
+                rune: runeObj ? runeObj.id : null,
                 masteryLevel, inkDraws,
                 masteryProgress: masteryEligible && masteryLevel < 2 ? { uses: masteryUses, next: CARD_MASTERY_THRESHOLDS[masteryLevel] } : null,
                 bondMastered,
@@ -16676,6 +16680,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (smithable.length > 0) {
                     choices.push(`<button type="button" class="pop-btn rest-choice rest-smith" onclick="G.openRestSmith('${nodeId}')"><span>⚒️ <strong>Porcelain Anvil — Smith a Card ★</strong><small>Free permanent upgrade (+2 dmg / +2 Block) on any of ${smithable.length} eligible cards.</small></span></button>`);
                 }
+                if (typeof CardForge !== 'undefined' && CardForge.eligibleCards(S).length > 0) {
+                    choices.push(`<button type="button" class="pop-btn rest-choice rest-rune" onclick="CardForge.openModal({mode:'rest',nodeId:'${nodeId}'})"><span>🔮 <strong>Rune Anvil — Socket a Free Elemental Rune</strong><small>Bind 1 of 6 Elemental Runes (Ember, Venom, Aegis, Surge, Piercing, Siphon) onto any un-runed card.</small></span></button>`);
+                }
                 if (typeof PartySurvival !== 'undefined' && (S.companions || []).some(c => { const v = PartySurvival.vital(c.id); return v && (v.ko || v.hp < v.maxHp); })) {
                     choices.push(`<button type="button" class="pop-btn rest-choice rest-triage" onclick="G.takeRest('${nodeId}', 'triage')"><span>🩹 <strong>Field Triage — Revive &amp; Patch Allies</strong><small>Revive any KO’d allies at 50% HP and restore +6 HP to wounded companions.</small></span></button>`);
                 }
@@ -18389,6 +18396,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof Progression !== 'undefined') Progression.onAfterCard(card, ctx);
                 if (typeof CharmSynergies !== 'undefined') CharmSynergies.onAfterCard(card, ctx);
                 if (!ctx.preview && typeof ComboEngine !== 'undefined') ComboEngine.onCardPlayed(card, card.cost, S);
+                if (typeof CardForge !== 'undefined') CardForge.onCardPlayed(inst, card, ctx);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
                     G.drawCards(inkDraws);
@@ -20573,7 +20581,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     }
                     div.innerHTML = `<div class="card-foil"></div><div class="card-content-wrap">${hotkey ? `<div class="card-hotkey" title="Press ${hotkey}">${hotkey}</div>` : ''}<div class="card-cost${taunted ? ' taunted' : ''}" title="${taunted ? `Base ${c.cost}, taunted +${cost - c.cost}` : `${cost} energy`}" style="background:${afford ? 'var(--gold)' : 'var(--s3)'};color:${afford ? '#000' : 'var(--mu)'}">${cost}${taunted ? `<span class="card-cost-taunt">+${cost - c.cost}</span>` : ''}</div>
         <div class="card-emoji" aria-hidden="true">${Folio.art(inst.cid)}
-        <div class="card-marks" aria-hidden="true"><span class="fd-kind">${revived?'Revived':tagged?'Tag in':c.type}</span>${masteryBadge ? '<span class="card-mastery-badge">'+masteryBadge+'</span>' : ''}${c.bondMastered ? '<span class="card-bond-badge">✦</span>' : ''}</div></div>
+        <div class="card-marks" aria-hidden="true"><span class="fd-kind">${revived?'Revived':tagged?'Tag in':c.type}</span>${masteryBadge ? '<span class="card-mastery-badge">'+masteryBadge+'</span>' : ''}${c.bondMastered ? '<span class="card-bond-badge">✦</span>' : ''}${typeof CardForge !== 'undefined' ? CardForge.badgeHtml(inst) : ''}</div></div>
         <div class="card-name">${CARDS[inst.cid].name}</div>
         <div class="card-desc">${Folio.note(inst,c,projected)}</div>
         ${afford ? '' : `<div class="card-disabled-reason">NEED ${cost - S.energy} ENERGY</div>`}
