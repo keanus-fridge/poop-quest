@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXXIII — DECK THINNING & CARD REMOVAL ROI ADVISOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dta-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.dta-shell {
+    display: grid;
+    gap: .65rem;
+}
+.dta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    padding: .66rem .88rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 198, 108, .35);
+    background: linear-gradient(125deg, rgba(40, 26, 20, .92), rgba(14, 19, 30, .95));
+}
+.dta-kpis {
+    display: grid;
+    gap: .32rem;
+}
+.dta-kpis strong {
+    font: 700 .88rem/1.2 'Cinzel', serif;
+    color: #ffefca;
+}
+.dta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .38rem;
+    font: 700 .66rem/1 'JetBrains Mono', monospace;
+}
+.dta-pills span {
+    padding: .22rem .5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .06);
+    color: #dce6f2;
+}
+.dta-pills span.is-bloat { border-color: rgba(255, 98, 114, .65); color: #ff9ba6; background: rgba(98, 22, 32, .45); }
+.dta-pills span.is-trim { border-color: rgba(255, 208, 92, .65); color: #ffe288; background: rgba(92, 68, 16, .45); }
+.dta-pills span.is-lean { border-color: rgba(84, 240, 166, .65); color: #86ffc6; background: rgba(16, 86, 54, .45); }
+.dta-doc-btn {
+    padding: .48rem .84rem;
+    border-radius: 8px;
+    border: 1px solid rgba(114, 232, 188, .55);
+    background: linear-gradient(125deg, rgba(20, 74, 58, .92), rgba(14, 38, 36, .95));
+    color: #c2ffea;
+    font: 700 .72rem/1.2 'Inter', sans-serif;
+    cursor: pointer;
+}
+.dta-doc-btn:hover { filter: brightness(1.16); }
+.dta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .52rem;
+    max-height: 345px;
+    overflow-y: auto;
+    padding-right: 4px;
+    grid-auto-rows: max-content;
+    align-content: start;
+}
+.dta-card {
+    display: grid;
+    gap: .36rem;
+    padding: .62rem .76rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(13, 19, 30, .9);
+}
+.dta-card.is-cut { border-color: rgba(255, 108, 114, .55); background: linear-gradient(135deg, rgba(52, 20, 26, .88), rgba(12, 17, 26, .94)); }
+.dta-card.is-trim { border-color: rgba(255, 208, 92, .48); background: linear-gradient(135deg, rgba(46, 36, 16, .88), rgba(12, 17, 26, .94)); }
+.dta-card.is-keep { border-color: rgba(88, 232, 168, .4); }
+.dta-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem;
+}
+.dta-head strong {
+    font: 700 .8rem/1.2 'Inter', sans-serif;
+    color: #f4f7fc;
+}
+.dta-head small {
+    font: 600 .7rem 'JetBrains Mono', monospace;
+    color: #a8bdd2;
+}
+.dta-badge {
+    padding: .18rem .44rem;
+    border-radius: 999px;
+    font: 700 .62rem/1 'JetBrains Mono', monospace;
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #d6e4f2;
+    white-space: nowrap;
+}
+.dta-card.is-cut .dta-badge { border-color: rgba(255, 108, 114, .7); color: #ffa0a8; background: rgba(102, 24, 34, .48); }
+.dta-card.is-trim .dta-badge { border-color: rgba(255, 208, 92, .7); color: #ffe288; background: rgba(94, 68, 16, .45); }
+.dta-card.is-keep .dta-badge { border-color: rgba(88, 232, 168, .65); color: #88ffc8; background: rgba(18, 86, 56, .45); }
+.dta-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+}
+.dta-track > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6cf0b8, #ffd066, #ff6c72);
+}
+.dta-reason {
+    margin: 0;
+    font: 500 .69rem/1.32 'Inter', sans-serif;
+    color: #c9d8e8;
+}
+@media (max-width: 700px) {
+    .dta-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXXIV — RELIC & CHARM FUSION RECIPE MATRIX
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rcm-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.rcm-shell {
+    display: grid;
+    gap: .62rem;
+}
+.rcm-checker {
+    display: grid;
+    gap: .48rem;
+    padding: .66rem .84rem;
+    border-radius: 10px;
+    border: 1px solid rgba(196, 134, 255, .38);
+    background: linear-gradient(125deg, rgba(30, 18, 46, .92), rgba(12, 18, 30, .95));
+}
+.rcm-pickers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .42rem;
+}
+.rcm-sel {
+    padding: .38rem .56rem;
+    border-radius: 7px;
+    border: 1px solid rgba(206, 152, 255, .4);
+    background: #0f1524;
+    color: #f4f6fc;
+    font: 600 .72rem/1.2 'Inter', sans-serif;
+}
+.rcm-plus {
+    font: 700 .9rem/1 'JetBrains Mono', monospace;
+    color: #ffd878;
+}
+.rcm-owned {
+    margin-left: auto;
+    font: 700 .68rem/1 'JetBrains Mono', monospace;
+    color: #a8e8d4;
+}
+.rcm-forge-btn {
+    padding: .4rem .74rem;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 198, 102, .58);
+    background: linear-gradient(120deg, rgba(104, 58, 22, .92), rgba(52, 28, 16, .96));
+    color: #ffebc0;
+    font: 700 .7rem/1.2 'Inter', sans-serif;
+    cursor: pointer;
+}
+.rcm-forge-btn:hover { filter: brightness(1.16); }
+.rcm-verdict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+    font: 500 .72rem/1.35 'Inter', sans-serif;
+    color: #e8eef8;
+}
+.rcm-badge {
+    padding: .18rem .48rem;
+    border-radius: 999px;
+    font: 700 .62rem/1 'JetBrains Mono', monospace;
+    border: 1px solid rgba(255, 255, 255, .2);
+}
+.rcm-badge.is-mythic { border-color: rgba(255, 132, 214, .75); color: #ffa6e2; background: rgba(98, 24, 72, .5); }
+.rcm-badge.is-pure { border-color: rgba(255, 212, 92, .75); color: #ffe288; background: rgba(94, 68, 14, .48); }
+.rcm-badge.is-flex { border-color: rgba(114, 212, 255, .65); color: #9ae0ff; background: rgba(18, 56, 82, .45); }
+.rcm-scroll {
+    display: grid;
+    gap: .5rem;
+    max-height: 335px;
+    overflow-y: auto;
+    padding-right: 4px;
+    grid-auto-rows: max-content;
+    align-content: start;
+}
+.rcm-sub {
+    margin: 0;
+    font: 700 .74rem/1.2 'Cinzel', serif;
+    color: #ffe29c;
+}
+.rcm-hybrids {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .46rem;
+}
+.rcm-hybrid {
+    display: grid;
+    gap: .22rem;
+    padding: .52rem .66rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 152, 214, .38);
+    background: linear-gradient(135deg, rgba(44, 20, 48, .86), rgba(12, 17, 28, .94));
+}
+.rcm-hy-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .35rem;
+}
+.rcm-hy-head strong { font: 700 .76rem/1.2 'Inter', sans-serif; color: #fff0f8; }
+.rcm-hy-head span {
+    padding: .14rem .36rem;
+    border-radius: 999px;
+    font: 700 .58rem/1 'JetBrains Mono', monospace;
+    color: #ffa6e2;
+    border: 1px solid rgba(255, 132, 214, .55);
+}
+.rcm-hy-in { font: 600 .65rem/1.2 'JetBrains Mono', monospace; color: #ffd98a; }
+.rcm-hy-eff { font: 500 .68rem/1.3 'Inter', sans-serif; color: #d8e4f2; }
+.rcm-sets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .42rem;
+}
+.rcm-set {
+    display: grid;
+    gap: .18rem;
+    padding: .48rem .6rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(13, 19, 30, .9);
+    font: 500 .66rem/1.28 'Inter', sans-serif;
+    color: #cedae8;
+}
+.rcm-set strong { font: 700 .74rem/1.2 'Inter', sans-serif; color: #ffe6aa; }
+.rcm-set b { color: #8ff0c8; }
+@media (max-width: 720px) {
+    .rcm-hybrids, .rcm-sets { grid-template-columns: 1fr; }
+}
