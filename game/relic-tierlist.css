@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXVI (ACT XIX) — 23-RELIC & CHARM TIER LIST
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rt-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.rt-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.rt-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.rt-pill {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.rt-pill.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.rt-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    max-height: 390px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.rt-card {
+    background: #101624; border: 1px solid #273754; border-radius: 10px; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 4px;
+}
+.rt-card.is-own { border-color: #46c88e; background: linear-gradient(180deg, #102420, #0d141d); }
+.rt-card.is-set { border-color: #ffd25a; }
+.rt-card.is-hyb { border-color: #b46eff; background: linear-gradient(180deg, #1b122b, #0e121e); }
+.rt-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.rt-head strong { font-size: 12px; color: #f6e7c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-tier {
+    font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    background: #1b2840; color: #dce7fa;
+}
+.rt-tier.t-Sp { background: #ffd25a; color: #111622; }
+.rt-tier.t-S { background: #5ce2ff; color: #0c1722; }
+.rt-sub { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #95abc9; }
+.rt-sub b { color: #5df2a2; }
+.rt-why { font-size: 10px; font-weight: 800; color: #ffd25a; }
+.rt-desc { margin: 0; font-size: 11px; color: #c7d6ee; line-height: 1.3; }
