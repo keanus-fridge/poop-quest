@@ -792,6 +792,7 @@ const TacticsHUD = {
                 ['Enter', 'End Turn (with Smart Safety Guardrail)'],
                 ['Z / X', 'Free Companion Tag-In (Slot 1 / Slot 2)'],
                 ['M', 'Cycle Tactical Squad Formation (Phalanx / Blitz / Tempo)'],
+                ['B', 'Trigger Interactive Arena Biome Prop (1×/fight, 0 Energy)'],
                 ['F', 'Sacred Flush finisher (when Stress & stance ready)']
             ]},
             { title: 'Overdrives & Limits', keys: [
@@ -1365,6 +1366,8 @@ const TacticsHUD = {
             seedChip?.remove();
         }
         if (typeof MapEvents !== 'undefined') MapEvents.syncMapButton(tools);
+        if (typeof BossRush !== 'undefined') BossRush.syncMapButton(tools);
+        if (typeof AscensionLadder !== 'undefined') AscensionLadder.syncHudBadge(tools, 'map-asc-chip');
         if (typeof PartySurvival !== 'undefined') PartySurvival.syncUI();
     },
 
@@ -1587,6 +1590,7 @@ const TacticsHUD = {
             if (e.code === 'KeyI') { e.preventDefault(); this.openEnemyDossier(); }
             else if (e.code === 'KeyA') { e.preventDefault(); this.openHeroArsenal(); }
             else if (e.code === 'KeyM' && typeof Formation !== 'undefined') { e.preventDefault(); Formation.cycle(S); }
+            else if (e.code === 'KeyB' && typeof BiomeProps !== 'undefined') { e.preventDefault(); BiomeProps.trigger(S); }
             else if (e.code === 'KeyS') { e.preventDefault(); this.toggleSpeed(); }
             else if (e.key === '?' || e.code === 'F1') { e.preventDefault(); this.openHotkeys(); }
         });
@@ -1637,6 +1641,7 @@ const TacticsHUD = {
         }
         let fightLoop = document.getElementById('fight-loop-badge');
         const lpFight = !S._spin ? this.loopProfile(S.endlessLoop) : null;
+        if (typeof AscensionLadder !== 'undefined') AscensionLadder.syncHudBadge(hud, 'fight-asc-chip');
         if (lpFight) {
             if (!fightLoop) {
                 fightLoop = document.createElement('span');

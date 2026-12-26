@@ -1,0 +1,54 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POOP QUEST: SACRED FLUSH — WAVE XXXVII 15-BOSS COLOSSEUM RUSH
+   ═══════════════════════════════════════════════════════════════════════ */
+.br-map-btn {
+    border-color: rgba(255, 196, 88, .68) !important;
+    background: linear-gradient(135deg, rgba(108, 46, 18, .6), rgba(22, 12, 24, .92)) !important;
+    color: #ffe8ad !important;
+}
+#game-popover:has(.br-modal) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+}
+.br-modal { display: grid; gap: 10px; text-align: left; }
+.br-banner {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 7px 11px; border-radius: 8px;
+    background: rgba(52, 24, 14, .58); border-left: 3px solid #ffbe55;
+    font: 600 .78rem/1.3 'Segoe UI', sans-serif; color: #f8e8cc;
+}
+.br-best {
+    padding: 2px 9px; border-radius: 999px;
+    background: rgba(16, 10, 22, .92); border: 1px solid #ffe066;
+    color: #ffe066; font: 800 .72rem/1.2 'JetBrains Mono', monospace;
+}
+.br-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.br-chip {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 8px; border-radius: 7px;
+    background: rgba(16, 13, 26, .9); border: 1px solid rgba(255, 224, 150, .2);
+    font: 600 .72rem/1.2 'Segoe UI', sans-serif; color: #b8c6dc;
+}
+.br-chip span { font: 800 .66rem/1 'JetBrains Mono', monospace; color: #8c9eb8; }
+.br-chip.is-done { border-color: rgba(114, 245, 168, .55); color: #b8ffd8; background: rgba(18, 44, 32, .65); }
+.br-chip.is-now {
+    border-color: #ffe066; color: #fff8e0;
+    background: linear-gradient(135deg, rgba(132, 62, 18, .55), rgba(22, 12, 24, .95));
+    box-shadow: 0 0 12px rgba(255, 206, 88, .34);
+}
+.br-foot {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding: 9px 12px; border-radius: 9px;
+    background: linear-gradient(135deg, rgba(72, 26, 18, .62), rgba(14, 10, 22, .95));
+    border: 1.5px solid rgba(255, 190, 85, .55);
+}
+.br-foot small { display: block; font: 700 .62rem/1.2 'JetBrains Mono', monospace; color: #ffc984; }
+.br-foot strong { font: 900 .98rem/1.2 'Cinzel', serif; color: #fff6dc; }
+.br-go-btn {
+    padding: 8px 16px; border-radius: 8px; cursor: pointer;
+    border: 2px solid #ffe066;
+    background: linear-gradient(135deg, #8a3414, #3a1218);
+    color: #fff9e6; font: 900 .8rem/1.15 'Cinzel', serif;
+    box-shadow: 0 0 16px rgba(255, 196, 88, .42);
+}
+.br-go-btn:hover { filter: brightness(1.16); transform: translateY(-1px); }

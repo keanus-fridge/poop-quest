@@ -13215,6 +13215,12 @@
     <script src="game/catacombs.js"></script>
     <link rel="stylesheet" href="game/map-events.css">
     <script src="game/map-events.js"></script>
+    <link rel="stylesheet" href="game/ascension-ladder.css">
+    <script src="game/ascension-ladder.js"></script>
+    <link rel="stylesheet" href="game/boss-rush.css">
+    <script src="game/boss-rush.js"></script>
+    <link rel="stylesheet" href="game/biome-props.css">
+    <script src="game/biome-props.js"></script>
 </head>
 
 <body>
@@ -17476,6 +17482,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.resetFight();
                 if (typeof Formation !== 'undefined') Formation.resetFight();
                 if (typeof BreakGauge !== 'undefined' && S.enemy) BreakGauge.initEnemy(S.enemy);
+                if (typeof AscensionLadder !== 'undefined') { AscensionLadder.onRunStart(S); AscensionLadder.onFightStart(S); }
+                if (typeof BiomeProps !== 'undefined') BiomeProps.resetFight();
                 S._bookDrawn=null;
                 G.applyHeroWeaponArt();
                 S._fightZoneId = zoneId;
@@ -18453,7 +18461,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.addLog('🛡 Pebble Carapace: +50% Block gained!', 'blk');
                     }
                     const outBlk = defBlk(amount);
-                    return typeof Formation !== 'undefined' ? Formation.adjustBlock(outBlk, S) : outBlk;
+                    const fmBlk = typeof Formation !== 'undefined' ? Formation.adjustBlock(outBlk, S) : outBlk;
+                    return typeof AscensionLadder !== 'undefined' ? AscensionLadder.adjustBlock(fmBlk, S) : fmBlk;
                 };
 
                 switch (card.sp) {
@@ -18911,7 +18920,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             if (S.charms?.includes('fiber_funnel')) G.pulseRunCharm('fiber_funnel');
                             if (S.bristolStance === 'pebble' || S.dietaryArchetype?.tag === 'COMPACTED BULK') { blkV = Math.round(blkV * 1.5); G.addLog('🛡 Pebble Carapace: +50% Block gained!', 'blk'); }
                             const rawBlk = defBlk(blkV);
-                            const totalBlk = typeof Formation !== 'undefined' ? Formation.adjustBlock(rawBlk, S) : rawBlk;
+                            const fmBlk = typeof Formation !== 'undefined' ? Formation.adjustBlock(rawBlk, S) : rawBlk;
+                            const totalBlk = typeof AscensionLadder !== 'undefined' ? AscensionLadder.adjustBlock(fmBlk, S) : fmBlk;
                             S.block += totalBlk;
                             G.updateBristol(-0.3);
                             G.spawnFloatingText('+' + totalBlk + ' BLK', window.innerWidth * 0.4, window.innerHeight * 0.4, '#7ab8ff');
@@ -19089,6 +19099,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (sphincterBanner) sphincterBanner.style.display = S.stress >= 15 ? 'block' : 'none';
                 Regent.mount();
                 if (typeof BossPhases !== 'undefined') BossPhases.trigger(S.enemy);
+                if (typeof AscensionLadder !== 'undefined') AscensionLadder.onBossPhaseTwo(S.enemy, S);
                 G.syncEnemyIntent();
                 return true;
             },
@@ -20118,6 +20129,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                   overlay.classList.remove('active');
                   overlay.classList.remove('boss-victory');
                   
+                  if (S._colosseumActive && typeof BossRush !== 'undefined') {
+                      BossRush.advanceBout();
+                      return;
+                  }
                   if (S._catacombStage > 0 && typeof Catacombs !== 'undefined') {
                       Catacombs.advanceStage();
                       return;
@@ -20672,6 +20687,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof TacticsHUD !== 'undefined') TacticsHUD.sync();
                 if (typeof ComboEngine !== 'undefined') ComboEngine.highlightHand();
                 if (typeof BreakGauge !== 'undefined') { BreakGauge.render(); BreakGauge.highlightHand(); }
+                if (typeof BiomeProps !== 'undefined') BiomeProps.render();
             },
             addLog(msg, cls = '') {
                 BattleBook.event(msg,cls);

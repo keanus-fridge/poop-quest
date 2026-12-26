@@ -125,6 +125,7 @@ const Progression = {
                 puzzlesCleared: Array.isArray(raw.puzzlesCleared) ? [...new Set(raw.puzzlesCleared.map(Number))] : [],
                 skin: this.SKINS[raw.skin] ? raw.skin : 'veteran',
                 limitStyle: ['veteran_overkill', 'flushstorm', 'thronefall', 'void_requiem', 'solar_supernova'].includes(raw.limitStyle) ? raw.limitStyle : 'paw_slam',
+                ascPerSkin: raw.ascPerSkin && typeof raw.ascPerSkin === 'object' ? { ...raw.ascPerSkin } : {},
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,
@@ -138,6 +139,7 @@ const Progression = {
                     bestAvgPct: Math.max(0, Math.min(100, Math.floor(Number(rec.bestAvgPct) || 0))),
                     gauntletBest: Math.max(0, Math.min(3, Math.floor(Number(rec.gauntletBest) || 0))),
                     gauntletClears: Math.max(0, Math.floor(Number(rec.gauntletClears) || 0)),
+                    colosseumBest: Math.max(0, Math.min(15, Math.floor(Number(rec.colosseumBest) || 0))),
                     dailyClears: Math.max(0, Math.floor(Number(rec.dailyClears) || 0)),
                     lastDailyDate: typeof rec.lastDailyDate === 'string' ? rec.lastDailyDate : '',
                     kills: Object.fromEntries(Object.entries(kills).map(([k, v]) => [k, Math.max(0, Math.floor(Number(v) || 0))]))
@@ -908,6 +910,7 @@ const Progression = {
         const daily = this.todayContract();
         contractBtn.textContent = daily.clearedToday ? '☠️ Contracts' : '📅 Contracts';
         contractBtn.title = 'In-game Run Contracts: Daily Veteran Contract, 3-Boss Gauntlet & Custom Mutator Sandbox!';
+        if (typeof AscensionLadder !== 'undefined') AscensionLadder.syncHouseButton();
         this.applySkinVisuals();
     },
 

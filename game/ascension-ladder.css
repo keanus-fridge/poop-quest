@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POOP QUEST: SACRED FLUSH — WAVE XXXVI 10-TIER ASCENSION MASTERY LADDER
+   ═══════════════════════════════════════════════════════════════════════ */
+.asc-house-btn.is-active {
+    border-color: #ff6e38 !important;
+    background: linear-gradient(135deg, rgba(132, 34, 18, .72), rgba(26, 12, 22, .94)) !important;
+    color: #ffe8a8 !important;
+    box-shadow: 0 0 12px rgba(255, 110, 56, .42);
+}
+.asc-hud-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--asc-ink, #ff6e38) 75%, #fff);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--asc-ink, #ff6e38) 30%, #1a0d1e), rgba(14, 9, 20, .94));
+    color: #fff6dc;
+    font: 800 .66rem/1.2 'JetBrains Mono', monospace;
+    letter-spacing: .04em;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--asc-ink, #ff6e38) 36%, transparent);
+}
+
+/* Panoramic 10-Tier Selector Modal */
+#game-popover:has(.asc-modal) {
+    width: min(940px, 95vw);
+    max-width: min(940px, 95vw);
+}
+.asc-modal { display: grid; gap: 10px; text-align: left; }
+.asc-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    font: 600 .78rem/1.3 'Segoe UI', sans-serif; color: #dbe5f4;
+}
+.asc-head b { color: #ffe066; }
+.asc-off-btn {
+    padding: 5px 11px; border-radius: 7px; cursor: pointer;
+    border: 1px solid rgba(255, 224, 150, .38); background: rgba(20, 16, 32, .92);
+    color: #e6eef8; font: 700 .72rem/1.15 'Segoe UI', sans-serif;
+}
+.asc-off-btn.is-on { border-color: #ffe066; color: #ffe066; }
+.asc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.asc-row {
+    display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center;
+    padding: 7px 10px; border-radius: 8px; text-align: left; cursor: pointer;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--asc-ink, #ff6e38) 12%, #161024), rgba(10, 8, 18, .95));
+    border: 1.5px solid color-mix(in srgb, var(--asc-ink, #ff6e38) 36%, transparent);
+    color: #f4ead8;
+}
+.asc-row.is-on {
+    border-color: var(--asc-ink, #ffe066);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--asc-ink, #ffe066) 28%, #1e122c), rgba(12, 9, 22, .96));
+    box-shadow: 0 0 16px color-mix(in srgb, var(--asc-ink, #ffe066) 44%, transparent);
+}
+.asc-row.is-locked { opacity: .45; cursor: not-allowed; }
+.asc-num { font: 900 .76rem/1.15 'Cinzel', serif; color: var(--asc-ink, #ffe066); }
+.asc-copy { display: grid; gap: 1px; }
+.asc-copy strong { font: 800 .8rem/1.15 'Cinzel', serif; color: #fff6e0; }
+.asc-copy small { font: 500 .68rem/1.25 'Segoe UI', sans-serif; color: #ccd9ec; }
+.asc-tag {
+    font: 800 .6rem/1.1 'JetBrains Mono', monospace;
+    padding: 2px 6px; border-radius: 999px;
+    background: rgba(0, 0, 0, .48); color: #ffe8ad;
+    border: 1px solid color-mix(in srgb, var(--asc-ink, #ffe066) 50%, transparent);
+}

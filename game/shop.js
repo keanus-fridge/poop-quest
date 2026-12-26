@@ -8,7 +8,9 @@ const Shop = {
         return Object.keys(RUN_CHARMS).filter(id=>!S.charms.includes(id)&&!locked.has(id)&&id!==exclude);
     },
     stock(){
-        const coin=this.prices, charm=RUN_CHARMS[this.charm], count=this.fusions().filter(f=>!f.missing.length).length;
+        const mul=typeof AscensionLadder!=='undefined'?AscensionLadder.shopPriceMultiplier(S):1;
+        const coin=Object.fromEntries(Object.entries(this.prices).map(([k,v])=>[k,Math.round(v*mul)]));
+        const charm=RUN_CHARMS[this.charm], count=this.fusions().filter(f=>!f.missing.length).length;
         const canReroll=this.availableCharms(this.charm).length>0;
         const needsTriage=typeof PartySurvival!=='undefined'&&(S.companions||[]).some(c=>{const v=PartySurvival.vital(c.id);return v&&(v.ko||v.hp<v.maxHp)});
         return [
