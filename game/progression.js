@@ -141,6 +141,7 @@ const Progression = {
                 cardMastery: raw.cardMastery && typeof raw.cardMastery === 'object' ? { ...raw.cardMastery } : {},
                 hubPins: Array.isArray(raw.hubPins) ? raw.hubPins.slice(0, 12) : [],
                 loadoutPresets: Array.isArray(raw.loadoutPresets) ? raw.loadoutPresets.slice(0, 4) : [],
+                vfxPrefs: raw.vfxPrefs && typeof raw.vfxPrefs === 'object' ? { ...raw.vfxPrefs } : { flash: 'standard', dmgFont: 'standard', cardGlow: 'classic' },
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,

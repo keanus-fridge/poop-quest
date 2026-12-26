@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXII — COMBAT VFX & JUICE STUDIO
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.vfx-modal) { width: min(800px, 95vw); max-width: min(800px, 95vw); }
+.vfx-modal { display: grid; gap: .52rem; }
+.vfx-stage {
+    display: grid; justify-items: center; gap: .42rem; padding: .62rem .75rem; border-radius: 11px;
+    background: radial-gradient(circle at 50% 50%, rgba(255,208,102,.16), rgba(10,14,24,.95));
+    border: 1px solid rgba(255,214,120,.42); transition: box-shadow .22s ease, border-color .22s ease;
+}
+.vfx-stage.is-crit { border-color: #ff6e54; box-shadow: 0 0 28px rgba(255,110,84,.55); }
+.vfx-stage.is-parry { border-color: #68dcff; box-shadow: 0 0 28px rgba(104,220,255,.55); }
+.vfx-stage.is-stagger { border-color: #ffe066; box-shadow: 0 0 28px rgba(255,224,102,.65); }
+.vfx-stage strong { font: 800 .82rem 'Cinzel', serif; color: #fff2be; }
+.vfx-stage small { font: 600 .66rem 'JetBrains Mono', monospace; color: #c8d8ea; }
+.vfx-tbtns { display: flex; flex-wrap: wrap; gap: .4rem; }
+.vfx-tbtns button { padding: .34rem .68rem; border-radius: 7px; border: 1px solid rgba(255,214,120,.48); background: rgba(255,214,120,.14); color: #fff4cc; font: 800 .68rem 'JetBrains Mono', monospace; cursor: pointer; }
+.vfx-rows { display: grid; gap: .4rem; }
+.vfx-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem; padding: .48rem .62rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); font: 700 .74rem 'Inter', sans-serif; color: #ece6d8; }
+.vfx-row div { display: flex; gap: .32rem; }
+.vfx-opt { padding: .28rem .58rem; border-radius: 7px; border: 1px solid rgba(255,255,255,.18); background: rgba(16,22,36,.9); color: #cedae8; font: 700 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.vfx-opt.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+
+/* Live VFX Preferences */
+html[data-vfx-font="jumbo"] .floating-text { font-size: 1.28em !important; font-weight: 900 !important; }
+html[data-vfx-font="compact"] .floating-text { font-size: .86em !important; }
+html[data-vfx-glow="neon"] #hand-area .card:hover { box-shadow: 0 18px 46px rgba(0,0,0,.7), 0 0 28px rgba(104, 220, 255, .95) !important; }

@@ -1,0 +1,15 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXIV — DIFFICULTY, ASCENSION (I–X) & ENDLESS SCALING MATRIX
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dmx-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.dmx-modal { display: grid; gap: .5rem; }
+.dmx-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
+.dmx-bar div { display: flex; gap: .32rem; }
+.dmx-mode, .dmx-chip { padding: .3rem .62rem; border-radius: 7px; border: 1px solid rgba(255,255,255,.16); background: rgba(12,17,28,.88); color: #cedae8; font: 700 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.dmx-mode.is-on, .dmx-chip.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+.dmx-asc { display: flex; flex-wrap: wrap; gap: .26rem; }
+.dmx-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .42rem; }
+.dmx-kpis span { display: grid; gap: .08rem; text-align: center; padding: .48rem; border-radius: 9px; background: rgba(11,16,28,.92); border: 1px solid rgba(255,214,120,.24); font: 600 .64rem 'JetBrains Mono', monospace; color: #b9c8db; }
+.dmx-kpis b { font: 900 1.06rem 'Cinzel', serif; color: #ffe58e; }
+.dmx-foot { padding: .44rem .64rem; border-radius: 9px; background: rgba(255,120,86,.12); border: 1px solid rgba(255,152,102,.34); font: 600 .7rem 'JetBrains Mono', monospace; color: #ffe0cc; }
+@media (max-width: 640px) { .dmx-kpis { grid-template-columns: repeat(2, 1fr); } }

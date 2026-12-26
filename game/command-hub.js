@@ -20,6 +20,7 @@
         { id: 'ascension',     cat: 'progression', icon: '🔥', name: 'Ascension Ladder (I–X)',    desc: '10-Tier escalating mastery tracked per Hero Skin', run: () => AscensionLadder?.openSelector?.() },
         { id: 'trophies',      cat: 'progression', icon: '🏆', name: '50-Trophy Hall & Frames',   desc: 'Unlock 50 Trophies & Animated Metallic Card Frames', run: () => TrophyHall?.openModal?.('all') },
         { id: 'career_passport', cat: 'progression', icon: '🪪', name: 'Veteran Career Passport',  desc: 'Sovereign Completion % Crest & 9-Act Telemetry Card', run: () => CareerPassport?.openModal?.() },
+        { id: 'unlock_radar',  cat: 'progression', icon: '📡', name: 'Next-Unlock Radar',         desc: 'Live Distance to Closest Vault Items, Stars & Foils', run: () => UnlockRadar?.openModal?.() },
         { id: 'weapon_evo',    cat: 'progression', icon: '⚔️', name: 'Weapon Evolution Tree',     desc: 'Track mid-run Mk I → Mk II → ✦ ASCENDED progress', run: () => WeaponEvolution?.openModal?.() },
         { id: 'weapon_codex',  cat: 'progression', icon: '🗡️', name: '7-Weapon Arsenal Codex',    desc: 'Inspect all 7 Starting Weapons, Tiers & 1-Click Equip', run: () => WeaponCodex?.openModal?.(S) },
         { id: 'pantheon_codex', cat: 'progression', icon: '⚡', name: 'Pantheon & Overdrive Shrine', desc: '8 Summons, 4 Tier-9 Resonances & 6 Armable Ultimates', run: () => PantheonCodex?.openModal?.('summons') },
@@ -30,6 +31,7 @@
         { id: 'deck_doctor',   cat: 'deck', icon: '🩺', name: 'Dr. Porcelain Deck Doctor', desc: 'Grade Deck S+..D, Upgrade/Purge Priorities & Live Purge', run: () => DeckDoctor?.openModal?.() },
         { id: 'combat_calc',   cat: 'deck', icon: '🧮', name: 'Lethal & Turn Solver [Alt+L]', desc: 'Exact Subset-Energy Lethal & Full Parry Line Calculator', run: () => CombatCalc?.openModal?.() },
         { id: 'dps_lab',       cat: 'deck', icon: '🔬', name: 'DPS Scaling & Crit Lab',    desc: 'Interactive Sliders for STR/Multi-Hit/Vuln/Stagger/Momentum', run: () => DpsLab?.openModal?.() },
+        { id: 'combo_trainer', cat: 'deck', icon: '🔥', name: '8-Combo Live Sparring Dojo', desc: 'Pre-Deals Any Setup → Finisher Hand Into 999 HP Sparring', run: () => ComboTrainer?.openModal?.() },
         { id: 'triage_planner', cat: 'deck', icon: '🩺', name: 'Field Triage Commander',   desc: 'Manage Finite Supplies · Out-of-Combat Heal & Ally Revive', run: () => TriagePlanner?.openModal?.(S) },
         { id: 'draw_odds',     cat: 'deck', icon: '🎲', name: 'Live Draw Odds [Alt+O]',    desc: 'Exact Hypergeometric Next-Hand Block & Card Probabilities', run: () => DrawOdds?.openModal?.(S) },
         { id: 'rune_sandbox',  cat: 'deck', icon: '💎', name: 'Rune Forge Mutator Lab',    desc: 'Simulate 81 Cards × Etched (+) × 6 Runes + Sparring Test', run: () => RuneSandbox?.openModal?.() },
@@ -54,6 +56,7 @@
         { id: 'event_codex',   cat: 'archive', icon: '❓', name: '12-Event Mystery Almanac',  desc: 'All 12 Mystery Rooms & 36 Risk/Safe/Magic Branch Outcomes', run: () => EventCodex?.openModal?.() },
         { id: 'biome_atlas',   cat: 'archive', icon: '🗺️', name: '9-Biome & Hazard Atlas',    desc: 'All 9 Dungeon Biomes, 8 Arena Props [B] & 4 Weather Fronts', run: () => BiomeAtlas?.openModal?.() },
         { id: 'run_compare',   cat: 'archive', icon: '⚖️', name: 'Head-to-Head Run Compare',  desc: 'Benchmark Live Run vs Career Peak with Delta Badges', run: () => RunCompare?.openModal?.(S) },
+        { id: 'difficulty_matrix', cat: 'archive', icon: '📊', name: 'Difficulty Scaling Matrix', desc: 'Exact HP/ATK/Armor/Stress Math Across Normal, Hard & Asc I–X', run: () => DifficultyMatrix?.openModal?.() },
         { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
         { id: 'battle_chronicle', cat: 'archive', icon: '📜', name: 'Full Combat Log+ & Filter', desc: 'Searchable 200-Line Timestamped Log + Copy Transcript', run: () => BattleChronicle?.openModal?.('all') },
         { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
@@ -76,7 +79,8 @@
         { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },
         { id: 'mods',          cat: 'modes', icon: '🧩', name: 'JSON Card/Boss Mod Lab',    desc: 'Author, import & playtest custom Cards & Bosses', run: () => ModSandbox?.openModal?.() },
         { id: 'perf',          cat: 'modes', icon: '⚡', name: 'Performance Quality Seal',  desc: 'Live sub-8ms FPS & Frame-Budget Audit', run: () => PerfGuard?.openModal?.() },
-        { id: 'photo_mode',    cat: 'modes', icon: '📸', name: 'Cinematic Photo Studio [Alt+P]', desc: '6 Arena Lighting Filters, Pose Triggers & HUD-Free Mode', run: () => PhotoMode?.openModal?.() }
+        { id: 'photo_mode',    cat: 'modes', icon: '📸', name: 'Cinematic Photo Studio [Alt+P]', desc: '6 Arena Lighting Filters, Pose Triggers & HUD-Free Mode', run: () => PhotoMode?.openModal?.() },
+        { id: 'vfx_studio',    cat: 'modes', icon: '✨', name: 'Combat VFX & Juice Studio', desc: 'Customize Crit Flash, DMG Font, Card Glow & Test Foley SFX', run: () => VfxStudio?.openModal?.() }
     ];
 
     const CommandHub = {
@@ -151,7 +155,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 63 Veteran systems across 82 Giga-Waves (Shop ROI, 9/9 Squad, Biome Atlas, Run Compare & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 67 Veteran systems across 86 Giga-Waves (VFX Studio, 8-Combo Dojo, Scaling Matrix, Unlock Radar & more)!';
         },
 
         openModal(cat = 'all') {
@@ -167,7 +171,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 63 Veteran systems (e.g. Shop ROI, Squad, Biome, Compare, Wave C, Jukebox)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 67 Veteran systems (e.g. VFX, Combo Dojo, Scaling, Radar, Jukebox, Solver)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');
