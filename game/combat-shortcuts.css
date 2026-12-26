@@ -1,0 +1,32 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXXIV (ACT XXI · SEASON II) — PRO SPEEDRUNNER CHEAT-SHEET
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.cs2-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.cs2-shell { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.cs2-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.cs2-col {
+    background: #101624; border: 1px solid #283856; border-radius: 10px; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+}
+.cs2-col h4 { margin: 0; font-size: 13px; color: #ffd25a; }
+.cs2-list { display: flex; flex-direction: column; gap: 6px; }
+.cs2-row {
+    display: flex; align-items: center; gap: 10px; padding: 5px 7px; border-radius: 7px;
+    background: #151e31; border: 1px solid #263755; font-size: 11px; color: #dce7fa;
+}
+.cs2-row kbd {
+    min-width: 84px; text-align: center; padding: 3px 7px; border-radius: 6px;
+    background: #0a0f1a; border: 1px solid #ffd25a; color: #ffe38c;
+    font-family: monospace; font-size: 11px; font-weight: 900;
+}
+.cs2-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: #101624; border: 1px solid #283856; border-radius: 9px; padding: 8px 11px;
+    font-size: 11px; color: #a8bcde;
+}
+.cs2-foot b { color: #5df2a2; }
+.cs2-remap {
+    background: #1b2842; color: #ffd25a; border: 1px solid #5e4e23; border-radius: 7px;
+    padding: 6px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.cs2-remap:hover { background: #ffd25a; color: #111622; }

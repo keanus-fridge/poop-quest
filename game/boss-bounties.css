@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXXII (ACT XXI · SEASON II) — 12 ROYAL BOSS EXECUTION CONTRACTS
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bb12-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.bb12-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.bb12-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bb12-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.bb12-pill {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.bb12-pill.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.bb12-prog { font-size: 12px; color: #9db2d3; }
+.bb12-prog b { color: #5df2a2; }
+.bb12-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    max-height: 390px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.bb12-card {
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 5px;
+}
+.bb12-card.is-act { border-color: #ffd25a; background: linear-gradient(180deg, #1d1a12, #101624); }
+.bb12-card.is-done { border-color: #46c88e; background: linear-gradient(180deg, #10241f, #0d141d); }
+.bb12-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.bb12-head strong { font-size: 13px; color: #f6e7c4; }
+.bb12-tier { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; }
+.bb12-tier.t-mythic { background: #b46eff; color: #13081f; }
+.bb12-tier.t-royal { background: #ffd25a; color: #141008; }
+.bb12-tier.t-pro { background: #5ce2ff; color: #0a1722; }
+.bb12-boss { font-size: 11px; color: #9db2d3; }
+.bb12-boss b { color: #5df2a2; }
+.bb12-card p { margin: 0; font-size: 11px; color: #d1def4; line-height: 1.35; }
+.bb12-foot { display: flex; gap: 6px; justify-content: flex-end; margin-top: 2px; }
+.bb12-btn {
+    background: #18233a; color: #dce7fa; border: 1px solid #2f4266; border-radius: 7px;
+    padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.bb12-btn.claim { background: #ffd25a; color: #141008; border-color: #ffe38c; }
+.bb12-sealed { font-size: 11px; font-weight: 900; color: #5df2a2; }
+.bb12-empty { grid-column: 1 / -1; text-align: center; color: #9db2d3; font-size: 12px; }

@@ -1,0 +1,31 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXXXV (ACT XXI · SEASON II) — SEASON II VANGUARD PORTAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.s2h-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.s2h-shell { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+.s2h-hero {
+    padding: 12px 14px; border-radius: 12px;
+    background: linear-gradient(125deg, #281326, #131c31 55%, #0e262e);
+    border: 1px solid #ff8c42; display: flex; flex-direction: column; gap: 8px;
+}
+.s2h-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.s2h-top strong { font-size: 14px; color: #ffcf72; }
+.s2h-top span { font-size: 11px; font-weight: 900; color: #5df2a2; }
+.s2h-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.s2h-pills span {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #0d1422; border: 1px solid #2b3c5d; color: #dce7fa;
+}
+.s2h-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.s2h-card {
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 10px 12px;
+    display: flex; align-items: center; gap: 11px; text-align: left; cursor: pointer;
+}
+.s2h-card:hover { border-color: #ffd25a; background: #172136; }
+.s2h-ico { font-size: 22px; flex: 0 0 28px; text-align: center; }
+.s2h-copy { display: flex; flex-direction: column; gap: 2px; }
+.s2h-copy strong { font-size: 13px; color: #f8e9c6; }
+.s2h-copy small { font-size: 11px; color: #9eb3d6; }
