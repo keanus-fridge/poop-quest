@@ -1,0 +1,39 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLVII (ACT XXVII · SEASON II) — 4-CARD MOMENTUM CHAIN BUILDER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ccl-shell) { width: min(920px, 95vw); max-width: min(920px, 95vw); }
+.ccl-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.ccl-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ccl-kpis div {
+    background: #101624; border: 1px solid #293855; border-radius: 9px; padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 2px;
+}
+.ccl-kpis div.ok { border-color: #46c88e; }
+.ccl-kpis div.warn { border-color: #e06363; }
+.ccl-kpis strong { font-size: 15px; color: #ffe184; }
+.ccl-kpis div.ok strong { color: #5df2a2; }
+.ccl-kpis div.warn strong { color: #ff8e8e; }
+.ccl-kpis span { font-size: 10px; color: #95abc9; }
+.ccl-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ccl-slot {
+    background: linear-gradient(180deg, #18233a, #101624); border: 1px solid #ffd25a; border-radius: 9px;
+    padding: 9px; display: flex; flex-direction: column; gap: 3px; text-align: left; cursor: pointer;
+    color: #eef4ff;
+}
+.ccl-slot.empty { border-style: dashed; border-color: #35496d; background: #0c111d; cursor: default; }
+.ccl-slot span { font-size: 10px; font-weight: 800; color: #5ce2ff; }
+.ccl-slot strong { font-size: 12px; color: #ffe38c; }
+.ccl-slot small { font-size: 10px; color: #9db2d3; }
+.ccl-combos {
+    background: #10241f; border: 1px solid #46c88e; border-radius: 8px; padding: 7px 11px;
+    font-size: 12px; color: #a7badb; display: flex; gap: 8px; flex-wrap: wrap;
+}
+.ccl-combos b { color: #6effb8; }
+.ccl-pal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.ccl-pick {
+    background: #131b2c; border: 1px solid #293855; border-radius: 8px; padding: 7px 8px;
+    display: flex; flex-direction: column; gap: 2px; text-align: left; cursor: pointer;
+}
+.ccl-pick:hover { border-color: #5ce2ff; background: #1a2740; }
+.ccl-pick strong { font-size: 11px; color: #f6e7c4; }
+.ccl-pick span { font-size: 10px; color: #7ae6ff; }

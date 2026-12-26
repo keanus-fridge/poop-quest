@@ -20,6 +20,7 @@
         { id: 'century_100_hub', cat: 'progression', icon: '👑', name: '100-System Century Monument', desc: 'Act XXIV · All 100 Live Systems Search + 1200×675 Century PNG', run: () => Century100Hub?.openModal?.() },
         { id: 'jubilee_150',   cat: 'progression', icon: '🏛️', name: 'Wave 150 Silver Jubilee',    desc: 'Act XXV · 25 Complete Acts, 5 Epochs & 104 Live Systems', run: () => Jubilee150?.openModal?.() },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
+        { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
         { id: 'skin_wardrobe', cat: 'progression', icon: '🎭', name: 'Hero Skin Wardrobe (5/5)',  desc: 'Compare Live Portraits, Perks, Ascension & 1-Click Equip', run: () => SkinWardrobe?.openModal?.() },
         { id: 'loadout_presets', cat: 'progression', icon: '🧳', name: '4-Slot Loadout Presets',  desc: 'Save & 1-Click Swap Skin + Weapon + Duo + Ultimate + Frame', run: () => LoadoutPresets?.openModal?.() },
         { id: 'trees',         cat: 'progression', icon: '🐾', name: 'Companion Skill Trees',     desc: 'Divergent 2-Branch specs for all 9/9 Companions', run: () => CompanionTrees?.openModal?.() },
@@ -35,6 +36,7 @@
         { id: 'weapon_codex',  cat: 'progression', icon: '🗡️', name: '7-Weapon Arsenal Codex',    desc: 'Inspect all 7 Starting Weapons, Tiers & 1-Click Equip', run: () => WeaponCodex?.openModal?.(S) },
         { id: 'weapon_matchups', cat: 'progression', icon: '⚖️', name: '7-Weapon Asc X Tiers',     desc: 'Compare Safety, Burst, Poise & Asc X Viability Across All 7', run: () => WeaponMatchups?.openModal?.('ascX') },
         { id: 'pantheon_codex', cat: 'progression', icon: '⚡', name: 'Pantheon & Overdrive Shrine', desc: '8 Summons, 4 Tier-9 Resonances & 6 Armable Ultimates', run: () => PantheonCodex?.openModal?.('summons') },
+        { id: 'summon_tierlist', cat: 'progression', icon: '🐉', name: '8-Summon & Tier-9 Tiers',  desc: 'Compare All 8 Summons & 4 Resonances + Audition FF9 Motifs', run: () => SummonTierlist?.openModal?.('summons') },
 
         // Deck & Modes
         { id: 'analytics',     cat: 'deck', icon: '📊', name: 'Live Deck Analytics',       desc: 'Mana-Curve Graph, Type Balance & Draft Coach', run: () => DeckAnalytics?.openModal?.() },
@@ -48,6 +50,7 @@
         { id: 'stress_guard',  cat: 'deck', icon: '🌡️', name: 'Stress Meltdown Forecaster', desc: '5-Turn Bristol & Pro Hard Stress Curve + Cleanse Cadence', run: () => StressGuard?.openModal?.() },
         { id: 'poison_burn_calc', cat: 'deck', icon: '☠️', name: '5-Turn DoT Lethal Solver', desc: 'Multi-Turn Poison/Burn Decay, Venom Rupture & Lethal Turn', run: () => PoisonBurnCalc?.openModal?.() },
         { id: 'combo_trainer', cat: 'deck', icon: '🔥', name: '8-Combo Live Sparring Dojo', desc: 'Pre-Deals Any Setup → Finisher Hand Into 999 HP Sparring', run: () => ComboTrainer?.openModal?.() },
+        { id: 'combo_chain_lab', cat: 'deck', icon: '⚡', name: '4-Card Momentum Builder',  desc: 'Compose Custom 4-Card Lines · Exact 1.50× Overdrive Burst', run: () => ComboChainLab?.openModal?.() },
         { id: 'triage_planner', cat: 'deck', icon: '🩺', name: 'Field Triage Commander',   desc: 'Manage Finite Supplies · Out-of-Combat Heal & Ally Revive', run: () => TriagePlanner?.openModal?.(S) },
         { id: 'draw_odds',     cat: 'deck', icon: '🎲', name: 'Live Draw Odds [Alt+O]',    desc: 'Exact Hypergeometric Next-Hand Block & Card Probabilities', run: () => DrawOdds?.openModal?.(S) },
         { id: 'rune_sandbox',  cat: 'deck', icon: '💎', name: 'Rune Forge Mutator Lab',    desc: 'Simulate 81 Cards × Etched (+) × 6 Runes + Sparring Test', run: () => RuneSandbox?.openModal?.() },
@@ -95,6 +98,7 @@
         { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
         { id: 'battle_graph',  cat: 'archive', icon: '📉', name: 'Battle Telemetry Graph',    desc: 'Live Per-Turn Hero vs Enemy HP Sparkline & Efficiency %', run: () => BattleGraph?.openModal?.() },
         { id: 'speed_splits',  cat: 'archive', icon: '⏱️', name: 'Speedrun LiveSplit HUD',    desc: 'Live Floor/Boss Splits, Personal Bests & Gold Splits', run: () => SpeedrunSplits?.openModal?.() },
+        { id: 'speedrun_guide', cat: 'archive', icon: '🏁', name: 'Sub-5m Speedrun Bible',    desc: 'Wave 160 · Exact Floor Gold Split Targets & PB Comparison', run: () => SpeedrunGuide?.openModal?.() },
         { id: 'poster',        cat: 'archive', icon: '🖼️', name: 'HD PNG Victory Poster',     desc: 'Export a crisp 1200×675 gilded run plaque', run: () => VictoryPoster?.openPreview?.() },
         { id: 'run_summary_card', cat: 'archive', icon: '🏆', name: '100th-Wave Build Plaque', desc: 'Export 1200×675 HD Loadout PNG & Shareable PQFULL1: Code', run: () => RunSummaryCard?.openModal?.(S) },
         { id: 'archive',       cat: 'archive', icon: '📜', name: 'Veteran Run Archive',       desc: 'Hall of Records, Win Rate, Endless & Copy Builds', run: () => VeteranArchive?.open?.('all') },

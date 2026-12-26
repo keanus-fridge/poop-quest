@@ -1,0 +1,36 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLX [160!] (ACT XXVII · SEASON II) — PRO SPEEDRUN ROUTING BIBLE
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.sg160-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.sg160-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.sg160-hero {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 11px 13px; border-radius: 11px;
+    background: linear-gradient(125deg, #251a12, #111c30 58%, #0e2824);
+    border: 1px solid #ffd25a;
+}
+.sg160-hero strong { display: block; font-size: 13px; color: #ffe38c; }
+.sg160-hero span { font-size: 11px; color: #cbd8f0; }
+.sg160-hero b { color: #5df2a2; }
+.sg160-btns { display: flex; gap: 6px; }
+.sg160-btns button {
+    background: #18243c; color: #ffd25a; border: 1px solid #594b22; border-radius: 7px;
+    padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.sg160-btns button:hover { background: #ffd25a; color: #111622; }
+.sg160-list { display: flex; flex-direction: column; gap: 6px; }
+.sg160-row {
+    display: grid; grid-template-columns: 155px 96px 1fr; gap: 10px; align-items: center;
+    background: #101624; border: 1px solid #283856; border-radius: 8px; padding: 8px 10px; font-size: 11px;
+}
+.sg160-row strong { color: #f6e7c4; }
+.sg160-row b { color: #ffd25a; text-align: center; background: #1e1a10; border: 1px solid #5e4b1e; border-radius: 6px; padding: 2px 6px; }
+.sg160-row span { color: #c7d6ee; }
+.sg160-rules {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.sg160-rules span {
+    background: #131c2e; border: 1px solid #2b3e60; border-radius: 8px; padding: 7px 10px;
+    font-size: 11px; color: #dce7fa;
+}
+.sg160-rules b { color: #5ce2ff; }
