@@ -16211,7 +16211,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
 
             lineupArt(allies, weapon) {
                 const allyArt = allies.map(c => `<span class="companion-art-animated"><i class="companion-frame-layer companion-frame-${c.id}"></i></span>`);
-                const sheet = typeof Progression !== 'undefined' ? Progression.heroSheet(weapon) : (weapon?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
+                const rawSheet = typeof Progression !== 'undefined' ? Progression.heroSheet(weapon) : (weapon?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
+                const sheet = rawSheet.includes('?') ? rawSheet : `${rawSheet}?v=vet2`;
                 allyArt.splice(1, 0, `<span class="lineup-lead" style="background-image:url('${sheet}')"></span>`);
                 return allyArt.join('');
             },
@@ -16598,9 +16599,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     : S.companions.length ? 'Tag In makes your ally’s signature free once per fight.' : 'Chain cards in one turn to charge your finisher.';
                 panel.querySelector('b').textContent = S._weaponChoices[0].name;
                 lead.addEventListener('animationend', () => lead.classList.remove('swing'));
+                const previewSheet = w => {
+                    const raw = typeof Progression !== 'undefined' ? Progression.heroSheet(w) : (w?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
+                    return raw.includes('?') ? raw : `${raw}?v=vet2`;
+                };
                 const previewWeapon = weapon => {
                     panel.querySelector('b').textContent = weapon.name;
-                    lead.style.backgroundImage = `url('${weapon.visualSheet}')`;
+                    lead.style.backgroundImage = `url('${previewSheet(weapon)}')`;
                     lead.classList.remove('swing');
                     void lead.offsetWidth;
                     lead.classList.add('swing');
@@ -16610,7 +16615,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     const button = document.createElement('button');
                     button.type = 'button';
                     button.className = 'weapon-card';
-                    button.style.setProperty('--loadout',`url('${new URL(weapon.visualSheet || 'assets/sprites/hero_cat_adventurer_frames.webp',document.baseURI).href}')`);
+                    button.style.setProperty('--loadout',`url('${new URL(previewSheet(weapon),document.baseURI).href}')`);
                     button.setAttribute('aria-pressed', 'false');
                     const signatureCardNames = partySignatureCards.map(id => CARDS[id]?.name).filter(Boolean);
                     button.setAttribute('aria-label', `${weapon.name}, ${weapon.role || 'starting weapon'}. ${weapon.desc} Passive: ${weapon.passive || 'none'}.${signatureCardNames.length ? ` Party signature cards: ${signatureCardNames.join(', ')}.` : ''}`);
@@ -16658,7 +16663,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
             applyHeroWeaponArt() {
                 const weapon = (S._weaponChoices || []).find(item => item.id === S.weapon);
                 const skin = typeof Progression !== 'undefined' ? Progression.activeSkin() : null;
-                const sheet = typeof Progression !== 'undefined' ? Progression.heroSheet(weapon) : (weapon?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
+                const rawSheet = typeof Progression !== 'undefined' ? Progression.heroSheet(weapon) : (weapon?.visualSheet || 'assets/sprites/hero_cat_veteran_frames.webp');
+                const sheet = rawSheet.includes('?') ? rawSheet : `${rawSheet}?v=vet2`;
                 const glow = (skin && skin.id !== 'veteran') ? skin.glow : (weapon?.visualGlow || 'rgba(255, 94, 82, .58)');
                 ['hero-fight-sprite', 'hero-sprite'].forEach(id => {
                     const sprite = document.getElementById(id);

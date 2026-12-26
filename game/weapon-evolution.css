@@ -18,9 +18,77 @@
 .we-evo-chip:hover { transform: translateY(-1px); filter: brightness(1.18); }
 .we-evo-chip[data-tier="3"] { box-shadow: 0 0 14px rgba(255, 120, 200, .42); }
 
-/* 7-weapon responsive grid when Veteran Weapons join the Breach Picker */
+/* 7-weapon responsive 4+3 grid that fits cleanly inside 1280x720 with zero clip */
+#s-breach .b-weapons.has-veteran-weapons,
 .b-weapons.has-veteran-weapons {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .45rem;
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card {
+    min-height: 0;
+    padding: 8px 10px 7px;
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card:nth-child(5) { --weapon-accent: #ffad52; }
+#s-breach .b-weapons.has-veteran-weapons .weapon-card:nth-child(6) { --weapon-accent: #ff6c48; }
+#s-breach .b-weapons.has-veteran-weapons .weapon-card:nth-child(7) { --weapon-accent: #78e8ff; }
+#s-breach .b-weapons.has-veteran-weapons .weapon-card .dc-weapon {
+    width: clamp(46px, 4.4vw, 62px);
+    margin: -4px -2px 2px 4px;
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card h4 {
+    margin: .14rem 0 .18rem;
+    font-size: clamp(13px, 1.05vw, 17px);
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card .weapon-role {
+    font-size: .42rem;
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card .weapon-passive {
+    min-height: 0;
+    margin-bottom: .32rem;
+    font: 600 clamp(10px, .74vw, 11.5px)/1.25 'Inter', sans-serif;
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card p {
+    display: none;
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card .wc-cards {
+    gap: .2rem;
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card .weapon-card-tag {
+    font: 600 clamp(9.5px, .68vw, 11px)/1.15 'Inter', sans-serif;
+    padding: .14rem .26rem;
+}
+#s-breach .b-weapons.has-veteran-weapons .weapon-card .weapon-count {
+    margin-top: .26rem;
+    font-size: .42rem;
+}
+@media (max-width: 900px) {
+    #s-breach .b-weapons.has-veteran-weapons,
+    .b-weapons.has-veteran-weapons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Keep CardProps SVG icons compact inline thumbnails inside weapon tags */
+.weapon-card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .24rem;
+}
+.weapon-card .weapon-card-tag .pg-svg-card {
+    display: inline-grid !important;
+    width: 1.5em !important;
+    height: 1.5em !important;
+    min-width: 1.5em;
+    flex: 0 0 1.5em;
+    padding: 1px !important;
+    border-radius: 3px;
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, .75) !important;
+    overflow: hidden;
+}
+.weapon-card .weapon-card-tag .pg-svg-card svg {
+    width: 90% !important;
+    height: 90% !important;
+    filter: none !important;
 }
 
 #game-popover:has(.we-modal) {
