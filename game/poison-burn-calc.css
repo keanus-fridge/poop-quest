@@ -1,0 +1,32 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXLV (ACT XXIV · SEASON II) — 5-TURN DOT LETHAL FORECASTER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.pbc-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.pbc-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.pbc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pbc-verdict { font-size: 14px; font-weight: 900; color: #5df2a2; }
+.pbc-tog {
+    background: #151e31; color: #cbd9f2; border: 1px solid #2d4062; border-radius: 8px;
+    padding: 6px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.pbc-tog.on { background: #1d3c30; color: #6effb8; border-color: #46c88e; }
+.pbc-sliders {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px;
+    background: #101624; border: 1px solid #293855; border-radius: 10px; padding: 9px 11px;
+}
+.pbc-sliders label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #cbd8f0; }
+.pbc-sliders b { color: #ffd25a; }
+.pbc-sliders input[type="range"] { width: 100%; accent-color: #5df2a2; }
+.pbc-table { display: flex; flex-direction: column; gap: 6px; }
+.pbc-row {
+    display: grid; grid-template-columns: 74px 1fr 165px 96px; gap: 10px; align-items: center;
+    background: #101624; border: 1px solid #273754; border-radius: 8px; padding: 7px 10px; font-size: 11px; color: #dce7fa;
+}
+.pbc-row strong { color: #ffd25a; }
+.pbc-row b { color: #5ce2ff; }
+.pbc-hp { display: flex; flex-direction: column; gap: 3px; }
+.pbc-track { width: 100%; height: 6px; border-radius: 999px; background: #090e19; border: 1px solid #263552; overflow: hidden; }
+.pbc-track i { display: block; height: 100%; background: linear-gradient(90deg, #ff5f6d, #ffd25a); }
+.pbc-tag { text-align: center; font-size: 10px; font-weight: 900; padding: 3px 6px; border-radius: 999px; background: #18233a; color: #9db2d3; }
+.pbc-tag.dead { background: #46c88e; color: #091b14; }
+.pbc-tag.p2 { background: #5a222b; color: #ff99a2; }

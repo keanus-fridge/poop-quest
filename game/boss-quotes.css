@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXLVII (ACT XXIV · SEASON II) — JRPG BOSS & SQUAD BANTER THEATER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bq-shell) { width: min(900px, 95vw); max-width: min(900px, 95vw); }
+.bq-shell { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.bq-stage {
+    padding: 11px 14px; border-radius: 11px;
+    background: linear-gradient(125deg, #241222, #121a2d 60%, #10242a);
+    border: 1px solid #ffd25a; display: flex; flex-direction: column; gap: 6px;
+}
+.bq-shead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bq-shead strong { font-size: 14px; color: #ffe38c; }
+.bq-rand {
+    background: #ffd25a; color: #141008; border: none; border-radius: 7px;
+    padding: 5px 11px; font-size: 11px; font-weight: 900; cursor: pointer;
+}
+.bq-stage blockquote { margin: 0; font-size: 15px; font-style: italic; color: #f4f7ff; }
+.bq-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.bq-pill {
+    background: #141b2a; color: #c7d5ec; border: 1px solid #2b3a55; border-radius: 999px;
+    padding: 4px 12px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.bq-pill.on { background: #ffd25a; color: #111622; border-color: #ffe38c; }
+.bq-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    max-height: 295px; overflow-y: auto; padding-right: 4px;
+    grid-auto-rows: max-content; align-content: start;
+}
+.bq-card {
+    background: #101624; border: 1px solid #293855; border-radius: 9px; padding: 8px 10px;
+    text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+}
+.bq-card.on, .bq-card:hover { border-color: #5ce2ff; background: #162238; }
+.bq-card strong { font-size: 12px; color: #ffd25a; }
+.bq-card p { margin: 0; font-size: 11px; color: #d3e0f7; line-height: 1.3; }
