@@ -13203,6 +13203,8 @@
     <script src="game/combo-engine.js"></script>
     <link rel="stylesheet" href="game/impact-physics.css">
     <script src="game/impact-physics.js"></script>
+    <link rel="stylesheet" href="game/charm-synergies.css">
+    <script src="game/charm-synergies.js"></script>
 </head>
 
 <body>
@@ -17684,6 +17686,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._turnEnding = false;
                 S._heroWeakTickedThisTurn = false;
                 if (typeof Progression !== 'undefined') Progression.onTurnStart();
+                if (typeof CharmSynergies !== 'undefined') CharmSynergies.onTurnStart(S);
                 if (typeof ComboEngine !== 'undefined') ComboEngine.resetTurn();
                 if (typeof PartySurvival !== 'undefined') { PartySurvival.ensure(S); PartySurvival.rollTarget(S); }
                 S.block = 0;
@@ -17744,6 +17747,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (boonOpeningEnergy) S._boonOpeningUsedThisFight = true;
                 S.energy = Math.max(0, S.maxEnergy - (S.energyPenalty || 0)) + supplyCacheEnergy + boonOpeningEnergy;
                 S.energyPenalty = 0;
+                if (S.turn === 1 && !S._spin && typeof CharmSynergies !== 'undefined') CharmSynergies.onFightStart(S);
                 if(S.enemy.rainEnergy){
                     S.energy++; S.enemy.rainEnergy=false;
                     G.addLog('Rain Check cashed in · +1 Energy','heal');
@@ -18383,6 +18387,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 Baths.played(card,inst.cid,ctx);
                 Legacy.play(card,ctx);
                 if (typeof Progression !== 'undefined') Progression.onAfterCard(card, ctx);
+                if (typeof CharmSynergies !== 'undefined') CharmSynergies.onAfterCard(card, ctx);
                 if (!ctx.preview && typeof ComboEngine !== 'undefined') ComboEngine.onCardPlayed(card, card.cost, S);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
@@ -19137,7 +19142,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         if (!ctx.preview) G.spawnFloatingText('enemy-box', '+5 VOID CRIT', 'ft-damage');
                     }
                 }
-                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0);
+                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0);
                 const abs = Math.min(Math.max(0, S.enemy.block - pierce), finalRaw);
                 const finalDmg = finalRaw - abs;
                 const hpDamage = Math.min(S.enemy.hp, finalDmg);
@@ -19919,6 +19924,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                       G.addLog('🍳 Golden Spatula: +15 bonus ATP!', 'sys');
                   }
                   S.atp = (S.atp || 0) + atpGain;
+                  if (typeof CharmSynergies !== 'undefined') CharmSynergies.onFightWon(S, atpGain);
                   
                   const mintHeal = (S.charms?.includes('victory_mint') ? 2 : 0) + (S._throneVictoryHeal || 0);
                   const actualWinHeal = Math.min(mintHeal, Math.max(0, S.hero.maxHp - S.hero.hp));
@@ -20418,7 +20424,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         return boon ? `<span class="run-boon-chip" data-boon="${id}" title="${boon.name}: ${boon.desc}" aria-label="${boon.name}: ${boon.desc}">${Loot.image(id)}</span>` : '';
                     }).join('');
                     const resonanceHtml = G.activeBoonResonances().map(resonance => `<span class="run-boon-resonance" data-resonance="${resonance.id}" title="${resonance.name}: ${resonance.desc}" aria-label="Boon Resonance ${resonance.name}: ${resonance.desc}">${resonance.em} ${resonance.name}</span>`).join('');
-                    hc.innerHTML = `${partyHtml ? `<div class="tag-row"><span class="party-roster-label" role="status">${tagLabel}<small>${tagNote}</small></span>${partyHtml}</div>` : ''}${charmHtml ? `<span class="party-charm-row">${charmHtml}</span>` : ''}${boonHtml ? `<span class="party-boon-row" aria-label="Rift Boons">${boonHtml}</span>` : ''}${resonanceHtml ? `<span class="boon-resonance-row" aria-label="Boon Resonance">${resonanceHtml}</span>` : ''}`;
+                    const setHtml = typeof CharmSynergies !== 'undefined' ? CharmSynergies.hudHtml(S) : '';
+                    hc.innerHTML = `${partyHtml ? `<div class="tag-row"><span class="party-roster-label" role="status">${tagLabel}<small>${tagNote}</small></span>${partyHtml}</div>` : ''}${charmHtml ? `<span class="party-charm-row">${charmHtml}</span>` : ''}${setHtml}${boonHtml ? `<span class="party-boon-row" aria-label="Rift Boons">${boonHtml}</span>` : ''}${resonanceHtml ? `<span class="boon-resonance-row" aria-label="Boon Resonance">${resonanceHtml}</span>` : ''}`;
                 }
 
                 const pr = S.stress, pct = pr / 15 * 100;

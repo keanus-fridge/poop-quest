@@ -379,6 +379,7 @@ const TacticsHUD = {
         }
         this.banter('parry');
         if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.onParry();
+        if (typeof CharmSynergies !== 'undefined') CharmSynergies.onParry(S);
     },
 
     syncDanger() {
@@ -876,7 +877,7 @@ const TacticsHUD = {
             `<p class="th-ars-mono">🎴 Draw: ${(S.deck || []).length} · ✋ Hand: ${(S.hand || []).length} · 🗑 Discard: ${(S.discard || []).length} · ⚡ ${avgCost} Avg</p>` +
             supLine +
             `</div>` +
-            `<div class="th-ars-box"><h4>✨ Run Charms (${charms.length})</h4>${charms.length ? `<ul>${charms.join('')}</ul>` : '<p class="muted">None equipped yet — visit Monty’s Shop or win fights!</p>'}</div>` +
+            `<div class="th-ars-box"><h4>✨ Run Charms (${charms.length}) ${typeof CharmSynergies !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:6px" onclick="CharmSynergies.openCodex()">✨ Sets</button>' : ''}</h4>${typeof CharmSynergies !== 'undefined' ? CharmSynergies.hudHtml(S) : ''}${charms.length ? `<ul>${charms.join('')}</ul>` : '<p class="muted">None equipped yet — visit Monty’s Shop or win fights!</p>'}</div>` +
             `<div class="th-ars-box"><h4>🌀 Rift Boons (${boons.length})</h4>${boons.length ? `<ul>${boons.join('')}</ul>` : '<p class="muted">No Rift Boons active — clear Elites or Rift nodes!</p>'}</div>` +
             `</div></section>`, null, S.screen === 'map' ? 'Back to Map' : 'Back to Fight');
         SFX.play?.('click');
@@ -1210,6 +1211,14 @@ const TacticsHUD = {
             const fuseBtn = list.querySelector('button[data-tab="fuse"]:not(:disabled)');
             if (fuseBtn && typeof Shop !== 'undefined' && Shop.fusions?.().some(f => !f.missing.length) && !fuseBtn.querySelector('.th-shop-tag')) {
                 fuseBtn.querySelector('strong')?.insertAdjacentHTML('beforeend', '<span class="th-shop-tag th-shop-go">★ READY</span>');
+            }
+            if (typeof CharmSynergies !== 'undefined' && typeof Shop !== 'undefined' && Shop.charm) {
+                const cBtn = list.querySelector('#shop-charm-btn');
+                const badge = CharmSynergies.shopBadgeFor(Shop.charm, S);
+                if (cBtn && badge && !cBtn.querySelector('.cs-shop-tag')) {
+                    cBtn.querySelector('strong')?.insertAdjacentHTML('beforeend',
+                        `<span class="cs-shop-tag${badge.strong ? ' is-strong' : ''}" style="--cs-ink:${badge.set.ink}">${badge.label}</span>`);
+                }
             }
         }
     },
