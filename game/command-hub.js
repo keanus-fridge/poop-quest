@@ -16,6 +16,7 @@
         { id: 'trophies',      cat: 'progression', icon: '🏆', name: '50-Trophy Hall & Frames',   desc: 'Unlock 50 Trophies & Animated Metallic Card Frames', run: () => TrophyHall?.openModal?.('all') },
         { id: 'career_passport', cat: 'progression', icon: '🪪', name: 'Veteran Career Passport',  desc: 'Sovereign Completion % Crest & 9-Act Telemetry Card', run: () => CareerPassport?.openModal?.() },
         { id: 'weapon_evo',    cat: 'progression', icon: '⚔️', name: 'Weapon Evolution Tree',     desc: 'Track mid-run Mk I → Mk II → ✦ ASCENDED progress', run: () => WeaponEvolution?.openModal?.() },
+        { id: 'weapon_codex',  cat: 'progression', icon: '🗡️', name: '7-Weapon Arsenal Codex',    desc: 'Inspect all 7 Starting Weapons, Tiers & 1-Click Equip', run: () => WeaponCodex?.openModal?.(S) },
         { id: 'pantheon_codex', cat: 'progression', icon: '⚡', name: 'Pantheon & Overdrive Shrine', desc: '8 Summons, 4 Tier-9 Resonances & 6 Armable Ultimates', run: () => PantheonCodex?.openModal?.('summons') },
 
         // Deck & Modes
@@ -24,6 +25,7 @@
         { id: 'deck_doctor',   cat: 'deck', icon: '🩺', name: 'Dr. Porcelain Deck Doctor', desc: 'Grade Deck S+..D, Upgrade/Purge Priorities & Live Purge', run: () => DeckDoctor?.openModal?.() },
         { id: 'combat_calc',   cat: 'deck', icon: '🧮', name: 'Lethal & Turn Solver [Alt+L]', desc: 'Exact Subset-Energy Lethal & Full Parry Line Calculator', run: () => CombatCalc?.openModal?.() },
         { id: 'draw_odds',     cat: 'deck', icon: '🎲', name: 'Live Draw Odds [Alt+O]',    desc: 'Exact Hypergeometric Next-Hand Block & Card Probabilities', run: () => DrawOdds?.openModal?.(S) },
+        { id: 'rune_sandbox',  cat: 'deck', icon: '💎', name: 'Rune Forge Mutator Lab',    desc: 'Simulate 81 Cards × Etched (+) × 6 Runes + Sparring Test', run: () => RuneSandbox?.openModal?.() },
         { id: 'card_mastery',  cat: 'deck', icon: '🌟', name: 'Royal Card Mastery Foils',  desc: 'Lifetime Play Ranks & Gold / ✦ Mythic Prismatic Foils', run: () => CardMastery?.openModal?.() },
         { id: 'blueprints',    cat: 'deck', icon: '📐', name: 'Deck Blueprints Vault',     desc: 'Load 12-card Archetypes or share PQBP: codes', run: () => DeckBlueprints?.openModal?.() },
         { id: 'card_codex',    cat: 'deck', icon: '📚', name: '81-Card Encyclopedia',      desc: 'Search & inspect all 81 cards with bespoke SVG art', run: () => CardCodex?.openModal?.() },
@@ -40,6 +42,7 @@
         { id: 'field_manual',  cat: 'archive', icon: '📘', name: 'Combat Field Manual [H]',   desc: 'Pro-Tip Strategy Chapters & 5 Tactical Drills (+XP)', run: () => FieldManual?.openModal?.() },
         { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
         { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
+        { id: 'battle_graph',  cat: 'archive', icon: '📉', name: 'Battle Telemetry Graph',    desc: 'Live Per-Turn Hero vs Enemy HP Sparkline & Efficiency %', run: () => BattleGraph?.openModal?.() },
         { id: 'speed_splits',  cat: 'archive', icon: '⏱️', name: 'Speedrun LiveSplit HUD',    desc: 'Live Floor/Boss Splits, Personal Bests & Gold Splits', run: () => SpeedrunSplits?.openModal?.() },
         { id: 'poster',        cat: 'archive', icon: '🖼️', name: 'HD PNG Victory Poster',     desc: 'Export a crisp 1200×675 gilded run plaque', run: () => VictoryPoster?.openPreview?.() },
         { id: 'archive',       cat: 'archive', icon: '📜', name: 'Veteran Run Archive',       desc: 'Hall of Records, Win Rate, Endless & Copy Builds', run: () => VeteranArchive?.open?.('all') },
@@ -53,6 +56,7 @@
         { id: 'gauntlet_builder', cat: 'modes', icon: '🏗️', name: 'Custom Gauntlet Architect', desc: 'Compose 1–5 Boss Playlists, Weather & PQGB1: Codes', run: () => GauntletBuilder?.openModal?.() },
         { id: 'hotkey_studio', cat: 'modes', icon: '⌨️', name: 'Hotkey & Accessibility Deck', desc: 'Rebind shortcuts, 1.5× Turbo & High-Contrast Intent', run: () => HotkeyRemapper?.openModal?.() },
         { id: 'weekly',        cat: 'modes', icon: '📅', name: 'Weekly Spire Challenge',    desc: 'Global ISO-Week Seed + 6 Endless Boss Affixes', run: () => WeeklySpire?.openModal?.() },
+        { id: 'seed_studio',   cat: 'modes', icon: '🌱', name: 'Curated Seed Studio',       desc: 'Hash-Preview Custom Seeds + 6 Iconic Challenge Seeds', run: () => SeedStudio?.openModal?.() },
         { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },
         { id: 'mods',          cat: 'modes', icon: '🧩', name: 'JSON Card/Boss Mod Lab',    desc: 'Author, import & playtest custom Cards & Bosses', run: () => ModSandbox?.openModal?.() },
         { id: 'perf',          cat: 'modes', icon: '⚡', name: 'Performance Quality Seal',  desc: 'Live sub-8ms FPS & Frame-Budget Audit', run: () => PerfGuard?.openModal?.() },
@@ -131,7 +135,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 43 Veteran systems across Acts I–X (Pantheon Shrine, Draw Odds, Gauntlet Architect, 10-Act Chronicle & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 47 Veteran systems across Acts I–XI (Rune Lab, Battle Graph, Seed Studio, Weapon Codex & more)!';
         },
 
         openModal(cat = 'all') {
@@ -147,7 +151,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 43 Veteran systems (e.g. Pantheon, Draw Odds, Gauntlet, Chronicle, Jukebox)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 47 Veteran systems (e.g. Rune Lab, Battle Graph, Seed Studio, Weapon Codex)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

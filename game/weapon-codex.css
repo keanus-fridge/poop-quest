@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCV — GRAND WEAPON ARSENAL & EVOLUTION SHOWCASE (7/7)
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.wc-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.wc-modal { display: grid; gap: .48rem; }
+.wc-evo-bar { padding: .48rem .64rem; border-radius: 10px; background: rgba(12,17,29,.92); border: 1px solid rgba(255,214,120,.32); display: grid; gap: .3rem; }
+.wc-evo-bar strong { font: 800 .78rem 'Cinzel', serif; color: #ffe58e; }
+.wc-tiers { display: grid; gap: .22rem; }
+.wc-tier { padding: .22rem .48rem; border-radius: 7px; border-left: 3px solid #ffd066; background: rgba(255,255,255,.04); font: 600 .64rem/1.32 'Inter', sans-serif; color: #b8c8dc; }
+.wc-tier.is-on { color: #f6f2e8; background: rgba(255,214,120,.1); }
+.wc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .38rem; max-height: 295px; overflow-y: auto; padding-right: 4px; }
+.wc-card { display: grid; gap: .24rem; padding: .46rem .56rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid color-mix(in srgb, var(--wc-ink, #ffd066) 32%, rgba(255,255,255,.1)); }
+.wc-card.is-cur { border-color: #72f2b4; background: rgba(26,90,64,.24); }
+.wc-chead { display: flex; justify-content: space-between; align-items: baseline; gap: .35rem; }
+.wc-chead strong { font: 800 .75rem 'Cinzel', serif; color: var(--wc-ink, #ffe48a); }
+.wc-chead span { font: 700 .58rem 'JetBrains Mono', monospace; color: #dbe6f4; background: rgba(255,255,255,.08); padding: .08rem .34rem; border-radius: 999px; }
+.wc-card p { margin: 0; font: 500 .67rem/1.36 'Inter', sans-serif; color: #d0dceb; }
+.wc-eq { justify-self: end; padding: .24rem .54rem; border-radius: 6px; border: 1px solid rgba(255,214,120,.45); background: rgba(255,214,120,.12); color: #fff2c4; font: 700 .63rem 'JetBrains Mono', monospace; cursor: pointer; }
+@media (max-width: 680px) { .wc-grid { grid-template-columns: 1fr; } }

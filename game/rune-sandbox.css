@@ -1,0 +1,26 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCII — INTERACTIVE RUNE FORGE SANDBOX & CARD MUTATOR LAB
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rsx-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.rsx-modal { display: grid; gap: .5rem; }
+.rsx-controls { display: grid; grid-template-columns: 1fr auto; gap: .45rem; }
+.rsx-sel { padding: .42rem .6rem; border-radius: 8px; border: 1px solid rgba(255,214,120,.38); background: rgba(10,14,24,.94); color: #fff4d2; font: 700 .74rem 'JetBrains Mono', monospace; }
+.rsx-upg { padding: .42rem .72rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(16,22,36,.9); color: #d8e4f2; font: 800 .7rem 'JetBrains Mono', monospace; cursor: pointer; }
+.rsx-upg.is-on { border-color: #72f2b4; background: rgba(42,162,108,.25); color: #d0ffe6; }
+.rsx-runes { display: flex; flex-wrap: wrap; gap: .32rem; }
+.rsx-rbtn { padding: .28rem .56rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--rsx-ink, #ffd066) 35%, rgba(255,255,255,.14)); background: rgba(12,17,28,.88); color: #dce6f4; font: 700 .65rem 'JetBrains Mono', monospace; cursor: pointer; }
+.rsx-rbtn.is-on { background: color-mix(in srgb, var(--rsx-ink, #ffd066) 28%, rgba(12,17,28,.95)); border-color: var(--rsx-ink, #ffd066); color: #fff; }
+.rsx-cardbox { padding: .6rem .75rem; border-radius: 11px; background: rgba(11,16,28,.92); border: 1px solid rgba(255,214,120,.32); display: grid; gap: .42rem; }
+.rsx-chead { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.rsx-chead strong { font: 800 .94rem 'Cinzel', serif; color: #ffe58e; }
+.rsx-chead span { font: 700 .68rem 'JetBrains Mono', monospace; color: #7ce8ff; }
+.rsx-cardbox p { margin: 0; font: 500 .74rem/1.4 'Inter', sans-serif; color: #dce7f5; }
+.rsx-rdesc { color: #ffd47c !important; font-weight: 600 !important; }
+.rsx-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.rsx-kpis span { display: grid; gap: .06rem; text-align: center; padding: .4rem; border-radius: 8px; background: rgba(18,24,40,.9); border: 1px solid rgba(255,255,255,.1); font: 600 .62rem 'JetBrains Mono', monospace; color: #b8c8dc; }
+.rsx-kpis b { font: 800 1.02rem 'Cinzel', serif; color: #ffe58e; }
+.rsx-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.rsx-hubs { display: flex; flex-wrap: wrap; align-items: center; gap: .26rem; font: 700 .65rem 'JetBrains Mono', monospace; color: #b4c4d8; }
+.rsx-hub { padding: .14rem .42rem; border-radius: 999px; background: rgba(104,220,255,.14); border: 1px solid rgba(104,220,255,.35); color: #a8eeff; }
+.rsx-test { padding: .38rem .74rem; border-radius: 8px; border: 1px solid #ffd066; background: linear-gradient(135deg, #ffd066, #ff9a42); color: #1a0f04; font: 800 .7rem 'JetBrains Mono', monospace; cursor: pointer; }
+@media (max-width: 640px) { .rsx-controls, .rsx-kpis { grid-template-columns: 1fr; } }

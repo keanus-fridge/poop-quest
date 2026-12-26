@@ -13318,6 +13318,14 @@
     <script src="game/gauntlet-builder.js"></script>
     <link rel="stylesheet" href="game/decade-chronicle.css">
     <script src="game/decade-chronicle.js"></script>
+    <link rel="stylesheet" href="game/rune-sandbox.css">
+    <script src="game/rune-sandbox.js"></script>
+    <link rel="stylesheet" href="game/battle-graph.css">
+    <script src="game/battle-graph.js"></script>
+    <link rel="stylesheet" href="game/seed-studio.css">
+    <script src="game/seed-studio.js"></script>
+    <link rel="stylesheet" href="game/weapon-codex.css">
+    <script src="game/weapon-codex.js"></script>
 </head>
 
 <body>
@@ -17906,6 +17914,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (S.turn === 1 && !S._spin && typeof ArmoryWing !== 'undefined') ArmoryWing.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof TurnReplay !== 'undefined') TurnReplay.reset(S);
                 if (S.turn === 1 && !S._spin && typeof DamageMeter !== 'undefined') DamageMeter.reset();
+                if (S.turn === 1 && !S._spin && typeof BattleGraph !== 'undefined') BattleGraph.reset();
                 if (S.turn === 1 && !S._spin && typeof SewerWeather !== 'undefined') SewerWeather.rollForNode(S.mapCurrent, S);
                 if (S.turn === 1 && !S._spin && typeof RelicFusion !== 'undefined') RelicFusion.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof CoopHotseat !== 'undefined') CoopHotseat.onFightStart(S);

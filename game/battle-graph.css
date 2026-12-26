@@ -1,0 +1,20 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCIII — LIVE BATTLE TELEMETRY SPARKLINE & TURN EFFICIENCY
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bg-modal) { width: min(840px, 95vw); max-width: min(840px, 95vw); }
+.bg-modal { display: grid; gap: .48rem; }
+.bg-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.bg-kpis span { display: grid; gap: .06rem; text-align: center; padding: .38rem; border-radius: 9px; background: rgba(12,17,29,.88); border: 1px solid rgba(255,214,120,.22); font: 600 .63rem 'JetBrains Mono', monospace; color: #b9c8db; }
+.bg-kpis b { font: 800 .96rem 'Cinzel', serif; color: #ffe58e; }
+.bg-chart { padding: .38rem .5rem; border-radius: 10px; background: rgba(8,12,22,.94); border: 1px solid rgba(104,220,255,.26); }
+.bg-svg { width: 100%; height: auto; max-height: 190px; display: block; }
+.bg-leg { display: flex; justify-content: center; gap: 1rem; margin-top: .22rem; font: 700 .64rem 'JetBrains Mono', monospace; color: #cfe0f2; }
+.bg-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.bg-leg i.is-h { background: #6ef2a8; }
+.bg-leg i.is-e { background: #ff7268; }
+.bg-twrap { max-height: 145px; overflow-y: auto; border-radius: 9px; border: 1px solid rgba(255,255,255,.1); }
+.bg-table { width: 100%; border-collapse: collapse; font: 600 .68rem 'JetBrains Mono', monospace; }
+.bg-table th, .bg-table td { padding: .32rem .48rem; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
+.bg-table th { color: #ffe285; background: rgba(14,20,34,.92); font-size: .62rem; text-transform: uppercase; }
+.bg-table td.is-pro { color: #7ef2b2; font-weight: 800; }
+@media (max-width: 640px) { .bg-kpis { grid-template-columns: repeat(2, 1fr); } }

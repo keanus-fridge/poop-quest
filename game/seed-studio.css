@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XCIV — VETERAN SEED STUDIO & CURATED CHALLENGE SEEDS
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.sst-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.sst-modal { display: grid; gap: .48rem; }
+.sst-top { display: grid; grid-template-columns: 1fr auto; gap: .45rem; }
+.sst-in { padding: .44rem .68rem; border-radius: 8px; border: 1px solid rgba(255,214,120,.38); background: rgba(9,13,22,.94); color: #fff4d2; font: 700 .78rem 'JetBrains Mono', monospace; text-transform: uppercase; }
+.sst-arm { padding: .44rem .82rem; border-radius: 8px; border: 1px solid #ffd066; background: linear-gradient(135deg, #ffd066, #ff9c42); color: #1a0f04; font: 800 .72rem 'JetBrains Mono', monospace; cursor: pointer; }
+.sst-pv { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; padding: .4rem .62rem; border-radius: 8px; background: rgba(14,20,34,.9); border: 1px solid rgba(114,240,200,.28); font: 600 .67rem 'JetBrains Mono', monospace; color: #c4d6e8; }
+.sst-pv b { color: #7ef2b2; }
+.sst-live { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+.sst-quick { padding: .36rem .56rem; border-radius: 8px; border: 1px solid rgba(104,220,255,.35); background: rgba(18,32,52,.86); color: #d0f0ff; font: 700 .68rem 'JetBrains Mono', monospace; cursor: pointer; }
+.sst-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.sst-card { text-align: left; display: grid; gap: .18rem; padding: .46rem .56rem; border-radius: 9px; border: 1px solid rgba(255,255,255,.13); background: rgba(11,16,28,.9); color: inherit; cursor: pointer; }
+.sst-card.is-on { border-color: #72f2b4; background: rgba(30,120,82,.24); }
+.sst-card strong { font: 800 .72rem 'Cinzel', serif; color: #ffe48a; }
+.sst-card code { font: 700 .62rem 'JetBrains Mono', monospace; color: #7ce8ff; }
+.sst-card small { font: 500 .64rem/1.34 'Inter', sans-serif; color: #c8d6e6; }
+@media (max-width: 680px) { .sst-grid, .sst-live { grid-template-columns: 1fr; } }
