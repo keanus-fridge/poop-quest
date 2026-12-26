@@ -1,0 +1,100 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXXXIII — CARD MASTERY FOIL & UPGRADE PRIORITY TRACKER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.cmp-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.cmp-shell { display: grid; gap: .64rem; }
+.cmp-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .56rem;
+    padding: .68rem .88rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 214, 114, .42);
+    background: linear-gradient(125deg, rgba(42, 30, 16, .92), rgba(14, 18, 30, .96));
+}
+.cmp-kpis { display: grid; gap: .32rem; }
+.cmp-kpis strong { font: 700 .84rem/1.2 'Cinzel', serif; color: #fff0c8; }
+.cmp-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .36rem;
+    font: 700 .65rem/1 'JetBrains Mono', monospace;
+}
+.cmp-pills span {
+    padding: .2rem .48rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 148, .28);
+    background: rgba(255, 255, 255, .06);
+    color: #f0e4cc;
+}
+.cmp-btn {
+    padding: .44rem .8rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 210, 108, .65);
+    background: linear-gradient(125deg, rgba(112, 78, 22, .92), rgba(56, 36, 16, .96));
+    color: #fff4d4;
+    font: 700 .71rem/1.2 'Inter', sans-serif;
+    cursor: pointer;
+}
+.cmp-btn:hover { filter: brightness(1.16); }
+.cmp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .48rem;
+    max-height: 345px;
+    overflow-y: auto;
+    padding-right: 4px;
+    grid-auto-rows: max-content;
+    align-content: start;
+}
+.cmp-card {
+    display: grid;
+    gap: .32rem;
+    padding: .58rem .72rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(12, 18, 30, .92);
+}
+.cmp-card.is-bronze { border-color: rgba(212, 148, 92, .5); }
+.cmp-card.is-silver { border-color: rgba(188, 210, 232, .52); }
+.cmp-card.is-gold { border-color: rgba(255, 212, 92, .65); }
+.cmp-card.is-mythic { border-color: rgba(255, 132, 222, .72); }
+.cmp-head { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.cmp-head strong { font: 700 .78rem/1.2 'Inter', sans-serif; color: #f6f8fc; }
+.cmp-tier {
+    padding: .16rem .44rem;
+    border-radius: 999px;
+    font: 700 .6rem/1 'JetBrains Mono', monospace;
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #dbe8f6;
+}
+.cmp-card.is-bronze .cmp-tier { color: #f0b886; border-color: rgba(212, 148, 92, .6); }
+.cmp-card.is-silver .cmp-tier { color: #dce8f6; border-color: rgba(188, 210, 232, .62); }
+.cmp-card.is-gold .cmp-tier { color: #ffe284; border-color: rgba(255, 212, 92, .72); }
+.cmp-card.is-mythic .cmp-tier { color: #ffa4e8; border-color: rgba(255, 132, 222, .78); }
+.cmp-track {
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+}
+.cmp-track > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8ec4ff, #ffd066, #ff86da);
+}
+.cmp-meta {
+    display: flex;
+    justify-content: space-between;
+    font: 600 .66rem/1.2 'JetBrains Mono', monospace;
+    color: #bcd0e4;
+}
+@media (max-width: 700px) {
+    .cmp-grid { grid-template-columns: 1fr; }
+}
