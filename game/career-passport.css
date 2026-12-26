@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXXVII — GILDED VETERAN CAREER PASSPORT
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.cp-modal) { width: min(820px, 95vw); max-width: min(820px, 95vw); }
+.cp-modal { display: grid; gap: .52rem; }
+.cp-hero {
+    display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: .68rem;
+    padding: .58rem .78rem; border-radius: 12px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--cp-ink, #ffe066) 22%, rgba(12,17,30,.94)), rgba(9,13,24,.96));
+    border: 1px solid color-mix(in srgb, var(--cp-ink, #ffe066) 55%, rgba(255,255,255,.14));
+}
+.cp-crest { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--cp-ink, #ffe066); font-size: 1.6rem; }
+.cp-hcopy { display: grid; gap: .12rem; }
+.cp-hcopy span { font: 800 .6rem 'JetBrains Mono', monospace; color: var(--cp-ink, #ffe066); letter-spacing: .08em; }
+.cp-hcopy strong { font: 900 .94rem 'Cinzel', serif; color: #fff5d4; }
+.cp-hcopy small { font: 600 .66rem 'JetBrains Mono', monospace; color: #cbd8e8; }
+.cp-pct { font: 900 1.45rem 'Cinzel', serif; color: var(--cp-ink, #ffe066); }
+.cp-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
+.cp-track { padding: .45rem .58rem; border-radius: 9px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.12); display: grid; gap: .26rem; }
+.cp-thead { display: flex; justify-content: space-between; font: 700 .7rem 'JetBrains Mono', monospace; color: #f2ece0; }
+.cp-thead span { color: #ffe285; }
+.cp-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,.09); overflow: hidden; }
+.cp-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd066, #72f2b4); }
+.cp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.cp-copy { padding: .36rem .72rem; border-radius: 8px; border: 1px solid #ffd066; background: linear-gradient(135deg, #ffd066, #ff9d42); color: #1a0f04; font: 800 .7rem 'JetBrains Mono', monospace; cursor: pointer; }
+#cp-copy-msg { font: 600 .68rem 'JetBrains Mono', monospace; color: #a8bbd2; }
+@media (max-width: 640px) { .cp-hero { grid-template-columns: 1fr; text-align: center; } .cp-tracks { grid-template-columns: 1fr; } }

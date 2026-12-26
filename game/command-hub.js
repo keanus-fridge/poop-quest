@@ -14,6 +14,7 @@
         { id: 'armory',        cat: 'progression', icon: '⚒️', name: 'Underground Armory',        desc: 'Pre-socket Starting Rune, Belt Loadout & Pacts', run: () => ArmoryWing?.openModal?.() },
         { id: 'ascension',     cat: 'progression', icon: '🔥', name: 'Ascension Ladder (I–X)',    desc: '10-Tier escalating mastery tracked per Hero Skin', run: () => AscensionLadder?.openSelector?.() },
         { id: 'trophies',      cat: 'progression', icon: '🏆', name: '50-Trophy Hall & Frames',   desc: 'Unlock 50 Trophies & Animated Metallic Card Frames', run: () => TrophyHall?.openModal?.('all') },
+        { id: 'career_passport', cat: 'progression', icon: '🪪', name: 'Veteran Career Passport',  desc: 'Sovereign Completion % Crest & 9-Act Telemetry Card', run: () => CareerPassport?.openModal?.() },
         { id: 'weapon_evo',    cat: 'progression', icon: '⚔️', name: 'Weapon Evolution Tree',     desc: 'Track mid-run Mk I → Mk II → ✦ ASCENDED progress', run: () => WeaponEvolution?.openModal?.() },
 
         // Deck & Modes
@@ -26,6 +27,8 @@
         { id: 'card_codex',    cat: 'deck', icon: '📚', name: '81-Card Encyclopedia',      desc: 'Search & inspect all 81 cards with bespoke SVG art', run: () => CardCodex?.openModal?.() },
         { id: 'sealed',        cat: 'deck', icon: '🎴', name: 'Sealed Gauntlet Draft',     desc: 'Draft a custom 12-card deck from scratch (+45 ATP)', run: () => SealedDraft?.start?.(S) },
         { id: 'fusion',        cat: 'deck', icon: '⚗️', name: 'Cursed Relic Fusion Forge', desc: 'Fuse 2 Run Charms into 1 Mythic Hybrid Relic', run: () => RelicFusion?.openModal?.(S) },
+        { id: 'charm_compendium', cat: 'deck', icon: '💍', name: 'Relic & Charm Compendium', desc: 'All 19 Charms, 6 Sets, 4 Hybrids & Live Set Simulator', run: () => CharmCompendium?.openModal?.() },
+        { id: 'route_planner', cat: 'deck', icon: '🧭', name: 'Live Run Route Planner',    desc: 'ATP Purchasing Power, Throne Keys & Survival Budget', run: () => RoutePlanner?.openModal?.(S) },
         { id: 'bounties',      cat: 'deck', icon: '🎯', name: 'Monty’s Bounty Board',      desc: 'Accept 6 live In-Run Side Quests for instant loot', run: () => BountyBoard?.openBoard?.(S) },
         { id: 'black_market',  cat: 'deck', icon: '🎩', name: 'Monty’s Black Market',      desc: 'Cursed Mystery Chest, Blood-for-Gold & Card Cloner', run: () => BlackMarket?.openModal?.(S) },
 
@@ -48,7 +51,8 @@
         { id: 'weekly',        cat: 'modes', icon: '📅', name: 'Weekly Spire Challenge',    desc: 'Global ISO-Week Seed + 6 Endless Boss Affixes', run: () => WeeklySpire?.openModal?.() },
         { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },
         { id: 'mods',          cat: 'modes', icon: '🧩', name: 'JSON Card/Boss Mod Lab',    desc: 'Author, import & playtest custom Cards & Bosses', run: () => ModSandbox?.openModal?.() },
-        { id: 'perf',          cat: 'modes', icon: '⚡', name: 'Performance Quality Seal',  desc: 'Live sub-8ms FPS & Frame-Budget Audit', run: () => PerfGuard?.openModal?.() }
+        { id: 'perf',          cat: 'modes', icon: '⚡', name: 'Performance Quality Seal',  desc: 'Live sub-8ms FPS & Frame-Budget Audit', run: () => PerfGuard?.openModal?.() },
+        { id: 'photo_mode',    cat: 'modes', icon: '📸', name: 'Cinematic Photo Studio [Alt+P]', desc: '6 Arena Lighting Filters, Pose Triggers & HUD-Free Mode', run: () => PhotoMode?.openModal?.() }
     ];
 
     const CommandHub = {
@@ -123,7 +127,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 35 Veteran systems (Turn Solver, Duo Matrix, Save Vault, Boss Theater, FF9 Jukebox & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 39 Veteran systems (Relic Vault, Route Planner, Photo Studio, Career Passport & more)!';
         },
 
         openModal(cat = 'all') {
@@ -139,7 +143,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 35 Veteran systems (e.g. Solver, Duo, Save Vault, Theater, Jukebox, Mastery)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 39 Veteran systems (e.g. Relic, Route, Photo, Passport, Solver, Jukebox)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

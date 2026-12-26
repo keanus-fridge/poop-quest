@@ -1,0 +1,33 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXXIV — GRAND RELIC & CHARM COMPENDIUM + SET SIMULATOR
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.ccmp-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.ccmp-modal { display: grid; gap: .48rem; }
+.ccmp-simbar {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    padding: .46rem .64rem; border-radius: 10px;
+    background: rgba(14,20,34,.92); border: 1px solid rgba(255,214,120,.32);
+}
+.ccmp-simlist { display: grid; gap: .24rem; flex: 1; }
+.ccmp-sbadge { display: block; padding: .22rem .48rem; border-radius: 7px; border-left: 3px solid #ffd066; background: rgba(255,255,255,.05); font: 600 .67rem/1.32 'Inter', sans-serif; color: #f4efe3; }
+.ccmp-sbadge b { color: #ffe58e; }
+.ccmp-sdim { font: 600 .68rem 'JetBrains Mono', monospace; color: #aebed2; }
+.ccmp-clear { flex-shrink: 0; padding: .28rem .56rem; border-radius: 7px; border: 1px solid rgba(255,134,134,.48); background: rgba(140,32,42,.35); color: #ffc8c8; font: 700 .65rem 'JetBrains Mono', monospace; cursor: pointer; }
+.ccmp-tabs { display: flex; flex-wrap: wrap; gap: .3rem; }
+.ccmp-tab { padding: .26rem .56rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(12,17,28,.86); color: #cbd6e6; font: 700 .64rem 'JetBrains Mono', monospace; cursor: pointer; }
+.ccmp-tab.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+.ccmp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .38rem; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+.ccmp-card {
+    text-align: left; display: grid; gap: .2rem; padding: .42rem .52rem; border-radius: 9px;
+    background: rgba(11,16,28,.9); border: 1px solid color-mix(in srgb, var(--cc-ink, #ffd066) 28%, rgba(255,255,255,.1));
+    color: inherit; cursor: pointer;
+}
+.ccmp-card.is-sim { border-color: #72f2b4; background: rgba(34,130,90,.22); box-shadow: 0 0 10px rgba(114,242,180,.35); }
+.ccmp-card.is-owned { border-color: #ffd066; }
+.ccmp-card.is-hyb { cursor: default; background: rgba(24,14,30,.9); }
+.ccmp-chead { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; }
+.ccmp-chead strong { font: 800 .7rem 'Cinzel', serif; color: var(--cc-ink, #ffe48a); }
+.ccmp-chead span { font: 800 .56rem 'JetBrains Mono', monospace; color: #dbe6f4; background: rgba(255,255,255,.08); padding: .08rem .32rem; border-radius: 999px; flex-shrink: 0; }
+.ccmp-card p { margin: 0; font: 500 .65rem/1.32 'Inter', sans-serif; color: #cedae8; }
+.ccmp-curse { font: 600 .61rem 'JetBrains Mono', monospace; color: #ff9c9c; }
+@media (max-width: 720px) { .ccmp-grid { grid-template-columns: 1fr; } }

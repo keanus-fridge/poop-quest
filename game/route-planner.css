@@ -1,0 +1,26 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXXV — PORCELAIN CARTOGRAPHER · LIVE RUN ECONOMY & ROUTE PLANNER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rp-modal) { width: min(840px, 95vw); max-width: min(840px, 95vw); }
+.rp-modal { display: grid; gap: .5rem; }
+.rp-advice {
+    padding: .5rem .72rem; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(114,240,200,.14), rgba(255,208,102,.12));
+    border: 1px solid rgba(255,214,120,.42); font: 600 .75rem/1.4 'Inter', sans-serif; color: #fff4d2;
+}
+.rp-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.rp-kpis span { display: grid; gap: .08rem; text-align: center; padding: .4rem; border-radius: 9px; background: rgba(12,17,29,.88); border: 1px solid rgba(255,214,120,.22); font: 600 .64rem 'JetBrains Mono', monospace; color: #b9c8db; }
+.rp-kpis b { font: 800 .94rem 'Cinzel', serif; color: #ffe58e; }
+.rp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .46rem; }
+.rp-box { padding: .5rem .64rem; border-radius: 10px; background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.13); display: grid; gap: .36rem; }
+.rp-box h4 { margin: 0; font: 700 .74rem 'Cinzel', serif; color: #ffe285; }
+.rp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .28rem; font: 600 .7rem 'JetBrains Mono', monospace; color: #d6e2f0; }
+.rp-list li { display: flex; justify-content: space-between; padding: .24rem .42rem; border-radius: 6px; background: rgba(255,255,255,.04); }
+.rp-list b { color: #7ef2b2; }
+.rp-vits { display: grid; gap: .28rem; }
+.rp-vit { display: grid; grid-template-columns: 1fr auto; gap: .16rem .4rem; font: 600 .68rem 'JetBrains Mono', monospace; color: #e8eef6; }
+.rp-bar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.rp-bar i { display: block; height: 100%; border-radius: 999px; }
+.rp-belt { display: flex; justify-content: space-around; padding: .28rem; border-radius: 7px; background: rgba(255,214,120,.08); font: 700 .72rem 'JetBrains Mono', monospace; color: #ffe69a; }
+.rp-check { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; padding: .42rem .66rem; border-radius: 9px; background: rgba(14,20,34,.88); border: 1px solid rgba(104,220,255,.26); font: 700 .68rem 'JetBrains Mono', monospace; color: #d8e8f8; }
+@media (max-width: 680px) { .rp-kpis { grid-template-columns: repeat(2, 1fr); } .rp-cols { grid-template-columns: 1fr; } }

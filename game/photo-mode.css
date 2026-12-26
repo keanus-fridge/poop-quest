@@ -1,0 +1,45 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXXVI — CINEMATIC PHOTO MODE & ARENA LIGHTING STUDIO
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.pm-modal) { width: min(800px, 95vw); max-width: min(800px, 95vw); }
+.pm-modal { display: grid; gap: .52rem; }
+.pm-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem;
+    padding: .48rem .66rem; border-radius: 10px;
+    background: rgba(12,17,29,.9); border: 1px solid rgba(255,214,120,.32);
+    font: 600 .72rem 'JetBrains Mono', monospace; color: #dbe6f4;
+}
+.pm-top b { color: #ffe58e; }
+.pm-acts { display: flex; flex-wrap: wrap; gap: .34rem; }
+.pm-btn { padding: .32rem .6rem; border-radius: 7px; border: 1px solid rgba(255,255,255,.2); background: rgba(18,24,40,.9); color: #eef4fc; font: 700 .66rem 'JetBrains Mono', monospace; cursor: pointer; }
+.pm-btn.is-gold { background: linear-gradient(135deg, #ffd066, #ff9c42); color: #1a0f04; border-color: #fff2b8; }
+.pm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .42rem; }
+.pm-fcard {
+    text-align: left; display: grid; gap: .2rem; padding: .5rem .6rem; border-radius: 9px; cursor: pointer;
+    background: rgba(11,16,28,.9); border: 1px solid rgba(255,255,255,.14); color: inherit;
+}
+.pm-fcard.is-on { border-color: #ffd066; background: rgba(255,208,102,.16); }
+.pm-fcard strong { font: 800 .74rem 'Cinzel', serif; color: #ffe48a; }
+.pm-fcard small { font: 500 .66rem/1.35 'Inter', sans-serif; color: #c8d6e6; }
+
+.pm-exit-pill {
+    position: fixed; bottom: 16px; right: 16px; z-index: 99995;
+    padding: .46rem .82rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid #ffd066; background: rgba(10,14,24,.92); color: #fff2be;
+    font: 800 .72rem 'JetBrains Mono', monospace; box-shadow: 0 8px 24px rgba(0,0,0,.6);
+}
+
+/* HUD-Free Cinema Mode */
+html.pm-cinema .f-top,
+html.pm-cinema .f-hud,
+html.pm-cinema #hand-area,
+html.pm-cinema .room-quick-bar,
+html.pm-cinema #ss-hud { opacity: 0 !important; pointer-events: none !important; transition: opacity .22s ease; }
+
+/* Live Color-Grading Presets */
+html.pm-flt-chapel body { filter: sepia(.24) saturate(1.18) contrast(1.06) brightness(1.03); }
+html.pm-flt-fury body { filter: contrast(1.16) saturate(1.32) hue-rotate(-10deg); }
+html.pm-flt-catacomb body { filter: contrast(1.12) saturate(1.35) hue-rotate(24deg); }
+html.pm-flt-noir body { filter: grayscale(1) contrast(1.26) brightness(1.04); }
+html.pm-flt-sakura body { filter: saturate(1.18) hue-rotate(-22deg) brightness(1.05); }
+@media (max-width: 680px) { .pm-grid { grid-template-columns: 1fr; } }
