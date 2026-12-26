@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XLVII — STARTING HOUSE WING #3: THE UNDERGROUND ARMORY
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.aw-modal) {
+    width: min(940px, 95vw);
+    max-width: min(940px, 95vw);
+}
+.aw-modal { display: grid; gap: .72rem; }
+.aw-sub {
+    margin: 0; font: 500 .78rem/1.4 'Inter', sans-serif; color: #d6dfd8;
+}
+.aw-sec { display: grid; gap: .38rem; }
+.aw-sec h4 {
+    margin: 0; font: 800 .78rem/1.2 'Cinzel', serif;
+    letter-spacing: .04em; color: #ffd478; text-transform: uppercase;
+}
+.aw-grid { display: grid; gap: .42rem; }
+.aw-runes { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+.aw-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.aw-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.aw-opt {
+    display: grid; gap: .2rem; text-align: left;
+    padding: .52rem .64rem; border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(12, 18, 28, .82);
+    color: #eef2f8; cursor: pointer;
+    transition: border-color .14s ease, transform .14s ease, background .14s ease;
+}
+.aw-opt:hover { border-color: rgba(255, 212, 120, .55); transform: translateY(-1px); }
+.aw-opt.is-on {
+    border-color: #ffd066;
+    background: linear-gradient(135deg, rgba(255, 200, 90, .2), rgba(14, 18, 28, .96));
+    box-shadow: 0 0 0 1px rgba(255, 208, 102, .42), 0 6px 16px rgba(0, 0, 0, .35);
+}
+.aw-opt.aw-pact.is-on {
+    border-color: #ff6e54;
+    background: linear-gradient(135deg, rgba(255, 88, 62, .22), rgba(18, 12, 22, .96));
+    box-shadow: 0 0 0 1px rgba(255, 110, 84, .45);
+}
+.aw-opt strong { font: 700 .75rem/1.25 'Inter', sans-serif; color: #fff6dc; }
+.aw-opt small { font: 500 .66rem/1.3 'Inter', sans-serif; color: #c4ceda; }
+@media (max-width: 780px) {
+    .aw-3, .aw-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

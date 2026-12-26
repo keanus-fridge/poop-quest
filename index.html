@@ -13229,6 +13229,10 @@
     <script src="game/constellation.js"></script>
     <link rel="stylesheet" href="game/qte-ring.css">
     <script src="game/qte-ring.js"></script>
+    <link rel="stylesheet" href="game/weapon-evolution.css">
+    <script src="game/weapon-evolution.js"></script>
+    <link rel="stylesheet" href="game/armory-wing.css">
+    <script src="game/armory-wing.js"></script>
 </head>
 
 <body>
@@ -13821,6 +13825,18 @@
             tag_team_barrage: { name: 'Tag-Team Barrage', cost: 1, type: 'attack', val: 10, scalesWith: 'str', sp: 'tag_team_barrage', desc: 'Deal 10 dmg · +6 dmg & Draw 1 if Tag-In or Intercept fired this turn', em: 'DUO' },
             porcelain_bastion: { name: 'Porcelain Bastion', cost: 1, type: 'block', val: 9, sp: 'porcelain_bastion', desc: '+9 Block · If an Ally is targeted, +5 extra Block & heal them +3 HP', em: 'BAST' },
             throne_breaker: { name: 'Throne Breaker', cost: 2, type: 'attack', val: 18, scalesWith: 'str', sp: 'throne_breaker', desc: 'Strip 6 Block & deal 18 dmg · +10 bonus dmg vs Phase II or Armored foes', em: 'THRN' },
+            venom_rupture: { name: 'Venom Rupture', cost: 1, type: 'attack', val: 5, scalesWith: 'int', sp: 'venom_rupture', desc: 'Deal 5 + 2× enemy Poison dmg (keeps Poison!) & inflict +2 Poison', em: 'RUPT' },
+            poise_cleaver: { name: 'Poise Cleaver', cost: 2, type: 'attack', val: 14, scalesWith: 'str', sp: 'poise_cleaver', desc: 'Deal 14 dmg & shave −2 Enemy Poise · +8 dmg if Staggered', em: 'CLAV' },
+            stance_waltz: { name: 'Stance Waltz', cost: 1, type: 'skill', val: 7, sp: 'stance_waltz', desc: 'Center Bristol (±0.6), +7 Block, Draw 1 & arm ✨ Stance Harmony', em: 'WLTZ' },
+            soul_siphon_link: { name: 'Ally Lifelink', cost: 1, type: 'skill', val: 8, sp: 'soul_siphon_link', desc: '+8 Block · Heal Hero +2 HP & ALL living Allies +3 HP (Rare)', em: 'LINK' },
+            zero_spark: { name: 'Zero-Cost Spark', cost: 0, type: 'attack', val: 4, scalesWith: 'agi', sp: 'zero_spark', desc: 'Deal 4 dmg & +1 Limit · If 3+ cards played this turn, +1⚡ & Draw 1', em: 'SPRK' },
+            pyro_catalyst: { name: 'Pyro Catalyst', cost: 1, type: 'attack', val: 7, scalesWith: 'str', sp: 'pyro_catalyst', desc: 'Deal 7 Spice dmg (+5 if Combo armed!), +0.8 Bristol & arm 🔥 Oil & Spark', em: 'PYRO' },
+            bastion_slam: { name: 'Bastion Slam', cost: 2, type: 'attack', val: 8, sp: 'bastion_slam', desc: 'Deal dmg equal to your Block (min 8, keeps Block) & strip 6 Enemy Block', em: 'SLAM' },
+            toxic_miasma: { name: 'Toxic Miasma', cost: 1, type: 'skill', val: 5, sp: 'toxic_miasma', desc: 'Inflict +4 Poison & +2 Weak, gain +5 Block & shave −1 Poison Poise', em: 'MIAS' },
+            momentum_feint: { name: 'Momentum Feint', cost: 0, type: 'skill', val: 4, sp: 'momentum_feint', desc: '+4 Block, Draw 1, shave −1 Combo Poise & +1 Combo Momentum', em: 'FNT' },
+            crown_execution: { name: 'Crown Execution', cost: 2, type: 'attack', val: 16, scalesWith: 'str', sp: 'crown_execution', desc: 'Deal 16 dmg (+12 if foe ≤50% HP or Staggered) · Refund +1⚡ on KO', em: 'EXEC' },
+            croc_chomper: { name: 'Iron Jaw Clamp', cost: 1, type: 'attack', val: 9, scalesWith: 'str', sp: 'croc_chomper', desc: 'Strip 6 Block, deal 9 +2/STR dmg & gain +5 Block', em: 'CROC', partyOnly: true },
+            moth_veil: { name: 'Bleach Veil Strike', cost: 1, type: 'attack', val: 8, scalesWith: 'int', sp: 'moth_veil', desc: 'Deal 8 +2/INT dmg, inflict +2 Poison & +1 Weak & Draw 1', em: 'MOTH', partyOnly: true },
 
         };
         // Explicit atlas coordinates keep art stable when new cards join the deck.
@@ -13850,7 +13866,7 @@
         function cardArtwork(cid) {
             const tile = CARD_TILES.get(cid);
             if (tile) return `<span class="card-art art-${tile.sheet}" aria-hidden="true" style="background-position:${tile.x}% ${tile.y}%"></span>`;
-            const spec = typeof CardProps !== 'undefined' ? CardProps.cards?.[cid] : null;
+            const spec = typeof CardProps !== 'undefined' ? (CardProps.defs?.[cid] || CardProps.cards?.[cid]) : null;
             if (spec?.svg) {
                 const ink = spec.ink || '#ff9c54';
                 return `<span class="folio-panel pg-svg-card" aria-hidden="true" style="display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 50% 38%,${ink}58 0%,#1a1628 56%,#090c14 100%);box-shadow:inset 0 0 18px rgba(0,0,0,.8),inset 0 0 0 1px ${ink}44;padding:4px">${spec.svg.replace('<svg ', `<svg style="width:74%;height:74%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.85)) drop-shadow(0 0 10px ${ink}66)" `)}</span>`;
@@ -14180,7 +14196,9 @@
             storm_owl: { id: 'storm_owl', name: 'Volt', em: '🦉', role: 'Stormwing Artillerist', buffDesc: 'Gain 1 Energy on even-numbered turns', gearName: 'Bidet Arc Cannon', gearDesc: 'The first attack card each turn applies 1 Weak.', starterCard: 'bidet_arc_cannon', passive: 'energy', ultimateName: 'THUNDER GOD ENGINE', ultimateShort: 'THUNDER GOD', ultimateSub: 'Five bolts split the sky', ultimateStyle: 'ult-storm', ultimateMode: 'storm', accent: '#91dcff' },
             paper_mouse: { id: 'paper_mouse', name: 'Pip', em: '🐭', role: 'Porcelain Tidekeeper', buffDesc: '+2 Block; scrub 1 Poison and clear Dizzy/Tummy Knot each turn', gearName: 'Ruby Scrub Wand', gearDesc: 'Scrubbing any affliction also grants +2 Block.', starterCard: 'sanctified_spin', passive: 'purify', applyBuff: s => { s.block += 2; }, ultimateName: 'SANCTIFIED SPIN CYCLE', ultimateShort: 'SPIN CYCLE', ultimateSub: 'A sparkling reset for the whole party', ultimateStyle: 'ult-purify', ultimateMode: 'purify', ultimateGlyph: '✧', accent: '#7ee9df' },
             iron_boar: { id: 'iron_boar', name: 'Grit', em: '🐗', role: 'Gutter Brawler', buffDesc: '+3 Opening Block & +1 Strength at fight start', gearName: 'Spiked Brass Knuckles', gearDesc: 'Your first Attack each turn applies 1 Vulnerable.', starterCard: 'gutter_knuckle', passive: 'brawler', ultimateName: 'IRON WRECKING BALL', ultimateShort: 'WRECKING BALL', ultimateSub: 'Three haymakers + 8 Riot Block', ultimateStyle: 'ult-claw', ultimateMode: 'brawler', accent: '#ff8a48', unlockReq: '120 XP or 1 Win' },
-            plague_crow: { id: 'plague_crow', name: 'Vex', em: '🐦‍⬛', role: 'Plague Alchemist', buffDesc: 'Inflict 2 opening Poison at fight start', gearName: 'Venom Censer', gearDesc: 'Your first Poison or Debuff card each turn draws 1.', starterCard: 'plague_flask', passive: 'plague', ultimateName: 'MIASMA CATACLYSM', ultimateShort: 'MIASMA', ultimateSub: 'Four toxic strikes + 4 Poison & 2 Weak', ultimateStyle: 'ult-storm', ultimateMode: 'plague', accent: '#76f88c', unlockReq: '220 XP or 2 Wins' }
+            plague_crow: { id: 'plague_crow', name: 'Vex', em: '🐦‍⬛', role: 'Plague Alchemist', buffDesc: 'Inflict 2 opening Poison at fight start', gearName: 'Venom Censer', gearDesc: 'Your first Poison or Debuff card each turn draws 1.', starterCard: 'plague_flask', passive: 'plague', ultimateName: 'MIASMA CATACLYSM', ultimateShort: 'MIASMA', ultimateSub: 'Four toxic strikes + 4 Poison & 2 Weak', ultimateStyle: 'ult-storm', ultimateMode: 'plague', accent: '#76f88c', unlockReq: '220 XP or 2 Wins' },
+            sewer_croc: { id: 'sewer_croc', name: 'Tank', em: '🐊', role: 'Sewer Croc Sapper', buffDesc: '+4 opening Sapper Block at fight start', gearName: 'Rusted Sewer Clamp', gearDesc: 'Your first Attack each turn strips 4 Enemy Block.', starterCard: 'croc_chomper', passive: 'sapper', ultimateName: 'PIPE DEMOLITION CRUSH', ultimateShort: 'DEMOLITION', ultimateSub: 'Three armor-shattering croc slams + 10 Block', ultimateStyle: 'ult-claw', ultimateMode: 'brawler', accent: '#62e07c', unlockReq: '260 XP or 2 Wins' },
+            phantom_moth: { id: 'phantom_moth', name: 'Nyx', em: '🦋', role: 'Phantom Moth Assassin', buffDesc: '+1 opening Poison & +1 Weak at fight start', gearName: 'Twin Bleach Daggers', gearDesc: 'First Attack vs a Poisoned foe deals +3 Bonus DMG.', starterCard: 'moth_veil', passive: 'phantom', ultimateName: 'SHADOW VEIL BLITZ', ultimateShort: 'SHADOW VEIL', ultimateSub: 'Five toxic phantom slashes + Draw 1', ultimateStyle: 'ult-storm', ultimateMode: 'plague', accent: '#d29cff', unlockReq: '320 XP or 3 Wins' }
         };
         const PARTY_SPELLS = {
             cat_basic:   { row: 0, duration: 490, size: .94, sound: 'slash' },
@@ -14189,7 +14207,9 @@
             storm_owl:   { row: 3, duration: 540, size: .91, sound: 'ice' },
             paper_mouse: { row: 4, duration: 820, size: 1.12, sound: 'soap' },
             iron_boar:   { row: 0, duration: 500, size: .96, sound: 'hit' },
-            plague_crow: { row: 3, duration: 580, size: .94, sound: 'poison' }
+            plague_crow: { row: 3, duration: 580, size: .94, sound: 'poison' },
+            sewer_croc:  { row: 0, duration: 520, size: .98, sound: 'metal' },
+            phantom_moth:{ row: 1, duration: 540, size: .92, sound: 'slash' }
         };
         const DUO_ULTIMATES = {
             'cat_basic|moss_rabbit': { name: 'MOONLIT GENESIS', subtitle: 'Five claw arcs. A whole party reborn.', hits: 5, power: 7, heal: 7, block: 5, accent: '#b8f0a2', glyph: '❀' },
@@ -14212,7 +14232,8 @@
             'moss_rabbit|plague_crow': { name: 'NIGHTSHADE BLOOM', subtitle: 'Healing roots for you, poison rot for them.', hits: 4, power: 8, heal: 8, weaken: 2, accent: '#8ef59c', glyph: '✿' },
             'paper_mouse|plague_crow': { name: 'BIOHAZARD RINSE', subtitle: 'Scrubs your party clean while melting the foe.', hits: 5, power: 7, heal: 6, block: 6, weaken: 2, accent: '#82f2d2', glyph: '✧' },
             'plague_crow|star_fox': { name: 'ECLIPSE PESTILENCE', subtitle: 'Starlight turns toxic across the ceiling.', hits: 6, power: 8, weaken: 2, accent: '#c2a6ff', glyph: '✦' },
-            'plague_crow|storm_owl': { name: 'ACID THUNDERHEAD', subtitle: 'Corrosive lightning tears down the pipes.', hits: 7, power: 7, weaken: 2, accent: '#8cf4c8', glyph: '⚡' }
+            'plague_crow|storm_owl': { name: 'ACID THUNDERHEAD', subtitle: 'Corrosive lightning tears down the pipes.', hits: 7, power: 7, weaken: 2, accent: '#8cf4c8', glyph: '⚡' },
+            'phantom_moth|sewer_croc': { name: 'SEWER PHANTOM DEMOLITION', subtitle: 'Rusted jaws shatter armor while phantom daggers drown them in blight.', hits: 6, power: 9, block: 8, weaken: 2, accent: '#62e07c', glyph: '🐊' }
         };
         const RUN_CHARMS = {
             padded_paw: { icon: 'assets/sprites/loot/padded_paw.webp', name: 'Padded Paw', em: '🐾', desc: '+2 Block at the start of every turn.' },
@@ -14959,6 +14980,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     paper_mouse: 'assets/sprites/companion_paper_mouse_tidekeeper_frames.webp',
                     iron_boar: 'assets/sprites/companion_iron_boar_frames.webp',
                     plague_crow: 'assets/sprites/companion_plague_crow_frames.webp',
+                    sewer_croc: 'assets/sprites/companion_iron_boar_frames.webp',
+                    phantom_moth: 'assets/sprites/companion_plague_crow_frames.webp',
                 };
                 const hero = [
                     { title: 'Scarred Veteran', kicker: 'HERO · EYE-PATCH BRAWLER', detail: 'Battle-scarred default hero with spiked pauldron & brass-studded battle plunger.', asset: 'assets/sprites/hero_cat_veteran_frames.webp', accent: '#ffae78', sheet: true },
@@ -16343,6 +16366,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     void lead.offsetWidth;
                     lead.classList.add('swing');
                 };
+                container.classList.toggle('has-veteran-weapons', (S._weaponChoices || []).length > 4);
                 container.replaceChildren(...S._weaponChoices.map((weapon, index) => {
                     const button = document.createElement('button');
                     button.type = 'button';
@@ -16446,6 +16470,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     if (S.dietaryArchetype?.tag === 'ZEN HARMONY') {
                         S.maxDraw = (S.maxDraw || 4) + 1;
                     }
+                    if (typeof WeaponEvolution !== 'undefined') WeaponEvolution.ensure(S);
+                    if (typeof ArmoryWing !== 'undefined') ArmoryWing.applyRunStart(S);
 
                     G.showMap();
                     setTimeout(() => {
@@ -17788,6 +17814,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (S.turn === 1 && !S._spin && typeof MapEvents !== 'undefined') MapEvents.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof CompanionTrees !== 'undefined') CompanionTrees.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof Constellation !== 'undefined') Constellation.onFightStart(S);
+                if (S.turn === 1 && !S._spin && typeof WeaponEvolution !== 'undefined') WeaponEvolution.onFightStart(S);
+                if (S.turn === 1 && !S._spin && typeof ArmoryWing !== 'undefined') ArmoryWing.onFightStart(S);
                 if(S.enemy.rainEnergy){
                     S.energy++; S.enemy.rainEnergy=false;
                     G.addLog('Rain Check cashed in · +1 Energy','heal');
@@ -18212,8 +18240,12 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const members = (S.companions || []).filter(c => c?.id).slice(0, 2);
                 if (members.length !== 2) return null;
                 const ordered = [...members].sort((a, b) => a.id.localeCompare(b.id));
-                const combo = DUO_ULTIMATES[ordered.map(c => c.id).join('|')];
-                if (!combo) return null;
+                const combo = DUO_ULTIMATES[ordered.map(c => c.id).join('|')] || {
+                    name: `${members[0].name.toUpperCase()} × ${members[1].name.toUpperCase()} FINALE`,
+                    subtitle: `${members[0].role} unites with ${members[1].role} for a devastating twin strike!`,
+                    hits: 6, power: 8, block: 6, weaken: 1,
+                    accent: members[0].accent || '#62e07c', glyph: '⚔'
+                };
                 return {
                     ...combo,
                     id: 'duo',
@@ -18438,6 +18470,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!ctx.preview && typeof Formation !== 'undefined') Formation.onCardPlayed(card, S);
                 if (!ctx.preview && typeof CompanionTrees !== 'undefined') CompanionTrees.onAfterCard(card, S);
                 if (!ctx.preview && typeof Constellation !== 'undefined') Constellation.onAfterCard(card, S);
+                if (!ctx.preview && typeof WeaponEvolution !== 'undefined') WeaponEvolution.onAfterCard(card, S);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
                     G.drawCards(inkDraws);
@@ -18681,6 +18714,143 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.dealDmg(dmg, card);
                         G.spawnFloatingText('enemy-box', `-${dmg}${bonus ? ' · THRONE BREAK!' : ''}`, 'ft-damage');
                         G.addLog(`${card.name} · ${stripped ? `Stripped ${stripped} Block & ` : ''}${dealt()} damage${bonus ? ' (+10 Phase II/Armor Breaker!)' : '!'}`, 'dmg');
+                        break;
+                    }
+                    case 'venom_rupture': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const psn = Number(S.enemy.buffs?.poison) || 0;
+                        dmg = def(card.val + psn * 2);
+                        G.dealDmg(dmg, card);
+                        S.enemy.buffs.poison = Math.min(12, psn + 2);
+                        G.spawnFloatingText('enemy-box', `-${dmg} · ☠️ RUPTURE!`, 'ft-damage');
+                        G.addLog(`${card.name} · ${dealt()} Venom Rupture damage (Poison kept +2)!`, 'dmg');
+                        break;
+                    }
+                    case 'poise_cleaver': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const stag = typeof BreakGauge !== 'undefined' && BreakGauge.isStaggered(S.enemy);
+                        dmg = def(card.val + (stag ? 8 : 0));
+                        G.dealDmg(dmg, card);
+                        if (!ctx.preview && typeof BreakGauge !== 'undefined') BreakGauge.shave(2, 'heavy', S);
+                        G.spawnFloatingText('enemy-box', `-${dmg} · −2 POISE`, 'ft-damage');
+                        G.addLog(`${card.name} · ${dealt()} damage & −2 Poise${stag ? ' (+8 Stagger Crush!)' : ''}!`, 'dmg');
+                        break;
+                    }
+                    case 'stance_waltz': {
+                        G.playSpriteAnim('hero', 'block');
+                        const blk = cardBlock(card.val);
+                        S.block += blk;
+                        const curB = Number(S.bristol) || 4;
+                        if (Math.abs(curB - 4) > 0.1) G.updateBristol(curB > 4 ? -0.6 : 0.6);
+                        G.drawCards(1);
+                        if (!ctx.preview && typeof ComboEngine !== 'undefined') ComboEngine.arm('stance');
+                        G.spawnFloatingText('hero-box', `+${blk} BLK · HARMONY`, 'ft-block');
+                        G.addLog(`${card.name} · +${blk} Block, Draw 1 & armed ✨ Stance Harmony!`, 'blk');
+                        break;
+                    }
+                    case 'soul_siphon_link': {
+                        G.playSpriteAnim('hero', 'heal');
+                        const blk = cardBlock(card.val);
+                        S.block += blk;
+                        const hh = Math.min(2, Math.max(0, S.hero.maxHp - S.hero.hp));
+                        S.hero.hp += hh;
+                        if (!ctx.preview && typeof PartySurvival !== 'undefined') {
+                            PartySurvival.livingAllies(S).forEach(c => {
+                                const v = PartySurvival.vital(c.id, S);
+                                if (v) PartySurvival.setAllyHp(c.id, Math.min(v.maxHp, v.hp + 3), S);
+                            });
+                        }
+                        G.spawnFloatingText('hero-box', `+${blk} BLK · SQUAD +♥`, 'ft-heal');
+                        G.addLog(`${card.name} · +${blk} Block, Hero +${hh} HP & living Allies +3 HP!`, 'heal');
+                        break;
+                    }
+                    case 'zero_spark': {
+                        G.playSpriteAnim('hero', 'attack');
+                        dmg = def(card.val);
+                        G.dealDmg(dmg, card);
+                        S.pounceCharge = Math.min(4, (S.pounceCharge || 0) + 1);
+                        const chain = (Number(S.cardsPlayedThisTurn) || 0) >= 3;
+                        if (chain) { S.energy += 1; G.drawCards(1); }
+                        G.spawnFloatingText('enemy-box', `-${dmg} · ⚡ SPARK`, 'ft-damage');
+                        G.addLog(`${card.name} · ${dealt()} dmg, +1 Limit${chain ? ', +1⚡ & Draw 1!' : '!'}`, 'dmg');
+                        break;
+                    }
+                    case 'pyro_catalyst': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const armed = typeof ComboEngine !== 'undefined' && !!ComboEngine.armed();
+                        dmg = def(card.val + (armed ? 5 : 0));
+                        G.dealDmg(dmg, card);
+                        G.updateBristol(0.8);
+                        if (!ctx.preview && typeof ComboEngine !== 'undefined' && !ComboEngine.armed()) ComboEngine.arm('oil');
+                        G.spawnFloatingText('enemy-box', `-${dmg} · 🔥 PYRO!`, 'ft-damage');
+                        G.addLog(`${card.name} · ${dealt()} Spice dmg${armed ? ' (+5 Combo Boost!)' : ''} & 🔥 Oil armed!`, 'dmg');
+                        break;
+                    }
+                    case 'bastion_slam': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const strip = Math.min(6, S.enemy.block || 0);
+                        S.enemy.block = Math.max(0, (S.enemy.block || 0) - strip);
+                        dmg = def(Math.max(card.val, S.block || 0));
+                        G.dealDmg(dmg, card);
+                        G.spawnFloatingText('enemy-box', `-${dmg} · 🛡 SLAM!`, 'ft-damage');
+                        G.addLog(`${card.name} · Stripped ${strip} Block & slammed for ${dealt()} damage!`, 'dmg');
+                        break;
+                    }
+                    case 'toxic_miasma': {
+                        G.playSpriteAnim('hero', 'block');
+                        const blk = cardBlock(card.val);
+                        S.block += blk;
+                        S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 4);
+                        S.enemy.buffs.weak = (S.enemy.buffs.weak || 0) + 2;
+                        if (!ctx.preview && typeof BreakGauge !== 'undefined') BreakGauge.shave(1, 'poison', S);
+                        G.spawnFloatingText('enemy-box', '+4 PSN · +2 WEAK', 'ft-damage');
+                        G.addLog(`${card.name} · +4 Poison, +2 Weak, +${blk} Block & −1 Poise!`, 'sys');
+                        break;
+                    }
+                    case 'momentum_feint': {
+                        G.playSpriteAnim('hero', 'block');
+                        const blk = cardBlock(card.val);
+                        S.block += blk;
+                        G.drawCards(1);
+                        if (!ctx.preview) {
+                            if (typeof BreakGauge !== 'undefined') BreakGauge.shave(1, 'combo', S);
+                            if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.addMomentum(1);
+                        }
+                        G.spawnFloatingText('hero-box', `+${blk} BLK · +1 MOM`, 'ft-block');
+                        G.addLog(`${card.name} · +${blk} Block, Draw 1, −1 Poise & +1 Combo Momentum!`, 'blk');
+                        break;
+                    }
+                    case 'crown_execution': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const exec = (S.enemy.hp <= S.enemy.maxHp * 0.5) || (typeof BreakGauge !== 'undefined' && BreakGauge.isStaggered(S.enemy));
+                        dmg = def(card.val + (exec ? 12 : 0));
+                        G.dealDmg(dmg, card);
+                        if (S.enemy.hp <= 0) S.energy += 1;
+                        G.spawnFloatingText('enemy-box', `-${dmg}${exec ? ' · 👑 EXECUTE!' : ''}`, 'ft-damage');
+                        G.addLog(`${card.name} · ${dealt()} damage${exec ? ' (+12 Execute!)' : ''}!`, 'dmg');
+                        break;
+                    }
+                    case 'croc_chomper': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const strip = Math.min(6, S.enemy.block || 0);
+                        S.enemy.block = Math.max(0, (S.enemy.block || 0) - strip);
+                        dmg = def(card.val + (S.hero.str || 0) * 2);
+                        G.dealDmg(dmg, card);
+                        const blk = cardBlock(5);
+                        S.block += blk;
+                        G.spawnFloatingText('enemy-box', `-${dmg} · 🐊 CHOMP!`, 'ft-damage');
+                        G.addLog(`${card.name} · Stripped ${strip} Block, ${dealt()} dmg & +${blk} Block!`, 'dmg');
+                        break;
+                    }
+                    case 'moth_veil': {
+                        G.playSpriteAnim('hero', 'attack');
+                        dmg = def(card.val + (S.hero.int || 0) * 2);
+                        G.dealDmg(dmg, card);
+                        S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 2);
+                        S.enemy.buffs.weak = (S.enemy.buffs.weak || 0) + 1;
+                        G.drawCards(1);
+                        G.spawnFloatingText('enemy-box', `-${dmg} · 🦋 VEIL!`, 'ft-damage');
+                        G.addLog(`${card.name} · ${dealt()} dmg, +2 Poison, +1 Weak & Draw 1!`, 'dmg');
                         break;
                     }
                     case 'plunger_comet': {
@@ -19205,7 +19375,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!S._spin && typeof Formation !== 'undefined') {
                     finalRaw = Formation.scaleAttack(finalRaw, card, S);
                 }
-                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0) + (typeof CompanionTrees !== 'undefined' ? CompanionTrees.extraPierce(S) : 0) + (typeof Constellation !== 'undefined' ? Constellation.extraPierce() : 0);
+                const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0) + (typeof CompanionTrees !== 'undefined' ? CompanionTrees.extraPierce(S) : 0) + (typeof Constellation !== 'undefined' ? Constellation.extraPierce() : 0) + (typeof WeaponEvolution !== 'undefined' ? WeaponEvolution.extraPierce(S) : 0);
                 const abs = Math.min(Math.max(0, S.enemy.block - pierce), finalRaw);
                 const finalDmg = finalRaw - abs;
                 const hpDamage = Math.min(S.enemy.hp, finalDmg);

@@ -23,6 +23,9 @@ const Journey = {
             choices[2] = { id: 'w_leg2', name: 'The Golden Dorito', shortName: 'DORITO', role: 'Secret · spicy burst', desc: 'A high-impact snack build with volatile damage.', passive: 'First attack card each turn adds +3 damage to its first hit.', perk: { type: 'attackDamage', value: 3 }, visualSheet: 'assets/sprites/hero_weapon_golden_dorito_frames.webp', visualGlow: 'rgba(255, 195, 66, .78)', cards: ['grease_bomb', 'hot_sauce', 'spicy'] };
         }
 
+        if (typeof WeaponEvolution !== 'undefined' && Array.isArray(WeaponEvolution.EXTRA_WEAPONS)) {
+            WeaponEvolution.EXTRA_WEAPONS.forEach(w => choices.push({ ...w, cards: w.cards.slice() }));
+        }
         if (arch?.tag === 'ROCK SOLID') {
             choices.forEach(w => w.cards.push('colonic_slam'));
         }
@@ -58,7 +61,7 @@ const Journey = {
             afflictions: S.afflictions, heroMasteries: S.heroMasteries, heroClass: S.heroClass,
             members: S.companions.map(c => c.id), weapon: S.weapon, diet: S.dietaryArchetype.tag,
             difficulty:S.difficulty, victories:S.victories, trial:S.trial, heirloom:S.heirloom, visits:S.visits, throne: S._throneLevels, applied: !!S._throneApplied, extraLife: !!S._lastPly,
-            supplies: S.supplies || null, allyVitals: S.allyVitals || null, puzzleKey: !!S._runPuzzleKey, endlessLoop: Math.max(1, Number(S.endlessLoop) || 1), runSeed: S.runSeed || null,
+            supplies: S.supplies || null, allyVitals: S.allyVitals || null, puzzleKey: !!S._runPuzzleKey, endlessLoop: Math.max(1, Number(S.endlessLoop) || 1), runSeed: S.runSeed || null, weaponEvo: S.weaponEvo || null,
             rift: S._riftEventChoices?.n2 || [],
             room: corridor ? {
                 name: S._corridorIsBoss ? 'The Mega Cat' : S._corridorEnemy.name, x: charX,
@@ -136,6 +139,7 @@ const Journey = {
         s.dietaryArchetype = {tag:v.diet};
         if (v.supplies && typeof v.supplies === 'object') s.supplies = { ...v.supplies };
         if (v.allyVitals && typeof v.allyVitals === 'object') s.allyVitals = JSON.parse(JSON.stringify(v.allyVitals));
+        if (v.weaponEvo && typeof v.weaponEvo === 'object') s.weaponEvo = { tier: Math.max(1, Math.min(3, Number(v.weaponEvo.tier) || 1)), pts: Math.max(0, Number(v.weaponEvo.pts) || 0) };
         if (v.puzzleKey === true) s._runPuzzleKey = true;
         s.endlessLoop = Number.isInteger(v.endlessLoop) && v.endlessLoop >= 1 && v.endlessLoop <= 99 ? v.endlessLoop : 1;
         s.runSeed = typeof v.runSeed === 'string' && /^[A-Za-z0-9_-]{1,24}$/.test(v.runSeed) ? v.runSeed : '';

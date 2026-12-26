@@ -148,7 +148,7 @@
             if (readyToAssist) {
                 this._assistFiredTurn = state.turn;
                 this.stats.assists++;
-                const assistDmg = 5 + (this.active === 'blitz' ? 4 : 0);
+                const assistDmg = 5 + (this.active === 'blitz' ? 4 : 0) + (typeof WeaponEvolution !== 'undefined' ? WeaponEvolution.assistBonus(state) : 0);
                 const assistBlk = 3 + (this.active === 'phalanx' ? 3 : 0) + (typeof Constellation !== 'undefined' && Constellation.has('c4') ? 3 : 0);
                 const names = state.companions.slice(0, 2).map(c => c.name).join(' & ');
 

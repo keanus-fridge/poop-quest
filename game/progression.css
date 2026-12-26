@@ -7,10 +7,18 @@
 .companion-frame-iron_boar { background-image: url('../assets/sprites/companion_iron_boar_frames.webp'); }
 .companion-art-plague_crow { background-image: url('../assets/sprites/companion_plague_crow.webp'); }
 .companion-frame-plague_crow { background-image: url('../assets/sprites/companion_plague_crow_frames.webp'); }
-.corr-party-follower.companion-art-iron_boar:not(.moving):not(.companion-attacking):not(.companion-supporting) { animation: corridor-cat-idle 1.6s ease-in-out infinite; }
-.corr-party-follower.companion-art-plague_crow:not(.moving):not(.companion-attacking):not(.companion-supporting) { animation: corridor-owl-idle 1.9s ease-in-out infinite; }
-.corr-party-follower.companion-art-iron_boar.moving { animation: corridor-cat-walk .3s ease-in-out infinite; }
-.corr-party-follower.companion-art-plague_crow.moving { animation: corridor-owl-glide .26s ease-in-out infinite; }
+.companion-art-sewer_croc { background-image: url('../assets/sprites/companion_iron_boar.webp'); filter: hue-rotate(85deg) saturate(1.18); }
+.companion-frame-sewer_croc { background-image: url('../assets/sprites/companion_iron_boar_frames.webp'); filter: hue-rotate(85deg) saturate(1.18); }
+.companion-art-phantom_moth { background-image: url('../assets/sprites/companion_plague_crow.webp'); filter: hue-rotate(175deg) saturate(1.22); }
+.companion-frame-phantom_moth { background-image: url('../assets/sprites/companion_plague_crow_frames.webp'); filter: hue-rotate(175deg) saturate(1.22); }
+.corr-party-follower.companion-art-iron_boar:not(.moving):not(.companion-attacking):not(.companion-supporting),
+.corr-party-follower.companion-art-sewer_croc:not(.moving):not(.companion-attacking):not(.companion-supporting) { animation: corridor-cat-idle 1.6s ease-in-out infinite; }
+.corr-party-follower.companion-art-plague_crow:not(.moving):not(.companion-attacking):not(.companion-supporting),
+.corr-party-follower.companion-art-phantom_moth:not(.moving):not(.companion-attacking):not(.companion-supporting) { animation: corridor-owl-idle 1.9s ease-in-out infinite; }
+.corr-party-follower.companion-art-iron_boar.moving,
+.corr-party-follower.companion-art-sewer_croc.moving { animation: corridor-cat-walk .3s ease-in-out infinite; }
+.corr-party-follower.companion-art-plague_crow.moving,
+.corr-party-follower.companion-art-phantom_moth.moving { animation: corridor-owl-glide .26s ease-in-out infinite; }
 
 /* Locked Companion Cards inside Party Draft */
 .party-draft-card.pg-comp-locked {

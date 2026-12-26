@@ -416,6 +416,78 @@ const CardProps = {
             ink: '#ff4848', tag: 'THRONE BREAKER', sub: 'Meteor battle-plunger warhammer shatters royal armor & Phase II bosses!', word: 'THRONE BREAK!',
             motion: 'dropFoe', fx: 'meteor', sfx: 'metal', size: [158, 148],
             svg: `<svg viewBox="0 0 172 160"><line x1="86" y1="16" x2="86" y2="112" stroke="#9e5620" stroke-width="14" stroke-linecap="round"/><path d="M40 88 C44 48 128 48 132 88 Z" fill="#d82c2c" stroke="#ffe070" stroke-width="5"/><polygon points="24,132 58,102 74,138 102,100 148,136 116,148 86,124 54,148" fill="#eef4ff" stroke="#ff7c38" stroke-width="4"/><circle cx="86" cy="96" r="14" fill="#fff6cc" opacity=".88"/></svg>`
+        },
+        // 70. Venom Rupture (Wave XLIV — Venom Detonator Archetype)
+        venom_rupture: {
+            ink: '#7dff4a', tag: 'VENOM RUPTURE', sub: 'Pressurized acid needles detonate active Poison without consuming it!', word: 'RUPTURE!',
+            motion: 'dropFoe', fx: 'toxic', sfx: 'poison', size: [148, 148],
+            svg: `<svg viewBox="0 0 160 160"><circle cx="80" cy="84" r="46" fill="#1e4214" stroke="#8cff4a" stroke-width="6"/><path d="M80 20 L92 64 L138 64 L100 92 L114 136 L80 108 L46 136 L60 92 L22 64 L68 64 Z" fill="#52e636" stroke="#e4ff8a" stroke-width="3.5"/><circle cx="80" cy="84" r="14" fill="#d8ff72"/></svg>`
+        },
+        // 71. Poise Cleaver (Wave XLIV — Poise Breaker Archetype)
+        poise_cleaver: {
+            ink: '#ffae38', tag: 'POISE CLEAVER', sub: 'Heavy wrench-cleaver shaves −2 Poise & crushes Staggered foes!', word: 'CLEAVE!',
+            motion: 'chop', fx: 'meteor', sfx: 'metal', size: [152, 144],
+            svg: `<svg viewBox="0 0 164 156"><path d="M36 124 L106 54" stroke="#7d4a1e" stroke-width="14" stroke-linecap="round"/><path d="M82 26 C118 14 148 44 136 80 L98 68 L112 52 L92 40 Z" fill="#c8d4e4" stroke="#ffae38" stroke-width="5"/><polygon points="24,132 50,116 42,142" fill="#ffe066"/></svg>`
+        },
+        // 72. Stance Waltz (Wave XLIV — Stance Dancer Archetype)
+        stance_waltz: {
+            ink: '#d096ff', tag: 'STANCE WALTZ', sub: 'Centers Bristol Stance, guards & arms Stance Harmony!', word: 'HARMONY!',
+            motion: 'powerSelf', fx: 'chalice', sfx: 'water', size: [142, 142],
+            svg: `<svg viewBox="0 0 156 156"><circle cx="78" cy="78" r="54" fill="none" stroke="#d096ff" stroke-width="6" stroke-dasharray="16 8"/><path d="M78 24 A54 54 0 0 1 78 132 A27 27 0 0 1 78 78 A27 27 0 0 0 78 24 Z" fill="#a868ff" stroke="#fff0ff" stroke-width="3.5"/><circle cx="78" cy="51" r="8" fill="#ffe688"/><circle cx="78" cy="105" r="8" fill="#68e8ff"/></svg>`
+        },
+        // 73. Ally Lifelink (Wave XLIV — Rare Squad Sustain Archetype)
+        soul_siphon_link: {
+            ink: '#5effb8', tag: 'ALLY LIFELINK', sub: 'Porcelain emerald tether shields & restores the entire squad!', word: 'LIFELINK!',
+            motion: 'pourSelf', fx: 'chalice', sfx: 'water', size: [146, 142],
+            svg: `<svg viewBox="0 0 160 156"><path d="M34 92 C34 52 72 48 80 76 C88 48 126 52 126 92 C126 122 80 142 80 142 C80 142 34 122 34 92 Z" fill="#18a876" stroke="#a6ffe0" stroke-width="5.5"/><path d="M24 38 Q80 16 136 38" stroke="#ffd866" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="80" cy="86" r="14" fill="#d8fff0"/></svg>`
+        },
+        // 74. Zero-Cost Spark (Wave XLIV — 0-Cost Overdrive Chain Archetype)
+        zero_spark: {
+            ink: '#ffe45e', tag: 'ZERO-COST SPARK', sub: '0⚡ lightning jab fueling 4-Card Overdrive chains!', word: 'SPARK!',
+            motion: 'arrow', fx: 'lightning', sfx: 'zap', size: [144, 126],
+            svg: `<svg viewBox="0 0 156 136"><polygon points="94,10 38,76 78,76 62,126 124,56 82,56" fill="#ffe45e" stroke="#ff7a22" stroke-width="5" stroke-linejoin="round"/><circle cx="80" cy="68" r="10" fill="#ffffff"/></svg>`
+        },
+        // 75. Pyro Catalyst (Wave XLIV — Spice Combo Archetype)
+        pyro_catalyst: {
+            ink: '#ff642e', tag: 'PYRO CATALYST', sub: 'Molten ladle blast igniting 🔥 Oil & Spark combos!', word: 'IGNITE!',
+            motion: 'chili', fx: 'dragonFlame', sfx: 'fire', size: [148, 144],
+            svg: `<svg viewBox="0 0 160 156"><path d="M80 16 C116 44 134 86 112 124 C96 146 64 146 48 124 C26 86 44 44 80 16 Z" fill="#ff5222" stroke="#ffe474" stroke-width="5"/><path d="M80 48 C100 68 106 96 92 116 C84 126 76 126 68 116 C54 96 60 68 80 48 Z" fill="#ffd84e"/><circle cx="80" cy="100" r="10" fill="#fff8d6"/></svg>`
+        },
+        // 76. Bastion Slam (Wave XLIV — Armor-to-Damage Archetype)
+        bastion_slam: {
+            ink: '#66d8ff', tag: 'BASTION SLAM', sub: 'Converts full porcelain Block into a crushing shield-bash!', word: 'SLAM!',
+            motion: 'punch', fx: 'shield', sfx: 'metal', size: [148, 148],
+            svg: `<svg viewBox="0 0 160 160"><path d="M32 28 L128 28 L120 104 L80 144 L40 104 Z" fill="#3272a8" stroke="#9cecff" stroke-width="6"/><polygon points="56,52 104,52 96,94 80,114 64,94" fill="#d8f4ff" stroke="#ffd866" stroke-width="3.5"/><path d="M18 78 L40 78 M120 78 L142 78" stroke="#ffe478" stroke-width="7" stroke-linecap="round"/></svg>`
+        },
+        // 77. Toxic Miasma (Wave XLIV — AoE Poison/Weak Control)
+        toxic_miasma: {
+            ink: '#5eff72', tag: 'TOXIC MIASMA', sub: 'Swirling drain-cloud inflicts +4 Poison, +2 Weak & +5 Block!', word: 'TOXIN!',
+            motion: 'pourFoe', fx: 'toxic', sfx: 'poison', size: [148, 136],
+            svg: `<svg viewBox="0 0 164 148"><circle cx="58" cy="84" r="34" fill="#2aa842" stroke="#b6ff7a" stroke-width="4.5"/><circle cx="104" cy="80" r="38" fill="#22943a" stroke="#b6ff7a" stroke-width="4.5"/><circle cx="82" cy="54" r="30" fill="#38c652" stroke="#d4ff96" stroke-width="4"/><circle cx="64" cy="76" r="7" fill="#102212"/><circle cx="96" cy="76" r="7" fill="#102212"/><path d="M68 98 Q80 108 92 98" stroke="#e4ff96" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`
+        },
+        // 78. Momentum Feint (Wave XLIV — 0-Cost Tempo & Momentum Builder)
+        momentum_feint: {
+            ink: '#ff78d4', tag: 'MOMENTUM FEINT', sub: '0⚡ tactical step shaving Combo Poise & supercharging Momentum!', word: 'FEINT!',
+            motion: 'watch', fx: 'crimsonRage', sfx: 'slash', size: [146, 134],
+            svg: `<svg viewBox="0 0 160 144"><path d="M22 104 Q78 24 138 42" stroke="#ff78d4" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M36 122 Q88 52 142 76" stroke="#ffe066" stroke-width="8" fill="none" stroke-linecap="round"/><polygon points="138,42 114,24 120,56" fill="#fff0fa"/></svg>`
+        },
+        // 79. Crown Execution (Wave XLIV — Execute & Phase-Break Finisher)
+        crown_execution: {
+            ink: '#ff3c56', tag: 'CROWN EXECUTION', sub: 'Royal guillotine strike executing weakened or Staggered foes!', word: 'EXECUTED!',
+            motion: 'chop', fx: 'crimsonRage', sfx: 'metal', size: [156, 152],
+            svg: `<svg viewBox="0 0 168 164"><polygon points="34,48 56,18 84,42 112,18 134,48 124,78 44,78" fill="#ffd04e" stroke="#5a2606" stroke-width="4.5"/><path d="M24 134 L144 38" stroke="#ff3c56" stroke-width="11" stroke-linecap="round"/><path d="M38 144 L152 54" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>`
+        },
+        // 80. Iron Jaw Clamp (Wave XLVI — Tank the Sewer Crocodile Signature)
+        croc_chomper: {
+            ink: '#62e07c', tag: 'IRON JAW CLAMP', sub: 'Tank’s steel sewer-clamp bites through 6 Block & fortifies!', word: 'CHOMP!',
+            motion: 'punch', fx: 'armorCrack', sfx: 'hit', size: [152, 136],
+            svg: `<svg viewBox="0 0 168 148"><path d="M22 52 L144 36 L124 72 L22 72 Z" fill="#3a944c" stroke="#d8ffe0" stroke-width="5"/><path d="M22 96 L144 112 L124 76 L22 76 Z" fill="#2d7a3e" stroke="#d8ffe0" stroke-width="5"/><polygon points="48,72 58,86 68,72" fill="#fff8e0"/><polygon points="78,72 88,88 98,72" fill="#fff8e0"/><polygon points="106,72 116,86 124,72" fill="#fff8e0"/></svg>`
+        },
+        // 81. Bleach Veil Strike (Wave XLVI — Nyx the Phantom Moth Signature)
+        moth_veil: {
+            ink: '#d29cff', tag: 'BLEACH VEIL STRIKE', sub: 'Nyx’s phantom twin-daggers poison, weaken & draw!', word: 'VEIL!',
+            motion: 'arrow', fx: 'miasmaWhip', sfx: 'slash', size: [152, 140],
+            svg: `<svg viewBox="0 0 168 152"><path d="M84 74 C44 20 12 36 22 80 C30 112 62 112 84 86 Z" fill="#9c68e8" stroke="#f2dcff" stroke-width="4.5"/><path d="M84 74 C124 20 156 36 146 80 C138 112 106 112 84 86 Z" fill="#9c68e8" stroke="#f2dcff" stroke-width="4.5"/><ellipse cx="84" cy="78" rx="10" ry="34" fill="#241638" stroke="#ffe478" stroke-width="3"/><circle cx="48" cy="72" r="10" fill="#7dffb2"/><circle cx="120" cy="72" r="10" fill="#7dffb2"/></svg>`
         }
     }
 };

@@ -40,6 +40,16 @@
             id: 'plague_crow', name: 'Vex', icon: '🐦‍⬛', ink: '#a6f070',
             a: { id: 'a', name: 'Plague Lord',     desc: 'Enemy starts with +3 extra Poison & Poison cards deal +2 bonus DMG.' },
             b: { id: 'b', name: 'Dark Apothecary', desc: 'Clear −1 Stress at turn start & winning heals Hero +2 HP.' }
+        },
+        sewer_croc: {
+            id: 'sewer_croc', name: 'Tank', icon: '🐊', ink: '#62e07c',
+            a: { id: 'a', name: 'Demolitionist',  desc: '1st Attack/turn strips 4 Enemy Block & shaves −1 Heavy Poise.' },
+            b: { id: 'b', name: 'Armored Scales', desc: '+5 Opening Block every fight & Perfect Parries deal +4 Counter DMG.' }
+        },
+        phantom_moth: {
+            id: 'phantom_moth', name: 'Nyx', icon: '🦋', ink: '#d29cff',
+            a: { id: 'a', name: 'Venom Blades',   desc: 'Attacks vs Poisoned enemies deal +3 Bonus DMG.' },
+            b: { id: 'b', name: 'Phantom Shroud', desc: 'Draw +1 extra card on Turn 1 & 1st Skill/turn grants +4 Block.' }
         }
     });
 
@@ -117,12 +127,22 @@
                 state.enemy.buffs.poison = Math.min(12, (state.enemy.buffs.poison || 0) + 3);
                 this.stats.procs++;
             }
+            if (this.livingHas('sewer_croc', 'b', state)) {
+                state.block = (state.block || 0) + 5;
+                this.stats.procs++;
+            }
+            if (this.livingHas('phantom_moth', 'b', state)) {
+                G.drawCards?.(1);
+                this.stats.procs++;
+            }
         },
 
         onTurnStart(state = (typeof S !== 'undefined' ? S : null)) {
             if (!state || state._spin) return;
             state._ctCatUsed = false;
             state._ctVolt3Used = false;
+            state._ctTankUsed = false;
+            state._ctNyxUsed = false;
             if (this.livingHas('plague_crow', 'b', state) && (state.stress || 0) > 0) {
                 state.stress = Math.max(0, Math.round((state.stress - 1) * 10) / 10);
                 this.stats.procs++;
@@ -158,12 +178,32 @@
                 G.dealDmg?.(2, { ...card, name: 'Plague Lord' });
                 this.stats.procs++;
             }
+            if (this.livingHas('sewer_croc', 'a', state) && card.type === 'attack' && !state._ctTankUsed && state.enemy?.hp > 0) {
+                state._ctTankUsed = true;
+                if (state.enemy.block > 0) state.enemy.block = Math.max(0, state.enemy.block - 4);
+                if (typeof BreakGauge !== 'undefined') BreakGauge.shave(1, 'heavy', state);
+                this.stats.procs++;
+            }
+            if (this.livingHas('phantom_moth', 'a', state) && card.type === 'attack' && state.enemy?.hp > 0 && (state.enemy.buffs?.poison || 0) > 0) {
+                G.dealDmg?.(3, { ...card, name: 'Venom Blades' });
+                this.stats.procs++;
+            }
+            if (this.livingHas('phantom_moth', 'b', state) && card.type === 'skill' && !state._ctNyxUsed) {
+                state._ctNyxUsed = true;
+                state.block = (state.block || 0) + 4;
+                this.stats.procs++;
+            }
         },
 
         onParry(state = (typeof S !== 'undefined' ? S : null)) {
             if (this.livingHas('moss_rabbit', 'a', state) && state.enemy?.hp > 0) {
                 G.dealDmg?.(5, { name: 'Thorn Brambles', type: 'skill' });
                 G.addLog?.('🌿 Bramble (Thorn Brambles): Parry reflected +5 Thorn DMG!', 'dmg');
+                this.stats.procs++;
+            }
+            if (this.livingHas('sewer_croc', 'b', state) && state.enemy?.hp > 0) {
+                G.dealDmg?.(4, { name: 'Armored Scales', type: 'skill' });
+                G.addLog?.('🐊 Tank (Armored Scales): Parry countered for +4 DMG!', 'dmg');
                 this.stats.procs++;
             }
         },
@@ -204,7 +244,7 @@
                     `</div></article>`;
             }).join('');
 
-            G.popShow('🐾 Companion Skill Trees (7/7 Divergent Branches)',
+            G.popShow('🐾 Companion Skill Trees (9/9 Divergent Branches)',
                 `<section class="ct-modal"><p class="ct-intro">Specialize each companion into one of two distinct tactical branches. Switch freely anytime between fights!</p><div class="ct-grid">${rows}</div></section>`,
                 null, 'Done');
             SFX.play?.('click');

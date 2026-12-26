@@ -11,12 +11,14 @@ const PartySurvival = {
         cat_basic: 16,
         paper_mouse: 15,
         storm_owl: 13,
-        plague_crow: 14
+        plague_crow: 14,
+        sewer_croc: 22,
+        phantom_moth: 17
     },
 
-    RARE_HEAL_IDS: new Set(['warmth', 'comfort', 'liquid_courage', 'probiotic_bloom', 'verdant_rootwall', 'sanctified_spin', 'royal_triage']),
-    HEAL_SPECIALS: new Set(['morale', 'combo', 'lcourage', 'flora_heal', 'signature_spin', 'royal_triage']),
-    COMMON_BLOCK_IDS: new Set(['guard_up', 'fiber_shield', 'tidal_anchor', 'mirror_mitt', 'cistern_counter', 'iron_headbutt', 'gutter_knuckle', 'surf_duck', 'rain_check', 'aegis_bulwark', 'porcelain_bastion']),
+    RARE_HEAL_IDS: new Set(['warmth', 'comfort', 'liquid_courage', 'probiotic_bloom', 'verdant_rootwall', 'sanctified_spin', 'royal_triage', 'soul_siphon_link']),
+    HEAL_SPECIALS: new Set(['morale', 'combo', 'lcourage', 'flora_heal', 'signature_spin', 'royal_triage', 'soul_siphon_link']),
+    COMMON_BLOCK_IDS: new Set(['guard_up', 'fiber_shield', 'tidal_anchor', 'mirror_mitt', 'cistern_counter', 'iron_headbutt', 'gutter_knuckle', 'surf_duck', 'rain_check', 'aegis_bulwark', 'porcelain_bastion', 'stance_waltz']),
 
     // Ensure persistent companion HP & finite supply belt exist on S (never auto-heals!)
     ensure(state = typeof S !== 'undefined' ? S : null) {

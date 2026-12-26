@@ -43,6 +43,14 @@
             return this.tier(this.comboCount).mult;
         },
 
+        addMomentum(n = 1) {
+            this.comboCount = Math.max(0, this.comboCount + n);
+            const t = this.tier(this.comboCount);
+            if (t.mult > this.stats.maxTierMult) this.stats.maxTierMult = t.mult;
+            this.syncMomentumHUD();
+            return this.comboCount;
+        },
+
         resetFight() {
             this.comboCount = 0;
             this.clear();

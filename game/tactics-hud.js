@@ -57,6 +57,20 @@ const TacticsHUD = {
             tagIn: ['Fresh venom on the house—enjoy the rot!', 'Crow’s turn. Let’s watch ’em melt!'],
             revive: ['Death rejected my paperwork. Back to work!', 'Revived and vicious—time to double the toxin!'],
             phase2: ['Fascinating mutation… let’s see how it handles venom!']
+        },
+        'Tank': {
+            ink: '#62e07c',
+            intercept: ['CLANK! Barely dented my sewer-plate scales, Boss!', 'Solid shield wall—my jaw’s up next!'],
+            tagIn: ['Sapper croc incoming! Watch me bite their armor in half!', 'Iron Jaw Clamp locked—crunch time!'],
+            revive: ['You can’t flush a crocodile! Back on my claws!', 'Rusted, busted, and STILL standing—who’s next?!'],
+            phase2: ['Bigger shell just means louder crunching!']
+        },
+        'Nyx': {
+            ink: '#d29cff',
+            intercept: ['Silent save, Captain. Not a tear in my TP-silk cloak.', 'Clean deflection—I’ll repay them in poison.'],
+            tagIn: ['From the shadows of the drain—Bleach Veil Strike!', 'Blink and you’ll miss the twin daggers.'],
+            revive: ['Moths always return to the lantern… with sharper blades.', 'Back from the dark—time to finish the cut!'],
+            phase2: ['Phase II aura detected—aim straight for the cracks!']
         }
     },
 
@@ -381,6 +395,7 @@ const TacticsHUD = {
         if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.onParry();
         if (typeof CharmSynergies !== 'undefined') CharmSynergies.onParry(S);
         if (typeof CompanionTrees !== 'undefined') CompanionTrees.onParry(S);
+        if (typeof WeaponEvolution !== 'undefined') WeaponEvolution.gainMastery(1, 'Perfect Parry', S);
     },
 
     syncDanger() {
@@ -869,7 +884,7 @@ const TacticsHUD = {
             mutHtml +
             `</div></div>` +
             `<div class="th-ars-grid">` +
-            `<div class="th-ars-box"><h4>🗡 Weapon &amp; Archetype</h4>` +
+            `<div class="th-ars-box"><h4>🗡 Weapon &amp; Archetype ${typeof WeaponEvolution !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:6px" onclick="WeaponEvolution.openModal()">⚔️ Evo</button>' : ''}${typeof ArmoryWing !== 'undefined' ? '<button type="button" class="cs-set-pill" style="margin-left:4px" onclick="ArmoryWing.openModal()">⚒️ Armory</button>' : ''}</h4>` +
             `<p><b>${weapon?.name || 'Battle Plunger'}</b> — ${weapon?.passive || 'Reliable combat stance.'}</p>` +
             `<p><b>${arch.name}</b> (${arch.tag}) — ${arch.desc}</p>` +
             (S._throneBlessingSummary ? `<p class="th-ars-gold">👑 Throne Perks: ${S._throneBlessingSummary}</p>` : '') +

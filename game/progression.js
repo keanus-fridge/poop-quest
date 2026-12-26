@@ -66,6 +66,8 @@ const Progression = {
         { id: 'card_iron_headbutt', kind: 'card', target: 'iron_headbutt', name: 'Skullcracker Guard', reqXp: 220, reqWins: 2, reqLabel: '220 XP or 2 Wins', desc: '2⚡ Attack · Deal 11 damage and gain 9 Block in one brutal smash.' },
         { id: 'skin_alchemist', kind: 'skin', target: 'alchemist', name: 'Wasteland Alchemist', reqXp: 220, reqWins: 2, reqLabel: '220 XP or 2 Wins', desc: 'Hero Skin · +2 INT, +3 Spice/Poison dmg & 1st Skill refunds 1 Energy.' },
         { id: 'comp_plague_crow', kind: 'companion', target: 'plague_crow', name: 'Vex · Plague Alchemist', reqXp: 220, reqWins: 2, reqLabel: '220 XP or 2 Wins', desc: 'Playable Ally · Brass-masked venom crow with Plague Flask & Miasma Cataclysm.' },
+        { id: 'comp_sewer_croc', kind: 'companion', target: 'sewer_croc', name: 'Tank · Sewer Croc Sapper', reqXp: 260, reqWins: 2, reqLabel: '260 XP or 2 Wins', desc: 'Playable Ally · Armored drain-croc sapper with Iron Jaw Clamp & Pipe Demolition.' },
+        { id: 'comp_phantom_moth', kind: 'companion', target: 'phantom_moth', name: 'Nyx · Phantom Moth Assassin', reqXp: 320, reqWins: 3, reqLabel: '320 XP or 3 Wins', desc: 'Playable Ally · TP-silk cloak assassin with Bleach Veil Strike & Shadow Blitz.' },
         { id: 'charm_flask_of_fury', kind: 'charm', target: 'flask_of_fury', name: 'Moonshine Canteen', reqXp: 220, reqWins: 2, reqLabel: '220 XP or 2 Wins', desc: 'Trinket · First time HP drops ≤50% per fight, gain +3 STR & +10 Block.' },
         { id: 'card_volatile_brew', kind: 'card', target: 'volatile_brew', name: 'Molotov Laxative', reqXp: 340, reqWins: 3, reqLabel: '340 XP or 3 Wins', desc: '1⚡ Attack · Deal 10 damage + 4 Poison (+1.5 Stress).' },
         { id: 'wing_rooftop', kind: 'wing', target: 'rooftop', name: 'Rooftop Brew Lab', reqXp: 340, reqWins: 3, reqLabel: '340 XP or 3 Wins', desc: 'House Wing · Unlocks Sludge Espresso, Midnight Moonshine & Black-Market Stash.' },
@@ -128,6 +130,7 @@ const Progression = {
                 ascPerSkin: raw.ascPerSkin && typeof raw.ascPerSkin === 'object' ? { ...raw.ascPerSkin } : {},
                 compSpecs: raw.compSpecs && typeof raw.compSpecs === 'object' ? { ...raw.compSpecs } : {},
                 constellation: Array.isArray(raw.constellation) ? [...new Set(raw.constellation)] : [],
+                armory: raw.armory && typeof raw.armory === 'object' ? { ...raw.armory } : { rune: 'none', belt: 'standard', pact: 'none' },
                 easterFound: !!raw.easterFound,
                 classicCards: !!raw.classicCards,
                 classicSquad: !!raw.classicSquad,
@@ -522,6 +525,15 @@ const Progression = {
             S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 2);
             G.addLog('🐦‍⬛ Vex (Plague Alchemist): Inflicts 2 opening Poison!', 'sys');
         }
+        if ((S.companions || []).some(c => c.id === 'sewer_croc') && !isKo('sewer_croc')) {
+            S.block += 4;
+            G.addLog('🐊 Tank (Sewer Sapper): +4 opening Sapper Block!', 'sys');
+        }
+        if ((S.companions || []).some(c => c.id === 'phantom_moth') && !isKo('phantom_moth') && S.enemy) {
+            S.enemy.buffs.poison = Math.min(12, (S.enemy.buffs.poison || 0) + 1);
+            S.enemy.buffs.weak = (S.enemy.buffs.weak || 0) + 1;
+            G.addLog('🦋 Nyx (Phantom Moth): Inflicts +1 Poison & +1 Weak from the shadows!', 'sys');
+        }
         // Daily / Custom Sandbox Mutator Fight Hooks
         if (this.hasMutator('glass_plunger')) {
             if (!S._dailyGlassHpApplied) {
@@ -552,6 +564,8 @@ const Progression = {
         S._corsairCritReady = S._activeSkinId === 'corsair';
         S._boarVulnReady = (S.companions || []).some(c => c.id === 'iron_boar') && !isKo('iron_boar');
         S._crowDrawReady = (S.companions || []).some(c => c.id === 'plague_crow') && !isKo('plague_crow');
+        S._crocStripReady = (S.companions || []).some(c => c.id === 'sewer_croc') && !isKo('sewer_croc');
+        S._mothVenomReady = (S.companions || []).some(c => c.id === 'phantom_moth') && !isKo('phantom_moth');
         if (this.hasMutator('scoville_overdrive') && S.turn > 1) {
             S.stress = Math.min(15, Math.round(((S.stress || 0) + 0.5) * 10) / 10);
         }
@@ -580,12 +594,33 @@ const Progression = {
             }
         }
         // Vex Gear: 1st Poison/Debuff card draws 1
-        if (st._crowDrawReady && ['poison3', 'weak2', 'vuln2', 'glass_dart', 'plague_flask', 'volatile_brew', 'vibe_scan'].includes(card.sp)) {
+        if (st._crowDrawReady && ['poison3', 'weak2', 'vuln2', 'glass_dart', 'plague_flask', 'volatile_brew', 'vibe_scan', 'toxic_miasma', 'moth_veil'].includes(card.sp)) {
             st._crowDrawReady = false;
             ctx.G.drawCards(1);
             if (!ctx.preview) {
                 ctx.G.addLog('🐦‍⬛ Vex’s Venom Censer: Draw 1 card!', 'sys');
                 G.pulsePartyCompanion?.('plague_crow');
+            }
+        }
+        // Tank Gear: 1st Attack/turn strips 4 Enemy Block
+        if (st._crocStripReady && card.type === 'attack' && st.enemy?.hp > 0) {
+            st._crocStripReady = false;
+            if (st.enemy.block > 0) {
+                const strip = Math.min(4, st.enemy.block);
+                st.enemy.block -= strip;
+                if (!ctx.preview) {
+                    ctx.G.addLog(`🐊 Tank’s Sewer Clamp: Stripped ${strip} Enemy Block!`, 'sys');
+                    G.pulsePartyCompanion?.('sewer_croc');
+                }
+            }
+        }
+        // Nyx Gear: 1st Attack vs Poisoned enemy deals +3 Bonus DMG
+        if (st._mothVenomReady && card.type === 'attack' && st.enemy?.hp > 0 && (st.enemy.buffs?.poison || 0) > 0) {
+            st._mothVenomReady = false;
+            ctx.G.dealDmg(3, { ...card, name: 'Nyx Venom Blade' });
+            if (!ctx.preview) {
+                ctx.G.addLog('🦋 Nyx’s Twin Bleach Daggers: +3 Bonus DMG vs Poisoned foe!', 'dmg');
+                G.pulsePartyCompanion?.('phantom_moth');
             }
         }
     },
@@ -913,6 +948,7 @@ const Progression = {
         contractBtn.textContent = daily.clearedToday ? '☠️ Contracts' : '📅 Contracts';
         contractBtn.title = 'In-game Run Contracts: Daily Veteran Contract, 3-Boss Gauntlet & Custom Mutator Sandbox!';
         if (typeof AscensionLadder !== 'undefined') AscensionLadder.syncHouseButton();
+        if (typeof ArmoryWing !== 'undefined') ArmoryWing.syncHouseButton();
         if (typeof Constellation !== 'undefined') {
             let conBtn = document.getElementById('pg-house-constellation-btn');
             if (!conBtn) {
@@ -1278,7 +1314,11 @@ const Progression = {
             : (enemy.name === 'Goldie the Unflushable' || enemy.name === 'The Hush' || enemy.rival) ? 60
             : enemy.isElite ? 45 : 25;
         const mutMult = S._customMutators?.length ? (1 + S._customMutators.length * 0.25) : 1;
-        const gain = Math.round(baseGain * mutMult);
+        const armoryMult = typeof ArmoryWing !== 'undefined' ? ArmoryWing.xpMultiplier(S) : 1;
+        const gain = Math.round(baseGain * mutMult * armoryMult);
+        if (typeof WeaponEvolution !== 'undefined') {
+            WeaponEvolution.gainMastery(enemy.isBoss || enemy.isElite ? 4 : 2, enemy.name, S);
+        }
         const res = this.awardXp(gain, enemy.name, { win: !!enemy.isBoss, boss: enemy.isBoss || enemy.isElite || enemy.rival ? enemy.name : null });
         // Update Career Kill Log & Fight Mastery Stats
         const d = this.read();

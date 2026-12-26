@@ -1,0 +1,62 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE XLV — MID-RUN WEAPON EVOLUTION HUD & MODAL STYLES
+   ═══════════════════════════════════════════════════════════════════════ */
+.we-evo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .28rem;
+    padding: .18rem .5rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--we-ink, #b8c6d4) 55%, rgba(255,255,255,.15));
+    background: color-mix(in srgb, var(--we-ink, #b8c6d4) 14%, rgba(10, 14, 22, .88));
+    color: var(--we-ink, #e4edf8);
+    font: 700 .66rem/1 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: transform .14s ease, filter .14s ease;
+    white-space: nowrap;
+}
+.we-evo-chip:hover { transform: translateY(-1px); filter: brightness(1.18); }
+.we-evo-chip[data-tier="3"] { box-shadow: 0 0 14px rgba(255, 120, 200, .42); }
+
+/* 7-weapon responsive grid when Veteran Weapons join the Breach Picker */
+.b-weapons.has-veteran-weapons {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+#game-popover:has(.we-modal) {
+    width: min(740px, 94vw);
+    max-width: min(740px, 94vw);
+}
+.we-modal { display: grid; gap: .68rem; }
+.we-head {
+    display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap;
+    padding: .5rem .7rem; border-radius: 9px;
+    background: rgba(12, 18, 28, .85); border: 1px solid rgba(255, 214, 130, .25);
+    font: 600 .78rem/1.35 'Inter', sans-serif; color: #f4ece0;
+}
+.we-bar {
+    height: 9px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden;
+}
+.we-bar-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #ffd066, #ff78c8);
+    transition: width .28s ease;
+}
+.we-gain-note {
+    margin: 0; font: 500 .74rem/1.4 'Inter', sans-serif; color: #c7d4e2;
+}
+.we-tiers { display: grid; gap: .46rem; }
+.we-tier {
+    padding: .55rem .75rem; border-radius: 9px;
+    border: 1px solid rgba(255,255,255,.12); background: rgba(14, 19, 30, .65);
+    display: grid; gap: .2rem; opacity: .66;
+}
+.we-tier.is-on {
+    opacity: 1;
+    border-color: color-mix(in srgb, var(--we-ink, #ffd066) 62%, transparent);
+    background: linear-gradient(125deg, color-mix(in srgb, var(--we-ink, #ffd066) 15%, #121826), rgba(10, 14, 22, .94));
+}
+.we-tier.is-cur { box-shadow: 0 0 0 1px var(--we-ink, #ffd066), 0 4px 16px rgba(0,0,0,.35); }
+.we-tier strong { font: 800 .82rem/1.2 'Cinzel', serif; color: var(--we-ink, #ffd066); }
+.we-tier strong span { font: 600 .68rem 'JetBrains Mono', monospace; color: #cdd6e2; }
+.we-tier small { font: 500 .74rem/1.35 'Inter', sans-serif; color: #ece6d8; }
