@@ -791,6 +791,7 @@ const TacticsHUD = {
                 ['1 – 9 / 0', 'Play hand card slot 1–10 immediately'],
                 ['Enter', 'End Turn (with Smart Safety Guardrail)'],
                 ['Z / X', 'Free Companion Tag-In (Slot 1 / Slot 2)'],
+                ['M', 'Cycle Tactical Squad Formation (Phalanx / Blitz / Tempo)'],
                 ['F', 'Sacred Flush finisher (when Stress & stance ready)']
             ]},
             { title: 'Overdrives & Limits', keys: [
@@ -1584,6 +1585,7 @@ const TacticsHUD = {
             if (document.getElementById('victory-overlay')?.classList.contains('active')) return;
             if (e.code === 'KeyI') { e.preventDefault(); this.openEnemyDossier(); }
             else if (e.code === 'KeyA') { e.preventDefault(); this.openHeroArsenal(); }
+            else if (e.code === 'KeyM' && typeof Formation !== 'undefined') { e.preventDefault(); Formation.cycle(S); }
             else if (e.code === 'KeyS') { e.preventDefault(); this.toggleSpeed(); }
             else if (e.key === '?' || e.code === 'F1') { e.preventDefault(); this.openHotkeys(); }
         });

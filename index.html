@@ -13209,6 +13209,8 @@
     <script src="game/card-forge.js"></script>
     <link rel="stylesheet" href="game/break-gauge.css">
     <script src="game/break-gauge.js"></script>
+    <link rel="stylesheet" href="game/formation.css">
+    <script src="game/formation.js"></script>
 </head>
 
 <body>
@@ -17468,6 +17470,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (typeof FieldKit !== 'undefined') FieldKit.clear();
                 if (typeof ComboEngine !== 'undefined') ComboEngine.resetFight();
                 if (typeof ImpactPhysics !== 'undefined') ImpactPhysics.resetFight();
+                if (typeof Formation !== 'undefined') Formation.resetFight();
                 if (typeof BreakGauge !== 'undefined' && S.enemy) BreakGauge.initEnemy(S.enemy);
                 S._bookDrawn=null;
                 G.applyHeroWeaponArt();
@@ -17697,6 +17700,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 S._heroWeakTickedThisTurn = false;
                 if (typeof Progression !== 'undefined') Progression.onTurnStart();
                 if (typeof CharmSynergies !== 'undefined') CharmSynergies.onTurnStart(S);
+                if (typeof Formation !== 'undefined') Formation.onTurnStart(S);
                 if (typeof ComboEngine !== 'undefined') ComboEngine.resetTurn();
                 if (typeof PartySurvival !== 'undefined') { PartySurvival.ensure(S); PartySurvival.rollTarget(S); }
                 S.block = 0;
@@ -18372,11 +18376,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         if (guardedAlly) {
                             S._interceptUsedThisTurn = true;
                             const hasPlume = (S.charms || []).includes('phoenix_feather');
-                            S.block += 2 + (hasPlume ? 4 : 0);
+                            const fmIntBonus = typeof Formation !== 'undefined' ? Formation.interceptBonus(S) : 0;
+                            const totalIntBlk = 2 + (hasPlume ? 4 : 0) + fmIntBonus;
+                            S.block += totalIntBlk;
                             if (hasPlume) G.drawCards(1);
                             if (!ctx.preview) {
-                                G.addLog(`🛡 SQUAD INTERCEPT! Leaping to cover ${guardedAlly.name} (+${hasPlume ? '6' : '2'} Bonus Block${hasPlume ? ' & Draw 1 🪶' : ''})!`, 'blk');
-                                G.spawnFloatingText('hero-box', `🛡 INTERCEPT +${hasPlume ? '6' : '2'}`, 'ft-block');
+                                G.addLog(`🛡 SQUAD INTERCEPT! Leaping to cover ${guardedAlly.name} (+${totalIntBlk} Bonus Block${fmIntBonus ? ' · Phalanx' : ''}${hasPlume ? ' & Draw 1 🪶' : ''})!`, 'blk');
+                                G.spawnFloatingText('hero-box', `🛡 INTERCEPT +${totalIntBlk}`, 'ft-block');
                                 if (hasPlume) G.pulseRunCharm?.('phoenix_feather');
                                 G.pulsePartyCompanion?.(guardedAlly.id);
                                 if (typeof TacticsHUD !== 'undefined' && TacticsHUD.fight) {
@@ -18401,6 +18407,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (!ctx.preview && typeof ComboEngine !== 'undefined') ComboEngine.onCardPlayed(card, card.cost, S);
                 if (typeof CardForge !== 'undefined') CardForge.onCardPlayed(inst, card, ctx);
                 if (!ctx.preview && typeof BreakGauge !== 'undefined') BreakGauge.onCardPlayed(inst, card, card.cost, S);
+                if (!ctx.preview && typeof Formation !== 'undefined') Formation.onCardPlayed(card, S);
                 if (inst.boonInfused === 'sacred_ink') {
                     const inkDraws = card.inkDraws;
                     G.drawCards(inkDraws);
@@ -18439,7 +18446,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         amount = Math.round(amount * 1.5);
                         G.addLog('🛡 Pebble Carapace: +50% Block gained!', 'blk');
                     }
-                    return defBlk(amount);
+                    const outBlk = defBlk(amount);
+                    return typeof Formation !== 'undefined' ? Formation.adjustBlock(outBlk, S) : outBlk;
                 };
 
                 switch (card.sp) {
@@ -18896,7 +18904,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             let blkV = card.val + (S.charms?.includes('fiber_funnel') ? 2 : 0);
                             if (S.charms?.includes('fiber_funnel')) G.pulseRunCharm('fiber_funnel');
                             if (S.bristolStance === 'pebble' || S.dietaryArchetype?.tag === 'COMPACTED BULK') { blkV = Math.round(blkV * 1.5); G.addLog('🛡 Pebble Carapace: +50% Block gained!', 'blk'); }
-                            const totalBlk = defBlk(blkV);
+                            const rawBlk = defBlk(blkV);
+                            const totalBlk = typeof Formation !== 'undefined' ? Formation.adjustBlock(rawBlk, S) : rawBlk;
                             S.block += totalBlk;
                             G.updateBristol(-0.3);
                             G.spawnFloatingText('+' + totalBlk + ' BLK', window.innerWidth * 0.4, window.innerHeight * 0.4, '#7ab8ff');
@@ -19156,6 +19165,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 }
                 if (!S._spin && typeof BreakGauge !== 'undefined' && BreakGauge.isStaggered(S.enemy)) {
                     finalRaw = Math.round(finalRaw * 1.35);
+                }
+                if (!S._spin && typeof Formation !== 'undefined') {
+                    finalRaw = Formation.scaleAttack(finalRaw, card, S);
                 }
                 const pierce = (!S._spin && S._activeSkinId === 'ronin' ? 3 : 0) + (S.charms?.includes('rusty_knuckles') ? 3 : 0) + (typeof CharmSynergies !== 'undefined' ? CharmSynergies.extraPierce(S) : 0);
                 const abs = Math.min(Math.max(0, S.enemy.block - pierce), finalRaw);
@@ -20453,8 +20465,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         return boon ? `<span class="run-boon-chip" data-boon="${id}" title="${boon.name}: ${boon.desc}" aria-label="${boon.name}: ${boon.desc}">${Loot.image(id)}</span>` : '';
                     }).join('');
                     const resonanceHtml = G.activeBoonResonances().map(resonance => `<span class="run-boon-resonance" data-resonance="${resonance.id}" title="${resonance.name}: ${resonance.desc}" aria-label="Boon Resonance ${resonance.name}: ${resonance.desc}">${resonance.em} ${resonance.name}</span>`).join('');
+                    const fmHtml = typeof Formation !== 'undefined' ? Formation.hudHtml(S) : '';
                     const setHtml = typeof CharmSynergies !== 'undefined' ? CharmSynergies.hudHtml(S) : '';
-                    hc.innerHTML = `${partyHtml ? `<div class="tag-row"><span class="party-roster-label" role="status">${tagLabel}<small>${tagNote}</small></span>${partyHtml}</div>` : ''}${charmHtml ? `<span class="party-charm-row">${charmHtml}</span>` : ''}${setHtml}${boonHtml ? `<span class="party-boon-row" aria-label="Rift Boons">${boonHtml}</span>` : ''}${resonanceHtml ? `<span class="boon-resonance-row" aria-label="Boon Resonance">${resonanceHtml}</span>` : ''}`;
+                    hc.innerHTML = `${partyHtml ? `<div class="tag-row"><span class="party-roster-label" role="status">${tagLabel}<small>${tagNote}</small></span>${partyHtml}</div>` : ''}${fmHtml}${charmHtml ? `<span class="party-charm-row">${charmHtml}</span>` : ''}${setHtml}${boonHtml ? `<span class="party-boon-row" aria-label="Rift Boons">${boonHtml}</span>` : ''}${resonanceHtml ? `<span class="boon-resonance-row" aria-label="Boon Resonance">${resonanceHtml}</span>` : ''}`;
                 }
 
                 const pr = S.stress, pct = pr / 15 * 100;

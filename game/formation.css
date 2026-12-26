@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   POOP QUEST: SACRED FLUSH — WAVE XXXIII TACTICAL SQUAD FORMATIONS
+   ═══════════════════════════════════════════════════════════════════════ */
+.fm-dock {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 4px;
+    border-radius: 999px;
+    background: rgba(11, 10, 22, .88);
+    border: 1px solid rgba(255, 224, 150, .28);
+    margin-left: 4px;
+}
+.fm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #9cb0cc;
+    font: 700 .6rem/1.15 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+}
+.fm-btn:hover:not(:disabled) {
+    color: #fff6dc;
+    background: rgba(255, 255, 255, .07);
+}
+.fm-btn.is-on {
+    color: #fffaf0;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--fm-ink, #5ee8ff) 32%, #181128), rgba(12, 9, 22, .95));
+    border-color: color-mix(in srgb, var(--fm-ink, #5ee8ff) 80%, #fff);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--fm-ink, #5ee8ff) 42%, transparent);
+}
+.fm-btn:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+}
+.fm-assist-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font: 800 .56rem/1.15 'JetBrains Mono', monospace;
+    letter-spacing: .02em;
+    margin-left: 2px;
+}
+.fm-assist-chip.is-ready {
+    background: rgba(255, 224, 102, .16);
+    border: 1px solid rgba(255, 224, 102, .62);
+    color: #ffe888;
+}
+.fm-assist-chip.is-used {
+    background: rgba(114, 245, 168, .14);
+    border: 1px solid rgba(114, 245, 168, .42);
+    color: #9ef5c8;
+}
+.fm-assist-chip.is-ko {
+    background: rgba(255, 82, 104, .18);
+    border: 1px solid rgba(255, 82, 104, .55);
+    color: #ff9eaa;
+}
+@media (max-width: 1120px) {
+    .fm-btn span { display: none; }
+}
