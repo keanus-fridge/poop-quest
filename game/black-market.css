@@ -1,0 +1,37 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXX — MONTY'S SHADY BLACK MARKET MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.bm-modal) { width: min(840px, 95vw); max-width: min(840px, 95vw); }
+.bm-modal { display: grid; gap: .66rem; }
+.bm-deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .52rem; }
+.bm-card {
+    padding: .64rem .74rem; border-radius: 10px; display: grid; gap: .28rem;
+    border: 1px solid rgba(255, 212, 118, .36);
+    background: linear-gradient(135deg, rgba(255, 200, 92, .12), rgba(10, 14, 22, .96));
+}
+.bm-card.bm-blood {
+    border-color: rgba(255, 86, 102, .45);
+    background: linear-gradient(135deg, rgba(255, 72, 92, .14), rgba(14, 10, 18, .96));
+}
+.bm-card strong { font: 800 .84rem 'Cinzel', serif; color: #ffe48a; }
+.bm-card.bm-blood strong { color: #ff8a96; }
+.bm-card small { font: 500 .73rem/1.38 'Inter', sans-serif; color: #dce4ee; }
+.bm-btn {
+    margin-top: .22rem; padding: .38rem .68rem; border-radius: 8px;
+    border: 1px solid rgba(255, 212, 118, .55); background: rgba(255, 212, 118, .18);
+    color: #fff6dc; font: 800 .7rem 'JetBrains Mono', monospace; cursor: pointer;
+}
+.bm-btn:disabled { opacity: .44; cursor: not-allowed; }
+.bm-clone-box {
+    padding: .62rem .74rem; border-radius: 10px; display: grid; gap: .42rem;
+    background: rgba(12, 17, 28, .86); border: 1px solid rgba(255, 138, 72, .35);
+}
+.bm-clone-box h4 { margin: 0; font: 800 .76rem 'Cinzel', serif; color: #ffae68; text-transform: uppercase; }
+.bm-clone-row { display: flex; flex-wrap: wrap; gap: .36rem; }
+.bm-clone-chip {
+    padding: .3rem .58rem; border-radius: 999px; border: 1px solid rgba(255, 168, 92, .42);
+    background: rgba(255, 138, 72, .14); color: #fff2dc; font: 700 .7rem 'Inter', sans-serif; cursor: pointer;
+}
+.bm-clone-chip:disabled { opacity: .44; cursor: not-allowed; }
+.bm-msg { margin: 0; font: 700 .76rem 'JetBrains Mono', monospace; color: #9effcc; }
+@media (max-width: 720px) { .bm-deals { grid-template-columns: 1fr; } }

@@ -953,46 +953,8 @@ const Progression = {
         if (typeof AscensionLadder !== 'undefined') AscensionLadder.syncHouseButton();
         if (typeof ArmoryWing !== 'undefined') ArmoryWing.syncHouseButton();
         if (typeof TrophyHall !== 'undefined') TrophyHall.syncHouseButton();
-        if (typeof CoopHotseat !== 'undefined') {
-            let b = document.getElementById('pg-house-coop-btn');
-            if (!b) {
-                b = document.createElement('button');
-                b.type = 'button'; b.id = 'pg-house-coop-btn'; b.className = 'rq-btn pg-skin-btn';
-                b.onclick = () => CoopHotseat.openModal();
-                bar.append(b);
-            }
-            b.textContent = CoopHotseat.enabled ? '🤝 2P ON' : '🤝 2P Co-Op';
-        }
-        if (typeof ModSandbox !== 'undefined') {
-            let m = document.getElementById('pg-house-mod-btn');
-            if (!m) {
-                m = document.createElement('button');
-                m.type = 'button'; m.id = 'pg-house-mod-btn'; m.className = 'rq-btn pg-skin-btn';
-                m.onclick = () => ModSandbox.openModal();
-                bar.append(m);
-            }
-            m.textContent = '🧩 Mod Lab';
-        }
-        if (typeof WeeklySpire !== 'undefined') {
-            let w = document.getElementById('pg-house-weekly-btn');
-            if (!w) {
-                w = document.createElement('button');
-                w.type = 'button'; w.id = 'pg-house-weekly-btn'; w.className = 'rq-btn pg-skin-btn';
-                w.onclick = () => WeeklySpire.openModal();
-                bar.append(w);
-            }
-            w.textContent = '📅 Weekly';
-        }
-        if (typeof AffinityCodex !== 'undefined') {
-            let l = document.getElementById('pg-house-lore-btn');
-            if (!l) {
-                l = document.createElement('button');
-                l.type = 'button'; l.id = 'pg-house-lore-btn'; l.className = 'rq-btn pg-skin-btn';
-                l.onclick = () => AffinityCodex.openModal('bonds');
-                bar.append(l);
-            }
-            l.textContent = '📖 Lore';
-        }
+        // Keep Starting House Quick-Bar sleek & uncluttered — 2P Co-Op, Mod Lab, Weekly, Lore & Black Market live 1 click away inside ⚡ Hub [K]!
+        ['pg-house-coop-btn', 'pg-house-mod-btn', 'pg-house-weekly-btn', 'pg-house-lore-btn'].forEach(id => document.getElementById(id)?.remove());
         if (typeof CommandHub !== 'undefined') CommandHub.syncHouseButton();
         if (typeof Constellation !== 'undefined') {
             let conBtn = document.getElementById('pg-house-constellation-btn');

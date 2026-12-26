@@ -22,14 +22,17 @@
         { id: 'sealed',        cat: 'deck', icon: '🎴', name: 'Sealed Gauntlet Draft',     desc: 'Draft a custom 12-card deck from scratch (+45 ATP)', run: () => SealedDraft?.start?.(S) },
         { id: 'fusion',        cat: 'deck', icon: '⚗️', name: 'Cursed Relic Fusion Forge', desc: 'Fuse 2 Run Charms into 1 Mythic Hybrid Relic', run: () => RelicFusion?.openModal?.(S) },
         { id: 'bounties',      cat: 'deck', icon: '🎯', name: 'Monty’s Bounty Board',      desc: 'Accept 6 live In-Run Side Quests for instant loot', run: () => BountyBoard?.openBoard?.(S) },
+        { id: 'black_market',  cat: 'deck', icon: '🎩', name: 'Monty’s Black Market',      desc: 'Cursed Mystery Chest, Blood-for-Gold & Card Cloner', run: () => BlackMarket?.openModal?.(S) },
 
         // Archives, Lore & Replay
         { id: 'lore',          cat: 'archive', icon: '📖', name: 'Lore & 9/9 Affinity Bonds', desc: '45 Campfire Story Cutscenes & 6 World Chronicles', run: () => AffinityCodex?.openModal?.('bonds') },
         { id: 'replay',        cat: 'archive', icon: '🎬', name: 'Turn Replay Theater',       desc: 'Scrub step-by-step through live battle actions', run: () => TurnReplay?.openModal?.() },
+        { id: 'dps_meter',     cat: 'archive', icon: '📈', name: 'Live Combat Damage Meter',  desc: 'Per-source DPS & Block breakdown with MVP card', run: () => DamageMeter?.openModal?.() },
         { id: 'poster',        cat: 'archive', icon: '🖼️', name: 'HD PNG Victory Poster',     desc: 'Export a crisp 1200×675 gilded run plaque', run: () => VictoryPoster?.openPreview?.() },
         { id: 'archive',       cat: 'archive', icon: '📜', name: 'Veteran Run Archive',       desc: 'Hall of Records, Win Rate, Endless & Copy Builds', run: () => VeteranArchive?.open?.('all') },
 
         // Modes & Sandbox
+        { id: 'dummy',         cat: 'modes', icon: '🥊', name: 'Sparring Arena Dummy',      desc: 'Zero-risk 999 HP Automaton to test combos & mods!', run: () => TrainingDummy?.enter?.() },
         { id: 'weekly',        cat: 'modes', icon: '📅', name: 'Weekly Spire Challenge',    desc: 'Global ISO-Week Seed + 6 Endless Boss Affixes', run: () => WeeklySpire?.openModal?.() },
         { id: 'coop',          cat: 'modes', icon: '🤝', name: '2P Co-Op & Chaos Wheel',    desc: 'Local pass-and-play Co-Op + 6-slice Modifier Wheel', run: () => CoopHotseat?.openModal?.() },
         { id: 'mods',          cat: 'modes', icon: '🧩', name: 'JSON Card/Boss Mod Lab',    desc: 'Author, import & playtest custom Cards & Bosses', run: () => ModSandbox?.openModal?.() },

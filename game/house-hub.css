@@ -1,0 +1,29 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXVIII — STARTING HOUSE QUICK-BAR DECLUTTER & POLISH
+   Keeps #s-house .room-quick-bar ultra-clean, centered & crisp at all widths
+   ═══════════════════════════════════════════════════════════════════════ */
+#s-house .room-quick-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: .34rem !important;
+    max-width: min(1040px, 96vw);
+    margin-inline: auto;
+    padding: .34rem .48rem;
+    border-radius: 12px;
+    background: rgba(8, 12, 20, .72);
+    border: 1px solid rgba(255, 212, 118, .22);
+    backdrop-filter: blur(8px);
+}
+#s-house .room-quick-bar .rq-btn {
+    padding: .3rem .58rem !important;
+    font-size: .68rem !important;
+    border-radius: 999px !important;
+    white-space: nowrap;
+}
+/* Compact combat header pills row so Weapon Evo, Weather, Threat & Co-Op never stack awkwardly */
+#s-fight .f-top {
+    flex-wrap: wrap;
+    gap: .32rem;
+}

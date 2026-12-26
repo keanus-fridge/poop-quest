@@ -1,0 +1,31 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXIX — LIVE COMBAT DAMAGE METER & DPS BREAKDOWN
+   ═══════════════════════════════════════════════════════════════════════ */
+.dm-dps-pill {
+    display: inline-flex; align-items: center; gap: .25rem;
+    padding: .18rem .5rem; border-radius: 999px;
+    border: 1px solid rgba(255, 168, 92, .52); background: rgba(24, 16, 14, .88); color: #ffd498;
+    font: 700 .64rem/1 'JetBrains Mono', monospace; cursor: pointer; white-space: nowrap;
+}
+.dm-dps-pill:hover { filter: brightness(1.18); }
+
+#game-popover:has(.dm-modal) { width: min(760px, 95vw); max-width: min(760px, 95vw); }
+.dm-modal { display: grid; gap: .66rem; }
+.dm-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .46rem; }
+.dm-kpis span {
+    padding: .48rem .56rem; border-radius: 9px; text-align: center;
+    background: rgba(14, 19, 30, .86); border: 1px solid rgba(255, 212, 118, .24);
+    font: 600 .72rem 'Inter', sans-serif; color: #cad4e2;
+}
+.dm-kpis span b { display: block; font: 800 1.04rem 'JetBrains Mono', monospace; color: #ffe084; margin-bottom: .1rem; }
+.dm-list {
+    padding: .66rem .78rem; border-radius: 10px; display: grid; gap: .46rem;
+    background: rgba(10, 15, 24, .86); border: 1px solid rgba(255,255,255,.12);
+}
+.dm-list h4 { margin: 0; font: 800 .78rem 'Cinzel', serif; color: #ffd478; text-transform: uppercase; }
+.dm-row { display: grid; gap: .18rem; }
+.dm-rhead { display: flex; justify-content: space-between; font: 700 .72rem 'Inter', sans-serif; color: #f0ece2; }
+.dm-rhead span { font-family: 'JetBrains Mono', monospace; color: #ffba78; }
+.dm-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.dm-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff6a38, #ffd466); }
+.dm-empty { margin: 0; font: 500 .74rem 'Inter', sans-serif; color: #aebcc9; }

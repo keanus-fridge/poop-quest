@@ -218,6 +218,7 @@
                 if (typeof BreakGauge !== 'undefined') BreakGauge.onComboFinisher(cur, st);
                 if (typeof WeaponEvolution !== 'undefined') WeaponEvolution.gainMastery(1, 'Combo Finisher', st);
                 if (typeof TurnReplay !== 'undefined') TurnReplay.record('combo', `${cur.icon} ${cur.name}`, parts.join(' · '), st);
+                if (typeof DamageMeter !== 'undefined' && dealtBonus > 0) DamageMeter.recordDamage(dealtBonus, `🔥 ${cur.name}`, 'combos');
                 if (typeof BountyBoard !== 'undefined') BountyBoard.onEvent('combo', 1, st);
             }
 

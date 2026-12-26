@@ -175,6 +175,7 @@
                     BreakGauge.shave(1, 'combo', state);
                 }
                 if (typeof TurnReplay !== 'undefined') TurnReplay.record('assist', `🤝 Dual-Ally Assist (${names})`, `+${dealt} DMG & +${assistBlk} Block`, state);
+                if (typeof DamageMeter !== 'undefined' && dealt > 0) DamageMeter.recordDamage(dealt, '🤝 Dual-Ally Assist', 'allies');
                 if (typeof BountyBoard !== 'undefined') BountyBoard.onEvent('assist', 1, state);
                 return { dmg: dealt, blk: assistBlk, names };
             }

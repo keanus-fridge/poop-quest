@@ -1,0 +1,10 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE LXXI — ZERO-RISK SPARRING ARENA EXIT PILL
+   ═══════════════════════════════════════════════════════════════════════ */
+.td-exit-btn {
+    display: inline-flex; align-items: center; gap: .25rem;
+    padding: .2rem .58rem; border-radius: 999px;
+    border: 1px solid #68dcff; background: rgba(16, 42, 62, .94); color: #d8f4ff;
+    font: 800 .66rem/1 'JetBrains Mono', monospace; cursor: pointer; white-space: nowrap;
+}
+.td-exit-btn:hover { background: rgba(104, 220, 255, .28); }

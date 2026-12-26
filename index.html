@@ -13271,6 +13271,13 @@
     <script src="game/milestone-toast.js"></script>
     <link rel="stylesheet" href="game/card-codex.css">
     <script src="game/card-codex.js"></script>
+    <link rel="stylesheet" href="game/house-hub.css">
+    <link rel="stylesheet" href="game/damage-meter.css">
+    <script src="game/damage-meter.js"></script>
+    <link rel="stylesheet" href="game/black-market.css">
+    <script src="game/black-market.js"></script>
+    <link rel="stylesheet" href="game/training-dummy.css">
+    <script src="game/training-dummy.js"></script>
 </head>
 
 <body>
@@ -17858,6 +17865,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 if (S.turn === 1 && !S._spin && typeof WeaponEvolution !== 'undefined') WeaponEvolution.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof ArmoryWing !== 'undefined') ArmoryWing.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof TurnReplay !== 'undefined') TurnReplay.reset(S);
+                if (S.turn === 1 && !S._spin && typeof DamageMeter !== 'undefined') DamageMeter.reset();
                 if (S.turn === 1 && !S._spin && typeof SewerWeather !== 'undefined') SewerWeather.rollForNode(S.mapCurrent, S);
                 if (S.turn === 1 && !S._spin && typeof RelicFusion !== 'undefined') RelicFusion.onFightStart(S);
                 if (S.turn === 1 && !S._spin && typeof CoopHotseat !== 'undefined') CoopHotseat.onFightStart(S);
@@ -19161,6 +19169,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             const wxBlk = typeof SewerWeather !== 'undefined' ? SewerWeather.adjustBlock(fmBlk, S) : fmBlk;
                             const totalBlk = typeof AscensionLadder !== 'undefined' ? AscensionLadder.adjustBlock(wxBlk, S) : wxBlk;
                             S.block += totalBlk;
+                            if (!ctx.preview && typeof DamageMeter !== 'undefined') DamageMeter.recordBlock(totalBlk);
                             G.updateBristol(-0.3);
                             G.spawnFloatingText('+' + totalBlk + ' BLK', window.innerWidth * 0.4, window.innerHeight * 0.4, '#7ab8ff');
                             G.addLog(`${card.name}: +${totalBlk} Blk`, 'blk');
@@ -19436,6 +19445,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const hpDamage = Math.min(S.enemy.hp, finalDmg);
                 S.enemy.block -= abs; S.enemy.hp = Math.max(0, S.enemy.hp - finalDmg);
                 S.totalDmg = (S.totalDmg || 0) + hpDamage;
+                if (!ctx.preview && (hpDamage + abs) > 0 && typeof DamageMeter !== 'undefined') DamageMeter.recordDamage(hpDamage + abs, card?.name || 'Attack', 'cards');
                 if (!ctx.preview && finalDmg >= 15 && typeof UXPolish !== 'undefined') UXPolish.rumble('heavy');
                 if(ctx.preview){
                     if (hpDamage>0 && Dojo.soloActive() && S.enemy.notes)S.enemy.notes--;
