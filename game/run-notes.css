@@ -1,0 +1,10 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXVII — VETERAN STRATEGY NOTEBOOK & RUN SCRATCHPAD
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.rn-modal) { width: min(780px, 95vw); max-width: min(780px, 95vw); }
+.rn-modal { display: grid; gap: .48rem; }
+.rn-chips { display: flex; flex-wrap: wrap; gap: .34rem; }
+.rn-chips button { padding: .28rem .58rem; border-radius: 999px; border: 1px solid rgba(255,214,120,.38); background: rgba(255,214,120,.12); color: #fff2c4; font: 700 .65rem 'JetBrains Mono', monospace; cursor: pointer; }
+.rn-ta { width: 100%; height: 220px; box-sizing: border-box; resize: vertical; padding: .58rem .72rem; border-radius: 10px; border: 1px solid rgba(255,214,120,.34); background: rgba(8,12,20,.94); color: #edf4fc; font: 500 .76rem/1.48 'JetBrains Mono', monospace; }
+.rn-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font: 600 .66rem 'JetBrains Mono', monospace; color: #a8bbd2; }
+.rn-clr { padding: .28rem .58rem; border-radius: 7px; border: 1px solid rgba(255,134,134,.45); background: rgba(140,32,40,.32); color: #ffc8c8; font: 700 .64rem 'JetBrains Mono', monospace; cursor: pointer; }

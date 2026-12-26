@@ -10,6 +10,7 @@
         // Progression & Builds
         { id: 'hub_favorites', cat: 'progression', icon: '⭐', name: 'Pinned Favorites Dock',     desc: '70-Wave Quick-Launch Dock · Pin up to 12 Favorite Tools', run: () => HubFavorites?.openModal?.() },
         { id: 'centennial_hall', cat: 'progression', icon: '🏆', name: 'Wave C (100!) Museum',    desc: 'Centennial Inventory Wall & 1200×675 HD Certificate PNG', run: () => CentennialHall?.openModal?.() },
+        { id: 'titan_hub',     cat: 'progression', icon: '⚡', name: '90-Wave Titan Launchpad',   desc: 'Road to 100 Giga-Waves · 6 Instant-Action Quick-Plays', run: () => TitanHub?.openModal?.() },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'skin_wardrobe', cat: 'progression', icon: '🎭', name: 'Hero Skin Wardrobe (5/5)',  desc: 'Compare Live Portraits, Perks, Ascension & 1-Click Equip', run: () => SkinWardrobe?.openModal?.() },
         { id: 'loadout_presets', cat: 'progression', icon: '🧳', name: '4-Slot Loadout Presets',  desc: 'Save & 1-Click Swap Skin + Weapon + Duo + Ultimate + Frame', run: () => LoadoutPresets?.openModal?.() },
@@ -38,6 +39,7 @@
         { id: 'card_mastery',  cat: 'deck', icon: '🌟', name: 'Royal Card Mastery Foils',  desc: 'Lifetime Play Ranks & Gold / ✦ Mythic Prismatic Foils', run: () => CardMastery?.openModal?.() },
         { id: 'blueprints',    cat: 'deck', icon: '📐', name: 'Deck Blueprints Vault',     desc: 'Load 12-card Archetypes or share PQBP: codes', run: () => DeckBlueprints?.openModal?.() },
         { id: 'card_codex',    cat: 'deck', icon: '📚', name: '81-Card Encyclopedia',      desc: 'Search & inspect all 81 cards with bespoke SVG art', run: () => CardCodex?.openModal?.() },
+        { id: 'tier_list',     cat: 'deck', icon: '🏆', name: 'Live 81-Card Tier List',    desc: 'Dynamic S+/S/A/B Card Rankings Scored to Your Live Build', run: () => TierList?.openModal?.('all', S) },
         { id: 'weakness_atlas', cat: 'deck', icon: '🎯', name: '24-Foe Weakness Atlas',    desc: 'Poise Shields, Weaknesses & Live In-Deck Counter Matches', run: () => WeaknessAtlas?.openModal?.('all') },
         { id: 'sealed',        cat: 'deck', icon: '🎴', name: 'Sealed Gauntlet Draft',     desc: 'Draft a custom 12-card deck from scratch (+45 ATP)', run: () => SealedDraft?.start?.(S) },
         { id: 'fusion',        cat: 'deck', icon: '⚗️', name: 'Cursed Relic Fusion Forge', desc: 'Fuse 2 Run Charms into 1 Mythic Hybrid Relic', run: () => RelicFusion?.openModal?.(S) },
@@ -51,6 +53,8 @@
         // Archives, Lore & Replay
         { id: 'lore',          cat: 'archive', icon: '📖', name: 'Lore & 9/9 Affinity Bonds', desc: '45 Campfire Story Cutscenes & 6 World Chronicles', run: () => AffinityCodex?.openModal?.('bonds') },
         { id: 'jukebox',       cat: 'archive', icon: '🎵', name: 'FF9 Chapel Jukebox [J]',    desc: 'Audition & Pin 12 FF9 Lofi Themes + 8 Summon Motifs', run: () => Jukebox?.openModal?.() },
+        { id: 'foley_board',   cat: 'archive', icon: '🥁', name: '12-Pad Foley Soundboard',   desc: 'Audition Organic Battle SFX & Live Master Volume Control', run: () => FoleyBoard?.openModal?.() },
+        { id: 'run_notes',     cat: 'archive', icon: '📝', name: 'Veteran Strategy Notes',    desc: 'Persistent Run Scratchpad + Quick-Insert Seed/Deck/PB', run: () => RunNotes?.openModal?.() },
         { id: 'field_manual',  cat: 'archive', icon: '📘', name: 'Combat Field Manual [H]',   desc: 'Pro-Tip Strategy Chapters & 5 Tactical Drills (+XP)', run: () => FieldManual?.openModal?.() },
         { id: 'keyword_glossary', cat: 'archive', icon: '📖', name: '18-Term Keyword Glossary', desc: 'Exact Combat Math Formulas, Multipliers & Stacking Rules', run: () => KeywordGlossary?.openModal?.() },
         { id: 'event_codex',   cat: 'archive', icon: '❓', name: '12-Event Mystery Almanac',  desc: 'All 12 Mystery Rooms & 36 Risk/Safe/Magic Branch Outcomes', run: () => EventCodex?.openModal?.() },
@@ -155,7 +159,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 67 Veteran systems across 86 Giga-Waves (VFX Studio, 8-Combo Dojo, Scaling Matrix, Unlock Radar & more)!';
+            btn.title = 'Universal Command Hub [K] — Search & launch all 71 Veteran systems across 90 Giga-Waves (90-Wave Titan, Tier List, Notes, Foley Board & more)!';
         },
 
         openModal(cat = 'all') {
@@ -171,7 +175,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 67 Veteran systems (e.g. VFX, Combo Dojo, Scaling, Radar, Jukebox, Solver)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 71 Veteran systems (e.g. Titan, Tier List, Notes, Foley, Jukebox, Solver)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

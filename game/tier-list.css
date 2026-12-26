@@ -1,0 +1,20 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXVI — DYNAMIC 81-CARD TACTICAL TIER LIST
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.tl-modal) { width: min(880px, 95vw); max-width: min(880px, 95vw); }
+.tl-modal { display: grid; gap: .48rem; }
+.tl-tabs { display: flex; flex-wrap: wrap; gap: .32rem; }
+.tl-tab { padding: .28rem .6rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(12,17,28,.88); color: #cbd7e7; font: 700 .65rem 'JetBrains Mono', monospace; cursor: pointer; }
+.tl-tab.is-on { background: #ffd066; color: #1a0f04; border-color: #fff2b8; }
+.tl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: .38rem; max-height: 350px; overflow-y: auto; padding-right: 4px; }
+.tl-card { display: grid; gap: .18rem; padding: .42rem .52rem; border-radius: 9px; background: rgba(11,16,28,.92); border: 1px solid rgba(255,255,255,.12); }
+.tl-card.is-Sp { border-color: rgba(255,212,102,.52); }
+.tl-card.is-S { border-color: rgba(104,220,255,.4); }
+.tl-card.is-in { background: rgba(24,78,56,.26); border-color: #72f2b4; }
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; }
+.tl-head strong { font: 800 .72rem 'Cinzel', serif; color: #ffe48a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-tbadge { font: 900 .62rem 'JetBrains Mono', monospace; padding: .08rem .36rem; border-radius: 999px; background: rgba(255,208,102,.18); color: #fff2b8; flex-shrink: 0; }
+.tl-meta { display: flex; justify-content: space-between; font: 700 .59rem 'JetBrains Mono', monospace; color: #9cb4ce; }
+.tl-meta b { color: #7ef2b2; }
+.tl-card small { font: 500 .63rem/1.32 'Inter', sans-serif; color: #cedae8; }
+@media (max-width: 720px) { .tl-grid { grid-template-columns: 1fr; } }

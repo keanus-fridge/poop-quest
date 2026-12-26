@@ -1,0 +1,28 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXIX — 90-WAVE TITAN LAUNCHPAD & ROAD TO 100 GIGA-WAVES
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.th90-modal) { width: min(860px, 95vw); max-width: min(860px, 95vw); }
+.th90-modal { display: grid; gap: .52rem; }
+.th90-hero {
+    display: grid; gap: .38rem; padding: .58rem .74rem; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255,208,102,.24), rgba(104,220,255,.14), rgba(12,17,30,.96));
+    border: 1px solid rgba(255,214,120,.58);
+}
+.th90-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem; }
+.th90-head strong { font: 900 .92rem 'Cinzel', serif; color: #fff4c6; }
+.th90-head span { font: 800 .64rem 'JetBrains Mono', monospace; color: #7ef2b2; }
+.th90-bar { height: 9px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.th90-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd066, #72f2b4, #68dcff); }
+.th90-pills { display: flex; flex-wrap: wrap; gap: .32rem; font: 700 .62rem 'JetBrains Mono', monospace; color: #dbe8f6; }
+.th90-pills span { padding: .14rem .44rem; border-radius: 999px; background: rgba(0,0,0,.34); border: 1px solid rgba(255,214,120,.26); }
+.th90-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
+.th90-tile {
+    display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: .5rem; text-align: left;
+    padding: .5rem .62rem; border-radius: 10px; cursor: pointer;
+    background: rgba(11,16,28,.92); border: 1px solid rgba(255,214,120,.26); color: inherit;
+}
+.th90-tile:hover { border-color: #ffd066; background: rgba(255,208,102,.14); }
+.th90-tile span { font-size: 1.3rem; text-align: center; }
+.th90-tile strong { display: block; font: 800 .76rem 'Cinzel', serif; color: #ffe58e; }
+.th90-tile small { font: 500 .65rem 'Inter', sans-serif; color: #c8d6e6; }
+@media (max-width: 680px) { .th90-grid { grid-template-columns: 1fr; } }
