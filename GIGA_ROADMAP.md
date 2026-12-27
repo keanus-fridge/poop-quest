@@ -622,3 +622,15 @@
   - 3 parallax depth planes (distant slow, mid angled, foreground bokeh) with mouse-parallax offset across 5 auto-detected biome presets (`sakura_storm`, `cathedral_ash`, `sewer_squall`, `abyssal_embers`, `astral_snow`) + sky lightning flash!
 - [x] **Wave CCXXIV — 🎬 195/200 Giga-Wave Director's Cut Grand Cinema Command Deck (`game/director-cut-command-deck.js`, `.css`)**
   - Tracks **195 / 200 Giga-Waves (97.5%)** — only **5 Giga-Waves** to **200 Giga-Waves** — with live Cut-In/Threat/Lightning triggers, 5 live 3D Weather preset buttons & downloadable **1200×675 HD Plum-Gold Plaque PNG** (`176` live tools)!
+
+---
+
+## SEASON II · ACT XLIV — 👑 EPOCH IX ACT 4/5: 180-SYSTEM VANGUARD & 199/200 GIGA-WAVES — 100% COMPLETE! (44 Acts · 199/200 Giga-Waves · 180 Systems!)
+- [x] **Wave CCXXV — Live FF9 Dark-Fantasy Acoustic Pulse Visualizer (`game/combat-audio-visualizer.js`, `.css`)**
+  - 24 gilded-indigo harmonic bars along the bottom hairline of `#s-fight .f-arena`, spiking live with `SFX.play` and card clicks (zero WebAudio crash risk, reduced-motion safe)!
+- [x] **Wave CCXXVI — Holographic Foil Shimmer, Rarity Corner Glints & Card-Role Borders (`game/card-rarity-aura.js`, `.css`)**
+  - Role-coded rims (`Guard` teal, `Strike` ember, `0-Cost` emerald, `Rare` royal violet, `Etched (+)` gilded prisms + `✦` corner glints) using `::before` cleanly alongside `CardHandCinema`!
+- [x] **Wave CCXXVII — Full-Arena Boss Phase II / III Environmental Metamorphosis (`game/boss-phase-arena-morph.js`, `.css`)**
+  - Eclipse wash + glowing SVG floor-fissure cracks hooked non-invasively onto `BossPhases.trigger` & auto-cleared on `G.startFight`!
+- [x] **Wave CCXXVIII — 👑 180-System Vanguard & 199/200 Final Approach Hub (`game/vanguard-180-hub.js`, `.css`)**
+  - Tracks **199 / 200 Giga-Waves (99.5%)** — **ONLY 1 GIGA-WAVE TO 200!!** — with live 4-domain distribution (`48+50+35+47=180`), `🎲 180 Roulette`, Phase II morph/pulse triggers & **1200×675 HD Obsidian-Gold Crest PNG**!

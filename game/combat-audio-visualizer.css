@@ -1,0 +1,42 @@
+/* Wave CCXXV — Live FF9 Dark-Fantasy Acoustic Pulse Visualizer */
+
+.cav-bar-strip {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    transform: translateX(-50%);
+    width: min(280px, 38%);
+    height: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    pointer-events: none;
+    z-index: 6;
+    opacity: 0.72;
+}
+
+.cav-bar-strip.is-off {
+    display: none;
+}
+
+.cav-bar {
+    display: block;
+    width: 4px;
+    height: 3px;
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(0deg, rgba(112, 92, 180, 0.35), rgba(246, 206, 118, 0.9));
+    transition: height 0.09s ease-out;
+}
+
+.cav-bar-strip[data-tint="crimson"] .cav-bar {
+    background: linear-gradient(0deg, rgba(140, 28, 48, 0.4), rgba(255, 116, 92, 0.92));
+}
+
+.cav-bar-strip[data-tint="cyan"] .cav-bar {
+    background: linear-gradient(0deg, rgba(24, 92, 128, 0.4), rgba(108, 240, 224, 0.92));
+}
+
+html.user-reduced-motion .cav-bar {
+    transition: none !important;
+}

@@ -1,0 +1,66 @@
+/* Wave CCXXVII — Full-Arena Environmental Metamorphosis on Boss Phase II & Phase III */
+
+.bpam-morph-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.48s ease;
+}
+
+.bpam-morph-layer.is-phase2,
+.bpam-morph-layer.is-phase3 {
+    opacity: 1;
+}
+
+.bpam-wash {
+    position: absolute;
+    inset: 0;
+}
+
+.bpam-morph-layer.is-phase2 .bpam-wash {
+    background:
+        radial-gradient(ellipse at 68% 36%, rgba(255, 118, 56, 0.18), transparent 58%),
+        linear-gradient(180deg, rgba(64, 16, 28, 0.22) 0%, transparent 45%, rgba(246, 146, 52, 0.14) 100%);
+}
+
+.bpam-morph-layer.is-phase3 .bpam-wash {
+    background:
+        radial-gradient(ellipse at 66% 32%, rgba(212, 46, 255, 0.24), transparent 58%),
+        linear-gradient(180deg, rgba(46, 8, 28, 0.34) 0%, transparent 44%, rgba(255, 58, 72, 0.2) 100%);
+}
+
+.bpam-fissures-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.72;
+}
+
+.bpam-morph-layer.is-phase2 .bpam-fissures-svg path {
+    stroke: #ffb35c;
+    filter: drop-shadow(0 0 8px rgba(255, 118, 46, 0.85));
+}
+
+.bpam-morph-layer.is-phase3 .bpam-fissures-svg path {
+    stroke: #ff628c;
+    filter: drop-shadow(0 0 12px rgba(226, 62, 255, 0.92));
+}
+
+.bpam-morph-layer.is-phase2 .bpam-fissures-svg,
+.bpam-morph-layer.is-phase3 .bpam-fissures-svg {
+    animation: bpamGlowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes bpamGlowPulse {
+    0%, 100% { opacity: 0.56; }
+    50% { opacity: 0.94; }
+}
+
+html.user-reduced-motion .bpam-morph-layer.is-phase2 .bpam-fissures-svg,
+html.user-reduced-motion .bpam-morph-layer.is-phase3 .bpam-fissures-svg {
+    animation: none !important;
+}
