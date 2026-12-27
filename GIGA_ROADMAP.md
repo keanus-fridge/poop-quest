@@ -838,3 +838,15 @@
   - Brass compass rims, teal-gold arcane glass glow & hover lift across `#s-corridor .scouter-hud`, `.scouter-view` & `#btn-corr-dash`!
 - [x] **Wave CCXCVI (`296/300!`) — 🚀 Epoch XIII Launch Vanguard (`game/epoch13-vanguard.js`, `.css`)**
   - Tracks **248/250 Live Systems (`99.2%` — ONLY 2 LEFT!) · 296/300 Waves (ONLY 4 TO `WAVE CCC / 300`!) · 61 Acts · 267 Giga-Waves · `65 + 50 + 35 + 98 = 248`** with `🎲 248-Tool Roulette` & **1200×675 HD Imperial Crimson-Obsidian & Solar-Gold Countdown Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXII — 🏆 TRICENTENNIAL `WAVE CCC (300!!)` & `250+` LIVE SYSTEMS (`252` · `101` MODES!) — 100% COMPLETE! (62 Acts · 271 Giga-Waves · 252 Live Systems!)
+- [x] **Wave CCXCVII — Hero Level Crest Cinema (`game/level-tag-cinema.js`, `.css`)**
+  - Tiered `lv1 / lv2 / lv3 / apex` metallic badges & level-up flare on `#hero-level-tag` (hooked on `G.refreshVitals`, reduced-motion safe)!
+- [x] **Wave CCXCVIII — Ultimate & Fight-Intro Caption Theater (`game/ultimate-caption-cinema.js`, `.css`)**
+  - Gilded bevels & sun-gold typography across `#ultimate-cinematic .fn-caption`, `.fn-title`, `.fn-kicker`, `#ultimate-result` & `#fight-intro`!
+- [x] **Wave CCXCIX — Gilded Milestone & Achievement Toast Polish (`game/achievement-toast-cinema.js`, `.css`)**
+  - Antique-gold hairline frames, top inset gleam & subtle elevation across `#ach-container > *`, `.ach-toast` & milestone toasts!
+- [x] **Wave CCC (`300!!`) — 🏆 Tricentennial Wave 300 & 250+ Monument (`game/tricentennial-300-hall.js`, `.css`)**
+  - Crowns **`WAVE CCC (300!!)` · `252` Live Systems (`250+!!`) · `101` Modes (`100+!!`) · `62` Complete Acts · `271` Giga-Waves (`66 + 50 + 35 + 101 = 252`)** with `🎲 252-Tool Roulette` & **1200×675 HD Imperial Sun-Gold & Marble-Ivory Monument PNG**!

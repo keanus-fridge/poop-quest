@@ -51,6 +51,7 @@
         { id: 'vanguard_240_hub', cat: 'progression', icon: '👑', name: '240/240 Systems Crown Hall', desc: 'Act LIX · 240 Live Systems Crowned, 259 Giga-Waves, Wave 288 & PNG', run: () => Vanguard240Hub?.openModal?.() },
         { id: 'epoch12_finale_60', cat: 'progression', icon: '💎', name: '60-Act Diamond Jubilee (12 Epochs)', desc: 'Act LX · 12 Epochs Sealed (I–XII ✓), 263 Giga-Waves, 244 Tools & PNG', run: () => Epoch12Finale60?.openModal?.() },
         { id: 'epoch13_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XIII · 248/250 Countdown', desc: 'Act LXI · Only 2 Tools to 250 & 4 Waves to Wave 300 (CCC!) + PNG', run: () => Epoch13Vanguard?.openModal?.() },
+        { id: 'tricentennial_300_hall', cat: 'progression', icon: '🏆', name: 'Wave 300 (CCC!) & 250+ Monument', desc: 'Act LXII · Tricentennial Wave 300, 252 Live Systems (101 Modes!) & PNG', run: () => Tricentennial300Hall?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -261,7 +262,10 @@
         { id: 'hud_telemetry_polish', cat: 'modes', icon: '✨', name: 'Tactile Keycap & HUD Bar Polish', desc: 'Brass Inset Bevels & Keycap Depth Across All Combat HUD Controls', run: () => { HudTelemetryPolish?.pulseBar?.(); Epoch12Finale60?.openModal?.(); } },
         { id: 'ascension_badge_cinema', cat: 'modes', icon: '♜', name: 'Ascension Tier Badge Cinema', desc: 'Tiered Emerald/Sapphire/Gold/Crimson Apex Glow on #ascension-fight-badge', run: () => { AscensionBadgeCinema?.previewApex?.(); } },
         { id: 'combo_banner_cinema', cat: 'modes', icon: '🔥', name: 'Combo Callout Kinetic Pop FX', desc: 'Dark-Fantasy Ember Glow & Kinetic Scale Pop on #combo-text', run: () => { ComboBannerCinema?.previewCombo?.(); } },
-        { id: 'corridor_scouter_fx', cat: 'modes', icon: '🧭', name: 'Corridor Arcane Scouter FX', desc: 'Brass Compass Rims, Teal Glass Glow & Dash Lift on #s-corridor', run: () => { CorridorScouterFx?.pulseScouter?.(); Epoch13Vanguard?.openModal?.(); } }
+        { id: 'corridor_scouter_fx', cat: 'modes', icon: '🧭', name: 'Corridor Arcane Scouter FX', desc: 'Brass Compass Rims, Teal Glass Glow & Dash Lift on #s-corridor', run: () => { CorridorScouterFx?.pulseScouter?.(); Epoch13Vanguard?.openModal?.(); } },
+        { id: 'level_tag_cinema', cat: 'modes', icon: '⭐', name: 'Hero Level Crest Cinema', desc: 'Tiered Level-Up Flare & Apex Sun-Gold Crest on #hero-level-tag', run: () => { LevelTagCinema?.previewLevelUp?.(); } },
+        { id: 'ultimate_caption_cinema', cat: 'modes', icon: '🎬', name: 'Ultimate & Intro Caption Theater', desc: 'Gilded Bevels & Sun-Gold Typography Across Ultimate & Intro Banners', run: () => { UltimateCaptionCinema?.pulseCaption?.(); } },
+        { id: 'achievement_toast_cinema', cat: 'modes', icon: '🏅', name: 'Gilded Milestone Toast Polish', desc: 'Antique-Gold Hairline Frames & Gleam Across Achievement Toasts', run: () => { AchievementToastCinema?.pulseToast?.(); Tricentennial300Hall?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -336,7 +340,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Epoch XIII · 248/250 Systems · 296/300 Waves!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🏆 WAVE 300 [CCC!] · 252 Live Systems · 271 Giga-Waves!)`;
         },
 
         openModal(cat = 'all') {

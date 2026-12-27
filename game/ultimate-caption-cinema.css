@@ -1,0 +1,49 @@
+/* Wave CCXCVIII — Ultimate & Fight-Intro Caption Theater */
+
+html.ucc-enhanced #ultimate-cinematic .fn-caption,
+html.ucc-enhanced #fight-intro {
+    border: 1px solid rgba(255, 224, 146, 0.56);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.28),
+        0 10px 30px rgba(0, 0, 0, 0.52),
+        0 0 22px rgba(245, 194, 76, 0.22);
+}
+
+html.ucc-enhanced #ultimate-cinematic .fn-title,
+html.ucc-enhanced #fight-intro-title {
+    color: #fff6da;
+    text-shadow:
+        0 2px 0 rgba(22, 14, 4, 0.92),
+        0 0 20px rgba(255, 214, 102, 0.52);
+    letter-spacing: 0.08em;
+}
+
+html.ucc-enhanced #ultimate-cinematic .fn-kicker {
+    color: #ffe298;
+    letter-spacing: 0.18em;
+}
+
+html.ucc-enhanced #ultimate-result {
+    text-shadow: 0 0 16px rgba(255, 224, 134, 0.48);
+}
+
+html.ucc-enhanced.ucc-pulse #ultimate-cinematic .fn-caption,
+html.ucc-enhanced.ucc-pulse #fight-intro {
+    animation: uccTheaterGlow 0.46s ease-out both;
+}
+
+@keyframes uccTheaterGlow {
+    0% {
+        border-color: rgba(255, 246, 206, 0.96);
+        box-shadow: 0 0 32px rgba(255, 214, 98, 0.55), inset 0 1px 0 rgba(255, 252, 232, 0.58);
+    }
+    100% {
+        border-color: rgba(255, 224, 146, 0.56);
+        box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.28), 0 10px 30px rgba(0, 0, 0, 0.52);
+    }
+}
+
+html.user-reduced-motion.ucc-enhanced.ucc-pulse #ultimate-cinematic .fn-caption,
+html.user-reduced-motion.ucc-enhanced.ucc-pulse #fight-intro {
+    animation: none !important;
+}
