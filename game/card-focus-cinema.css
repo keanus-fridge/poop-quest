@@ -1,0 +1,17 @@
+/* Wave CCLVII — Card Hover Magnetic Depth & Sibling Dimming */
+
+#hand-area.cfc-enhanced:has(.card:hover) .card:not(:hover) {
+    opacity: 0.86;
+    filter: saturate(0.88);
+    transition: opacity 0.16s ease, filter 0.16s ease;
+}
+
+#hand-area.cfc-enhanced .card:hover,
+#hand-area.cfc-enhanced .card.cfc-spotlight {
+    border-color: rgba(255, 224, 134, 0.92) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 18px rgba(255, 214, 112, 0.34) !important;
+}
+
+html.user-reduced-motion #hand-area.cfc-enhanced:has(.card:hover) .card:not(:hover) {
+    transition: none !important;
+}

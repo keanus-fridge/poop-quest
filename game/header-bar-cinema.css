@@ -1,0 +1,26 @@
+/* Wave CCLIX — Top Tactical Header Bar Cohesion & Turn-Advance Pulse */
+
+.hbc-polished#plan-turn,
+.hbc-polished#limit-table {
+    box-shadow: 0 0 0 1px rgba(242, 206, 122, 0.16) inset;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hbc-polished#plan-turn:hover,
+.hbc-polished#limit-table:hover {
+    border-color: rgba(255, 224, 138, 0.65);
+    box-shadow: 0 0 10px rgba(246, 202, 102, 0.24);
+}
+
+#hud-turn.hbc-turn-pop {
+    animation: hbcTurnPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hbcTurnPop {
+    0%   { color: #fff2be; text-shadow: 0 0 12px rgba(255, 214, 110, 0.85); }
+    100% { text-shadow: none; }
+}
+
+html.user-reduced-motion #hud-turn.hbc-turn-pop {
+    animation: none !important;
+}

@@ -718,3 +718,15 @@
   - Gilded inner bevel on `#party-ultimate-dock` & `#open-battle-log`, hover lift on `#btn-end-turn`, and 300ms gold log-entry flashes!
 - [x] **Wave CCLVI (`256 = 2⁸!!`) — 🌌 Epoch XI Launch Vanguard Hall (`game/epoch11-vanguard.js`, `.css`)**
   - Tracks **227 / 250 Giga-Waves (90.8%)** & **208 Live Systems** with live Rim/Intent/Log audition triggers, `🎲 208-Tool Roulette` & **1200×675 HD Astral Emerald-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT LII — 🌟 EPOCH XI ACT 2/5: 52-ACT FULL DECK & WAVE CCLX (`260!!`) — 100% COMPLETE! (52 Acts · 231/250 Giga-Waves [92.4%] · 212 Live Systems!)
+- [x] **Wave CCLVII — Card Hover Magnetic Depth & Sibling Dimming (`game/card-focus-cinema.js`, `.css`)**
+  - Clean `:has(.card:hover)` sibling softening + gilded spotlight rim on `#hand-area` without conflicting with `CardHandCinema` or `CardRarityAura`!
+- [x] **Wave CCLVIII — Gut Dungeon Map Node Constellation Glow & Boss Pulse (`game/map-constellation-fx.js`, `.css`)**
+  - Luminous golden path glow & 420ms wave pulse across `#map-svg` / `#map-nodes` on `#s-map`!
+- [x] **Wave CCLIX — Top Tactical Header Bar Cohesion & Turn-Advance Pulse (`game/header-bar-cinema.js`, `.css`)**
+  - Metallic hairline bevels on `#plan-turn` / `#limit-table` & 320ms gold sheen on `#hud-turn` changes!
+- [x] **Wave CCLX (`260!!`) — 🌟 52-Act Full Deck & Wave 260 Milestone Hall (`game/epoch11-wave260-hall.js`, `.css`)**
+  - Tracks **231 / 250 Giga-Waves (92.4%)** & **212 Live Systems** with Focus/Map/Header audition triggers, `🎲 212-Tool Roulette` & **1200×675 HD Royal Amethyst-Gold Plaque PNG**!

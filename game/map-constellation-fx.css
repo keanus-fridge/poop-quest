@@ -1,0 +1,21 @@
+/* Wave CCLVIII — Gut Dungeon Map Node Constellation Glow & Boss Pulse */
+
+#s-map.mcf-active-map #map-svg line,
+#s-map.mcf-active-map #map-svg path {
+    filter: drop-shadow(0 0 4px rgba(246, 204, 108, 0.34));
+}
+
+#map-svg.mcf-pulse,
+#map-nodes.mcf-pulse {
+    animation: mcfWave 0.42s ease-out;
+}
+
+@keyframes mcfWave {
+    0%   { filter: brightness(1.32) drop-shadow(0 0 12px rgba(255, 224, 128, 0.56)); }
+    100% { filter: brightness(1); }
+}
+
+html.user-reduced-motion #map-svg.mcf-pulse,
+html.user-reduced-motion #map-nodes.mcf-pulse {
+    animation: none !important;
+}

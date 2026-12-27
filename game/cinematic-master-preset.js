@@ -56,6 +56,8 @@
             this._toggle(window.DeckPileCinema, true);
             this._toggle(window.IntentUrgencyCinema, true);
             this._toggle(window.CombatDockPolish, true);
+            this._toggle(window.CardFocusCinema, true);
+            this._toggle(window.HeaderBarCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -65,6 +67,7 @@
             this._toggle(window.BanterFrameCinema, !isCrisp);
             this._toggle(window.AftermathScreenCinema, !isCrisp);
             this._toggle(window.FighterRimlightFx, !isCrisp);
+            this._toggle(window.MapConstellationFx, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);
