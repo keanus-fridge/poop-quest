@@ -790,3 +790,15 @@
   - 4 whisper-thin 16px gilded diorama corner brackets framing `#s-fight .f-arena` with zero HUD overlap!
 - [x] **Wave CCLXXX (`280!!`) — 💎 250+ Giga-Waves Quarter-Millennium Grand Hall (`game/quarter-millennium-250-hall.js`, `.css`)**
   - Crowns **251 Giga-Waves (`250+!!`) · 57 Complete Acts · Wave CCLXXX (280) · `61 + 50 + 35 + 86 = 232` Live Systems** with `🎲 232-Tool Roulette` & **1200×675 HD Royal Platinum-Gold Monument PNG**!
+
+---
+
+## SEASON II · ACT LVIII — 🔥 EPOCH XII ACT 3/5: `255` GIGA-WAVES (`0xFF!!`) & `236 / 240` LIVE SYSTEMS (`98.3%`) — 100% COMPLETE! (58 Acts · 255 Giga-Waves · 236/240 Live Systems!)
+- [x] **Wave CCLXXXI — Shop & Victory Loot Card Rim Cinema (`game/shop-loot-cinema.js`, `.css`)**
+  - Parchment-gold hover rims, inset sheen & shimmer pulse across `#victory-loot > *`, `.shop-item`, `.loot-card`, `.reward-card` & `#throne-shop-message` (`slc-enhanced` toggle, reduced-motion safe)!
+- [x] **Wave CCLXXXII — Vulnerable & Staggered Enemy Target Reticle FX (`game/vulnerable-reticle-fx.js`, `.css`)**
+  - Dual counter-rotating crimson-gold SVG target reticle `#vrf-reticle-fx` over `#enemy-box` when enemy is vulnerable, scanned, staggered, or poise `0` (hooked on `G.refreshVitals`)!
+- [x] **Wave CCLXXXIII — Hero Weapon Evolution Tier Aura (`game/weapon-evo-aura.js`, `.css`)**
+  - Reactive `Mk I` (copper), `Mk II` (tempered gold) & `✦ ASCENDED` (prismatic rose-gold) metallic aura badges on `#hero-weapon-label` (synced via `WeaponEvolution.ensure` & `G.refreshVitals`)!
+- [x] **Wave CCLXXXIV (`284!`) — 🔥 255 Giga-Waves (`0xFF`) Vanguard Hall (`game/epoch12-vanguard-255.js`, `.css`)**
+  - Crowns **255 Giga-Waves (`0xFF` Full 8-Bit Byte!) · 58 Complete Acts · Wave CCLXXXIV (284) · `62 + 50 + 35 + 89 = 236/240` Live Systems (`98.3%` — only 4 to 240!)** with `🎲 236-Tool Roulette` & **1200×675 HD Royal Obsidian-Copper Plaque PNG**!

@@ -47,6 +47,7 @@
         { id: 'epoch11_finale_55', cat: 'progression', icon: '💎', name: '55-Act Emerald Jubilee (11 Epochs)', desc: 'Act LV · 11 Epochs Sealed (I–XI ✓), 243/250 Giga-Waves, 224 Tools & PNG', run: () => Epoch11Finale55?.openModal?.() },
         { id: 'epoch12_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XII · 247/250 Countdown', desc: 'Act LVI · 98.8% to 250 Giga-Waves (Only 3 Left!), 228 Tools & PNG', run: () => Epoch12Vanguard?.openModal?.() },
         { id: 'quarter_millennium_250_hall', cat: 'progression', icon: '💎', name: '250+ Giga-Waves Grand Hall', desc: 'Act LVII · Quarter-Millennium (251 Waves!), Wave 280, 232 Tools & PNG', run: () => QuarterMillennium250Hall?.openModal?.() },
+        { id: 'epoch12_vanguard_255', cat: 'progression', icon: '🔥', name: '255 Giga-Waves (0xFF) Vanguard', desc: 'Act LVIII · Full 8-Bit Byte (0xFF!), Wave 284, 236/240 Tools (98.3%) & PNG', run: () => Epoch12Vanguard255?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -245,7 +246,10 @@
         { id: 'tactile_focus_polish', cat: 'modes', icon: '✨', name: 'Unified Tactile & Focus Rings', desc: 'Gilded :focus-visible Accessibility Rings & Micro-Press Feedback', run: () => { TactileFocusPolish?.apply?.(); Epoch12Vanguard?.openModal?.(); } },
         { id: 'overdrive_sparks_fx', cat: 'modes', icon: '✨', name: 'Overdrive 3+ Chain Spark Shower', desc: '12 Golden-Diamond Sparks Falling Across Arena on 3+ Card Chains', run: () => { OverdriveSparksFx?.burst?.(); } },
         { id: 'turn_refill_cinema', cat: 'modes', icon: '⚡', name: 'Energy Refill & Dawn Sweep', desc: 'Cyan-Gold Refill Gleam on #chip-nrg When Turn Energy Restores', run: () => { TurnRefillCinema?.pulseRefill?.(); } },
-        { id: 'quarter_millennium_aura', cat: 'modes', icon: '🏛️', name: '250th-Wave Arena Corner Filigree', desc: 'Collector-Edition Gilded Diorama Brackets Framing the Combat Stage', run: () => { QuarterMillenniumAura?.pulseCorners?.(); QuarterMillennium250Hall?.openModal?.(); } }
+        { id: 'quarter_millennium_aura', cat: 'modes', icon: '🏛️', name: '250th-Wave Arena Corner Filigree', desc: 'Collector-Edition Gilded Diorama Brackets Framing the Combat Stage', run: () => { QuarterMillenniumAura?.pulseCorners?.(); QuarterMillennium250Hall?.openModal?.(); } },
+        { id: 'shop_loot_cinema', cat: 'modes', icon: '🛒', name: 'Shop & Loot Card Rim Cinema', desc: 'Parchment-Gold Hover Rims & Sheen Across Victory & Shop Loot Cards', run: () => { ShopLootCinema?.pulseLoot?.(); } },
+        { id: 'vulnerable_reticle_fx', cat: 'modes', icon: '🎯', name: 'Vulnerable Target Reticle FX', desc: 'Rotating Crimson-Gold SVG Reticle When Enemy Is Exposed or Staggered', run: () => { VulnerableReticleFx?.previewReticle?.(); } },
+        { id: 'weapon_evo_aura', cat: 'modes', icon: '⚔️', name: 'Weapon Evolution Tier Aura', desc: 'Mk I / Mk II / Ascended Metallic Glow on Hero Weapon Badge', run: () => { WeaponEvoAura?.previewAscended?.(); Epoch12Vanguard255?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -320,7 +324,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 250+ Giga-Waves Quarter-Millennium · 57 Acts · 232 Systems!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 255 Giga-Waves [0xFF] · 58 Acts · 236/240 Systems!)`;
         },
 
         openModal(cat = 'all') {

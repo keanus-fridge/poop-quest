@@ -65,6 +65,8 @@
             this._toggle(window.CardAffordCinema, true);
             this._toggle(window.TactileFocusPolish, true);
             this._toggle(window.TurnRefillCinema, true);
+            this._toggle(window.VulnerableReticleFx, true);
+            this._toggle(window.WeaponEvoAura, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -81,6 +83,7 @@
             this._toggle(window.BossLetterboxFx, !isCrisp);
             this._toggle(window.KoFinisherPulse, !isCrisp);
             this._toggle(window.QuarterMillenniumAura, !isCrisp);
+            this._toggle(window.ShopLootCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);
