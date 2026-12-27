@@ -958,3 +958,15 @@
   - Curatorial midnight-azure & antique-gold frames + hover illumination across `#fame-museum`, `#museum-grid > *` & `#museum-note`!
 - [x] **Wave CCCXXXVI (`336!`) — 🚀 Epoch XV Launch Vanguard (`game/epoch15-vanguard.js`, `.css`)**
   - Launches **Epoch XV (Act 1/5)** tracking **`288/300` Live Systems (`96.0%` — ONLY 12 TO 300!) · `75` Progression · `307` Giga-Waves · `71` Complete Acts · `75 + 50 + 35 + 128 = 288`**, `🎲 288-Tool Roulette` & **1200×675 HD Imperial Astral-Azure, Midnight-Cerulean & Solar-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXXII — 🌟 WAVE `CCCXL (340!!)` · `292/300` LIVE SYSTEMS (`97.3%` — ONLY 8 TO 300!!) · `311` GIGA-WAVES (`310+!`) · `72` ACTS (`131` MODES!) — 100% COMPLETE!
+- [x] **Wave CCCXXXVII (`337!`) — Gut Dungeon Map Header & Route Controls Cinema (`game/map-header-cinema.js`, `.css`)**
+  - Jade-copper headline glow & antique-copper tool buttons across `#s-map .map-hdr h2`, `#map-status`, `.route-tools .map-bestiary` & `#save-return`!
+- [x] **Wave CCCXXXVIII (`338!`) — Descent Breach Profile & Stats Cinema (`game/breach-profile-cinema.js`, `.css`)**
+  - Copper-jade elevation & glow across `#s-breach .breach-heading .b-top`, `#b-dim`, `.b-title`, `.b-hero-panel`, `#b-class` & `#b-stats`!
+- [x] **Wave CCCXXXIX (`339!`) — Unit Ground Aura & Shadow Cinema (`game/unit-aura-cinema.js`, `.css`)**
+  - Reactive guarded jade-gold & boss crimson-copper ground rim shadows on `#hero-sprite-wrap .unit-shadow` & `#enemy-sprite-wrap .unit-shadow` (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCXL (`340!!`) — 🌟 Wave 340 & 292/300 Systems Hall (`game/epoch15-wave340-hall.js`, `.css`)**
+  - Single-digit countdown: **`292/300` Live Systems (`97.3%` — ONLY 8 TO 300!) · `311` Giga-Waves (`310+!`) · `72` Complete Acts · `76 + 50 + 35 + 131 = 292`**, `🎲 292-Tool Roulette` & **1200×675 HD Imperial Jade-Viridian, Burnished Copper-Amber & Obsidian-Pine Plaque PNG**!
