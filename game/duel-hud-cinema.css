@@ -1,0 +1,66 @@
+/* Wave CCCXLI (341!) — Duel Turn HUD & Climax Counter Cinema (zero-shift!) */
+
+html.dhc-enhanced #duel-btn {
+    border-color: rgba(255, 110, 104, 0.48);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 236, 234, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.34);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html.dhc-enhanced #duel-btn:hover {
+    border-color: rgba(255, 207, 124, 0.9);
+    box-shadow:
+        0 0 14px rgba(255, 110, 104, 0.34),
+        inset 0 1px 0 rgba(255, 246, 224, 0.36);
+}
+
+html.dhc-enhanced #duel-btn kbd {
+    border-color: rgba(255, 207, 124, 0.46);
+    color: #ffe8c0;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 234, 0.24);
+}
+
+html.dhc-enhanced #dc-cue {
+    text-shadow: 0 1px 0 rgba(18, 6, 8, 0.88), 0 0 10px rgba(255, 207, 124, 0.28);
+}
+
+#hud-turn.dhc-turn-open {
+    color: #ffecea;
+    text-shadow: 0 1px 0 rgba(18, 6, 8, 0.88);
+}
+
+#hud-turn.dhc-turn-mid {
+    color: #ffcf7c;
+    text-shadow: 0 1px 0 rgba(18, 6, 8, 0.88), 0 0 12px rgba(255, 207, 124, 0.44);
+}
+
+#hud-turn.dhc-turn-climax {
+    color: #fff2cc;
+    text-shadow:
+        0 1px 0 rgba(26, 4, 8, 0.92),
+        0 0 14px rgba(255, 110, 104, 0.72),
+        0 0 26px rgba(255, 207, 124, 0.46);
+    animation: dhcClimaxGlow 1.5s ease-in-out infinite;
+}
+
+#hud-turn.dhc-preview {
+    color: #fff9e6;
+    text-shadow:
+        0 1px 0 rgba(26, 4, 8, 0.92),
+        0 0 18px rgba(255, 110, 104, 0.9),
+        0 0 32px rgba(255, 207, 124, 0.66);
+}
+
+@keyframes dhcClimaxGlow {
+    0%, 100% {
+        text-shadow: 0 1px 0 rgba(26, 4, 8, 0.92), 0 0 12px rgba(255, 110, 104, 0.56), 0 0 22px rgba(255, 207, 124, 0.34);
+    }
+    50% {
+        text-shadow: 0 1px 0 rgba(26, 4, 8, 0.92), 0 0 20px rgba(255, 110, 104, 0.86), 0 0 32px rgba(255, 207, 124, 0.6);
+    }
+}
+
+html.user-reduced-motion #hud-turn.dhc-turn-climax {
+    animation: none !important;
+}

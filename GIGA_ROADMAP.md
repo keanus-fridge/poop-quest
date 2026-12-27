@@ -970,3 +970,15 @@
   - Reactive guarded jade-gold & boss crimson-copper ground rim shadows on `#hero-sprite-wrap .unit-shadow` & `#enemy-sprite-wrap .unit-shadow` (hooked on `G.refreshVitals`, zero layout shifts)!
 - [x] **Wave CCCXL (`340!!`) — 🌟 Wave 340 & 292/300 Systems Hall (`game/epoch15-wave340-hall.js`, `.css`)**
   - Single-digit countdown: **`292/300` Live Systems (`97.3%` — ONLY 8 TO 300!) · `311` Giga-Waves (`310+!`) · `72` Complete Acts · `76 + 50 + 35 + 131 = 292`**, `🎲 292-Tool Roulette` & **1200×675 HD Imperial Jade-Viridian, Burnished Copper-Amber & Obsidian-Pine Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXXIII — 🔥 `296/300` FINAL SYSTEMS COUNTDOWN (`98.7%` — ONLY 4 TO 300!!) · `315` GIGA-WAVES · `73` ACTS · WAVE `CCCXLIV` / `344` (`134` MODES!) — 100% COMPLETE!
+- [x] **Wave CCCXLI (`341!`) — Duel Turn HUD & Climax Counter Cinema (`game/duel-hud-cinema.js`, `.css`)**
+  - Crimson-bronze bevels on `#duel-btn` & `#dc-cue` + reactive `open/mid/climax` `#hud-turn` glow (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCXLII (`342!`) — Fame Archive Ledger & Plaque Cinema (`game/fame-ledger-cinema.js`, `.css`)**
+  - Burnished solar-bronze framing & glow across `#s-fame .fame-plate`, `#fame-squad`, `#fame-weapon`, `#fame-title`, `#fame-legend` & `#fame-path > li`!
+- [x] **Wave CCCXLIII (`343!`) — House Room Quick-Bar & Corridor Title Cinema (`game/room-bar-cinema.js`, `.css`)**
+  - Candlelit-bronze bevels & hover illumination across `#s-house .room-quick-bar button` & `#corr-title`!
+- [x] **Wave CCCXLIV (`344!`) — 🔥 296/300 Final Countdown Hall (`game/epoch15-countdown-296.js`, `.css`)**
+  - Final countdown: **`296/300` Live Systems (`98.7%` — ONLY 4 TO 300!) · `315` Giga-Waves · `73` Complete Acts · `77 + 50 + 35 + 134 = 296`**, `🎲 296-Tool Roulette` & **1200×675 HD Imperial Inferno-Crimson, Burnished Solar-Bronze & Obsidian-Charcoal Plaque PNG**!

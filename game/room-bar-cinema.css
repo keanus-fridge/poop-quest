@@ -1,0 +1,46 @@
+/* Wave CCCXLIII (343!) — House Room Quick-Bar & Corridor Title Cinema */
+
+html.rbc-enhanced #s-house .room-quick-bar button {
+    border-color: rgba(255, 207, 124, 0.38);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 240, 214, 0.18),
+        0 4px 12px rgba(0, 0, 0, 0.32);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html.rbc-enhanced #s-house .room-quick-bar button:hover {
+    border-color: rgba(255, 110, 104, 0.84);
+    box-shadow:
+        0 0 14px rgba(255, 110, 104, 0.32),
+        inset 0 1px 0 rgba(255, 246, 232, 0.36);
+}
+
+html.rbc-enhanced #corr-title {
+    color: #fff0e2;
+    text-shadow:
+        0 2px 0 rgba(24, 8, 10, 0.9),
+        0 0 14px rgba(255, 207, 124, 0.34);
+}
+
+html.rbc-enhanced.rbc-pulse #s-house .room-quick-bar button,
+html.rbc-enhanced.rbc-pulse #corr-title {
+    animation: rbcRoomGleam 0.48s ease-out both;
+}
+
+@keyframes rbcRoomGleam {
+    0% {
+        border-color: #ff6e68;
+        box-shadow: 0 0 18px rgba(255, 110, 104, 0.46), inset 0 1px 0 rgba(255, 248, 236, 0.42);
+    }
+    100% {
+        border-color: rgba(255, 207, 124, 0.38);
+        box-shadow: inset 0 1px 0 rgba(255, 240, 214, 0.18), 0 4px 12px rgba(0, 0, 0, 0.32);
+    }
+}
+
+html.user-reduced-motion.rbc-enhanced #s-house .room-quick-bar button,
+html.user-reduced-motion.rbc-enhanced.rbc-pulse #s-house .room-quick-bar button,
+html.user-reduced-motion.rbc-enhanced.rbc-pulse #corr-title {
+    animation: none !important;
+    transition: none !important;
+}

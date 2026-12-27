@@ -85,6 +85,7 @@
             this._toggle(window.TacticalDockCinema, true);
             this._toggle(window.HeroWeaponCinema, true);
             this._toggle(window.UnitAuraCinema, true);
+            this._toggle(window.DuelHudCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -126,6 +127,8 @@
             this._toggle(window.MuseumGridCinema, !isCrisp);
             this._toggle(window.MapHeaderCinema, !isCrisp);
             this._toggle(window.BreachProfileCinema, !isCrisp);
+            this._toggle(window.FameLedgerCinema, !isCrisp);
+            this._toggle(window.RoomBarCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);
