@@ -1,0 +1,21 @@
+/* Wave CCLXXVIII — Energy Refill Dawn Sweep & Hand Gleam */
+
+#chip-nrg.trc-refill {
+    animation: trcGlow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#hand-area.trc-dawn {
+    filter: brightness(1.08);
+    transition: filter 0.3s ease;
+}
+
+@keyframes trcGlow {
+    0%   { box-shadow: 0 0 24px rgba(120, 238, 255, 0.85), 0 0 14px rgba(255, 224, 128, 0.72) !important; transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+html.user-reduced-motion #chip-nrg.trc-refill,
+html.user-reduced-motion #hand-area.trc-dawn {
+    animation: none !important;
+    filter: none !important;
+}

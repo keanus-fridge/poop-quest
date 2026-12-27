@@ -1,0 +1,39 @@
+/* Wave CCLXXIX (250th GIGA-WAVE!!) — Collector's Edition Arena Corner Filigree Brackets */
+
+.qma-corner-crests {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.qma-corner-crests.is-off {
+    display: none;
+}
+
+.qma-corner-crests > i {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid rgba(246, 206, 114, 0.56);
+    opacity: 0.72;
+    transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.qma-corner-crests > i.tl { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.qma-corner-crests > i.tr { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+.qma-corner-crests > i.bl { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+.qma-corner-crests > i.br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+.qma-corner-crests.qma-shine > i {
+    animation: qmaShine 0.46s ease-out;
+}
+
+@keyframes qmaShine {
+    0%   { opacity: 1; border-color: #fff2be; filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.85)); }
+    100% { opacity: 0.72; border-color: rgba(246, 206, 114, 0.56); }
+}
+
+html.user-reduced-motion .qma-corner-crests.qma-shine > i {
+    animation: none !important;
+}

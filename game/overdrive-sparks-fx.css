@@ -1,0 +1,29 @@
+/* Wave CCLXXVII — 3+ Chain Overdrive Golden Spark Shower */
+
+.osf-spark-burst {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 23;
+}
+
+.osf-spark {
+    position: absolute;
+    top: -10px;
+    background: linear-gradient(135deg, #fffbe2, #ffd462);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(255, 214, 102, 0.9);
+    opacity: 0;
+    animation: osfFall 0.62s ease-out forwards;
+}
+
+@keyframes osfFall {
+    0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(45deg) scale(0.7); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(var(--osf-drift, 18px), 240px, 0) rotate(225deg) scale(0.25); }
+}
+
+html.user-reduced-motion .osf-spark-burst {
+    display: none !important;
+}

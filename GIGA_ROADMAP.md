@@ -778,3 +778,15 @@
   - Cohesive gilded `:focus-visible` accessibility outlines & subtle micro-press scale across combat, house, map & popover buttons!
 - [x] **Wave CCLXXVI — 🚀 Epoch XII Launch Vanguard (`game/epoch12-vanguard.js`, `.css`)**
   - Tracks **247 / 250 Giga-Waves (98.8% — ONLY 3 LEFT!!)** & **228 Live Systems** with `🎲 228-Tool Roulette` & **1200×675 HD Imperial Sapphire-Flame Plaque PNG**!
+
+---
+
+## SEASON II · ACT LVII — 💎 QUARTER-MILLENNIUM (`250+ GIGA-WAVES!!`) GRAND HALL & WAVE CCLXXX (`280!!`) — 100% COMPLETE! (57 Acts · 251 Giga-Waves · 232 Live Systems!)
+- [x] **Wave CCLXXVII — 3+ Chain Overdrive Golden Spark Shower (`game/overdrive-sparks-fx.js`, `.css`)**
+  - 12 staggered diamond-gold sparks drifting across `#s-fight .f-arena` on `S.cardsPlayedThisTurn >= 3` (reduced-motion safe)!
+- [x] **Wave CCLXXVIII — Energy Refill Dawn Sweep & Hand Gleam (`game/turn-refill-cinema.js`, `.css`)**
+  - Cyan-gold refill gleam on `#chip-nrg` & `#hand-area` hooked onto turn energy restoration!
+- [x] **Wave CCLXXIX (`🏆 250th GIGA-WAVE!!`) — Collector's Edition Arena Corner Filigree Brackets (`game/quarter-millennium-aura.js`, `.css`)**
+  - 4 whisper-thin 16px gilded diorama corner brackets framing `#s-fight .f-arena` with zero HUD overlap!
+- [x] **Wave CCLXXX (`280!!`) — 💎 250+ Giga-Waves Quarter-Millennium Grand Hall (`game/quarter-millennium-250-hall.js`, `.css`)**
+  - Crowns **251 Giga-Waves (`250+!!`) · 57 Complete Acts · Wave CCLXXX (280) · `61 + 50 + 35 + 86 = 232` Live Systems** with `🎲 232-Tool Roulette` & **1200×675 HD Royal Platinum-Gold Monument PNG**!

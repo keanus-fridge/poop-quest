@@ -64,6 +64,7 @@
             this._toggle(window.CombatFloatPolish, true);
             this._toggle(window.CardAffordCinema, true);
             this._toggle(window.TactileFocusPolish, true);
+            this._toggle(window.TurnRefillCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -79,6 +80,7 @@
             this._toggle(window.TitleEmblemCinema, !isCrisp);
             this._toggle(window.BossLetterboxFx, !isCrisp);
             this._toggle(window.KoFinisherPulse, !isCrisp);
+            this._toggle(window.QuarterMillenniumAura, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);
@@ -89,6 +91,7 @@
             this._toggle(window.CompanionCalloutCinema, !isCrisp && !isPhoto);
             this._toggle(window.RelicProcCinema, !isCrisp && !isPhoto);
             this._toggle(window.CritImpactFlash, !isCrisp && !isPhoto);
+            this._toggle(window.OverdriveSparksFx, !isCrisp && !isPhoto);
             this._toggle(window.BattlefieldWeather3D, !isCrisp);
             this._toggle(window.CombatAudioVisualizer, !isCrisp && !isPhoto);
             this._toggle(window.BossPhaseArenaMorph, !isCrisp);

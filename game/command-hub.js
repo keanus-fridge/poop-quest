@@ -46,6 +46,7 @@
         { id: 'vanguard_220_hub', cat: 'progression', icon: '👑', name: '220-System Vanguard (239/250)', desc: 'Act LIV · 220 Live Systems, 95.6% to 250 Giga-Waves, Roulette & PNG', run: () => Vanguard220Hub?.openModal?.() },
         { id: 'epoch11_finale_55', cat: 'progression', icon: '💎', name: '55-Act Emerald Jubilee (11 Epochs)', desc: 'Act LV · 11 Epochs Sealed (I–XI ✓), 243/250 Giga-Waves, 224 Tools & PNG', run: () => Epoch11Finale55?.openModal?.() },
         { id: 'epoch12_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XII · 247/250 Countdown', desc: 'Act LVI · 98.8% to 250 Giga-Waves (Only 3 Left!), 228 Tools & PNG', run: () => Epoch12Vanguard?.openModal?.() },
+        { id: 'quarter_millennium_250_hall', cat: 'progression', icon: '💎', name: '250+ Giga-Waves Grand Hall', desc: 'Act LVII · Quarter-Millennium (251 Waves!), Wave 280, 232 Tools & PNG', run: () => QuarterMillennium250Hall?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -241,7 +242,10 @@
         { id: 'boss_letterbox_fx', cat: 'modes', icon: '🎬', name: 'Adaptive Boss Arena Stage Trim', desc: 'Hairline Gold/Crimson Stage Framing That Intensifies on Bosses', run: () => { BossLetterboxFx?.previewBoss?.(); } },
         { id: 'card_afford_cinema', cat: 'modes', icon: '🃏', name: 'Card Affordability Glow & Dim', desc: 'Live Playable Cost Highlight & Unplayable Soft Dimming in Hand', run: () => { CardAffordCinema?.sync?.(); Epoch12Vanguard?.openModal?.(); } },
         { id: 'ko_finisher_pulse', cat: 'modes', icon: '💥', name: 'Defeated Enemy KO Shockwave', desc: '420ms Golden-Crimson SVG Shockwave Ring on Lethal Enemy Finishes', run: () => { KoFinisherPulse?.trigger?.('enemy-box'); } },
-        { id: 'tactile_focus_polish', cat: 'modes', icon: '✨', name: 'Unified Tactile & Focus Rings', desc: 'Gilded :focus-visible Accessibility Rings & Micro-Press Feedback', run: () => { TactileFocusPolish?.apply?.(); Epoch12Vanguard?.openModal?.(); } }
+        { id: 'tactile_focus_polish', cat: 'modes', icon: '✨', name: 'Unified Tactile & Focus Rings', desc: 'Gilded :focus-visible Accessibility Rings & Micro-Press Feedback', run: () => { TactileFocusPolish?.apply?.(); Epoch12Vanguard?.openModal?.(); } },
+        { id: 'overdrive_sparks_fx', cat: 'modes', icon: '✨', name: 'Overdrive 3+ Chain Spark Shower', desc: '12 Golden-Diamond Sparks Falling Across Arena on 3+ Card Chains', run: () => { OverdriveSparksFx?.burst?.(); } },
+        { id: 'turn_refill_cinema', cat: 'modes', icon: '⚡', name: 'Energy Refill & Dawn Sweep', desc: 'Cyan-Gold Refill Gleam on #chip-nrg When Turn Energy Restores', run: () => { TurnRefillCinema?.pulseRefill?.(); } },
+        { id: 'quarter_millennium_aura', cat: 'modes', icon: '🏛️', name: '250th-Wave Arena Corner Filigree', desc: 'Collector-Edition Gilded Diorama Brackets Framing the Combat Stage', run: () => { QuarterMillenniumAura?.pulseCorners?.(); QuarterMillennium250Hall?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -316,7 +320,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Epoch XII · 247/250 Giga-Waves [98.8%!] · 228 Systems!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 250+ Giga-Waves Quarter-Millennium · 57 Acts · 232 Systems!)`;
         },
 
         openModal(cat = 'all') {
