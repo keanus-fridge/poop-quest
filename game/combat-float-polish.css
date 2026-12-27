@@ -1,0 +1,14 @@
+/* Wave CCLXX (270!!) — High-Contrast Outlined Combat Floating Numbers */
+
+#s-fight.cfp-enhanced .ft-damage,
+#s-fight.cfp-enhanced .ft-block,
+#s-fight.cfp-enhanced .ft-heal,
+#s-fight.cfp-enhanced .ft-buff {
+    text-shadow:
+        -1px -1px 0 rgba(8, 6, 14, 0.96),
+         1px -1px 0 rgba(8, 6, 14, 0.96),
+        -1px  1px 0 rgba(8, 6, 14, 0.96),
+         1px  1px 0 rgba(8, 6, 14, 0.96),
+         0    3px 10px rgba(0, 0, 0, 0.78) !important;
+    letter-spacing: 0.02em;
+}

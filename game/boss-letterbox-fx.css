@@ -1,0 +1,33 @@
+/* Wave CCLXXI — Adaptive Arena Gilded Stage Trim on Bosses & Phase II */
+
+.blf-stage-trim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.blf-stage-trim.is-off {
+    display: none;
+}
+
+.blf-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(242, 202, 110, 0.42), transparent);
+    transition: height 0.3s ease, background 0.3s ease;
+}
+
+.blf-top { top: 0; }
+.blf-bot { bottom: 0; }
+
+.blf-stage-trim[data-blf-mode="boss"] .blf-bar {
+    height: 4px;
+    background: linear-gradient(90deg, rgba(196, 48, 52, 0.72), rgba(255, 204, 102, 0.88), rgba(196, 48, 52, 0.72));
+}
+
+html.user-reduced-motion .blf-bar {
+    transition: none !important;
+}

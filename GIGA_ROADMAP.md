@@ -754,3 +754,15 @@
   - Zero-geometry-drift gilded border sheen & rim elevation hooked onto `G.popShow` across every Veteran modal!
 - [x] **Wave CCLXVIII — 👑 220-System Vanguard & 239/250 Giga-Waves Hall (`game/vanguard-220-hub.js`, `.css`)**
   - Tracks **`58 + 50 + 35 + 77 = 220` Live Systems** & **239/250 Giga-Waves (95.6%)** with `🎲 220-Tool Roulette` & **1200×675 HD Royal Rose-Gold & Obsidian Plum Plaque PNG**!
+
+---
+
+## SEASON II · ACT LV — 💎 55-ACT EMERALD JUBILEE & 11-EPOCH GRAND FINALE (`WAVE CCLXX [270!!]` → `272`) — 100% COMPLETE! (55 Acts · 11/11 Sealed Epochs [I–XI ✓] · 243/250 Giga-Waves [97.2%] · 224 Live Systems!)
+- [x] **Wave CCLXIX — Title Screen Emblem Shimmer & Royal Start CTA Halo (`game/title-emblem-cinema.js`, `.css`)**
+  - Gilded bevel & ambient hover shimmer on `#btn-start` / `#s-title .btn-gold` hooked onto `G.show` (reduced-motion safe)!
+- [x] **Wave CCLXX (`270!!`) — High-Contrast Outlined Combat Floating Numbers (`game/combat-float-polish.js`, `.css`)**
+  - Multi-stop dark-fantasy outline & drop-shadow on `.ft-damage / .ft-block / .ft-heal / .ft-buff` so every combat popup pops cleanly against bright arenas!
+- [x] **Wave CCLXXI — Adaptive Arena Gilded Stage Trim on Bosses & Phase II (`game/boss-letterbox-fx.js`, `.css`)**
+  - Ultra-slim 2px gilded hairline stage trim escalating to 4px crimson-gold on Bosses & Phase II (zero HUD overlap)!
+- [x] **Wave CCLXXII — 💎 55-Act Emerald Jubilee & 11-Epoch Grand Finale Hall (`game/epoch11-finale-55.js`, `.css`)**
+  - Seals **11/11 Historical Epochs (`I–XI ✓`) · 55 Complete Acts · 243/250 Giga-Waves (97.2%) · 224 Live Systems** with `🎲 224-Tool Roulette` & **1200×675 HD Imperial Emerald-Gold Monument PNG**!

@@ -1,0 +1,29 @@
+/* Wave CCLXIX — Title Screen Emblem Shimmer & Royal Start CTA Halo */
+
+#btn-start.tec-cta,
+#s-title .btn-gold.tec-cta {
+    box-shadow:
+        0 0 16px rgba(246, 202, 92, 0.28),
+        0 0 0 1px rgba(255, 236, 178, 0.32) inset;
+    transition: box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+#btn-start.tec-cta:hover,
+#s-title .btn-gold.tec-cta:hover {
+    box-shadow:
+        0 0 24px rgba(255, 214, 108, 0.48),
+        0 0 0 1px rgba(255, 242, 198, 0.52) inset;
+}
+
+#btn-start.tec-pulse {
+    animation: tecPulse 0.4s ease-out;
+}
+
+@keyframes tecPulse {
+    0%   { filter: brightness(1.32); box-shadow: 0 0 28px rgba(255, 224, 128, 0.72); }
+    100% { filter: brightness(1); }
+}
+
+html.user-reduced-motion #btn-start.tec-pulse {
+    animation: none !important;
+}
