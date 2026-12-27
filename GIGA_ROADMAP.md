@@ -874,3 +874,15 @@
   - Unified emerald-brass bevels & hover highlight across `#s-map .map-bestiary`, `#map-route-brief` & `#map-run-kit`!
 - [x] **Wave CCCVIII (`308!`) — 👑 64-Act (`2⁶`) & 260-System Vanguard (`game/vanguard-260-hub.js`, `.css`)**
   - Crowns **`64` (`2⁶!`) Complete Acts · `260` Live Systems · `279` Giga-Waves · Wave `CCCVIII` (`308`) · `68 + 50 + 35 + 107 = 260`** with `🎲 260-Tool Roulette` & **1200×675 HD Imperial Emerald-Forest & Bronze-Gold Plaque PNG** (just **1 Act** to the 65-Act / 13-Epoch Finale)!
+
+---
+
+## SEASON II · ACT LXV — 💎 65-ACT STAR-SAPPHIRE JUBILEE & 13-EPOCH GRAND FINALE (`I–XIII ✓` · `283` GIGA-WAVES · WAVE `CCCXII` / `312` · `264` LIVE SYSTEMS · `110` MODES!) — 100% COMPLETE!
+- [x] **Wave CCCIX (`280th GIGA-WAVE!`) — Title Controls & Volume Cinema (`game/title-volume-cinema.js`, `.css`)**
+  - Brass-gold rings & starlight sheen on `#s-title #tide-modes button[aria-pressed="true"]`, `.title-volume`, `#grok-vol` & `#continue-run`!
+- [x] **Wave CCCX (`310!`) — Homecoming Epilogue & Run Chronicle Cinema (`game/homecoming-dialog-cinema.js`, `.css`)**
+  - Gilded porcelain borders & sunset-gold halo across `#pq-homecoming`, `.pqh-frame`, `.pqh-seal`, `#pqh-next` & `#s-result #run-chronicle`!
+- [x] **Wave CCCXI (`311!`) — Unified Modal Crown & CTA Polish (`game/popover-action-cinema.js`, `.css`)**
+  - Zero-shift antique-gold title hairline sheen & hover lift across `#game-popover .pop-title` & `.pop-btn.pop-ok`!
+- [x] **Wave CCCXII (`312!`) — 💎 65-Act Star-Sapphire Jubilee & 13-Epoch Grand Finale (`game/epoch13-finale-65.js`, `.css`)**
+  - Seals **`13/13` Historical Epochs (`I–XIII ✓`) · `65` Complete Acts · `283` Giga-Waves · Wave `CCCXII` (`312`) · `69 + 50 + 35 + 110 = 264` Live Systems** with `🎲 264-Tool Roulette` & **1200×675 HD Imperial Midnight-Indigo, Rose-Gold & Star-Sapphire Plaque PNG**!

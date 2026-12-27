@@ -1,0 +1,41 @@
+/* Wave CCCX (310!) — Homecoming Epilogue & Run Chronicle Cinema */
+
+html.hdc-enhanced #pq-homecoming {
+    border-color: rgba(255, 226, 166, 0.72);
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.62),
+        0 0 36px rgba(255, 184, 200, 0.22);
+}
+
+html.hdc-enhanced #pq-homecoming .pqh-frame {
+    box-shadow: inset 0 1px 0 rgba(255, 246, 222, 0.3), 0 0 22px rgba(255, 214, 148, 0.2);
+}
+
+html.hdc-enhanced #pq-homecoming .pqh-seal {
+    filter: drop-shadow(0 0 18px rgba(255, 220, 146, 0.52));
+}
+
+html.hdc-enhanced #pqh-next,
+html.hdc-enhanced #s-result #run-chronicle {
+    border-color: rgba(158, 194, 255, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 242, 208, 0.2), 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+html.hdc-enhanced.hdc-pulse #pq-homecoming,
+html.hdc-enhanced.hdc-pulse #s-result #run-chronicle {
+    animation: hdcSunsetGleam 0.46s ease-out both;
+}
+
+@keyframes hdcSunsetGleam {
+    0% {
+        box-shadow: 0 0 28px rgba(255, 184, 200, 0.48), 0 0 42px rgba(158, 194, 255, 0.28);
+    }
+    100% {
+        box-shadow: inset 0 1px 0 rgba(255, 242, 208, 0.2), 0 8px 22px rgba(0, 0, 0, 0.34);
+    }
+}
+
+html.user-reduced-motion.hdc-enhanced.hdc-pulse #pq-homecoming,
+html.user-reduced-motion.hdc-enhanced.hdc-pulse #s-result #run-chronicle {
+    animation: none !important;
+}
