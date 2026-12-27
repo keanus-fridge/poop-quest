@@ -742,3 +742,15 @@
   - Gilded hearth bevels & 380ms warmth pulses across `#hs-hud` and `#corr-hud` hooked on `G.show`!
 - [x] **Wave CCLXIV — ⚡ 235/250 Giga-Wave Vanguard Hall (`game/epoch11-vanguard-235.js`, `.css`)**
   - Tracks **235 / 250 Giga-Waves (94.0%)** & **216 Live Systems** with live Triage/Crit/Sanctuary audition triggers, `🎲 216-Tool Roulette` & **1200×675 HD Royal Cobalt-Amber Plaque PNG**!
+
+---
+
+## SEASON II · ACT LIV — 👑 EPOCH XI ACT 4/5: 220-SYSTEM VANGUARD & 239/250 GIGA-WAVES (`95.6%`!) — 100% COMPLETE! (54 Acts · 239/250 Giga-Waves · 220 Live Systems!)
+- [x] **Wave CCLXV — Semantic Status Pill & Buff Chip Glow Polish (`game/status-pill-cinema.js`, `.css`)**
+  - Auto-classifies combat status pills into `venom / burn / might / ward / hex` hairline tints hooked on `G.refreshVitals` (reduced-motion safe)!
+- [x] **Wave CCLXVI — Boss 50% Phase-Threshold Beacon & Stained-Glass HP Glint (`game/boss-threshold-beacon.js`, `.css`)**
+  - Specular stained-glass highlight on `#hp-bar` / `#hero-hp-bar` plus `approaching` / `enraged` glow alerts for 60+ HP bosses!
+- [x] **Wave CCLXVII — Unified Gilded Crown Shimmer on All 220 Modals (`game/modal-ambiance-fx.js`, `.css`)**
+  - Zero-geometry-drift gilded border sheen & rim elevation hooked onto `G.popShow` across every Veteran modal!
+- [x] **Wave CCLXVIII — 👑 220-System Vanguard & 239/250 Giga-Waves Hall (`game/vanguard-220-hub.js`, `.css`)**
+  - Tracks **`58 + 50 + 35 + 77 = 220` Live Systems** & **239/250 Giga-Waves (95.6%)** with `🎲 220-Tool Roulette` & **1200×675 HD Royal Rose-Gold & Obsidian Plum Plaque PNG**!

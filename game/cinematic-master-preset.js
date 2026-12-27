@@ -59,6 +59,8 @@
             this._toggle(window.CardFocusCinema, true);
             this._toggle(window.HeaderBarCinema, true);
             this._toggle(window.AllyTriageCinema, true);
+            this._toggle(window.StatusPillCinema, true);
+            this._toggle(window.BossThresholdBeacon, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -70,6 +72,7 @@
             this._toggle(window.FighterRimlightFx, !isCrisp);
             this._toggle(window.MapConstellationFx, !isCrisp);
             this._toggle(window.SanctuaryDepthFx, !isCrisp);
+            this._toggle(window.ModalAmbianceFx, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

@@ -1,0 +1,21 @@
+/* Wave CCLXVII — Unified Gilded Crown Shimmer on All 220 Modals */
+
+#game-popover.maf-gilded {
+    box-shadow:
+        0 0 0 1px rgba(246, 208, 122, 0.24) inset,
+        0 26px 68px rgba(0, 0, 0, 0.72),
+        0 0 32px rgba(242, 198, 98, 0.12);
+}
+
+#game-popover.maf-gilded.maf-glint {
+    animation: mafGlint 0.36s ease-out;
+}
+
+@keyframes mafGlint {
+    0%   { border-color: rgba(255, 228, 142, 0.92); }
+    100% { border-color: rgba(242, 198, 102, 0.48); }
+}
+
+html.user-reduced-motion #game-popover.maf-gilded.maf-glint {
+    animation: none !important;
+}

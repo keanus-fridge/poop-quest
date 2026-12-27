@@ -1,0 +1,24 @@
+/* Wave CCLXV — Semantic Status Pill & Buff Chip Glow Polish */
+
+.spc-venom { box-shadow: 0 0 8px rgba(84, 224, 118, 0.28) !important; border-color: rgba(102, 232, 134, 0.56) !important; }
+.spc-burn  { box-shadow: 0 0 8px rgba(255, 118, 52, 0.3) !important;  border-color: rgba(255, 138, 72, 0.58) !important; }
+.spc-might { box-shadow: 0 0 8px rgba(246, 198, 86, 0.28) !important; border-color: rgba(255, 214, 108, 0.56) !important; }
+.spc-ward  { box-shadow: 0 0 8px rgba(96, 216, 255, 0.28) !important; border-color: rgba(118, 224, 255, 0.56) !important; }
+.spc-hex   { box-shadow: 0 0 8px rgba(196, 126, 255, 0.3) !important; border-color: rgba(208, 148, 255, 0.58) !important; }
+
+#s-fight.spc-pulse .spc-venom,
+#s-fight.spc-pulse .spc-burn,
+#s-fight.spc-pulse .spc-might,
+#s-fight.spc-pulse .spc-ward,
+#s-fight.spc-pulse .spc-hex {
+    filter: brightness(1.24);
+    transition: filter 0.25s ease;
+}
+
+html.user-reduced-motion #s-fight.spc-pulse .spc-venom,
+html.user-reduced-motion #s-fight.spc-pulse .spc-burn,
+html.user-reduced-motion #s-fight.spc-pulse .spc-might,
+html.user-reduced-motion #s-fight.spc-pulse .spc-ward,
+html.user-reduced-motion #s-fight.spc-pulse .spc-hex {
+    filter: none !important;
+}

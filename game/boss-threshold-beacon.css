@@ -1,0 +1,26 @@
+/* Wave CCLXVI — Boss 50% Phase-Threshold Beacon & Stained-Glass HP Glint */
+
+#hp-bar.btb-glass,
+#hero-hp-bar.btb-glass {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 45%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+#hp-bar.btb-approaching {
+    box-shadow: 0 0 12px rgba(255, 198, 72, 0.56);
+    animation: btbPulse 1.5s ease-in-out infinite;
+}
+
+#hp-bar.btb-enraged {
+    box-shadow: 0 0 14px rgba(255, 82, 72, 0.62);
+    animation: btbPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes btbPulse {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.18); }
+}
+
+html.user-reduced-motion #hp-bar.btb-approaching,
+html.user-reduced-motion #hp-bar.btb-enraged {
+    animation: none !important;
+}
