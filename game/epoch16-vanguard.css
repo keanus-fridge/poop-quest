@@ -1,0 +1,240 @@
+/* Wave CCCLVI (356!) — 🚀 EPOCH XVI LAUNCH: 80 PROG · 308 LIVE SYSTEMS */
+
+#game-popover:has(.e16v-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e16v-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #edf5ff;
+}
+
+.e16v-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(120, 180, 255, 0.78);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(120, 180, 255, 0.28), transparent 58%),
+        linear-gradient(135deg, rgba(20, 36, 84, 0.96), rgba(8, 15, 36, 0.96));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), 0 0 22px rgba(120, 180, 255, 0.2);
+}
+
+.e16v-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #a6ccff;
+    margin-bottom: 2px;
+}
+
+.e16v-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #edf5ff;
+}
+
+.e16v-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #cfe0fa;
+}
+
+.e16v-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.e16v-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    overflow: hidden;
+}
+
+.e16v-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #2458c4, #78b4ff, #ffc46b);
+}
+
+.e16v-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffc46b;
+    white-space: nowrap;
+}
+
+.e16v-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.e16v-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(120, 180, 255, 0.46);
+    background: rgba(14, 24, 58, 0.9);
+    text-align: center;
+}
+
+.e16v-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffc46b;
+}
+
+.e16v-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #a8d0ff;
+}
+
+.e16v-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.e16v-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 196, 107, 0.34);
+    background: rgba(10, 18, 46, 0.88);
+}
+
+.e16v-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffc46b;
+}
+
+.e16v-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.e16v-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(120, 180, 255, 0.28);
+    background: rgba(18, 34, 78, 0.86);
+    font-size: 10.5px;
+    color: #e4efff;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.e16v-domains b {
+    color: #ffc46b;
+}
+
+.e16v-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.e16v-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(120, 180, 255, 0.48);
+    background: rgba(20, 36, 82, 0.88);
+    color: #edf5ff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.e16v-pill:hover {
+    border-color: #ffc46b;
+}
+
+.e16v-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.e16v-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 248, 224, 0.94);
+    background: linear-gradient(135deg, #78b4ff, #ffc46b);
+    color: #08122c;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.e16v-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(120, 180, 255, 0.5);
+    background: rgba(16, 28, 66, 0.92);
+    color: #ffc46b;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.e16v-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.e16v-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(120, 180, 255, 0.28);
+    background: rgba(12, 22, 52, 0.84);
+    color: #edf5ff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.e16v-link:hover {
+    border-color: rgba(255, 196, 107, 0.76);
+    background: rgba(20, 36, 82, 0.92);
+}
+
+.e16v-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e16v-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffc46b;
+}
+
+.e16v-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #9ec0ea;
+}

@@ -1,0 +1,39 @@
+/* Wave CCCLIV (354!) — House Readiness Stat Counters Cinema */
+
+html.hstc-enhanced #s-house .sb-stat-grid .sb-stat {
+    border-color: rgba(120, 180, 255, 0.36);
+    box-shadow:
+        inset 0 1px 0 rgba(237, 245, 255, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.32);
+}
+
+html.hstc-enhanced #sb-progress-grade {
+    color: #ffc46b;
+    text-shadow: 0 1px 0 rgba(8, 16, 36, 0.88), 0 0 10px rgba(255, 196, 107, 0.34);
+}
+
+html.hstc-enhanced #sb-food-count,
+html.hstc-enhanced #sb-life-count,
+html.hstc-enhanced #sb-comp-count {
+    color: #edf5ff;
+    text-shadow: 0 0 10px rgba(120, 180, 255, 0.34);
+}
+
+html.hstc-enhanced.hstc-pulse #s-house .sb-stat-grid .sb-stat {
+    animation: hstcCounterGleam 0.48s ease-out both;
+}
+
+@keyframes hstcCounterGleam {
+    0% {
+        border-color: #ffc46b;
+        box-shadow: 0 0 18px rgba(120, 180, 255, 0.5), inset 0 1px 0 rgba(255, 250, 236, 0.4);
+    }
+    100% {
+        border-color: rgba(120, 180, 255, 0.36);
+        box-shadow: inset 0 1px 0 rgba(237, 245, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.32);
+    }
+}
+
+html.user-reduced-motion.hstc-enhanced.hstc-pulse #s-house .sb-stat-grid .sb-stat {
+    animation: none !important;
+}

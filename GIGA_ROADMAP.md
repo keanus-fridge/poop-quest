@@ -1006,3 +1006,15 @@
   - Rose-platinum borders & gleam across `#map-route-brief`, `#map-run-kit` & `#map-footer-hint`!
 - [x] **Wave CCCLII (`352!`) — 💎 75-Act Jubilee & 15-Epoch Grand Finale (`game/epoch15-finale-75.js`, `.css`)**
   - Seals **Epoch XV (`15/15` Epochs `I–XV ✓`)** with **`75` Complete Acts · `323` Giga-Waves · `304` Live Systems (`140` Modes!) · `79 + 50 + 35 + 140 = 304`**, `🎲 304-Tool Roulette` & **1200×675 HD Imperial Rose-Quartz, Champagne-Platinum & Deep Velvet-Obsidian Crown PNG**!
+
+---
+
+## SEASON II · ACT LXXVI — 🚀 EPOCH XVI LAUNCH VANGUARD: `80` PROGRESSION TOOLS · `308` LIVE SYSTEMS (`143` MODES!) · `327` GIGA-WAVES · `76` ACTS · WAVE `CCCLVI` / `356` — 100% COMPLETE!
+- [x] **Wave CCCLIII (`353!`) — Breach Gastro-Alchemy & Ritual Panel Cinema (`game/breach-alchemy-cinema.js`, `.css`)**
+  - Cobalt-indigo & molten-amber polish across `#s-breach .b-ritual-panel`, `#b-loadout-count`, `#b-archetype-panel`, `#b-archetype-badge`, `#b-arch-name` & `#b-arch-tag`!
+- [x] **Wave CCCLIV (`354!`) — House Readiness Stat Counters Cinema (`game/house-stats-cinema.js`, `.css`)**
+  - Cobalt-gold tile framing & counter gleam across `#s-house .sb-stat-grid .sb-stat`, `#sb-progress-grade`, `#sb-food-count`, `#sb-life-count` & `#sb-comp-count`!
+- [x] **Wave CCCLV (`355!`) — Bristol Stance Nameplate Cinema (`game/bristol-name-cinema.js`, `.css`)**
+  - Reactive `bnc-zen / bnc-pebble / bnc-surge` amber-gold glow on `#bristol-name` (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCLVI (`356!`) — 🚀 Epoch XVI Launch Vanguard (`game/epoch16-vanguard.js`, `.css`)**
+  - Launches **Epoch XVI (Act 1/5)** tracking **`80` Progression Tools · `308/320` Live Systems (`96.3%`!) · `327` Giga-Waves · `76` Complete Acts · `80 + 50 + 35 + 143 = 308`**, `🎲 308-Tool Roulette` & **1200×675 HD Imperial Cobalt-Indigo, Molten-Amber & Abyssal-Midnight Plaque PNG**!

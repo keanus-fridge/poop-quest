@@ -1,0 +1,50 @@
+/* Wave CCCLV (355!) — Bristol Stance Nameplate Cinema (zero-shift!) */
+
+html.bnc-enhanced #bristol-gauge .bristol-hdr .bristol-lbl {
+    color: rgba(200, 224, 255, 0.88);
+    text-shadow: 0 1px 0 rgba(6, 12, 26, 0.9);
+}
+
+#bristol-name.bnc-zen {
+    color: #ffe29e;
+    text-shadow:
+        0 1px 0 rgba(20, 12, 4, 0.92),
+        0 0 12px rgba(255, 196, 107, 0.56),
+        0 0 22px rgba(120, 180, 255, 0.28);
+}
+
+#bristol-name.bnc-pebble {
+    color: #cde4ff;
+    text-shadow:
+        0 1px 0 rgba(6, 14, 28, 0.92),
+        0 0 12px rgba(120, 180, 255, 0.52);
+}
+
+#bristol-name.bnc-surge {
+    color: #ffd8c2;
+    text-shadow:
+        0 1px 0 rgba(24, 8, 6, 0.92),
+        0 0 12px rgba(255, 132, 92, 0.58);
+    animation: bncSurgeGlow 1.5s ease-in-out infinite;
+}
+
+#bristol-name.bnc-preview {
+    color: #fff6dc;
+    text-shadow:
+        0 1px 0 rgba(20, 12, 4, 0.92),
+        0 0 16px rgba(255, 196, 107, 0.84),
+        0 0 30px rgba(120, 180, 255, 0.5);
+}
+
+@keyframes bncSurgeGlow {
+    0%, 100% {
+        text-shadow: 0 1px 0 rgba(24, 8, 6, 0.92), 0 0 10px rgba(255, 132, 92, 0.44);
+    }
+    50% {
+        text-shadow: 0 1px 0 rgba(24, 8, 6, 0.92), 0 0 18px rgba(255, 152, 108, 0.78);
+    }
+}
+
+html.user-reduced-motion #bristol-name.bnc-surge {
+    animation: none !important;
+}
