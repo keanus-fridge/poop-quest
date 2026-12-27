@@ -1,0 +1,35 @@
+/* Wave CCCLI (351!) — Map Route Brief & Run Kit Platinum Cinema */
+
+html.mbc-enhanced #map-route-brief,
+html.mbc-enhanced #map-run-kit {
+    border-color: rgba(255, 184, 224, 0.36);
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 242, 250, 0.16);
+}
+
+html.mbc-enhanced #map-footer-hint {
+    color: rgba(255, 228, 214, 0.88);
+    text-shadow: 0 1px 0 rgba(16, 6, 14, 0.88);
+}
+
+html.mbc-enhanced.mbc-pulse #map-route-brief,
+html.mbc-enhanced.mbc-pulse #map-run-kit {
+    animation: mbcBriefGleam 0.48s ease-out both;
+}
+
+@keyframes mbcBriefGleam {
+    0% {
+        border-color: #ffe4ad;
+        box-shadow: 0 0 18px rgba(255, 184, 224, 0.48), inset 0 1px 0 rgba(255, 250, 242, 0.38);
+    }
+    100% {
+        border-color: rgba(255, 184, 224, 0.36);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 242, 250, 0.16);
+    }
+}
+
+html.user-reduced-motion.mbc-enhanced.mbc-pulse #map-route-brief,
+html.user-reduced-motion.mbc-enhanced.mbc-pulse #map-run-kit {
+    animation: none !important;
+}

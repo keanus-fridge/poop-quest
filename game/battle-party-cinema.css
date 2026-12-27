@@ -1,0 +1,22 @@
+/* Wave CCCL (350!!) — Battle Party Lineup Rose-Gold Rimlight (zero-shift!) */
+
+html.bpc2-enhanced #battle-party > * {
+    filter: drop-shadow(0 0 9px rgba(255, 184, 224, 0.34)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.38));
+}
+
+html.bpc2-enhanced.bpc2-pulse #battle-party > * {
+    animation: bpc2RimFlare 0.46s ease-out both;
+}
+
+@keyframes bpc2RimFlare {
+    0% {
+        filter: drop-shadow(0 0 18px rgba(255, 228, 173, 0.78)) drop-shadow(0 0 26px rgba(255, 184, 224, 0.56));
+    }
+    100% {
+        filter: drop-shadow(0 0 9px rgba(255, 184, 224, 0.34)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.38));
+    }
+}
+
+html.user-reduced-motion.bpc2-enhanced.bpc2-pulse #battle-party > * {
+    animation: none !important;
+}

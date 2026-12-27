@@ -64,6 +64,7 @@
         { id: 'epoch15_wave340_hall', cat: 'progression', icon: '🌟', name: 'Wave 340 · 292/300 Systems (Only 8 Left!)', desc: 'Act LXXII · 97.3% to 300 Systems, 311 Giga-Waves (310+!), 131 Modes & Jade-Copper PNG', run: () => Epoch15Wave340Hall?.openModal?.() },
         { id: 'epoch15_countdown_296', cat: 'progression', icon: '🔥', name: '296/300 Systems (Only 4 Left!)', desc: 'Act LXXIII · 98.7% Final Countdown to 300 Systems, 315 Giga-Waves & Inferno-Crimson PNG', run: () => Epoch15Countdown296?.openModal?.() },
         { id: 'tricentennial_300_systems_crown', cat: 'progression', icon: '👑', name: '300/300 LIVE SYSTEMS CROWN!!', desc: 'Act LXXIV · Historic 300-System Tricentennial Crown, 319 Giga-Waves, 137 Modes & Diamond PNG', run: () => Tricentennial300SystemsCrown?.openModal?.() },
+        { id: 'epoch15_finale_75', cat: 'progression', icon: '💎', name: '75-Act Jubilee · 15 Epochs · 304 Systems', desc: 'Act LXXV · 15/15 Epochs Sealed (I–XV ✓), 323 Giga-Waves, 140 Modes & Rose-Quartz PNG', run: () => Epoch15Finale75?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -313,7 +314,10 @@
         { id: 'room_bar_cinema', cat: 'modes', icon: '🏠', name: 'House Room Quick-Bar Cinema', desc: 'Candlelit-Bronze Bevels Across #s-house Room Buttons & #corr-title', run: () => { RoomBarCinema?.pulseRooms?.(); Epoch15Countdown296?.openModal?.(); } },
         { id: 'battle_biome_cinema', cat: 'modes', icon: '🔭', name: 'Battle Biome Scout & Last-Ply Cinema', desc: 'Diamond-Gold Bevels & Scout Glow on #battle-biome & #dc-life (Zero Shift!)', run: () => { BattleBiomeCinema?.previewScout?.(); Tricentennial300SystemsCrown?.openModal?.(); } },
         { id: 'battle_log_btn_cinema', cat: 'modes', icon: '📜', name: 'Combat Log Header Starlight Cinema', desc: 'Sovereign-Gold & Starlight Polish Across #open-battle-log & .combat-log', run: () => { BattleLogBtnCinema?.pulseLogBtn?.(); Tricentennial300SystemsCrown?.openModal?.(); } },
-        { id: 'house_sidebar_cinema', cat: 'modes', icon: '🏠', name: 'House Ritual Sidebar Cinema', desc: 'Starlight-Diamond Cards & Gleaming Readiness Bar on #s-house .house-sidebar', run: () => { HouseSidebarCinema?.pulseSidebar?.(); Tricentennial300SystemsCrown?.openModal?.(); } }
+        { id: 'house_sidebar_cinema', cat: 'modes', icon: '🏠', name: 'House Ritual Sidebar Cinema', desc: 'Starlight-Diamond Cards & Gleaming Readiness Bar on #s-house .house-sidebar', run: () => { HouseSidebarCinema?.pulseSidebar?.(); Tricentennial300SystemsCrown?.openModal?.(); } },
+        { id: 'title_wordmark_cinema', cat: 'modes', icon: '✨', name: 'Title Wordmark Rose-Quartz Cinema', desc: 'Rose-Quartz & Champagne-Gold Halo Across #s-title Eyebrow, Wordmark & Subline', run: () => { TitleWordmarkCinema?.pulseWordmark?.(); Epoch15Finale75?.openModal?.(); } },
+        { id: 'battle_party_cinema', cat: 'modes', icon: '🐾', name: 'Battle Party Lineup Rimlight', desc: 'Zero-Shift Warm Rose-Gold Rim Lighting Across #battle-party Lineup Sprites', run: () => { BattlePartyCinema?.pulseParty?.(); Epoch15Finale75?.openModal?.(); } },
+        { id: 'map_brief_cinema', cat: 'modes', icon: '🗺️', name: 'Map Route Brief & Kit Cinema', desc: 'Rose-Platinum Borders & Gleam Across #map-route-brief, #map-run-kit & Footer', run: () => { MapBriefCinema?.pulseBrief?.(); Epoch15Finale75?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -388,7 +392,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 300/300 LIVE SYSTEMS CROWNED!! · 319 Giga-Waves · Wave 348!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 75 Acts · 15/15 Epochs [I–XV ✓] · 323 Giga-Waves · 304 Systems!)`;
         },
 
         openModal(cat = 'all') {

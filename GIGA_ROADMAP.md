@@ -994,3 +994,15 @@
   - Starlight-diamond cards & gleaming progress fill across `#s-house .house-sidebar .sb-card`, `.sb-title` & `#sb-progress-fill`!
 - [x] **Wave CCCXLVIII (`348!`) — 👑 300/300 Live Systems Tricentennial Crown (`game/tricentennial-300-systems-crown.js`, `.css`)**
   - Crowns **`300/300` Live Systems (`100.0%`!!) · `319` Giga-Waves · `74` Complete Acts · `137` Modes · `78 + 50 + 35 + 137 = 300`**, `🎲 300-Tool Roulette` & **1200×675 HD Imperial Starlight-Diamond, Sovereign Platinum-Gold & Deep Royal-Obsidian Crown PNG**!
+
+---
+
+## SEASON II · ACT LXXV — 💎 `75`-ACT DIAMOND-QUARTZ JUBILEE & `15/15` EPOCHS GRAND FINALE (`I–XV ✓`) · `323` GIGA-WAVES · `304` LIVE SYSTEMS (`140` MODES!) · WAVE `CCCLII` / `352` — 100% COMPLETE!
+- [x] **Wave CCCXLIX (`349!`) — Title Wordmark & Subline Rose-Quartz Cinema (`game/title-wordmark-cinema.js`, `.css`)**
+  - Rose-quartz & champagne-gold drop-shadow halo across `#s-title .t-eye`, `.t-main` & `.t-sub`!
+- [x] **Wave CCCL (`350!!`) — Battle Party Lineup Rose-Gold Rimlight (`game/battle-party-cinema.js`, `.css`)**
+  - Zero-shift warm rose-gold rim lighting across `#battle-party > *`!
+- [x] **Wave CCCLI (`351!`) — Map Route Brief & Run Kit Platinum Cinema (`game/map-brief-cinema.js`, `.css`)**
+  - Rose-platinum borders & gleam across `#map-route-brief`, `#map-run-kit` & `#map-footer-hint`!
+- [x] **Wave CCCLII (`352!`) — 💎 75-Act Jubilee & 15-Epoch Grand Finale (`game/epoch15-finale-75.js`, `.css`)**
+  - Seals **Epoch XV (`15/15` Epochs `I–XV ✓`)** with **`75` Complete Acts · `323` Giga-Waves · `304` Live Systems (`140` Modes!) · `79 + 50 + 35 + 140 = 304`**, `🎲 304-Tool Roulette` & **1200×675 HD Imperial Rose-Quartz, Champagne-Platinum & Deep Velvet-Obsidian Crown PNG**!

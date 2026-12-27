@@ -88,6 +88,7 @@
             this._toggle(window.DuelHudCinema, true);
             this._toggle(window.BattleBiomeCinema, true);
             this._toggle(window.BattleLogBtnCinema, true);
+            this._toggle(window.BattlePartyCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -132,6 +133,8 @@
             this._toggle(window.FameLedgerCinema, !isCrisp);
             this._toggle(window.RoomBarCinema, !isCrisp);
             this._toggle(window.HouseSidebarCinema, !isCrisp);
+            this._toggle(window.TitleWordmarkCinema, !isCrisp);
+            this._toggle(window.MapBriefCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);
