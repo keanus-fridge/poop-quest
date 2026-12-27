@@ -1,0 +1,20 @@
+/* Wave CCLXXIII — Playable Card Energy Glow & Unplayable Dimming */
+
+#hand-area .card.cac-playable .card-cost {
+    box-shadow: 0 0 8px rgba(102, 232, 178, 0.42);
+}
+
+#hand-area .card.cac-locked {
+    opacity: 0.72;
+    filter: saturate(0.76);
+    transition: opacity 0.16s ease, filter 0.16s ease;
+}
+
+#hand-area .card.cac-locked:hover {
+    opacity: 0.96;
+    filter: saturate(1);
+}
+
+html.user-reduced-motion #hand-area .card.cac-locked {
+    transition: none !important;
+}

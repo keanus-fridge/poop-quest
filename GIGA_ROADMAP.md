@@ -766,3 +766,15 @@
   - Ultra-slim 2px gilded hairline stage trim escalating to 4px crimson-gold on Bosses & Phase II (zero HUD overlap)!
 - [x] **Wave CCLXXII — 💎 55-Act Emerald Jubilee & 11-Epoch Grand Finale Hall (`game/epoch11-finale-55.js`, `.css`)**
   - Seals **11/11 Historical Epochs (`I–XI ✓`) · 55 Complete Acts · 243/250 Giga-Waves (97.2%) · 224 Live Systems** with `🎲 224-Tool Roulette` & **1200×675 HD Imperial Emerald-Gold Monument PNG**!
+
+---
+
+## SEASON II · ACT LVI — 🚀 EPOCH XII LAUNCH VANGUARD: `247 / 250` GIGA-WAVES (`98.8%` — ONLY 3 WAVES TO 250!!) — 100% COMPLETE! (56 Acts · 247/250 Giga-Waves · 228 Live Systems!)
+- [x] **Wave CCLXXIII — Playable Card Energy Glow & Unplayable Dimming (`game/card-afford-cinema.js`, `.css`)**
+  - Live energy affordability check on `#hand-area .card` (emerald-gold cost highlight vs soft unplayable dim restoring crisply on hover)!
+- [x] **Wave CCLXXIV — Defeated Enemy KO Shockwave Ring (`game/ko-finisher-pulse.js`, `.css`)**
+  - 420ms golden-crimson SVG KO shockwave ring hooked onto `S.enemy.hp → 0` transitions (reduced-motion safe)!
+- [x] **Wave CCLXXV — Unified Tactile Press & Gilded Keyboard Focus Rings (`game/tactile-focus-polish.js`, `.css`)**
+  - Cohesive gilded `:focus-visible` accessibility outlines & subtle micro-press scale across combat, house, map & popover buttons!
+- [x] **Wave CCLXXVI — 🚀 Epoch XII Launch Vanguard (`game/epoch12-vanguard.js`, `.css`)**
+  - Tracks **247 / 250 Giga-Waves (98.8% — ONLY 3 LEFT!!)** & **228 Live Systems** with `🎲 228-Tool Roulette` & **1200×675 HD Imperial Sapphire-Flame Plaque PNG**!

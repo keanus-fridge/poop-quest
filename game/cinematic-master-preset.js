@@ -62,6 +62,8 @@
             this._toggle(window.StatusPillCinema, true);
             this._toggle(window.BossThresholdBeacon, true);
             this._toggle(window.CombatFloatPolish, true);
+            this._toggle(window.CardAffordCinema, true);
+            this._toggle(window.TactileFocusPolish, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -76,6 +78,7 @@
             this._toggle(window.ModalAmbianceFx, !isCrisp);
             this._toggle(window.TitleEmblemCinema, !isCrisp);
             this._toggle(window.BossLetterboxFx, !isCrisp);
+            this._toggle(window.KoFinisherPulse, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

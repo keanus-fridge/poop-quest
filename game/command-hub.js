@@ -45,6 +45,7 @@
         { id: 'epoch11_vanguard_235', cat: 'progression', icon: '⚡', name: '235/250 Giga-Wave Vanguard', desc: 'Act LIII · Wave 264, 94% to 250 Giga-Waves, 216 Tools & PNG', run: () => Epoch11Vanguard235?.openModal?.() },
         { id: 'vanguard_220_hub', cat: 'progression', icon: '👑', name: '220-System Vanguard (239/250)', desc: 'Act LIV · 220 Live Systems, 95.6% to 250 Giga-Waves, Roulette & PNG', run: () => Vanguard220Hub?.openModal?.() },
         { id: 'epoch11_finale_55', cat: 'progression', icon: '💎', name: '55-Act Emerald Jubilee (11 Epochs)', desc: 'Act LV · 11 Epochs Sealed (I–XI ✓), 243/250 Giga-Waves, 224 Tools & PNG', run: () => Epoch11Finale55?.openModal?.() },
+        { id: 'epoch12_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XII · 247/250 Countdown', desc: 'Act LVI · 98.8% to 250 Giga-Waves (Only 3 Left!), 228 Tools & PNG', run: () => Epoch12Vanguard?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -237,7 +238,10 @@
         { id: 'modal_ambiance_fx', cat: 'modes', icon: '📜', name: 'Unified Modal Crown Shimmer', desc: 'Gilded Crown Hairline Sheen & Elevation Across All 220 Modals', run: () => { ModalAmbianceFx?.pulseModal?.(); Vanguard220Hub?.openModal?.(); } },
         { id: 'title_emblem_cinema', cat: 'modes', icon: '✨', name: 'Title Screen Royal CTA Halo', desc: 'Gilded Bevel & Ambient Shimmer on #btn-start & Title Gold Buttons', run: () => { TitleEmblemCinema?.pulseTitle?.(); Epoch11Finale55?.openModal?.(); } },
         { id: 'combat_float_polish', cat: 'modes', icon: '💥', name: 'High-Contrast Floating Numbers', desc: 'Outlined Dark-Fantasy Drop Shadows on All Combat Damage/Heal Popups', run: () => { CombatFloatPolish?.pulsePreview?.(); } },
-        { id: 'boss_letterbox_fx', cat: 'modes', icon: '🎬', name: 'Adaptive Boss Arena Stage Trim', desc: 'Hairline Gold/Crimson Stage Framing That Intensifies on Bosses', run: () => { BossLetterboxFx?.previewBoss?.(); } }
+        { id: 'boss_letterbox_fx', cat: 'modes', icon: '🎬', name: 'Adaptive Boss Arena Stage Trim', desc: 'Hairline Gold/Crimson Stage Framing That Intensifies on Bosses', run: () => { BossLetterboxFx?.previewBoss?.(); } },
+        { id: 'card_afford_cinema', cat: 'modes', icon: '🃏', name: 'Card Affordability Glow & Dim', desc: 'Live Playable Cost Highlight & Unplayable Soft Dimming in Hand', run: () => { CardAffordCinema?.sync?.(); Epoch12Vanguard?.openModal?.(); } },
+        { id: 'ko_finisher_pulse', cat: 'modes', icon: '💥', name: 'Defeated Enemy KO Shockwave', desc: '420ms Golden-Crimson SVG Shockwave Ring on Lethal Enemy Finishes', run: () => { KoFinisherPulse?.trigger?.('enemy-box'); } },
+        { id: 'tactile_focus_polish', cat: 'modes', icon: '✨', name: 'Unified Tactile & Focus Rings', desc: 'Gilded :focus-visible Accessibility Rings & Micro-Press Feedback', run: () => { TactileFocusPolish?.apply?.(); Epoch12Vanguard?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -312,7 +316,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 55-Act Emerald Jubilee · 11 Epochs · 243/250 Giga-Waves · 224 Systems!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Epoch XII · 247/250 Giga-Waves [98.8%!] · 228 Systems!)`;
         },
 
         openModal(cat = 'all') {

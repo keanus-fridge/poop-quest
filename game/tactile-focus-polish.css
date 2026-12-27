@@ -1,0 +1,15 @@
+/* Wave CCLXXV — Unified Tactile Press & Gilded Keyboard Focus Rings */
+
+html.tfp-enhanced button:focus-visible,
+html.tfp-enhanced input:focus-visible,
+html.tfp-enhanced select:focus-visible {
+    outline: 2px solid rgba(255, 224, 134, 0.85) !important;
+    outline-offset: 2px !important;
+}
+
+html.tfp-enhanced:not(.user-reduced-motion) #s-fight button:active:not(:disabled),
+html.tfp-enhanced:not(.user-reduced-motion) #s-house button:active:not(:disabled),
+html.tfp-enhanced:not(.user-reduced-motion) #s-map button:active:not(:disabled),
+html.tfp-enhanced:not(.user-reduced-motion) #game-popover button:active:not(:disabled) {
+    transform: scale(0.985);
+}
