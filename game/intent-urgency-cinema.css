@@ -1,0 +1,30 @@
+/* Wave CCLIV — Enemy Intent Urgency Pulse & Threat Tier Frame */
+
+#en-intent.iuc-enhanced {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#en-intent.iuc-enhanced[data-iuc-tier="lethal"] {
+    border-color: rgba(255, 96, 86, 0.88) !important;
+    box-shadow: 0 0 14px rgba(255, 72, 62, 0.44), 0 0 0 1px rgba(255, 198, 168, 0.24) inset;
+    animation: iucLethal 1.6s ease-in-out infinite;
+}
+
+#en-intent.iuc-enhanced[data-iuc-tier="heavy"] {
+    border-color: rgba(246, 186, 82, 0.78) !important;
+    box-shadow: 0 0 10px rgba(246, 174, 62, 0.28);
+}
+
+#en-intent.iuc-enhanced[data-iuc-tier="buff"] {
+    border-color: rgba(188, 132, 255, 0.76) !important;
+    box-shadow: 0 0 10px rgba(172, 108, 255, 0.28);
+}
+
+@keyframes iucLethal {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.16); }
+}
+
+html.user-reduced-motion #en-intent.iuc-enhanced[data-iuc-tier="lethal"] {
+    animation: none !important;
+}

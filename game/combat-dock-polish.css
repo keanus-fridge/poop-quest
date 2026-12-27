@@ -1,0 +1,31 @@
+/* Wave CCLV — Battle Log & Companion Dock Editorial Polish */
+
+#party-ultimate-dock.cdp-polished,
+#open-battle-log.cdp-polished {
+    box-shadow: 0 0 0 1px rgba(242, 206, 122, 0.16) inset;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn-end-turn.cdp-polished {
+    transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+#btn-end-turn.cdp-polished:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(255, 208, 96, 0.32);
+}
+
+#open-battle-log.cdp-log-flash,
+#log-entries.cdp-log-flash {
+    animation: cdpFlash 0.3s ease-out;
+}
+
+@keyframes cdpFlash {
+    0%   { box-shadow: 0 0 14px rgba(255, 214, 112, 0.45), 0 0 0 1px rgba(255, 224, 138, 0.52) inset; }
+    100% { box-shadow: 0 0 0 1px rgba(242, 206, 122, 0.16) inset; }
+}
+
+html.user-reduced-motion #open-battle-log.cdp-log-flash,
+html.user-reduced-motion #log-entries.cdp-log-flash {
+    animation: none !important;
+}

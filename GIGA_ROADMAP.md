@@ -706,3 +706,15 @@
   - Emerald-gold `#pile-draw` & crimson-plum `#pile-disc` rims plus `320ms` hand-deal shimmer sweeps watching `#hand-area` via `MutationObserver`!
 - [x] **Wave CCLII — 🏆 50-Act Golden Jubilee & 10-Epoch Grand Finale Hall (`game/golden-50-finale.js`, `.css`)**
   - Crowns **50 Complete Acts · 10/10 Sealed Epochs (`I–X ✓`) · 223 Giga-Waves · 204 Live Veteran Systems** with `🎲 204-Tool Roulette` & **1200×675 HD Imperial Gold-Obsidian Monument PNG**!
+
+---
+
+## SEASON II · ACT LI — 🌌 EPOCH XI LAUNCH VANGUARD (`WAVE CCLVI [256 = 2⁸!!]`) — 100% COMPLETE! (51 Acts · 227/250 Giga-Waves · 208 Live Systems!)
+- [x] **Wave CCLIII — Fighter Rim-Light & Active Attacker Spotlight Pulse (`game/fighter-rimlight-fx.js`, `.css`)**
+  - Silhouette rim separation on `#hero-sprite-wrap` / `#enemy-sprite-wrap` plus 260ms strike/hit glow pulses hooked on `G.spawnFloatingText`!
+- [x] **Wave CCLIV — Enemy Intent Urgency Pulse & Threat Tier Frame (`game/intent-urgency-cinema.js`, `.css`)**
+  - Auto-parses `#en-intent` (`a×b` / single DMG / buff verbs) into `calm / buff / heavy / lethal` glow frames (reduced-motion safe)!
+- [x] **Wave CCLV — Battle Log & Companion Dock Editorial Polish (`game/combat-dock-polish.js`, `.css`)**
+  - Gilded inner bevel on `#party-ultimate-dock` & `#open-battle-log`, hover lift on `#btn-end-turn`, and 300ms gold log-entry flashes!
+- [x] **Wave CCLVI (`256 = 2⁸!!`) — 🌌 Epoch XI Launch Vanguard Hall (`game/epoch11-vanguard.js`, `.css`)**
+  - Tracks **227 / 250 Giga-Waves (90.8%)** & **208 Live Systems** with live Rim/Intent/Log audition triggers, `🎲 208-Tool Roulette` & **1200×675 HD Astral Emerald-Gold Plaque PNG**!

@@ -40,6 +40,7 @@
         { id: 'epoch10_final_countdown', cat: 'progression', icon: '🔥', name: '196/200 Final Countdown', desc: 'Act XLVIII · 215 Giga-Waves, Only 4 Tools to 200 (98%) & PNG', run: () => Epoch10FinalCountdown?.openModal?.() },
         { id: 'bicentennial_200_systems_crown', cat: 'progression', icon: '👑', name: '200-System Bicentennial Crown', desc: 'Act XLIX · 200/200 Live Systems, 219 Giga-Waves, Roulette & Crown PNG', run: () => Bicentennial200SystemsCrown?.openModal?.() },
         { id: 'golden_50_finale', cat: 'progression', icon: '🏆', name: '50-Act Golden Jubilee Finale', desc: 'Act L · 10 Epochs Sealed (I–X ✓), Wave 250+, 223 Waves & Imperial PNG', run: () => Golden50Finale?.openModal?.() },
+        { id: 'epoch11_vanguard', cat: 'progression', icon: '🌌', name: 'Epoch XI Launch (Wave 256)', desc: 'Act LI · Wave 256 (2⁸!!), 227/250 Giga-Waves, 208 Tools & PNG', run: () => Epoch11Vanguard?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -217,7 +218,10 @@
         { id: 'block_shield_cinema', cat: 'modes', icon: '🛡️', name: 'Block Shield Shimmer & Flare', desc: 'Hexagonal Porcelain Ward Flash & Rim Glow Reading Exact S.block', run: () => { BlockShieldCinema?.pulseShield?.('hero-box'); } },
         { id: 'bristol_gauge_cinema', cat: 'modes', icon: '⚖️', name: 'Bristol-Stance Gauge Cinema', desc: 'Stance-Coded Marker Beacon & Golden Zen Form Halo on #bristol-gauge', run: () => { BristolGaugeCinema?.previewStance?.('purge'); Golden50Finale?.openModal?.(); } },
         { id: 'aftermath_screen_cinema', cat: 'modes', icon: '✨', name: 'Living Result, Fame & Defeat FX', desc: 'Completes 9/9 Living Screens With Cathedral Rays & Ash Embers', run: () => { AftermathScreenCinema?.previewAftermath?.(); Golden50Finale?.openModal?.(); } },
-        { id: 'deck_pile_cinema', cat: 'modes', icon: '🃏', name: 'Arcane Deck Pile & Deal Shimmer', desc: 'Draw/Discard Rim Auras & Hand-Deal Shimmer Sweep on New Cards', run: () => { DeckPileCinema?.pulseDeal?.(); } }
+        { id: 'deck_pile_cinema', cat: 'modes', icon: '🃏', name: 'Arcane Deck Pile & Deal Shimmer', desc: 'Draw/Discard Rim Auras & Hand-Deal Shimmer Sweep on New Cards', run: () => { DeckPileCinema?.pulseDeal?.(); } },
+        { id: 'fighter_rimlight_fx', cat: 'modes', icon: '✨', name: 'Fighter Rim-Light & Impact', desc: 'Silhouette Rim Separation & Strike/Hit Impact Glow on Sprites', run: () => { FighterRimlightFx?.pulseImpact?.('hero'); } },
+        { id: 'intent_urgency_cinema', cat: 'modes', icon: '🔥', name: 'Intent Urgency Threat Frame', desc: 'Auto-Parsed Lethal/Heavy/Buff Glow Framing on Enemy Intent Pill', run: () => { IntentUrgencyCinema?.previewTier?.('lethal'); Epoch11Vanguard?.openModal?.(); } },
+        { id: 'combat_dock_polish', cat: 'modes', icon: '📜', name: 'Combat Dock & Log Polish', desc: 'Gilded Bevel Framing on Ultimate Dock & Live Log Entry Flash', run: () => { CombatDockPolish?.flashLog?.(); } }
     ];
 
     const CommandHub = {
@@ -292,7 +296,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🏆 50-Act Golden Jubilee · 10 Epochs · 223 Giga-Waves · 204 Systems!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🌌 Epoch XI Launch · Wave 256 · 227 Giga-Waves · 208 Systems!)`;
         },
 
         openModal(cat = 'all') {
