@@ -1,0 +1,42 @@
+/* Wave CCCXVIII (318!) — Victory Scroll Theater Polish */
+
+html.voc-enhanced #victory-overlay .victory-scroll {
+    border-color: rgba(244, 194, 168, 0.56);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 224, 0.28),
+        0 18px 46px rgba(0, 0, 0, 0.58),
+        0 0 32px rgba(140, 230, 255, 0.16);
+}
+
+html.voc-enhanced #victory-overlay .victory-title {
+    color: #fff4d8;
+    text-shadow:
+        0 2px 0 rgba(16, 24, 34, 0.92),
+        0 0 24px rgba(244, 194, 168, 0.56),
+        0 0 40px rgba(140, 230, 255, 0.28);
+}
+
+html.voc-enhanced #victory-continue {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 226, 0.44),
+        0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+html.voc-enhanced.voc-pulse #victory-overlay .victory-scroll,
+html.voc-enhanced.voc-pulse #victory-continue {
+    animation: vocPearlSweep 0.46s ease-out both;
+}
+
+@keyframes vocPearlSweep {
+    0% {
+        box-shadow: 0 0 30px rgba(140, 230, 255, 0.5), inset 0 1px 0 rgba(255, 252, 236, 0.56);
+    }
+    100% {
+        box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.28), 0 18px 46px rgba(0, 0, 0, 0.58);
+    }
+}
+
+html.user-reduced-motion.voc-enhanced.voc-pulse #victory-overlay .victory-scroll,
+html.user-reduced-motion.voc-enhanced.voc-pulse #victory-continue {
+    animation: none !important;
+}

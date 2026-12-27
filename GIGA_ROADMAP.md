@@ -898,3 +898,15 @@
   - Reactive `eib-multi / eib-heavy / eib-guard / eib-atk` border/glow states on `#en-intent` (hooked on `G.refreshVitals`, zero layout shifts)!
 - [x] **Wave CCCXVI (`316!`) — 🚀 Epoch XIV Launch Vanguard (`game/epoch14-vanguard.js`, `.css`)**
   - Tracks **`287/300` Giga-Waves (`95.7%` — ONLY 13 TO 300!) · `70` Progression Tools · `268` Live Systems · `66` Complete Acts · `70 + 50 + 35 + 113 = 268`** with `🎲 268-Tool Roulette` & **1200×675 HD Imperial Obsidian-Bronze & Topaz-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXVII — 🌟 WAVE `CCCXX (320!!)` · `291/300` GIGA-WAVES (`97.0%` — ONLY 9 TO 300!) · `272` LIVE SYSTEMS (`270+`!) · `67` ACTS — 100% COMPLETE!
+- [x] **Wave CCCXVII (`317!`) — Hero Status Tag Telemetry Cinema (`game/hero-status-tag-cinema.js`, `.css`)**
+  - Reactive `hst-danger / hst-incoming / hst-guard / hst-ready` border/glow states on `#hero-status-tag` (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCXVIII (`318!`) — Victory Scroll Theater Polish (`game/victory-overlay-cinema.js`, `.css`)**
+  - Moonlit-pearl & rose-copper bevels + radiant title glow across `#victory-overlay .victory-scroll`, `.victory-title` & `#victory-continue`!
+- [x] **Wave CCCXIX (`290th GIGA-WAVE!`) — Starting House Hearth Footer & Party Entry FX (`game/house-footer-cinema.js`, `.css`)**
+  - Antique brass hearth trim & hover lift across `#s-house .house-hdr`, `.house-ftr`, `.house-party-entry` & `.hs-floor-badge`!
+- [x] **Wave CCCXX (`320!!`) — 🌟 Wave 320 & 291/300 Giga-Waves Hall (`game/epoch14-wave320-hall.js`, `.css`)**
+  - Tracks **`291/300` Giga-Waves (`97.0%` — ONLY 9 TO 300!) · `272` Live Systems (`270+!`) · `67` Complete Acts · `71 + 50 + 35 + 116 = 272`** with `🎲 272-Tool Roulette` & **1200×675 HD Imperial Royal-Teal, Moonlit Pearl & Rose-Copper Plaque PNG**!

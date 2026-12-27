@@ -1,0 +1,44 @@
+/* Wave CCCXIX (290th GIGA-WAVE!) — Starting House Hearth Footer & Party Entry FX */
+
+html.hfc-enhanced #s-house .house-hdr,
+html.hfc-enhanced #s-house .house-ftr {
+    border-color: rgba(244, 194, 168, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 242, 212, 0.14);
+}
+
+html.hfc-enhanced #s-house .house-party-entry,
+html.hfc-enhanced #s-house .hs-floor-badge {
+    border-color: rgba(140, 230, 255, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 222, 0.18), 0 4px 12px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.14s ease;
+}
+
+html.hfc-enhanced #s-house .house-party-entry:hover {
+    border-color: rgba(244, 194, 168, 0.78);
+    box-shadow: 0 0 16px rgba(140, 230, 255, 0.22), inset 0 1px 0 rgba(255, 248, 226, 0.34);
+    transform: translateY(-1px);
+}
+
+html.hfc-enhanced.hfc-pulse #s-house .house-ftr,
+html.hfc-enhanced.hfc-pulse #s-house .house-party-entry,
+html.hfc-enhanced.hfc-pulse #s-house .hs-floor-badge {
+    animation: hfcBrassGleam 0.46s ease-out both;
+}
+
+@keyframes hfcBrassGleam {
+    0% {
+        box-shadow: 0 0 22px rgba(244, 194, 168, 0.46), inset 0 1px 0 rgba(255, 250, 232, 0.5);
+    }
+    100% {
+        box-shadow: inset 0 1px 0 rgba(255, 246, 222, 0.18), 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+}
+
+html.user-reduced-motion.hfc-enhanced #s-house .house-party-entry,
+html.user-reduced-motion.hfc-enhanced.hfc-pulse #s-house .house-ftr,
+html.user-reduced-motion.hfc-enhanced.hfc-pulse #s-house .house-party-entry,
+html.user-reduced-motion.hfc-enhanced.hfc-pulse #s-house .hs-floor-badge {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
