@@ -1,0 +1,58 @@
+/* Wave CCLXXXV (256th GIGA-WAVE · 0x100!) — Stress Pulse Telemetry Cinema */
+
+#s-fight .f-pressure.spc-calm,
+#s-fight .f-pressure.spc-rising,
+#s-fight .f-pressure.spc-danger,
+#s-fight .f-pressure.spc-crisis {
+    transition: border-color 0.22s ease, box-shadow 0.24s ease;
+}
+
+#s-fight .f-pressure.spc-calm {
+    border-color: rgba(114, 242, 220, 0.26);
+    box-shadow: inset 0 1px 0 rgba(114, 242, 220, 0.12);
+}
+
+#s-fight .f-pressure.spc-rising {
+    border-color: rgba(255, 214, 112, 0.52);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 232, 168, 0.2),
+        0 0 14px rgba(255, 198, 78, 0.16);
+}
+
+#s-fight .f-pressure.spc-danger {
+    border-color: rgba(255, 132, 72, 0.72);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 186, 132, 0.26),
+        0 0 18px rgba(255, 118, 56, 0.28);
+}
+
+#s-fight .f-pressure.spc-crisis {
+    border-color: rgba(255, 76, 86, 0.92);
+    box-shadow:
+        inset 0 0 18px rgba(255, 62, 78, 0.22),
+        0 0 24px rgba(255, 62, 78, 0.44);
+    animation: spcCrisisPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes spcCrisisPulse {
+    0%, 100% {
+        border-color: rgba(255, 76, 86, 0.86);
+        box-shadow:
+            inset 0 0 14px rgba(255, 62, 78, 0.18),
+            0 0 18px rgba(255, 62, 78, 0.34);
+    }
+    50% {
+        border-color: rgba(255, 146, 128, 0.98);
+        box-shadow:
+            inset 0 0 22px rgba(255, 62, 78, 0.32),
+            0 0 30px rgba(255, 78, 88, 0.56);
+    }
+}
+
+html.user-reduced-motion #s-fight .f-pressure.spc-calm,
+html.user-reduced-motion #s-fight .f-pressure.spc-rising,
+html.user-reduced-motion #s-fight .f-pressure.spc-danger,
+html.user-reduced-motion #s-fight .f-pressure.spc-crisis {
+    animation: none !important;
+    transition: none !important;
+}

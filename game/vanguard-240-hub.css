@@ -1,0 +1,240 @@
+/* Wave CCLXXXVIII (288!) — 👑 240/240 LIVE SYSTEMS CROWN & 259 GIGA-WAVES */
+
+#game-popover:has(.v240-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.v240-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #e8fbf7;
+}
+
+.v240-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(114, 242, 220, 0.72);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(114, 242, 220, 0.24), transparent 58%),
+        linear-gradient(135deg, rgba(16, 56, 62, 0.96), rgba(6, 18, 22, 0.96));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), 0 0 22px rgba(114, 242, 220, 0.16);
+}
+
+.v240-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #88f4e2;
+    margin-bottom: 2px;
+}
+
+.v240-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #ffeeb8;
+}
+
+.v240-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #cbeee8;
+}
+
+.v240-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.v240-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    overflow: hidden;
+}
+
+.v240-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #38cbb6, #72f2dc, #ffe7a8);
+}
+
+.v240-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffe9b2;
+    white-space: nowrap;
+}
+
+.v240-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.v240-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(114, 242, 220, 0.44);
+    background: rgba(10, 32, 36, 0.88);
+    text-align: center;
+}
+
+.v240-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffe9b2;
+}
+
+.v240-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #8fdcd2;
+}
+
+.v240-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.v240-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(114, 242, 220, 0.32);
+    background: rgba(9, 26, 30, 0.86);
+}
+
+.v240-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffe7a8;
+}
+
+.v240-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.v240-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(114, 242, 220, 0.28);
+    background: rgba(14, 42, 46, 0.84);
+    font-size: 10.5px;
+    color: #dcf7f2;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.v240-domains b {
+    color: #ffe9b2;
+}
+
+.v240-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.v240-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(114, 242, 220, 0.44);
+    background: rgba(16, 48, 54, 0.86);
+    color: #e8fbf7;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.v240-pill:hover {
+    border-color: #ffe7a8;
+}
+
+.v240-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.v240-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 236, 182, 0.92);
+    background: linear-gradient(135deg, #5cead4, #ffe5a2);
+    color: #07191c;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.v240-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(114, 242, 220, 0.44);
+    background: rgba(12, 38, 42, 0.9);
+    color: #ffe9b2;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.v240-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.v240-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(114, 242, 220, 0.28);
+    background: rgba(10, 30, 34, 0.82);
+    color: #e8fbf7;
+    text-align: left;
+    cursor: pointer;
+}
+
+.v240-link:hover {
+    border-color: rgba(255, 231, 168, 0.72);
+    background: rgba(18, 50, 56, 0.9);
+}
+
+.v240-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.v240-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffe9b2;
+}
+
+.v240-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #8fdcd2;
+}

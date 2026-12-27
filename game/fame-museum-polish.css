@@ -1,0 +1,51 @@
+/* Wave CCLXXXVII — Hall of Fame, Museum & Sanctuary Brass Polish */
+
+html.fmp-enhanced #s-fame .fame-book,
+html.fmp-enhanced #s-fame .fame-plate,
+html.fmp-enhanced #museum-grid > *,
+html.fmp-enhanced #s-house .sb-card,
+html.fmp-enhanced #s-breach .breach-ledger > * {
+    border-color: rgba(226, 198, 134, 0.36);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 240, 200, 0.16),
+        0 6px 18px rgba(0, 0, 0, 0.32);
+    transition: border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+html.fmp-enhanced #museum-grid > *:hover,
+html.fmp-enhanced #s-house .sb-card:hover {
+    border-color: rgba(114, 242, 220, 0.56);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 244, 210, 0.28),
+        0 0 16px rgba(114, 242, 220, 0.18),
+        0 8px 22px rgba(0, 0, 0, 0.38);
+}
+
+html.fmp-enhanced.fmp-pulse .fmp-pulsed {
+    animation: fmpBrassShimmer 0.46s ease-out both;
+}
+
+@keyframes fmpBrassShimmer {
+    0% {
+        border-color: rgba(255, 232, 168, 0.9);
+        box-shadow: 0 0 0 0 rgba(114, 242, 220, 0.35), inset 0 1px 0 rgba(255, 248, 224, 0.5);
+    }
+    55% {
+        border-color: rgba(114, 242, 220, 0.72);
+        box-shadow: 0 0 20px 3px rgba(255, 224, 148, 0.24), inset 0 1px 0 rgba(255, 240, 204, 0.32);
+    }
+    100% {
+        border-color: rgba(226, 198, 134, 0.36);
+        box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.16), 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+}
+
+html.user-reduced-motion.fmp-enhanced #s-fame .fame-book,
+html.user-reduced-motion.fmp-enhanced #s-fame .fame-plate,
+html.user-reduced-motion.fmp-enhanced #museum-grid > *,
+html.user-reduced-motion.fmp-enhanced #s-house .sb-card,
+html.user-reduced-motion.fmp-enhanced #s-breach .breach-ledger > *,
+html.user-reduced-motion.fmp-enhanced.fmp-pulse .fmp-pulsed {
+    animation: none !important;
+    transition: none !important;
+}

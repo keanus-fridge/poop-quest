@@ -802,3 +802,15 @@
   - Reactive `Mk I` (copper), `Mk II` (tempered gold) & `✦ ASCENDED` (prismatic rose-gold) metallic aura badges on `#hero-weapon-label` (synced via `WeaponEvolution.ensure` & `G.refreshVitals`)!
 - [x] **Wave CCLXXXIV (`284!`) — 🔥 255 Giga-Waves (`0xFF`) Vanguard Hall (`game/epoch12-vanguard-255.js`, `.css`)**
   - Crowns **255 Giga-Waves (`0xFF` Full 8-Bit Byte!) · 58 Complete Acts · Wave CCLXXXIV (284) · `62 + 50 + 35 + 89 = 236/240` Live Systems (`98.3%` — only 4 to 240!)** with `🎲 236-Tool Roulette` & **1200×675 HD Royal Obsidian-Copper Plaque PNG**!
+
+---
+
+## SEASON II · ACT LIX — 👑 `240 / 240` LIVE SYSTEMS CROWN & `259` GIGA-WAVES (`0x100+` · WAVE CCLXXXVIII / `288!`) — 100% COMPLETE! (59 Acts · 259 Giga-Waves · 240/240 Live Systems!)
+- [x] **Wave CCLXXXV (`0x100 · 256th GIGA-WAVE!`) — Stress Pulse Telemetry Cinema (`game/stress-pulse-cinema.js`, `.css`)**
+  - Reactive `calm/rising/danger/crisis` glow & crisis pulse framing `#s-fight .f-pressure` from `S.pressure / S.maxPressure` & `#sphincter-banner` (hooked on `G.refreshVitals`, reduced-motion safe)!
+- [x] **Wave CCLXXXVI — Hand Draw Gold Glint FX (`game/hand-draw-glint.js`, `.css`)**
+  - 440ms jade-gold sheen sweep on `#hand-area` & `#hand-area .card` (zero `transform` clash with `CardHandCinema`, hooked on `G.renderHand` & `G.refreshVitals`)!
+- [x] **Wave CCLXXXVII — Hall of Fame, Museum & Sanctuary Brass Polish (`game/fame-museum-polish.js`, `.css`)**
+  - Unified antique-brass bevels & shimmer pulse across `#s-fame .fame-book`, `.fame-plate`, `#museum-grid > *`, `#s-house .sb-card` & `#s-breach .breach-ledger > *`!
+- [x] **Wave CCLXXXVIII (`288!`) — 👑 240/240 Live Systems Crown Hall (`game/vanguard-240-hub.js`, `.css`)**
+  - Crowns **240/240 Live Systems (`100%!`) · 259 Giga-Waves (`0x100+`) · 59 Complete Acts · Wave CCLXXXVIII (288) · `63 + 50 + 35 + 92 = 240`** with `🎲 240-Tool Roulette` & **1200×675 HD Imperial Teal-Jade & Champagne-Gold Crown Plaque PNG** (just **1 Act** to the 60-Act / 12-Epoch Finale)!
