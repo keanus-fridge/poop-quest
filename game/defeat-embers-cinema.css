@@ -1,0 +1,48 @@
+/* Wave CCCXIII (313!) — Defeat Screen Embers Cinema */
+
+html.dec-enhanced #s-defeat #defeat-stats {
+    border-color: rgba(255, 134, 96, 0.42);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 212, 168, 0.18),
+        0 10px 26px rgba(0, 0, 0, 0.48),
+        0 0 20px rgba(255, 92, 62, 0.16);
+}
+
+html.dec-enhanced #s-defeat #defeat-msg {
+    text-shadow: 0 2px 12px rgba(255, 92, 62, 0.24);
+}
+
+html.dec-enhanced #s-defeat button {
+    box-shadow: inset 0 1px 0 rgba(255, 232, 198, 0.22), 0 4px 14px rgba(0, 0, 0, 0.36);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.14s ease;
+}
+
+html.dec-enhanced #s-defeat button:hover {
+    border-color: rgba(255, 186, 102, 0.86);
+    box-shadow: 0 0 18px rgba(255, 118, 62, 0.34), inset 0 1px 0 rgba(255, 240, 212, 0.38);
+    transform: translateY(-1px);
+}
+
+html.dec-enhanced.dec-pulse #s-defeat #defeat-stats,
+html.dec-enhanced.dec-pulse #s-defeat button {
+    animation: decEmberSweep 0.46s ease-out both;
+}
+
+@keyframes decEmberSweep {
+    0% {
+        border-color: rgba(255, 186, 102, 0.94);
+        box-shadow: 0 0 24px rgba(255, 102, 62, 0.48), inset 0 1px 0 rgba(255, 238, 206, 0.48);
+    }
+    100% {
+        border-color: rgba(255, 134, 96, 0.42);
+        box-shadow: inset 0 1px 0 rgba(255, 212, 168, 0.18), 0 10px 26px rgba(0, 0, 0, 0.48);
+    }
+}
+
+html.user-reduced-motion.dec-enhanced #s-defeat button,
+html.user-reduced-motion.dec-enhanced.dec-pulse #s-defeat #defeat-stats,
+html.user-reduced-motion.dec-enhanced.dec-pulse #s-defeat button {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}

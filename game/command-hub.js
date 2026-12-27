@@ -55,6 +55,7 @@
         { id: 'vanguard_256_systems', cat: 'progression', icon: '⚡', name: '256 Systems (2⁸) & 275-Wave Hall', desc: 'Act LXIII · Power-of-Two 256 Systems (0x100!), 275 Giga-Waves, Wave 304 & PNG', run: () => Vanguard256Systems?.openModal?.() },
         { id: 'vanguard_260_hub', cat: 'progression', icon: '👑', name: '64-Act (2⁶) & 260-System Hall', desc: 'Act LXIV · 260 Live Systems, 279 Giga-Waves, Wave 308 (1 Act to 65!) & PNG', run: () => Vanguard260Hub?.openModal?.() },
         { id: 'epoch13_finale_65', cat: 'progression', icon: '💎', name: '65-Act Jubilee (13 Epochs I–XIII)', desc: 'Act LXV · 13 Epochs Sealed (I–XIII ✓), 283 Giga-Waves, 264 Tools & PNG', run: () => Epoch13Finale65?.openModal?.() },
+        { id: 'epoch14_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XIV · 287/300 Giga-Waves', desc: 'Act LXVI · 70 Progression Tools, 268 Live Systems, 95.7% to 300 Waves & PNG', run: () => Epoch14Vanguard?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -277,7 +278,10 @@
         { id: 'map_footer_cinema', cat: 'modes', icon: '🗺️', name: 'Cartographer Map HUD Polish', desc: 'Unified Emerald-Brass Bevels Across #s-map Route Brief & Run Kit', run: () => { MapFooterCinema?.pulseCartography?.(); Vanguard260Hub?.openModal?.(); } },
         { id: 'title_volume_cinema', cat: 'modes', icon: '🎛️', name: 'Title Controls & Volume Cinema', desc: 'Brass-Gold Rings & Starlight Sheen on Title Mode & Volume Controls', run: () => { TitleVolumeCinema?.pulseTitleControls?.(); } },
         { id: 'homecoming_dialog_cinema', cat: 'modes', icon: '🌅', name: 'Homecoming Epilogue & Chronicle FX', desc: 'Gilded Porcelain Borders & Sunset Halo on Epilogue & Run Chronicle', run: () => { HomecomingDialogCinema?.pulseHomecoming?.(); } },
-        { id: 'popover_action_cinema', cat: 'modes', icon: '👑', name: 'Unified Modal Crown & CTA Polish', desc: 'Antique-Gold Title Sheen & Hover Lift Across All Popover CTAs', run: () => { PopoverActionCinema?.pulsePopover?.(); Epoch13Finale65?.openModal?.(); } }
+        { id: 'popover_action_cinema', cat: 'modes', icon: '👑', name: 'Unified Modal Crown & CTA Polish', desc: 'Antique-Gold Title Sheen & Hover Lift Across All Popover CTAs', run: () => { PopoverActionCinema?.pulsePopover?.(); Epoch13Finale65?.openModal?.(); } },
+        { id: 'defeat_embers_cinema', cat: 'modes', icon: '🔥', name: 'Defeat Screen Embers Cinema', desc: 'Crimson-Ember Bevels & Warm Amber Glow Across #s-defeat Controls', run: () => { DefeatEmbersCinema?.pulseDefeat?.(); } },
+        { id: 'fame_statue_cinema', cat: 'modes', icon: '🏛️', name: 'Hall of Fame Pedestal Spotlight', desc: 'Golden Museum Spotlight & Hover Bevels on #s-fame Stage & List', run: () => { FameStatueCinema?.pulsePedestal?.(); } },
+        { id: 'enemy_intent_badge_fx', cat: 'modes', icon: '⚔️', name: 'Multi-Hit Enemy Intent Telemetry', desc: 'Reactive Multi/Heavy/Guard/Attack Glow on #en-intent Badge', run: () => { EnemyIntentBadgeFx?.previewMulti?.(); Epoch14Vanguard?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -352,7 +356,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 65-Act Jubilee · 13 Epochs · 283 Waves · 264 Systems!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Epoch XIV · 287/300 Giga-Waves · 268 Systems!)`;
         },
 
         openModal(cat = 'all') {

@@ -886,3 +886,15 @@
   - Zero-shift antique-gold title hairline sheen & hover lift across `#game-popover .pop-title` & `.pop-btn.pop-ok`!
 - [x] **Wave CCCXII (`312!`) — 💎 65-Act Star-Sapphire Jubilee & 13-Epoch Grand Finale (`game/epoch13-finale-65.js`, `.css`)**
   - Seals **`13/13` Historical Epochs (`I–XIII ✓`) · `65` Complete Acts · `283` Giga-Waves · Wave `CCCXII` (`312`) · `69 + 50 + 35 + 110 = 264` Live Systems** with `🎲 264-Tool Roulette` & **1200×675 HD Imperial Midnight-Indigo, Rose-Gold & Star-Sapphire Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXVI — 🚀 EPOCH XIV LAUNCH: `70` PROGRESSION TOOLS · `287/300` GIGA-WAVES (`95.7%`!) · `268` LIVE SYSTEMS (`66` Acts · Wave `CCCXVI` / `316`!) — 100% COMPLETE!
+- [x] **Wave CCCXIII (`313!`) — Defeat Screen Embers Cinema (`game/defeat-embers-cinema.js`, `.css`)**
+  - Crimson-ember bevels & warm amber hover glow across `#s-defeat #defeat-stats`, `#defeat-msg` & buttons!
+- [x] **Wave CCCXIV (`314! · π-Wave`) — Hall of Fame Pedestal Spotlight (`game/fame-statue-cinema.js`, `.css`)**
+  - Golden museum spotlighting & hover bevels on `#s-fame .fame-stage`, `#fame-list > *` & `#museum-toggle`!
+- [x] **Wave CCCXV (`315!`) — Multi-Hit Enemy Intent Badge Telemetry (`game/enemy-intent-badge-fx.js`, `.css`)**
+  - Reactive `eib-multi / eib-heavy / eib-guard / eib-atk` border/glow states on `#en-intent` (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCXVI (`316!`) — 🚀 Epoch XIV Launch Vanguard (`game/epoch14-vanguard.js`, `.css`)**
+  - Tracks **`287/300` Giga-Waves (`95.7%` — ONLY 13 TO 300!) · `70` Progression Tools · `268` Live Systems · `66` Complete Acts · `70 + 50 + 35 + 113 = 268`** with `🎲 268-Tool Roulette` & **1200×675 HD Imperial Obsidian-Bronze & Topaz-Gold Plaque PNG**!
