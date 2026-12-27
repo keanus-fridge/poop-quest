@@ -94,11 +94,16 @@
  overflow: hidden;
  text-overflow: ellipsis;
 }
+#s-fight #hero-companions .tag-button .card-art {
+ width: 26px;
+ flex-shrink: 0;
+}
 #hero-companions .tag-button small {
- white-space: nowrap;
- overflow: hidden;
- text-overflow: ellipsis;
- max-width: 100%;
+ display: block !important;
+ white-space: nowrap !important;
+ overflow: hidden !important;
+ text-overflow: ellipsis !important;
+ max-width: 100% !important;
 }
 #hero-companions .ps-chip-hp {
  position: static;

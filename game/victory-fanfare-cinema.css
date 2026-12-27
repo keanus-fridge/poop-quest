@@ -1,0 +1,100 @@
+/* Wave CCVI — Victory & Loot Celebration Cinema Engine */
+
+#victory-overlay .victory-scroll,
+#victory-overlay #victory-continue {
+    position: relative;
+    z-index: 2;
+}
+
+.vfc-fanfare-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.vfc-sunburst {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    width: 980px;
+    height: 980px;
+    margin-left: -490px;
+    margin-top: -490px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 214, 118, 0.14) 0deg 9deg,
+        transparent 9deg 24deg
+    );
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 8%, rgba(0, 0, 0, 0.42) 48%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 8%, rgba(0, 0, 0, 0.42) 48%, transparent 72%);
+    animation: vfcSunSpin 26s linear infinite;
+}
+
+.vfc-fanfare-fx.is-boss .vfc-sunburst {
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 198, 92, 0.22) 0deg 10deg,
+        rgba(255, 92, 72, 0.08) 10deg 16deg,
+        transparent 16deg 26deg
+    );
+}
+
+.vfc-halo {
+    position: absolute;
+    left: 50%;
+    top: 26%;
+    width: 580px;
+    height: 280px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 224, 134, 0.28), transparent 72%);
+    filter: blur(18px);
+}
+
+.vfc-sparks {
+    position: absolute;
+    inset: 0;
+}
+
+.vfc-spark {
+    position: absolute;
+    bottom: -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8dc 0%, #f7be5c 58%, transparent 100%);
+    box-shadow: 0 0 10px rgba(255, 212, 118, 0.85);
+    opacity: 0;
+    animation: vfcSparkRise 2.6s ease-out infinite;
+}
+
+#victory-overlay.vfc-active #victory-loot > * {
+    animation: vfcLootReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#victory-overlay.vfc-active #victory-loot > *:nth-child(2) { animation-delay: 0.06s; }
+#victory-overlay.vfc-active #victory-loot > *:nth-child(3) { animation-delay: 0.12s; }
+#victory-overlay.vfc-active #victory-loot > *:nth-child(4) { animation-delay: 0.18s; }
+
+@keyframes vfcSunSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes vfcSparkRise {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.7); }
+    18% { opacity: 0.95; }
+    100% { opacity: 0; transform: translate3d(var(--vfc-drift, 16px), -74vh, 0) scale(0.3); }
+}
+
+@keyframes vfcLootReveal {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+html.user-reduced-motion .vfc-sunburst,
+html.user-reduced-motion .vfc-spark,
+html.user-reduced-motion #victory-overlay.vfc-active #victory-loot > * {
+    animation: none !important;
+}

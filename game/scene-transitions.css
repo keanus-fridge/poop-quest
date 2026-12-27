@@ -1,0 +1,84 @@
+/* Wave CCV — Cohesive Dark-Fantasy Porcelain Curtain & Screen Transition Engine */
+
+.st-curtain-fx {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 260;
+    overflow: hidden;
+    animation: stCurtainFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.st-curtain-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(14, 10, 26, 0.88), rgba(26, 18, 42, 0.56));
+    border-color: rgba(242, 202, 118, 0.48);
+}
+
+.st-band-top {
+    top: 0;
+    border-bottom: 1.5px solid rgba(242, 202, 118, 0.48);
+    transform-origin: top;
+    animation: stBandTop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.st-band-bot {
+    bottom: 0;
+    border-top: 1.5px solid rgba(242, 202, 118, 0.48);
+    background: linear-gradient(0deg, rgba(14, 10, 26, 0.88), rgba(26, 18, 42, 0.56));
+    transform-origin: bottom;
+    animation: stBandBot 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.st-curtain-emblem {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.st-curtain-emblem span {
+    padding: 7px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(246, 208, 126, 0.72);
+    background: rgba(16, 12, 28, 0.92);
+    color: #ffe8a8;
+    font: 700 13px/1 Georgia, serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(246, 204, 110, 0.32);
+    animation: stEmblemPop 0.38s ease-out forwards;
+}
+
+@keyframes stBandTop {
+    0% { transform: scaleY(0.18); opacity: 0.2; }
+    32% { transform: scaleY(0.82); opacity: 0.9; }
+    100% { transform: scaleY(0); opacity: 0; }
+}
+
+@keyframes stBandBot {
+    0% { transform: scaleY(0.18); opacity: 0.2; }
+    32% { transform: scaleY(0.82); opacity: 0.9; }
+    100% { transform: scaleY(0); opacity: 0; }
+}
+
+@keyframes stEmblemPop {
+    0% { opacity: 0; transform: scale(0.86); }
+    35% { opacity: 1; transform: scale(1.03); }
+    100% { opacity: 0; transform: scale(1.08); }
+}
+
+@keyframes stCurtainFade {
+    0% { opacity: 0.95; }
+    72% { opacity: 0.9; }
+    100% { opacity: 0; }
+}
+
+html.user-reduced-motion .st-curtain-fx {
+    display: none !important;
+    animation: none !important;
+}

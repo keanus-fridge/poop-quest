@@ -562,3 +562,15 @@
   - Delayed white-gold damage-drain trails behind `#hero-hp-bar` & `#hp-bar`, gilded bevel bar frames, intuitive `#btn-end-turn` beacon at `0` energy, plus moved `#bp-arena-prop` clear of enemy speech bubbles (`left: 33%`) and single-line ellipsis on `#hero-companions .tag-button small`!
 - [x] **Wave CCIV — 🎞️ 175-Giga-Wave Epoch VIII Cinema Reel & All-Screen Cohesion Inspector (`game/epoch8-cinema-reel.js`, `.css`)**
   - Celebrates **Wave 204 (`CCIV`) · 38 Complete Acts · 175 Giga-Waves · 156 Live Veteran Systems** with 4 live `ON ✓ / OFF` engine toggles, full cinema demo trigger, 6 vault quick-launchers & downloadable **1200×675 HD Film-Sprocket Reel PNG** inside `⚡ Hub [K]`!
+
+---
+
+## SEASON II · ACT XXXIX — 👑 160-SYSTEM SOVEREIGN MONUMENT & 179/180 GIGA-WAVE COUNTDOWN — 100% COMPLETE! (39 Acts · 179/180 Giga-Waves · 160 Systems!)
+- [x] **Wave CCV — Cohesive Dark-Fantasy Porcelain Screen Curtains (`game/scene-transitions.js`, `.css`)**
+  - Sleek 380ms gilded obsidian-indigo curtain transitions hooked non-invasively onto `G.show(name)` with screen emblem badges (`THE COTTAGE`, `THE GUT DUNGEON`, `COMBAT ARENA`, etc., reduced-motion safe)!
+- [x] **Wave CCVI — Victory & Loot Celebration Cinema Engine (`game/victory-fanfare-cinema.js`, `.css`)**
+  - Rotating golden-amber cathedral sunburst rays, 22 rising gilded sparks & staggered loot reveal animations hooked onto `#victory-overlay`!
+- [x] **Wave CCVII — Dynamic JRPG Floating Combat Typography & Crit Starbursts (`game/combat-typography-fx.js`, `.css`, `party-survival.css`)**
+  - Mega-hit golden-crimson outline + 6-point impact starburst SVG, shield/radiant shimmer pops hooked onto `G.spawnFloatingText`, plus crisp 1-line ellipsis on `#hero-companions .tag-button small`!
+- [x] **Wave CCVIII — 👑 160-System Sovereign Monument & 179/180 Countdown (`game/sovereign-160-hub.js`, `.css`)**
+  - Tracks **179 / 180 Giga-Waves (99.4%)** — only **1 Giga-Wave** to **180 & Epoch VIII Grand Finale** — with live 4-domain distribution bars (`43+50+35+32=160`), `🎲 160 Roulette`, live curtain/fanfare triggers & **1200×675 HD Emerald-Gold Crest PNG**!

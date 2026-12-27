@@ -1,0 +1,60 @@
+/* Wave CCVII — Dynamic JRPG Floating Combat Typography & Crit Starbursts */
+
+.ctf-mega-hit {
+    font-weight: 900 !important;
+    letter-spacing: 0.04em !important;
+    color: #fff2a8 !important;
+    text-shadow:
+        0 2px 0 #7b1818,
+        0 0 12px rgba(255, 114, 58, 0.92),
+        0 0 22px rgba(255, 212, 92, 0.72) !important;
+    animation: ctfMegaPop 0.42s cubic-bezier(0.18, 1.32, 0.36, 1) both !important;
+}
+
+.ctf-shield-pop {
+    color: #d6fff7 !important;
+    text-shadow:
+        0 2px 0 #0d4a52,
+        0 0 14px rgba(102, 238, 224, 0.85) !important;
+}
+
+.ctf-radiant-pop {
+    color: #ecffd4 !important;
+    text-shadow:
+        0 2px 0 #1f5428,
+        0 0 14px rgba(132, 248, 168, 0.85) !important;
+}
+
+.ctf-burst-fx {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    margin-top: -60px;
+    pointer-events: none;
+    z-index: 32;
+    animation: ctfBurstPop 0.36s ease-out forwards;
+}
+
+@keyframes ctfMegaPop {
+    0% { transform: scale(0.65); }
+    45% { transform: scale(1.26); }
+    100% { transform: scale(1); }
+}
+
+@keyframes ctfBurstPop {
+    0% { opacity: 0.96; transform: scale(0.32) rotate(-14deg); }
+    50% { opacity: 1; transform: scale(1.12) rotate(10deg); }
+    100% { opacity: 0; transform: scale(1.42) rotate(24deg); }
+}
+
+html.user-reduced-motion .ctf-mega-hit,
+html.user-reduced-motion .ctf-burst-fx {
+    animation: none !important;
+}
+
+html.user-reduced-motion .ctf-burst-fx {
+    display: none !important;
+}
