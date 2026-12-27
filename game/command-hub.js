@@ -36,6 +36,7 @@
         { id: 'vanguard_180_hub', cat: 'progression', icon: '👑', name: '180-System Vanguard (199/200)', desc: 'Act XLIV · Wave 228, 199/200 Giga-Waves, Roulette & Crest PNG', run: () => Vanguard180Hub?.openModal?.() },
         { id: 'bicentennial_200_giga_hall', cat: 'progression', icon: '💎', name: '200+ Giga-Waves Diamond Hall', desc: 'Act XLV · 45 Acts, 9 Epochs Sealed, 203 Giga-Waves & Master PNG', run: () => Bicentennial200GigaHall?.openModal?.() },
         { id: 'epoch10_vanguard', cat: 'progression', icon: '🌌', name: 'Epoch X Launch Vanguard', desc: 'Act XLVI · Wave 236, 207 Giga-Waves, 188/200 Tools & Plaque PNG', run: () => Epoch10Vanguard?.openModal?.() },
+        { id: 'epoch10_wave240_hall', cat: 'progression', icon: '🏆', name: 'Wave 240 Milestone Hall', desc: 'Act XLVII · 211 Giga-Waves, 192/200 Tools (96%) & Plaque PNG', run: () => Epoch10Wave240Hall?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -201,7 +202,10 @@
         { id: 'cinematic_master_preset', cat: 'modes', icon: '🎨', name: 'Global Visual Master Presets', desc: '1-Click AAA Cinema, Pro Crisp, Dark Oil & Photo Pure Modes', run: () => { Bicentennial200GigaHall?.openModal?.(); } },
         { id: 'combat_hitstop_camera', cat: 'modes', icon: '💥', name: 'Directional Hit-Stop Camera', desc: 'Left/Right Impact Recoil & Parry Thud Impulse on Hits', run: () => { Epoch10Vanguard?.testPunch?.(); } },
         { id: 'dynamic_stage_lighting', cat: 'modes', icon: '🔦', name: 'Bristol-Stance Stage Spotlights', desc: 'Reactive Pebble / Log / Spasm / Purge Arena Beams', run: () => { Epoch10Vanguard?.pickStance?.('purge'); Epoch10Vanguard?.openModal?.(); } },
-        { id: 'companion_callout_cinema', cat: 'modes', icon: '🐾', name: 'Ally Tag-In Battle Callouts', desc: 'Persona-Style Battle Bark Strips for All 9 Companions', run: () => { Epoch10Vanguard?.testCallout?.(); } }
+        { id: 'companion_callout_cinema', cat: 'modes', icon: '🐾', name: 'Ally Tag-In Battle Callouts', desc: 'Persona-Style Battle Bark Strips for All 9 Companions', run: () => { Epoch10Vanguard?.testCallout?.(); } },
+        { id: 'elemental_impact_vfx', cat: 'modes', icon: '⚡', name: 'Elemental Card Impact Bursts', desc: '6-Element SVG Rune Flashes (Ember/Venom/Aegis/Surge/Pierce/Siphon)', run: () => { Epoch10Wave240Hall?.fireElement?.('ember'); } },
+        { id: 'victory_plaque_cinema', cat: 'modes', icon: '👑', name: 'Gilded Victory Plaque Cinema', desc: 'Ornate Victory Scroll Filigree, Trophy Sheen & Silk Confetti', run: () => { VictoryPlaqueCinema?.decorate?.(true); Epoch10Wave240Hall?.openModal?.(); } },
+        { id: 'arena_torchlight_fx', cat: 'modes', icon: '🕯️', name: 'Arena Pillar Torchlight FX', desc: '4-Theme Edge Torchlight Flicker & Dark-Fantasy Stage Vignette', run: () => { Epoch10Wave240Hall?.pickTorch?.('cathedral'); Epoch10Wave240Hall?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -276,7 +280,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Epoch X Launch · 207 Giga-Waves)!`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Wave 240 · 211 Giga-Waves · 192/200 Systems)!`;
         },
 
         openModal(cat = 'all') {

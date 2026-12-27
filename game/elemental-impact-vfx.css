@@ -1,0 +1,66 @@
+/* Wave CCXXXVII — 6-Elemental Card Impact Bursts & Rune Shockwaves */
+
+.eiv-burst-fx {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 168px;
+    height: 168px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 26;
+    filter: drop-shadow(0 0 14px var(--eiv-glow, rgba(255, 160, 80, 0.55)));
+    animation: eivPop 0.36s cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+}
+
+.eiv-burst-fx svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.eiv-ring {
+    transform-origin: 84px 84px;
+    animation: eivRingExpand 0.36s ease-out forwards;
+}
+
+.eiv-ring-inner {
+    transform-origin: 84px 84px;
+    animation: eivRingExpand 0.3s ease-out forwards;
+}
+
+.eiv-shards {
+    transform-origin: 84px 84px;
+    animation: eivShardSpin 0.36s ease-out forwards;
+}
+
+.eiv-core {
+    transform-origin: 84px 84px;
+    animation: eivCoreFlash 0.28s ease-out forwards;
+}
+
+@keyframes eivPop {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+    22%  { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.32); }
+}
+
+@keyframes eivRingExpand {
+    0%   { transform: scale(0.42); opacity: 1; stroke-width: 7px; }
+    100% { transform: scale(1.95); opacity: 0; stroke-width: 1px; }
+}
+
+@keyframes eivShardSpin {
+    0%   { transform: scale(0.52) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1.28) rotate(24deg); opacity: 0; }
+}
+
+@keyframes eivCoreFlash {
+    0%   { transform: scale(1.25); opacity: 0.96; }
+    100% { transform: scale(0.2); opacity: 0; }
+}
+
+html.user-reduced-motion .eiv-burst-fx {
+    display: none !important;
+    animation: none !important;
+}

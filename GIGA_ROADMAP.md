@@ -171,7 +171,7 @@
 - [x] **Wave LXXII (`fadc6d3`) — Interactive Deck Synergy Web Visualizer + Sparring Auto-Close Polish (`game/synergy-web.js`, `.css`, `game/training-dummy.js`)**
   - Live interactive SVG radial constellation mapping all deck cards across 7 Archetype Hubs, golden cross-synergy bridge links, Synergy Cohesion %, clickable Hub/Card Inspector, Draft Advice & Orphan Purge Advisor (cross-linked from `DeckAnalytics` & `[K]` Hub + hotkey `[Y]`), plus auto-closing `#pq-homecoming` on Sparring entry!
 - [x] **Wave LXXIII (`fadc6d3`) — Pro Speedrun LiveSplit HUD, Personal Bests & Gold Splits (`game/speedrun-splits.js`, `.css`)**
-  - Toggleable LiveSplit overlay (`Alt+T` / `[K]` Hub, default OFF for zero HUD clutter) tracking `MM:SS.d` run clock, 5 Floor/Boss splits, Live PB Delta, Sum of Best (`★ GOLD` splits), and PB Studio Modal persisted inside `dc1_pq_unlocks_v1` (0 new storage keys)!
+  - Toggleable LiveSplit overlay (`Alt+T` / `[K]` Hub, default OFF for zero HUD clutter) tracking `MM:SS.d` run clock, 5 Floor/Boss splits, Live PB Delta, Sum of Best (`★ GOLD` splits), and PB Studio Modal persisted inside `pq_unlocks_v1` (0 new storage keys)!
 - [x] **Wave LXXIV (`fadc6d3`) — Custom Hotkey Remapper & Accessibility Control Deck (`game/hotkey-remapper.js`, `.css`)**
   - Interactive click-to-rebind studio for 7 core tool/overlay hotkeys with conflict resolution & Reset Defaults, paired with 1-click `1.5× Turbo` Card Cinema toggle, **High-Contrast Enemy Threat Outlines**, and **Reduced Screen-Shake**!
 - [x] **Wave LXXV (`fadc6d3`) — Veteran Pro-Tips & Interactive Combat Field Manual + 5 Tactical Drills (`game/field-manual.js`, `.css`)**
@@ -183,7 +183,7 @@
 - [x] **Wave LXXVI (`3515d8c`) — Royal Chapel FF9 Jukebox & Adaptive Soundscape Mixer (`[J]`, `game/jukebox.js`, `.css`)**
   - Audition, switch, or pin any of the **12 FF9 Medieval Lofi Themes** across screens, toggle Phase II orchestral swells & Master BGM, preview all **8 Pantheon Summon Leitmotifs**, and watch a live 16-bar golden equalizer!
 - [x] **Wave LXXVII (`3515d8c`) — Royal Card Mastery Ranks & Prestige Foil Aura (`game/card-mastery.js`, `.css`)**
-  - Persistent lifetime play counters inside `dc1_pq_unlocks_v1` (0 stat drift, 0 new keys) unlocking 4 prestige tiers (`Seasoned 3`, `Veteran 8`, `★ Master Gold Foil 18`, `✦ Mythic Prismatic Foil 35`) shimmering live on `#hand-area .card` + Mastery Hall!
+  - Persistent lifetime play counters inside `pq_unlocks_v1` (0 stat drift, 0 new keys) unlocking 4 prestige tiers (`Seasoned 3`, `Veteran 8`, `★ Master Gold Foil 18`, `✦ Mythic Prismatic Foil 35`) shimmering live on `#hand-area .card` + Mastery Hall!
 - [x] **Wave LXXVIII (`3515d8c`) — Dr. Porcelain's Live Deck Doctor & Pro Hard Diagnosis (`game/deck-doctor.js`, `.css`)**
   - Grades your active run deck `S+ → D` across 5 Pro Hard readiness pillars, ranks Top 3 Upgrade Priorities & Top 3 Purge Candidates, forecasts Goldie / Mega Cat / Emperor Clog survival odds, and offers live `35 ATP` out-of-combat Purging!
 - [x] **Wave LXXIX (`3515d8c`) — 50-Wave Sovereign Milestone Hall & 6 Curated Challenge Run Packs (`game/sovereign-packs.js`, `.css`)**
@@ -247,7 +247,7 @@
 - [x] **Wave XCVIII (`25b1b25`) — Full Combat Chronicle & Live Event Filter (`Battle Log+`, `game/battle-chronicle.js`, `.css`)**
   - Hooks cleanly into `G.addLog` (0 combat drift), stores 200 color-coded timestamped entries filterable by Combat / Block / Combos / Heal / Boss, with search & Copy Transcript!
 - [x] **Wave XCIX (`25b1b25`) — 70-Wave Sovereign Favorites Dock & Hub Customizer (`game/hub-favorites.js`, `.css`)**
-  - Pin up to **12 favorite Veteran tools** inside **`⚡ Hub [K]`** (persisted cleanly in `dc1_pq_unlocks_v1`, 0 new storage keys!) for instant 1-click access across all **51 Veteran systems**!
+  - Pin up to **12 favorite Veteran tools** inside **`⚡ Hub [K]`** (persisted cleanly in `pq_unlocks_v1`, 0 new storage keys!) for instant 1-click access across all **51 Veteran systems**!
 
 ---
 
@@ -271,7 +271,7 @@
 - [x] **Wave CVI (`1a2c9f8`) — 12-Event Mystery Room (`?`) Almanac & 36-Outcome Guide (`game/event-codex.js`, `.css`)**
   - Searchable guide reading live `MapEvents.EVENTS` with color-coded Risk / Safe / Magic branch tags across all 12 Mystery Rooms & 36 outcomes!
 - [x] **Wave CVII (`1a2c9f8`) — 4-Slot Full Veteran Loadout Presets (`game/loadout-presets.js`, `.css`)**
-  - Save & 1-click swap entire profiles (**Hero Skin + Starting Weapon + Companion Duo + Hero Ultimate + Card Frame**) inside `dc1_pq_unlocks_v1` (0 new storage keys)! (`⚡ Hub [K]` now launches **59 Veteran tools**!)
+  - Save & 1-click swap entire profiles (**Hero Skin + Starting Weapon + Companion Duo + Hero Ultimate + Card Frame**) inside `pq_unlocks_v1` (0 new storage keys)! (`⚡ Hub [K]` now launches **59 Veteran tools**!)
 
 ---
 
@@ -289,7 +289,7 @@
 
 ## ACT XVI — COMBAT JUICE, 8-COMBO DOJO & UNLOCK RADAR — 100% COMPLETE! (86 Giga-Waves Shipped!)
 - [x] **Wave CXII (`94bf89e`) — Combat VFX & Juice Studio + Live Foley Test Stage (`game/vfx-studio.js`, `.css`)**
-  - Customize Hit-Flash Intensity, Floating DMG Numbers (`Compact / Standard / Jumbo Arcade`), Hand Hover Aura (`Classic Gold / Hyper Neon`), and fire live Crit / Parry / Stagger Foley tests (persisted inside `dc1_pq_unlocks_v1`, 0 new storage keys)!
+  - Customize Hit-Flash Intensity, Floating DMG Numbers (`Compact / Standard / Jumbo Arcade`), Hand Hover Aura (`Classic Gold / Hyper Neon`), and fire live Crit / Parry / Stagger Foley tests (persisted inside `pq_unlocks_v1`, 0 new storage keys)!
 - [x] **Wave CXIII (`94bf89e`) — 8-Combo Setup → Finisher Dojo & Live Sparring Drills (`game/combo-trainer.js`, `.css`)**
   - Interactive 2×4 showcase of all **8 Setup → Finisher Combos** with **`🥊 Drill Live`** buttons that spawn the 999 HP Automaton with that exact combo's Setup + Finisher cards pre-dealt and `5⚡` ready!
 - [x] **Wave CXIV (`94bf89e`) — Difficulty, Ascension (I–X) & Endless Scaling Matrix (`game/difficulty-matrix.js`, `.css`)**
@@ -303,7 +303,7 @@
 - [x] **Wave CXVI (`df531a5`) — Dynamic Build-Aware 81-Card Tactical Tier List (`game/tier-list.js`, `.css`)**
   - Live `S+ / S / A / B` tier engine scoring all 81 cards dynamically against your active deck's synergies (`POISE BREAKER`, `POISON SYNERGY`, `0-COST TEMPO`, `LOW BLOCK FIX`, `SQUAD SYNC`), with tier filter pills & emerald `✓ IN DECK` highlights!
 - [x] **Wave CXVII (`df531a5`) — Persistent Veteran Strategy Notebook & Run Scratchpad (`game/run-notes.js`, `.css`)**
-  - Persistent in-game tactical scratchpad saved cleanly inside `dc1_pq_unlocks_v1` (`runNotes`, 0 new storage keys) with 1-click quick-stamps for `+ Current Seed`, `+ Active Deck`, `+ Current Boss` & `+ Speedrun PB`!
+  - Persistent in-game tactical scratchpad saved cleanly inside `pq_unlocks_v1` (`runNotes`, 0 new storage keys) with 1-click quick-stamps for `+ Current Seed`, `+ Active Deck`, `+ Current Boss` & `+ Speedrun PB`!
 - [x] **Wave CXVIII (`df531a5`) — Porcelain Foley & Organic Battle SFX Soundboard (`game/foley-board.js`, `.css`)**
   - 12 tactile studio SFX audition pads (`Perfect Parry Ring`, `Boss Phase II Awaken`, `Heavy Impact Smash`, `Royal Knockout Boom`, `Bristol Stance Shift`, `FF9 Overdrive Swell`, etc.) with a live Master Volume slider!
 - [x] **Wave CXIX (`df531a5`) — 90-Wave Titan Launchpad & Road to 100 Giga-Waves (`game/titan-hub.js`, `.css`)**
@@ -349,7 +349,7 @@
 
 ## SEASON II · ACT XXI — 🔥 VANGUARD ASCENSION — 100% COMPLETE! (106 Giga-Waves & 87 Systems Shipped!)
 - [x] **Wave CXXXII (`c5ab6d2`) — 12 Royal Boss Execution Contracts & Season II Bounties (`game/boss-bounties.js`, `.css`)**
-  - Pin up to 3 active execution challenges (*Untouched Koi Duelist*, *Double Crown Shatter*, *Venomous Coup d'État*, *Three-Turn Shogun Blitz*, etc.) and claim persistent **+Veteran XP & +ATP** rewards saved inside `dc1_pq_unlocks_v1` (`bossContracts`, 0 new storage keys)!
+  - Pin up to 3 active execution challenges (*Untouched Koi Duelist*, *Double Crown Shatter*, *Venomous Coup d'État*, *Three-Turn Shogun Blitz*, etc.) and claim persistent **+Veteran XP & +ATP** rewards saved inside `pq_unlocks_v1` (`bossContracts`, 0 new storage keys)!
 - [x] **Wave CXXXIII (`c5ab6d2`) — 6 Master Pro Hard Archetype Guides & Live Deck Match Advisor (`game/deck-archetypes.js`, `.css`)**
   - Live deck match % across all 6 flagship builds (*Scoville Pyromancer*, *Plague Syndicate*, *Porcelain Fortress*, *0-Cost Tempo Storm*, *Poise Executioner*, *Dual-Squad Vanguard*) with `✓` owned chips + **`🥊 Test Core Hand vs Dummy`** instant sparring loader!
 - [x] **Wave CXXXIV (`c5ab6d2`) — Pro Speedrunner & Keyboard-Only Cheat-Sheet Overlay `[Alt+H]` (`game/combat-shortcuts.js`, `.css`)**
@@ -658,3 +658,15 @@
   - Skewed battle-bark strips with bespoke gritty quotes for all 9 companions hooked cleanly onto `G.tagIn`!
 - [x] **Wave CCXXXVI — 🌌 Epoch X Launch Vanguard (`game/epoch10-vanguard.js`, `.css`)**
   - Tracks **188 / 200 Live Systems (94.0%)** — only **12 tools** to **200 Live Systems** — with 4-Stance Spotlight audition bar, live Punch/Callout triggers & **1200×675 HD Cosmic Astral-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT XLVII — 🏆 EPOCH X ACT 2/5: WAVE CCXL (240!!), ELEMENTAL IMPACT BURSTS, GILDED VICTORY PLAQUE & PILLAR TORCHLIGHT FX — 100% COMPLETE! (47 Acts · 211 Giga-Waves · 192/200 Systems [96.0%]!)
+- [x] **Wave CCXXXVII — 6-Elemental Card Impact Bursts & Rune Shockwaves (`game/elemental-impact-vfx.js`, `.css`)**
+  - Pure SVG radial shockwaves + 8 directional shards matched automatically to card text/rune (`Ember / Venom / Aegis / Surge / Pierce / Siphon`) hooked onto `G.playCard` (140ms throttle, reduced-motion safe)!
+- [x] **Wave CCXXXVIII — Gilded Victory Plaque & Silk Confetti Ribbons (`game/victory-plaque-cinema.js`, `.css`)**
+  - Double-border gilded corner filigree, diagonal sheen sweep & 14 falling silk confetti ribbons on `#victory-overlay` (standard gold & crimson-gold boss palettes, reduced-motion safe)!
+- [x] **Wave CCXXXIX — Arena Foreground Vignette & Pillar Torchlight Flicker (`game/arena-torchlight-fx.js`, `.css`)**
+  - 4 auto-detected biome themes (`cathedral`, `abyssal`, `moonlit`, `astral`) pulsing gentle left/right pillar warmth & dark-fantasy edge vignette clear of fighters & HUD!
+- [x] **Wave CCXL (`240!!`) — 🏆 Epoch X Act 2/5 Milestone Hall (`game/epoch10-wave240-hall.js`, `.css`)**
+  - Tracks **192 / 200 Live Systems (96.0%)** — only **8 tools** to **200 Live Systems** — with 6-element audition bar, 4-theme torchlight switcher, live victory plaque preview & **1200×675 HD Royal Bronze-Gold Plaque PNG**!

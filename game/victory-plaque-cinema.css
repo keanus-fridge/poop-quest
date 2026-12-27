@@ -1,0 +1,86 @@
+/* Wave CCXXXVIII — Gilded Victory Plaque & Silk Confetti Ribbons */
+
+#victory-overlay.vpc-gilded .victory-scroll {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(244, 200, 98, 0.72) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 232, 168, 0.25) inset,
+        0 18px 46px rgba(0, 0, 0, 0.62),
+        0 0 36px rgba(244, 194, 84, 0.22) !important;
+}
+
+#victory-overlay.vpc-gilded.vpc-boss .victory-scroll {
+    border-color: rgba(255, 164, 78, 0.86) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 224, 150, 0.36) inset,
+        0 18px 50px rgba(0, 0, 0, 0.68),
+        0 0 46px rgba(255, 120, 62, 0.3) !important;
+}
+
+.vpc-filigree {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.vpc-filigree > i {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 218, 126, 0.82);
+}
+
+.vpc-filigree > i.tl { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.vpc-filigree > i.tr { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+.vpc-filigree > i.bl { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+.vpc-filigree > i.br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+.vpc-sheen {
+    position: absolute;
+    inset: -30% auto -30% -50%;
+    width: 42%;
+    background: linear-gradient(105deg, transparent 20%, rgba(255, 236, 174, 0.16) 50%, transparent 80%);
+    transform: skewX(-18deg);
+    animation: vpcSheenSweep 4.8s ease-in-out infinite;
+}
+
+.vpc-ribbon-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.vpc-ribbon {
+    position: absolute;
+    top: -20px;
+    width: 7px;
+    height: 18px;
+    border-radius: 2px;
+    opacity: 0;
+    box-shadow: 0 0 8px rgba(255, 210, 110, 0.5);
+    animation: vpcRibbonFall 3.6s linear infinite;
+}
+
+@keyframes vpcSheenSweep {
+    0%, 58% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+    72%     { opacity: 1; }
+    100%    { transform: translateX(460%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes vpcRibbonFall {
+    0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(var(--vpc-rot, 20deg)); }
+    12%  { opacity: 0.88; }
+    88%  { opacity: 0.72; }
+    100% { opacity: 0; transform: translate3d(var(--vpc-drift, 24px), 108vh, 0) rotate(calc(var(--vpc-rot, 20deg) + 320deg)); }
+}
+
+html.user-reduced-motion .vpc-sheen,
+html.user-reduced-motion .vpc-ribbon {
+    animation: none !important;
+    display: none !important;
+}
