@@ -1,0 +1,53 @@
+/* Wave CCXLIII — Floating Relic & Buff Activation Crest Popups */
+
+.rpc-proc-strip {
+    position: absolute;
+    left: 16px;
+    top: 84px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(242, 198, 102, 0.78);
+    background: linear-gradient(135deg, rgba(22, 16, 36, 0.92), rgba(44, 28, 22, 0.9));
+    color: #ffe8ab;
+    font: 700 10px/1 "Segoe UI", sans-serif;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    z-index: 24;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 12px rgba(242, 194, 88, 0.28);
+    animation: rpcGlideIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rpc-proc-strip.is-crimson {
+    border-color: rgba(255, 112, 92, 0.85);
+    color: #ffd6cc;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 92, 72, 0.32);
+}
+
+.rpc-proc-strip.is-emerald {
+    border-color: rgba(96, 232, 148, 0.85);
+    color: #d6ffe4;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 12px rgba(72, 212, 128, 0.32);
+}
+
+.rpc-proc-strip.is-violet {
+    border-color: rgba(196, 142, 255, 0.85);
+    color: #f0e0ff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 12px rgba(176, 116, 255, 0.34);
+}
+
+.rpc-ico {
+    font-size: 12px;
+    line-height: 1;
+}
+
+@keyframes rpcGlideIn {
+    0%   { opacity: 0; transform: translateX(-14px) scale(0.94); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+html.user-reduced-motion .rpc-proc-strip {
+    animation: none !important;
+}

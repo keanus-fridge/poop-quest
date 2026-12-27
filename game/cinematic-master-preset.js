@@ -49,6 +49,7 @@
             this._toggle(window.BossTelegraphCinema, true);
             this._toggle(window.CardRarityAura, true);
             this._toggle(window.ComboChainAuraHud, true);
+            this._toggle(window.EnergyOrbCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -58,10 +59,12 @@
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);
+            this._toggle(window.PoiseShatterCinema, !isCrisp);
             this._toggle(window.VictoryPlaqueCinema, !isCrisp);
             this._toggle(window.ComboFinisherCinema, !isCrisp && !isPhoto);
             this._toggle(window.CombatHitstopCamera, !isCrisp && !isPhoto);
             this._toggle(window.CompanionCalloutCinema, !isCrisp && !isPhoto);
+            this._toggle(window.RelicProcCinema, !isCrisp && !isPhoto);
             this._toggle(window.BattlefieldWeather3D, !isCrisp);
             this._toggle(window.CombatAudioVisualizer, !isCrisp && !isPhoto);
             this._toggle(window.BossPhaseArenaMorph, !isCrisp);

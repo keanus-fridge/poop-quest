@@ -1,0 +1,216 @@
+/* Wave CCXLIV — 196/200 Final Countdown Hall (Epoch X Act 3/5 · 215 Giga-Waves · 98.0%!) */
+
+#game-popover:has(.e10fc-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e10fc-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #f6edf0;
+}
+
+.e10fc-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(242, 180, 98, 0.56);
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(196, 56, 78, 0.34), transparent 58%),
+        linear-gradient(135deg, rgba(46, 18, 34, 0.96), rgba(14, 10, 22, 0.96));
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+}
+
+.e10fc-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #f4c692;
+    margin-bottom: 2px;
+}
+
+.e10fc-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #ffe8a8;
+}
+
+.e10fc-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #e8d4da;
+}
+
+.e10fc-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.e10fc-progress .track {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.e10fc-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #c83e4d, #f2aa4c, #fff0ad);
+}
+
+.e10fc-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffe69c;
+    white-space: nowrap;
+}
+
+.e10fc-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.e10fc-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(242, 186, 98, 0.36);
+    background: rgba(30, 14, 28, 0.84);
+    text-align: center;
+}
+
+.e10fc-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffe49c;
+}
+
+.e10fc-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #d6b6c2;
+}
+
+.e10fc-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(242, 186, 98, 0.3);
+    background: rgba(22, 12, 24, 0.82);
+}
+
+.e10fc-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #f4d29a;
+}
+
+.e10fc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.e10fc-pill {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(242, 186, 98, 0.4);
+    background: rgba(56, 22, 38, 0.82);
+    color: #f8eede;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.e10fc-pill:hover {
+    transform: translateY(-1px);
+    border-color: #ffe294;
+}
+
+.e10fc-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.e10fc-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 224, 140, 0.78);
+    background: linear-gradient(135deg, #c83e4d, #e8aa4c);
+    color: #1c0b0d;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.e10fc-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(242, 186, 98, 0.45);
+    background: rgba(44, 20, 38, 0.9);
+    color: #ffe7a8;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.e10fc-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.e10fc-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(242, 186, 98, 0.28);
+    background: rgba(28, 14, 26, 0.78);
+    color: #f6edf0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.e10fc-link:hover {
+    border-color: rgba(255, 222, 134, 0.65);
+    background: rgba(52, 24, 42, 0.86);
+}
+
+.e10fc-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e10fc-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffe7a8;
+}
+
+.e10fc-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #d2b4c0;
+}

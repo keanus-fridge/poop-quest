@@ -1,0 +1,78 @@
+/* Wave CCXLII — Poise-Break Porcelain Shatter & Stagger Shockwave */
+
+.psc-shatter-fx {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 220px;
+    height: 220px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 28;
+    animation: pscFade 0.54s cubic-bezier(0.18, 0.88, 0.3, 1) forwards;
+}
+
+.psc-shatter-fx svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 12px rgba(255, 224, 140, 0.58));
+}
+
+.psc-ring {
+    transform-origin: 110px 110px;
+    animation: pscRing 0.5s ease-out forwards;
+}
+
+.psc-ring-outer {
+    transform-origin: 110px 110px;
+    animation: pscRingOuter 0.52s ease-out forwards;
+}
+
+.psc-shards {
+    transform-origin: 110px 110px;
+    animation: pscBurst 0.52s ease-out forwards;
+}
+
+.psc-ribbon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 134, 0.9);
+    background: linear-gradient(135deg, rgba(28, 16, 40, 0.94), rgba(62, 22, 32, 0.92));
+    color: #ffeab0;
+    font: 800 11px/1 "Segoe UI", sans-serif;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    box-shadow: 0 0 18px rgba(255, 198, 92, 0.55);
+}
+
+@keyframes pscFade {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+    18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.16); }
+}
+
+@keyframes pscRing {
+    0%   { transform: scale(0.45) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1.75) rotate(28deg); opacity: 0; }
+}
+
+@keyframes pscRingOuter {
+    0%   { transform: scale(0.55) rotate(0deg); opacity: 0.9; }
+    100% { transform: scale(1.48) rotate(-32deg); opacity: 0; }
+}
+
+@keyframes pscBurst {
+    0%   { transform: scale(0.42); opacity: 1; }
+    100% { transform: scale(1.36) rotate(18deg); opacity: 0; }
+}
+
+html.user-reduced-motion .psc-shatter-fx {
+    display: none !important;
+    animation: none !important;
+}

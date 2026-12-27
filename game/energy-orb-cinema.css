@@ -1,0 +1,55 @@
+/* Wave CCXLI — Energy Orb Charge Halo & Spend Pulse */
+
+#chip-nrg.eoc-enhanced {
+    position: relative;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+}
+
+#chip-nrg.eoc-enhanced.eoc-full {
+    border-color: rgba(112, 232, 255, 0.85) !important;
+    box-shadow:
+        0 0 14px rgba(84, 212, 255, 0.42),
+        0 0 0 1px rgba(255, 224, 134, 0.38) inset !important;
+}
+
+#chip-nrg.eoc-enhanced.eoc-mid {
+    border-color: rgba(246, 198, 92, 0.78) !important;
+    box-shadow:
+        0 0 11px rgba(246, 184, 68, 0.34),
+        0 0 0 1px rgba(255, 232, 168, 0.24) inset !important;
+}
+
+#chip-nrg.eoc-enhanced.eoc-empty {
+    border-color: rgba(132, 128, 152, 0.45) !important;
+    box-shadow: none !important;
+    filter: saturate(0.65) brightness(0.92);
+}
+
+#chip-nrg.eoc-enhanced.eoc-full::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    border: 1px solid rgba(118, 236, 255, 0.55);
+    pointer-events: none;
+    animation: eocHaloPulse 2.4s ease-in-out infinite;
+}
+
+#chip-nrg.eoc-enhanced.eoc-spend {
+    animation: eocSpend 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes eocHaloPulse {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50%      { opacity: 0.85; transform: scale(1.06); }
+}
+
+@keyframes eocSpend {
+    0%   { transform: scale(1.16); filter: brightness(1.45); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+html.user-reduced-motion #chip-nrg.eoc-enhanced::after,
+html.user-reduced-motion #chip-nrg.eoc-enhanced.eoc-spend {
+    animation: none !important;
+}

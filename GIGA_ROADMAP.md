@@ -670,3 +670,15 @@
   - 4 auto-detected biome themes (`cathedral`, `abyssal`, `moonlit`, `astral`) pulsing gentle left/right pillar warmth & dark-fantasy edge vignette clear of fighters & HUD!
 - [x] **Wave CCXL (`240!!`) — 🏆 Epoch X Act 2/5 Milestone Hall (`game/epoch10-wave240-hall.js`, `.css`)**
   - Tracks **192 / 200 Live Systems (96.0%)** — only **8 tools** to **200 Live Systems** — with 6-element audition bar, 4-theme torchlight switcher, live victory plaque preview & **1200×675 HD Royal Bronze-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT XLVIII — 🔥 EPOCH X ACT 3/5: 196/200 FINAL COUNTDOWN (98%!), ENERGY ORB HALO, POISE SHATTER & RELIC PROC CRESTS — 100% COMPLETE! (48 Acts · 215 Giga-Waves · 196/200 Systems [98.0%]!)
+- [x] **Wave CCXLI — Energy Orb Charge Halo & Spend Pulse (`game/energy-orb-cinema.js`, `.css`)**
+  - Reactive Full (cyan-gold halo), Mid (amber), and Empty (obsidian) states on `#chip-nrg` + spend flash pulse hooked on `G.refreshVitals` (reduced-motion safe)!
+- [x] **Wave CCXLII — Poise-Break Porcelain Shatter & Stagger Shockwave (`game/poise-shatter-cinema.js`, `.css`)**
+  - 12-shard SVG porcelain-gold crystal explosion, double cracked ring & `✦ POISE BROKEN ✦` ribbon hooked on both floating stagger text and live `S.enemy.poise → 0` breaks!
+- [x] **Wave CCXLIII — Floating Relic & Buff Activation Crest Popups (`game/relic-proc-cinema.js`, `.css`)**
+  - 4-tone (`gold / crimson / emerald / violet`) gilded micro-crests gliding cleanly at `left: 16px; top: 84px;` on relic/synergy/charm procs!
+- [x] **Wave CCXLIV — 🔥 196/200 Final Countdown Hall (`game/epoch10-final-countdown.js`, `.css`)**
+  - Tracks **196 / 200 Live Systems (98.0%)** — **ONLY 4 TOOLS TO 200!!** — with live Orb/Shatter/Proc audition buttons & **1200×675 HD Imperial Crimson-Gold Plaque PNG**!
