@@ -1,0 +1,83 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CLXXXVII — CAMPFIRE REST VS SMITH (+) VS FREE RUNE ROI LAB
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.cdl-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.cdl-shell { display: grid; gap: .66rem; }
+.cdl-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .58rem;
+    padding: .7rem .86rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 168, 92, .34);
+    background: rgba(14, 18, 30, .92);
+}
+.cdl-field { display: grid; gap: .26rem; font: 600 .72rem/1.2 'Inter', sans-serif; color: #d6e4f2; }
+.cdl-field b { color: #ffe08a; }
+.cdl-field input[type="range"] { width: 100%; accent-color: #ff9c54; }
+.cdl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .54rem;
+    grid-auto-rows: max-content;
+    align-content: start;
+}
+.cdl-opt {
+    display: grid;
+    gap: .38rem;
+    padding: .72rem .8rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    background: linear-gradient(155deg, rgba(18, 24, 38, .92), rgba(10, 15, 24, .96));
+}
+.cdl-opt.is-best {
+    border-color: rgba(84, 240, 166, .74);
+    background: linear-gradient(155deg, rgba(16, 52, 42, .94), rgba(10, 18, 26, .96));
+    box-shadow: 0 0 18px rgba(84, 240, 166, .16);
+}
+.cdl-o-head { display: flex; justify-content: space-between; align-items: center; gap: .35rem; }
+.cdl-o-head strong { font: 700 .78rem/1.2 'Cinzel', serif; color: #ffefca; }
+.cdl-o-head span {
+    padding: .16rem .46rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    color: #dbe8f6;
+    font: 700 .62rem/1 'JetBrains Mono', monospace;
+    white-space: nowrap;
+}
+.cdl-opt.is-best .cdl-o-head span { border-color: rgba(84, 240, 166, .72); color: #88ffc8; background: rgba(16, 86, 54, .48); }
+.cdl-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+}
+.cdl-track > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff9852, #ffd066, #6ef2b8);
+}
+.cdl-eff { margin: 0; font: 500 .7rem/1.34 'Inter', sans-serif; color: #d0deec; }
+.cdl-actions { display: flex; flex-wrap: wrap; gap: .48rem; }
+.cdl-btn {
+    padding: .44rem .82rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 206, 108, .58);
+    background: linear-gradient(125deg, rgba(98, 66, 20, .92), rgba(48, 30, 14, .95));
+    color: #fff0c8;
+    font: 700 .71rem/1.2 'Inter', sans-serif;
+    cursor: pointer;
+}
+.cdl-btn.is-alt {
+    border-color: rgba(114, 232, 188, .54);
+    background: linear-gradient(125deg, rgba(18, 76, 58, .92), rgba(12, 36, 34, .96));
+    color: #c2ffea;
+}
+.cdl-btn:hover { filter: brightness(1.16); }
+@media (max-width: 720px) {
+    .cdl-controls, .cdl-grid { grid-template-columns: 1fr; }
+}
