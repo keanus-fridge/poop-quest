@@ -1,0 +1,48 @@
+/* Wave CCCII (302!) — House Ritual Readiness Glow */
+
+html.hrc-enhanced #s-house #sb-progress-fill {
+    box-shadow: 0 0 14px rgba(124, 232, 255, 0.44), inset 0 1px 0 rgba(255, 250, 224, 0.4);
+}
+
+html.hrc-enhanced #s-house #btn-toilet:not(:disabled) {
+    box-shadow:
+        0 0 22px rgba(255, 214, 112, 0.36),
+        0 0 36px rgba(124, 232, 255, 0.2),
+        inset 0 1px 0 rgba(255, 248, 222, 0.46);
+    border-color: rgba(255, 228, 148, 0.88);
+}
+
+html.hrc-enhanced #s-house .rq-btn {
+    box-shadow: inset 0 1px 0 rgba(255, 242, 200, 0.16), 0 3px 10px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+html.hrc-enhanced #s-house .rq-btn:hover {
+    border-color: rgba(124, 232, 255, 0.7);
+    box-shadow: 0 0 14px rgba(124, 232, 255, 0.22), inset 0 1px 0 rgba(255, 246, 212, 0.3);
+    transform: translateY(-1px);
+}
+
+html.hrc-enhanced.hrc-pulse #s-house #sb-progress-fill,
+html.hrc-enhanced.hrc-pulse #s-house #btn-toilet:not(:disabled),
+html.hrc-enhanced.hrc-pulse #s-house .rq-btn {
+    animation: hrcHearthSweep 0.46s ease-out both;
+}
+
+@keyframes hrcHearthSweep {
+    0% {
+        box-shadow: 0 0 24px rgba(124, 232, 255, 0.56), inset 0 1px 0 rgba(255, 250, 226, 0.54);
+    }
+    100% {
+        box-shadow: inset 0 1px 0 rgba(255, 242, 200, 0.16), 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+}
+
+html.user-reduced-motion.hrc-enhanced #s-house .rq-btn,
+html.user-reduced-motion.hrc-enhanced.hrc-pulse #s-house #sb-progress-fill,
+html.user-reduced-motion.hrc-enhanced.hrc-pulse #s-house #btn-toilet:not(:disabled),
+html.user-reduced-motion.hrc-enhanced.hrc-pulse #s-house .rq-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}

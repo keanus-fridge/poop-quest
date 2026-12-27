@@ -1,0 +1,46 @@
+/* Wave CCCIII (303!) — Breach Armory Rim Polish (strictly zero width/padding/margin changes!) */
+
+html.bwc-enhanced #s-breach #b-weapons > *,
+html.bwc-enhanced #s-breach #b-archetype-badge,
+html.bwc-enhanced #s-breach #breach-party {
+    border-color: rgba(124, 232, 255, 0.34);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 212, 0.16),
+        0 6px 18px rgba(0, 0, 0, 0.34);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+html.bwc-enhanced #s-breach #b-weapons > *:hover {
+    border-color: rgba(255, 224, 148, 0.88);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.34),
+        0 0 18px rgba(124, 232, 255, 0.3),
+        0 8px 22px rgba(0, 0, 0, 0.44);
+}
+
+html.bwc-enhanced.bwc-pulse #s-breach #b-weapons > *,
+html.bwc-enhanced.bwc-pulse #s-breach #b-archetype-badge,
+html.bwc-enhanced.bwc-pulse #s-breach #breach-party {
+    animation: bwcArmoryGleam 0.46s ease-out both;
+}
+
+@keyframes bwcArmoryGleam {
+    0% {
+        border-color: rgba(124, 232, 255, 0.94);
+        box-shadow: 0 0 22px rgba(124, 232, 255, 0.42), inset 0 1px 0 rgba(255, 250, 226, 0.48);
+    }
+    100% {
+        border-color: rgba(124, 232, 255, 0.34);
+        box-shadow: inset 0 1px 0 rgba(255, 246, 212, 0.16), 0 6px 18px rgba(0, 0, 0, 0.34);
+    }
+}
+
+html.user-reduced-motion.bwc-enhanced #s-breach #b-weapons > *,
+html.user-reduced-motion.bwc-enhanced #s-breach #b-archetype-badge,
+html.user-reduced-motion.bwc-enhanced #s-breach #breach-party,
+html.user-reduced-motion.bwc-enhanced.bwc-pulse #s-breach #b-weapons > *,
+html.user-reduced-motion.bwc-enhanced.bwc-pulse #s-breach #b-archetype-badge,
+html.user-reduced-motion.bwc-enhanced.bwc-pulse #s-breach #breach-party {
+    animation: none !important;
+    transition: none !important;
+}

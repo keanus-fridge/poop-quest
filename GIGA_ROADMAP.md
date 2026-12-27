@@ -850,3 +850,15 @@
   - Antique-gold hairline frames, top inset gleam & subtle elevation across `#ach-container > *`, `.ach-toast` & milestone toasts!
 - [x] **Wave CCC (`300!!`) — 🏆 Tricentennial Wave 300 & 250+ Monument (`game/tricentennial-300-hall.js`, `.css`)**
   - Crowns **`WAVE CCC (300!!)` · `252` Live Systems (`250+!!`) · `101` Modes (`100+!!`) · `62` Complete Acts · `271` Giga-Waves (`66 + 50 + 35 + 101 = 252`)** with `🎲 252-Tool Roulette` & **1200×675 HD Imperial Sun-Gold & Marble-Ivory Monument PNG**!
+
+---
+
+## SEASON II · ACT LXIII — ⚡ `256` (`2⁸ / 0x100!`) LIVE SYSTEMS & `275` GIGA-WAVES (`63` Acts · Wave `CCCIV` / `304` · `104` Modes!) — 100% COMPLETE!
+- [x] **Wave CCCI (`301!`) — Affliction Telemetry Cinema (`game/affliction-meter-cinema.js`, `.css`)**
+  - Reactive `amc-clear / amc-warn / amc-severe` border & glow states on `#affliction-disp` (hooked on `G.refreshVitals`, reduced-motion safe)!
+- [x] **Wave CCCII (`302!`) — House Ritual Readiness Glow (`game/house-ritual-cinema.js`, `.css`)**
+  - Hearth-gold bevels & luminous readiness bar glow across `#s-house #sb-progress-fill`, `#btn-toilet:not(:disabled)` & `.rq-btn`!
+- [x] **Wave CCCIII (`303!`) — Breach Armory Rim Polish (`game/breach-weapon-cinema.js`, `.css`)**
+  - Zero-shift cyan-gold hover rims & inset gleam across `#s-breach #b-weapons > *`, `#b-archetype-badge` & `#breach-party`!
+- [x] **Wave CCCIV (`304!`) — ⚡ 256 Systems (`2⁸`) & 275-Wave Vanguard (`game/vanguard-256-systems.js`, `.css`)**
+  - Crowns **`256` (`2⁸ / 0x100!`) Live Systems · `275` Giga-Waves · `63` Complete Acts · Wave `CCCIV` (`304`) · `67 + 50 + 35 + 104 = 256`** with `🎲 256-Tool Roulette` & **1200×675 HD Electric Astral-Cobalt & Cyan-Gold Plaque PNG**!
