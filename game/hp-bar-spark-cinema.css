@@ -1,0 +1,27 @@
+/* Wave CCCXXII (322!) — HP Bar Leading Spark & Hit Flash (box-shadow/filter only!) */
+
+html.hbs-enhanced #hero-hp-bar,
+html.hbs-enhanced #hp-bar {
+    box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.34), 0 0 10px rgba(255, 198, 122, 0.16);
+}
+
+html.hbs-enhanced #hero-hp-bar.hbs-hit,
+html.hbs-enhanced #hp-bar.hbs-hit {
+    animation: hbsHitFlash 0.36s ease-out both;
+}
+
+@keyframes hbsHitFlash {
+    0% {
+        filter: brightness(1.55);
+        box-shadow: 0 0 18px rgba(255, 228, 168, 0.72), inset 0 1px 0 rgba(255, 252, 238, 0.78);
+    }
+    100% {
+        filter: brightness(1);
+        box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.34), 0 0 10px rgba(255, 198, 122, 0.16);
+    }
+}
+
+html.user-reduced-motion.hbs-enhanced #hero-hp-bar.hbs-hit,
+html.user-reduced-motion.hbs-enhanced #hp-bar.hbs-hit {
+    animation: none !important;
+}

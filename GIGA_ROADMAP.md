@@ -910,3 +910,15 @@
   - Antique brass hearth trim & hover lift across `#s-house .house-hdr`, `.house-ftr`, `.house-party-entry` & `.hs-floor-badge`!
 - [x] **Wave CCCXX (`320!!`) — 🌟 Wave 320 & 291/300 Giga-Waves Hall (`game/epoch14-wave320-hall.js`, `.css`)**
   - Tracks **`291/300` Giga-Waves (`97.0%` — ONLY 9 TO 300!) · `272` Live Systems (`270+!`) · `67` Complete Acts · `71 + 50 + 35 + 116 = 272`** with `🎲 272-Tool Roulette` & **1200×675 HD Imperial Royal-Teal, Moonlit Pearl & Rose-Copper Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXVIII — 🔥 `295/300` GIGA-WAVES (`98.3%` — ONLY 5 TO 300!) & `276` LIVE SYSTEMS (`275+`!) · `68` ACTS · WAVE `CCCXXIV` / `324` — 100% COMPLETE!
+- [x] **Wave CCCXXI (`321!`) — Boss & Elite Nameplate Cinema (`game/enemy-nameplate-cinema.js`, `.css`)**
+  - Reactive `enc-boss / enc-elite / enc-foe` crimson-gold text halo on `#en-name` (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCXXII (`322!`) — HP Bar Leading Spark & Hit Flash (`game/hp-bar-spark-cinema.js`, `.css`)**
+  - `360ms` bright hit flash & gilded edge gleam on `#hero-hp-bar` & `#hp-bar` on HP drop (hooked on `G.refreshVitals`)!
+- [x] **Wave CCCXXIII (`323!`) — Touch-Pad & Hint Bar Brass Polish (`game/touch-pad-cinema.js`, `.css`)**
+  - Antique-brass keycap bevels & active glow across `.touch-pad .touch-key`, `.hs-keys-hint` & `.corr-hdr-lbl`!
+- [x] **Wave CCCXXIV (`324!`) — 🔥 295/300 Giga-Waves & 276 Systems Hall (`game/epoch14-vanguard-295.js`, `.css`)**
+  - Tracks **`295/300` Giga-Waves (`98.3%` — ONLY 5 TO 300!) · `276` Live Systems (`275+!`) · `119` Modes · `68` Complete Acts · `72 + 50 + 35 + 119 = 276`** with `🎲 276-Tool Roulette` & **1200×675 HD Imperial Volcanic-Garnet & Ember-Gold Plaque PNG**!

@@ -1,0 +1,45 @@
+/* Wave CCCXXIII (323!) — Touch-Pad & Hint Bar Brass Polish */
+
+html.tpc-enhanced .touch-pad .touch-key {
+    border-color: rgba(255, 212, 136, 0.44);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 244, 212, 0.24),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.34);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html.tpc-enhanced .touch-pad .touch-key:hover,
+html.tpc-enhanced .touch-pad .touch-key:active {
+    border-color: rgba(255, 138, 92, 0.88);
+    box-shadow:
+        0 0 16px rgba(255, 138, 92, 0.36),
+        inset 0 1px 0 rgba(255, 246, 224, 0.44);
+}
+
+html.tpc-enhanced #s-house .hs-keys-hint,
+html.tpc-enhanced #s-corridor .corr-hdr-lbl {
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    color: rgba(255, 232, 198, 0.86);
+}
+
+html.tpc-enhanced.tpc-pulse .touch-pad .touch-key {
+    animation: tpcKeyGleam 0.46s ease-out both;
+}
+
+@keyframes tpcKeyGleam {
+    0% {
+        border-color: rgba(255, 212, 136, 0.94);
+        box-shadow: 0 0 18px rgba(255, 138, 92, 0.46), inset 0 1px 0 rgba(255, 250, 232, 0.56);
+    }
+    100% {
+        border-color: rgba(255, 212, 136, 0.44);
+        box-shadow: inset 0 1px 0 rgba(255, 244, 212, 0.24), inset 0 -2px 0 rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.34);
+    }
+}
+
+html.user-reduced-motion.tpc-enhanced .touch-pad .touch-key,
+html.user-reduced-motion.tpc-enhanced.tpc-pulse .touch-pad .touch-key {
+    animation: none !important;
+    transition: none !important;
+}

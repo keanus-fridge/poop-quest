@@ -1,0 +1,34 @@
+/* Wave CCCXXI (321!) — Boss & Elite Nameplate Cinema (color/text-shadow/filter only!) */
+
+#en-name.enc-boss {
+    color: #ffe2a4;
+    text-shadow:
+        0 1px 0 rgba(34, 8, 12, 0.92),
+        0 0 14px rgba(255, 96, 86, 0.62),
+        0 0 26px rgba(255, 198, 108, 0.34);
+    animation: encBossGlow 2s ease-in-out infinite;
+}
+
+#en-name.enc-elite {
+    color: #ffdfb6;
+    text-shadow:
+        0 1px 0 rgba(28, 12, 8, 0.88),
+        0 0 12px rgba(255, 146, 86, 0.44);
+}
+
+#en-name.enc-foe {
+    text-shadow: 0 1px 0 rgba(16, 10, 10, 0.72);
+}
+
+@keyframes encBossGlow {
+    0%, 100% {
+        text-shadow: 0 1px 0 rgba(34, 8, 12, 0.92), 0 0 12px rgba(255, 96, 86, 0.5), 0 0 22px rgba(255, 198, 108, 0.26);
+    }
+    50% {
+        text-shadow: 0 1px 0 rgba(34, 8, 12, 0.92), 0 0 18px rgba(255, 118, 92, 0.78), 0 0 32px rgba(255, 224, 138, 0.46);
+    }
+}
+
+html.user-reduced-motion #en-name.enc-boss {
+    animation: none !important;
+}
