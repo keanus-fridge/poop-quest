@@ -1,0 +1,50 @@
+/* Wave CCCXXV (325!) — Pile Counter Reshuffle Cinema (zero-shift glow/color only!) */
+
+#pile-draw.pcc-reshuffle {
+    border-color: rgba(255, 198, 224, 0.9);
+    color: #ffe8f6;
+    text-shadow: 0 0 10px rgba(226, 164, 255, 0.72);
+    box-shadow:
+        0 0 14px rgba(226, 164, 255, 0.44),
+        inset 0 1px 0 rgba(255, 240, 250, 0.36);
+    animation: pccReshufflePulse 1.35s ease-in-out infinite;
+}
+
+#pile-draw.pcc-low {
+    border-color: rgba(255, 231, 166, 0.76);
+    color: #fff2cc;
+    text-shadow: 0 0 8px rgba(255, 212, 128, 0.48);
+    box-shadow: 0 0 10px rgba(255, 212, 128, 0.28);
+}
+
+#pile-draw.pcc-full {
+    border-color: rgba(226, 164, 255, 0.44);
+    box-shadow: inset 0 1px 0 rgba(255, 240, 252, 0.2);
+}
+
+#pile-disc.pcc-disc-ready {
+    border-color: rgba(255, 206, 232, 0.62);
+    color: #ffeef6;
+    box-shadow: 0 0 10px rgba(226, 164, 255, 0.26);
+}
+
+#pile-draw.pcc-preview,
+#pile-disc.pcc-preview {
+    border-color: rgba(255, 231, 166, 0.96);
+    box-shadow:
+        0 0 18px rgba(226, 164, 255, 0.62),
+        0 0 30px rgba(255, 231, 166, 0.32);
+}
+
+@keyframes pccReshufflePulse {
+    0%, 100% {
+        box-shadow: 0 0 11px rgba(226, 164, 255, 0.36), inset 0 1px 0 rgba(255, 240, 250, 0.28);
+    }
+    50% {
+        box-shadow: 0 0 19px rgba(226, 164, 255, 0.68), 0 0 28px rgba(255, 206, 232, 0.32), inset 0 1px 0 rgba(255, 248, 254, 0.48);
+    }
+}
+
+html.user-reduced-motion #pile-draw.pcc-reshuffle {
+    animation: none !important;
+}

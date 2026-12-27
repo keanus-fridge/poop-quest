@@ -1,0 +1,53 @@
+/* Wave CCCXXVI (326!) — Fighter Vitals & Status-Icon Tray Cinema (zero-shift!) */
+
+html.sic-enhanced .fighter-box .fbox-stats {
+    color: rgba(255, 240, 224, 0.94);
+    text-shadow:
+        0 1px 0 rgba(12, 5, 18, 0.9),
+        0 0 10px rgba(226, 164, 255, 0.24);
+}
+
+html.sic-enhanced .fighter-box .status-icons > * {
+    border-color: rgba(255, 231, 166, 0.42);
+    box-shadow:
+        0 0 8px rgba(226, 164, 255, 0.22),
+        inset 0 1px 0 rgba(255, 248, 232, 0.26);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html.sic-enhanced.sic-pulse .fighter-box .fbox-stats {
+    animation: sicVitalsGleam 0.46s ease-out both;
+}
+
+html.sic-enhanced.sic-pulse .fighter-box .status-icons > * {
+    animation: sicIconGleam 0.46s ease-out both;
+}
+
+@keyframes sicVitalsGleam {
+    0% {
+        color: #ffe7a6;
+        text-shadow: 0 1px 0 rgba(12, 5, 18, 0.9), 0 0 16px rgba(226, 164, 255, 0.66);
+    }
+    100% {
+        color: rgba(255, 240, 224, 0.94);
+        text-shadow: 0 1px 0 rgba(12, 5, 18, 0.9), 0 0 10px rgba(226, 164, 255, 0.24);
+    }
+}
+
+@keyframes sicIconGleam {
+    0% {
+        border-color: rgba(255, 231, 166, 0.94);
+        box-shadow: 0 0 14px rgba(226, 164, 255, 0.56), inset 0 1px 0 rgba(255, 252, 240, 0.46);
+    }
+    100% {
+        border-color: rgba(255, 231, 166, 0.42);
+        box-shadow: 0 0 8px rgba(226, 164, 255, 0.22), inset 0 1px 0 rgba(255, 248, 232, 0.26);
+    }
+}
+
+html.user-reduced-motion.sic-enhanced .fighter-box .status-icons > *,
+html.user-reduced-motion.sic-enhanced.sic-pulse .fighter-box .fbox-stats,
+html.user-reduced-motion.sic-enhanced.sic-pulse .fighter-box .status-icons > * {
+    animation: none !important;
+    transition: none !important;
+}

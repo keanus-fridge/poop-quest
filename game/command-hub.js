@@ -58,6 +58,7 @@
         { id: 'epoch14_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XIV · 287/300 Giga-Waves', desc: 'Act LXVI · 70 Progression Tools, 268 Live Systems, 95.7% to 300 Waves & PNG', run: () => Epoch14Vanguard?.openModal?.() },
         { id: 'epoch14_wave320_hall', cat: 'progression', icon: '🌟', name: 'Wave 320 · 291/300 Giga-Waves', desc: 'Act LXVII · Single-Digit Countdown (Only 9 to 300!), 272 Systems & PNG', run: () => Epoch14Wave320Hall?.openModal?.() },
         { id: 'epoch14_vanguard_295', cat: 'progression', icon: '🔥', name: '295/300 Giga-Waves (Only 5 Left!)', desc: 'Act LXVIII · 98.3% to 300 Giga-Waves, 276 Live Systems (119 Modes!) & PNG', run: () => Epoch14Vanguard295?.openModal?.() },
+        { id: 'vanguard_280_hub', cat: 'progression', icon: '👑', name: '299/300 Giga-Waves · 280 Systems', desc: 'Act LXIX · 99.7% to 300 Giga-Waves (Only 1 Left!), 122 Modes & Royal-Orchid PNG', run: () => Vanguard280Hub?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -289,7 +290,10 @@
         { id: 'house_footer_cinema', cat: 'modes', icon: '🏠', name: 'Starting House Hearth Footer FX', desc: 'Brass Hearth Trim & Hover Lift Across #s-house Header & Footer', run: () => { HouseFooterCinema?.pulseHearth?.(); Epoch14Wave320Hall?.openModal?.(); } },
         { id: 'enemy_nameplate_cinema', cat: 'modes', icon: '👑', name: 'Boss & Elite Nameplate Cinema', desc: 'Reactive Boss/Elite/Foe Crimson-Gold Halo on #en-name', run: () => { EnemyNameplateCinema?.previewBoss?.(); } },
         { id: 'hp_bar_spark_cinema', cat: 'modes', icon: '💥', name: 'HP Bar Leading Spark & Hit Flash', desc: '360ms Bright Hit Flash & Gilded Edge Gleam on Both HP Bars', run: () => { HpBarSparkCinema?.pulseHit?.(); } },
-        { id: 'touch_pad_cinema', cat: 'modes', icon: '🎮', name: 'Touch-Pad & Hint Bar Brass Polish', desc: 'Antique-Brass Keycap Bevels & Active Glow Across Movement Pads', run: () => { TouchPadCinema?.pulseControls?.(); Epoch14Vanguard295?.openModal?.(); } }
+        { id: 'touch_pad_cinema', cat: 'modes', icon: '🎮', name: 'Touch-Pad & Hint Bar Brass Polish', desc: 'Antique-Brass Keycap Bevels & Active Glow Across Movement Pads', run: () => { TouchPadCinema?.pulseControls?.(); Epoch14Vanguard295?.openModal?.(); } },
+        { id: 'pile_counter_cinema', cat: 'modes', icon: '🎴', name: 'Pile Counter Reshuffle Cinema', desc: 'Low-Deck Gold Glow, Reshuffle Orchid Pulse & Discard Ready Sheen', run: () => { PileCounterCinema?.previewReshuffle?.(); Vanguard280Hub?.openModal?.(); } },
+        { id: 'status_icons_cinema', cat: 'modes', icon: '📊', name: 'Fighter Vitals & Status-Icon Polish', desc: 'Orchid/Gold Bevels & Zero-Shift Gleam Across Status Trays & Stats', run: () => { StatusIconsCinema?.pulseStats?.(); Vanguard280Hub?.openModal?.(); } },
+        { id: 'result_score_cinema', cat: 'modes', icon: '🏆', name: 'Run-Result Score & Plaque Cinema', desc: 'Champagne-Gold Rating Halo, Stats Depth & Button Bevels on #s-result', run: () => { ResultScoreCinema?.pulseResult?.(); Vanguard280Hub?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -364,7 +368,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 295/300 Giga-Waves [98.3%] · 276 Systems · Wave 324!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 299/300 Giga-Waves [99.7%] · 280 Systems · 1 Wave to 300!)`;
         },
 
         openModal(cat = 'all') {

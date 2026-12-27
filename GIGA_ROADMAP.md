@@ -922,3 +922,15 @@
   - Antique-brass keycap bevels & active glow across `.touch-pad .touch-key`, `.hs-keys-hint` & `.corr-hdr-lbl`!
 - [x] **Wave CCCXXIV (`324!`) — 🔥 295/300 Giga-Waves & 276 Systems Hall (`game/epoch14-vanguard-295.js`, `.css`)**
   - Tracks **`295/300` Giga-Waves (`98.3%` — ONLY 5 TO 300!) · `276` Live Systems (`275+!`) · `119` Modes · `68` Complete Acts · `72 + 50 + 35 + 119 = 276`** with `🎲 276-Tool Roulette` & **1200×675 HD Imperial Volcanic-Garnet & Ember-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXIX — 👑 `299/300` GIGA-WAVES (`99.7%` — ONLY 1 TO 300!!) & `280` LIVE SYSTEMS (`122` MODES!) · `69` ACTS · WAVE `CCCXXVIII` / `328` — 100% COMPLETE!
+- [x] **Wave CCCXXV (`325!`) — Pile Counter Reshuffle Cinema (`game/pile-counter-cinema.js`, `.css`)**
+  - Reactive `pcc-reshuffle / pcc-low / pcc-full` orchid/gold states on `#pile-draw` + `pcc-disc-ready` sheen on `#pile-disc` (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCXXVI (`326!`) — Fighter Vitals & Status-Icon Tray Cinema (`game/status-icons-cinema.js`, `.css`)**
+  - Royal-orchid & champagne-gold zero-shift glow across `.fighter-box .fbox-stats` & `.fighter-box .status-icons > *`!
+- [x] **Wave CCCXXVII (`327!`) — Run-Result Score & Plaque Cinema (`game/result-score-cinema.js`, `.css`)**
+  - Champagne-gold rating halo, orchid stats frame depth & button bevels across `#s-result #res-rating`, `#res-score`, `#res-stats` & `.res-btns button`!
+- [x] **Wave CCCXXVIII (`328!`) — 👑 299/300 Giga-Waves & 280 Systems Hall (`game/vanguard-280-hub.js`, `.css`)**
+  - Tracks **`299/300` Giga-Waves (`99.7%` — ONLY 1 TO 300!!) · `280` Live Systems (`122` Modes!) · `69` Complete Acts · `73 + 50 + 35 + 122 = 280`** with `🎲 280-Tool Roulette` & **1200×675 HD Royal-Orchid, Obsidian-Plum & Champagne-Gold Plaque PNG**!

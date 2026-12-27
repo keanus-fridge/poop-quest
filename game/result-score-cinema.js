@@ -1,0 +1,63 @@
+/* Wave CCCXXVII (327!) — Run-Result Score & Plaque Cinema */
+(() => {
+    'use strict';
+
+    const ResultScoreCinema = {
+        _enabled: true,
+        _timer: 0,
+        stats: {
+            syncs: 0,
+            pulses: 0
+        },
+
+        isEnabled() {
+            return !!this._enabled;
+        },
+
+        setEnabled(flag) {
+            this._enabled = !!flag;
+            if (!this._enabled) this.clear();
+            this.apply();
+            return this._enabled;
+        },
+
+        reducedMotion() {
+            return document.documentElement.classList.contains('user-reduced-motion');
+        },
+
+        clear() {
+            clearTimeout(this._timer);
+            document.documentElement.classList.remove('rsc-pulse');
+        },
+
+        apply() {
+            this.stats.syncs++;
+            document.documentElement.classList.toggle('rsc-enhanced', !!this._enabled);
+            return this._enabled;
+        },
+
+        pulseResult() {
+            this.stats.pulses++;
+            this.apply();
+            if (!this._enabled || this.reducedMotion()) return true;
+            const root = document.documentElement;
+            root.classList.remove('rsc-pulse');
+            void root.offsetWidth;
+            root.classList.add('rsc-pulse');
+            clearTimeout(this._timer);
+            this._timer = setTimeout(() => this.clear(), 520);
+            return true;
+        },
+
+        boot() {
+            this.apply();
+        }
+    };
+
+    window.ResultScoreCinema = ResultScoreCinema;
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => ResultScoreCinema.boot(), { once: true });
+    } else {
+        ResultScoreCinema.boot();
+    }
+})();
