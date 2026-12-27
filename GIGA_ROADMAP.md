@@ -814,3 +814,15 @@
   - Unified antique-brass bevels & shimmer pulse across `#s-fame .fame-book`, `.fame-plate`, `#museum-grid > *`, `#s-house .sb-card` & `#s-breach .breach-ledger > *`!
 - [x] **Wave CCLXXXVIII (`288!`) — 👑 240/240 Live Systems Crown Hall (`game/vanguard-240-hub.js`, `.css`)**
   - Crowns **240/240 Live Systems (`100%!`) · 259 Giga-Waves (`0x100+`) · 59 Complete Acts · Wave CCLXXXVIII (288) · `63 + 50 + 35 + 92 = 240`** with `🎲 240-Tool Roulette` & **1200×675 HD Imperial Teal-Jade & Champagne-Gold Crown Plaque PNG** (just **1 Act** to the 60-Act / 12-Epoch Finale)!
+
+---
+
+## SEASON II · ACT LX — 💎 60-ACT DIAMOND JUBILEE & 12-EPOCH GRAND FINALE (`I–XII ✓` · `263` GIGA-WAVES · WAVE CCXCII / `292!` · `244` LIVE SYSTEMS!) — 100% COMPLETE!
+- [x] **Wave CCLXXXIX (`260th GIGA-WAVE!`) — Combat Chronicle Log Cinema (`game/combat-log-cinema.js`, `.css`)**
+  - `MutationObserver` semantic tagging (`clc-dmg / clc-blk / clc-heal / clc-status`) with 2px left accents & gilded chronicle frame on `#s-fight .combat-log` (reduced-motion safe)!
+- [x] **Wave CCXC (`290!`) — Overkill / Paw-Slam & Flush Charge Aura Cinema (`game/pounce-overdrive-cinema.js`, `.css`)**
+  - Electric-gold `poc-armed`, warm amber `poc-charging`, and crimson-gold `poc-flush-ready` charge pulses on `#btn-pounce` & `#btn-flush` (hooked on `G.refreshVitals`)!
+- [x] **Wave CCXCI — Tactile Keycap & HUD Bar Brass Polish (`game/hud-telemetry-polish.js`, `.css`)**
+  - Unified antique-brass inset bevels & tactile `#s-fight kbd` depth across combat HUD controls!
+- [x] **Wave CCXCII (`292!`) — 💎 60-Act Diamond Jubilee & 12-Epoch Grand Finale (`game/epoch12-finale-60.js`, `.css`)**
+  - Seals **12/12 Historical Epochs (`I–XII ✓`) · 60 Complete Acts · 263 Giga-Waves · Wave CCXCII (292) · `64 + 50 + 35 + 95 = 244` Live Systems** with `🎲 244-Tool Roulette` & **1200×675 HD Imperial Velvet-Violet, Ice-Diamond & Sovereign Gold Plaque PNG**!

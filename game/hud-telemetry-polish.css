@@ -1,0 +1,59 @@
+/* Wave CCXCI — Tactile Keycap & HUD Bar Brass Polish */
+
+html.htp-enhanced #duel-btn,
+html.htp-enhanced #battle-biome,
+html.htp-enhanced #open-battle-log,
+html.htp-enhanced #limit-table,
+html.htp-enhanced #plan-turn,
+html.htp-enhanced .pile-chip,
+html.htp-enhanced #btn-end-turn {
+    box-shadow: inset 0 1px 0 rgba(255, 240, 196, 0.22), 0 3px 10px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, filter 0.16s ease;
+}
+
+html.htp-enhanced #duel-btn:hover,
+html.htp-enhanced #battle-biome:hover,
+html.htp-enhanced #open-battle-log:hover,
+html.htp-enhanced #limit-table:hover,
+html.htp-enhanced #plan-turn:hover,
+html.htp-enhanced .pile-chip:hover,
+html.htp-enhanced #btn-end-turn:hover {
+    border-color: rgba(255, 224, 148, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 212, 0.36), 0 0 14px rgba(191, 164, 255, 0.22);
+}
+
+html.htp-enhanced #s-fight kbd {
+    border: 1px solid rgba(255, 224, 152, 0.36);
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 246, 218, 0.22);
+}
+
+html.htp-enhanced.htp-pulse #duel-btn,
+html.htp-enhanced.htp-pulse #limit-table,
+html.htp-enhanced.htp-pulse #plan-turn,
+html.htp-enhanced.htp-pulse #btn-end-turn {
+    animation: htpBrassFlash 0.46s ease-out both;
+}
+
+@keyframes htpBrassFlash {
+    0% {
+        box-shadow: 0 0 18px rgba(255, 232, 158, 0.54), inset 0 1px 0 rgba(255, 248, 220, 0.58);
+    }
+    100% {
+        box-shadow: inset 0 1px 0 rgba(255, 240, 196, 0.22), 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+}
+
+html.user-reduced-motion.htp-enhanced #duel-btn,
+html.user-reduced-motion.htp-enhanced #battle-biome,
+html.user-reduced-motion.htp-enhanced #open-battle-log,
+html.user-reduced-motion.htp-enhanced #limit-table,
+html.user-reduced-motion.htp-enhanced #plan-turn,
+html.user-reduced-motion.htp-enhanced .pile-chip,
+html.user-reduced-motion.htp-enhanced #btn-end-turn,
+html.user-reduced-motion.htp-enhanced.htp-pulse #duel-btn,
+html.user-reduced-motion.htp-enhanced.htp-pulse #limit-table,
+html.user-reduced-motion.htp-enhanced.htp-pulse #plan-turn,
+html.user-reduced-motion.htp-enhanced.htp-pulse #btn-end-turn {
+    animation: none !important;
+    transition: none !important;
+}

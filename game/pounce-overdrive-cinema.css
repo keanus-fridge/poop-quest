@@ -1,0 +1,48 @@
+/* Wave CCXC (290!) — Overkill / Paw-Slam & Flush Charge Aura Cinema */
+
+#btn-pounce.poc-charging {
+    border-color: rgba(255, 198, 92, 0.72);
+    box-shadow: 0 0 14px rgba(255, 184, 72, 0.24), inset 0 1px 0 rgba(255, 232, 168, 0.28);
+}
+
+#btn-pounce.poc-armed {
+    border-color: rgba(255, 232, 146, 0.96);
+    box-shadow:
+        0 0 22px rgba(255, 212, 92, 0.54),
+        0 0 34px rgba(191, 164, 255, 0.3),
+        inset 0 1px 0 rgba(255, 248, 214, 0.58);
+    animation: pocArmedGlow 1.15s ease-in-out infinite;
+}
+
+#btn-flush.poc-flush-ready {
+    border-color: rgba(255, 152, 118, 0.94);
+    box-shadow:
+        0 0 22px rgba(255, 92, 72, 0.52),
+        0 0 32px rgba(255, 212, 112, 0.26),
+        inset 0 1px 0 rgba(255, 224, 192, 0.5);
+    animation: pocFlushGlow 1.15s ease-in-out infinite;
+}
+
+@keyframes pocArmedGlow {
+    0%, 100% {
+        box-shadow: 0 0 16px rgba(255, 212, 92, 0.42), 0 0 24px rgba(191, 164, 255, 0.22), inset 0 1px 0 rgba(255, 248, 214, 0.46);
+    }
+    50% {
+        box-shadow: 0 0 28px rgba(255, 228, 128, 0.72), 0 0 42px rgba(191, 164, 255, 0.42), inset 0 1px 0 rgba(255, 252, 228, 0.72);
+    }
+}
+
+@keyframes pocFlushGlow {
+    0%, 100% {
+        box-shadow: 0 0 16px rgba(255, 92, 72, 0.4), inset 0 1px 0 rgba(255, 224, 192, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 28px rgba(255, 112, 82, 0.7), 0 0 36px rgba(255, 218, 118, 0.36), inset 0 1px 0 rgba(255, 240, 210, 0.68);
+    }
+}
+
+html.user-reduced-motion #btn-pounce.poc-armed,
+html.user-reduced-motion #btn-pounce.poc-charging,
+html.user-reduced-motion #btn-flush.poc-flush-ready {
+    animation: none !important;
+}
