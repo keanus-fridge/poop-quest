@@ -862,3 +862,15 @@
   - Zero-shift cyan-gold hover rims & inset gleam across `#s-breach #b-weapons > *`, `#b-archetype-badge` & `#breach-party`!
 - [x] **Wave CCCIV (`304!`) — ⚡ 256 Systems (`2⁸`) & 275-Wave Vanguard (`game/vanguard-256-systems.js`, `.css`)**
   - Crowns **`256` (`2⁸ / 0x100!`) Live Systems · `275` Giga-Waves · `63` Complete Acts · Wave `CCCIV` (`304`) · `67 + 50 + 35 + 104 = 256`** with `🎲 256-Tool Roulette` & **1200×675 HD Electric Astral-Cobalt & Cyan-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXIV — 👑 `64` (`2⁶!`) COMPLETE ACTS & `260` LIVE SYSTEMS VANGUARD (`279` Giga-Waves · Wave `CCCVIII` / `308` · 1 Act to 65!) — 100% COMPLETE!
+- [x] **Wave CCCV (`305!`) — Riposte Counter Stance Cinema (`game/riposte-chip-cinema.js`, `.css`)**
+  - Emerald-gold counter pulse on armed `#riposte-chip` & top ward gleam on `#hero-box` (hooked on `G.refreshVitals`, reduced-motion safe)!
+- [x] **Wave CCCVI (`306!`) — Party Roster & Ultimate Dock Polish (`game/party-roster-cinema.js`, `.css`)**
+  - Zero-shift gilded trim & hover sheen across `#hero-companions`, companion chips & `#party-ultimate-dock`!
+- [x] **Wave CCCVII (`307!`) — Cartographer Map Footer & Route HUD Polish (`game/map-footer-cinema.js`, `.css`)**
+  - Unified emerald-brass bevels & hover highlight across `#s-map .map-bestiary`, `#map-route-brief` & `#map-run-kit`!
+- [x] **Wave CCCVIII (`308!`) — 👑 64-Act (`2⁶`) & 260-System Vanguard (`game/vanguard-260-hub.js`, `.css`)**
+  - Crowns **`64` (`2⁶!`) Complete Acts · `260` Live Systems · `279` Giga-Waves · Wave `CCCVIII` (`308`) · `68 + 50 + 35 + 107 = 260`** with `🎲 260-Tool Roulette` & **1200×675 HD Imperial Emerald-Forest & Bronze-Gold Plaque PNG** (just **1 Act** to the 65-Act / 13-Epoch Finale)!

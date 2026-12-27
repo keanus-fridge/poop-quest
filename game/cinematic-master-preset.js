@@ -73,6 +73,7 @@
             this._toggle(window.AscensionBadgeCinema, true);
             this._toggle(window.LevelTagCinema, true);
             this._toggle(window.AfflictionMeterCinema, true);
+            this._toggle(window.RiposteChipCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -99,6 +100,8 @@
             this._toggle(window.AchievementToastCinema, !isCrisp);
             this._toggle(window.HouseRitualCinema, !isCrisp);
             this._toggle(window.BreachWeaponCinema, !isCrisp);
+            this._toggle(window.PartyRosterCinema, !isCrisp);
+            this._toggle(window.MapFooterCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

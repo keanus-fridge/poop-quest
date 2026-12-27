@@ -1,0 +1,45 @@
+/* Wave CCCVII (307!) — Cartographer Map Footer & Route HUD Polish */
+
+html.mfc-enhanced #s-map .map-bestiary,
+html.mfc-enhanced #s-map #map-route-brief,
+html.mfc-enhanced #s-map #map-run-kit {
+    border-color: rgba(124, 245, 180, 0.34);
+    box-shadow:
+        inset 0 1px 0 rgba(248, 212, 134, 0.18),
+        0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+html.mfc-enhanced #s-map .map-bestiary:hover {
+    border-color: rgba(248, 212, 134, 0.82);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 244, 212, 0.32),
+        0 0 14px rgba(124, 245, 180, 0.24);
+}
+
+html.mfc-enhanced.mfc-pulse #s-map .map-bestiary,
+html.mfc-enhanced.mfc-pulse #s-map #map-route-brief,
+html.mfc-enhanced.mfc-pulse #s-map #map-run-kit {
+    animation: mfcChartSweep 0.46s ease-out both;
+}
+
+@keyframes mfcChartSweep {
+    0% {
+        border-color: rgba(248, 212, 134, 0.92);
+        box-shadow: 0 0 20px rgba(124, 245, 180, 0.44), inset 0 1px 0 rgba(255, 250, 226, 0.5);
+    }
+    100% {
+        border-color: rgba(124, 245, 180, 0.34);
+        box-shadow: inset 0 1px 0 rgba(248, 212, 134, 0.18), 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+}
+
+html.user-reduced-motion.mfc-enhanced #s-map .map-bestiary,
+html.user-reduced-motion.mfc-enhanced #s-map #map-route-brief,
+html.user-reduced-motion.mfc-enhanced #s-map #map-run-kit,
+html.user-reduced-motion.mfc-enhanced.mfc-pulse #s-map .map-bestiary,
+html.user-reduced-motion.mfc-enhanced.mfc-pulse #s-map #map-route-brief,
+html.user-reduced-motion.mfc-enhanced.mfc-pulse #s-map #map-run-kit {
+    animation: none !important;
+    transition: none !important;
+}

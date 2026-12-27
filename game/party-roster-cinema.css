@@ -1,0 +1,39 @@
+/* Wave CCCVI (306!) — Party Roster & Ultimate Dock Polish (strictly zero width/padding/margin edits!) */
+
+html.prc-enhanced #hero-companions,
+html.prc-enhanced #hero-companions > *,
+html.prc-enhanced #party-ultimate-dock > * {
+    box-shadow: inset 0 1px 0 rgba(255, 244, 212, 0.16);
+    transition: border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+html.prc-enhanced #hero-companions > *:hover,
+html.prc-enhanced #party-ultimate-dock > *:hover {
+    border-color: rgba(124, 245, 180, 0.72);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 224, 0.3),
+        0 0 14px rgba(124, 245, 180, 0.22);
+}
+
+html.prc-enhanced.prc-pulse #hero-companions > *,
+html.prc-enhanced.prc-pulse #party-ultimate-dock > * {
+    animation: prcRosterGleam 0.46s ease-out both;
+}
+
+@keyframes prcRosterGleam {
+    0% {
+        box-shadow: 0 0 20px rgba(124, 245, 180, 0.46), inset 0 1px 0 rgba(244, 255, 248, 0.52);
+    }
+    100% {
+        box-shadow: inset 0 1px 0 rgba(255, 244, 212, 0.16);
+    }
+}
+
+html.user-reduced-motion.prc-enhanced #hero-companions,
+html.user-reduced-motion.prc-enhanced #hero-companions > *,
+html.user-reduced-motion.prc-enhanced #party-ultimate-dock > *,
+html.user-reduced-motion.prc-enhanced.prc-pulse #hero-companions > *,
+html.user-reduced-motion.prc-enhanced.prc-pulse #party-ultimate-dock > * {
+    animation: none !important;
+    transition: none !important;
+}

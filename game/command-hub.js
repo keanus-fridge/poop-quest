@@ -53,6 +53,7 @@
         { id: 'epoch13_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XIII · 248/250 Countdown', desc: 'Act LXI · Only 2 Tools to 250 & 4 Waves to Wave 300 (CCC!) + PNG', run: () => Epoch13Vanguard?.openModal?.() },
         { id: 'tricentennial_300_hall', cat: 'progression', icon: '🏆', name: 'Wave 300 (CCC!) & 250+ Monument', desc: 'Act LXII · Tricentennial Wave 300, 252 Live Systems (101 Modes!) & PNG', run: () => Tricentennial300Hall?.openModal?.() },
         { id: 'vanguard_256_systems', cat: 'progression', icon: '⚡', name: '256 Systems (2⁸) & 275-Wave Hall', desc: 'Act LXIII · Power-of-Two 256 Systems (0x100!), 275 Giga-Waves, Wave 304 & PNG', run: () => Vanguard256Systems?.openModal?.() },
+        { id: 'vanguard_260_hub', cat: 'progression', icon: '👑', name: '64-Act (2⁶) & 260-System Hall', desc: 'Act LXIV · 260 Live Systems, 279 Giga-Waves, Wave 308 (1 Act to 65!) & PNG', run: () => Vanguard260Hub?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -269,7 +270,10 @@
         { id: 'achievement_toast_cinema', cat: 'modes', icon: '🏅', name: 'Gilded Milestone Toast Polish', desc: 'Antique-Gold Hairline Frames & Gleam Across Achievement Toasts', run: () => { AchievementToastCinema?.pulseToast?.(); Tricentennial300Hall?.openModal?.(); } },
         { id: 'affliction_meter_cinema', cat: 'modes', icon: '☣️', name: 'Affliction Telemetry Cinema', desc: 'Reactive Clear/Warn/Severe Aura States on #affliction-disp', run: () => { AfflictionMeterCinema?.previewSevere?.(); } },
         { id: 'house_ritual_cinema', cat: 'modes', icon: '🕯️', name: 'House Ritual Readiness Glow', desc: 'Hearth-Gold Bevels & Readiness Bar Glow Across #s-house', run: () => { HouseRitualCinema?.pulseRitual?.(); } },
-        { id: 'breach_weapon_cinema', cat: 'modes', icon: '⚔️', name: 'Breach Armory Rim Polish', desc: 'Zero-Shift Cyan-Gold Hover Rims Across #s-breach Armory Cards', run: () => { BreachWeaponCinema?.pulseArmory?.(); Vanguard256Systems?.openModal?.(); } }
+        { id: 'breach_weapon_cinema', cat: 'modes', icon: '⚔️', name: 'Breach Armory Rim Polish', desc: 'Zero-Shift Cyan-Gold Hover Rims Across #s-breach Armory Cards', run: () => { BreachWeaponCinema?.pulseArmory?.(); Vanguard256Systems?.openModal?.(); } },
+        { id: 'riposte_chip_cinema', cat: 'modes', icon: '⚔️', name: 'Riposte Counter Stance Cinema', desc: 'Emerald-Gold Pulse on Armed #riposte-chip & Hero Counter Stance Edge', run: () => { RiposteChipCinema?.previewRiposte?.(); } },
+        { id: 'party_roster_cinema', cat: 'modes', icon: '🐾', name: 'Party Roster & Dock Polish', desc: 'Zero-Shift Gilded Trim & Gleam Across Companion Chips & Ultimate Dock', run: () => { PartyRosterCinema?.pulseRoster?.(); } },
+        { id: 'map_footer_cinema', cat: 'modes', icon: '🗺️', name: 'Cartographer Map HUD Polish', desc: 'Unified Emerald-Brass Bevels Across #s-map Route Brief & Run Kit', run: () => { MapFooterCinema?.pulseCartography?.(); Vanguard260Hub?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -344,7 +348,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (⚡ 256 Live Systems [2⁸!] · 275 Giga-Waves · Wave 304!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 64 Acts [2⁶!] · 260 Live Systems · 279 Giga-Waves!)`;
         },
 
         openModal(cat = 'all') {
