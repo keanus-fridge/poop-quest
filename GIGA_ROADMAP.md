@@ -826,3 +826,15 @@
   - Unified antique-brass inset bevels & tactile `#s-fight kbd` depth across combat HUD controls!
 - [x] **Wave CCXCII (`292!`) — 💎 60-Act Diamond Jubilee & 12-Epoch Grand Finale (`game/epoch12-finale-60.js`, `.css`)**
   - Seals **12/12 Historical Epochs (`I–XII ✓`) · 60 Complete Acts · 263 Giga-Waves · Wave CCXCII (292) · `64 + 50 + 35 + 95 = 244` Live Systems** with `🎲 244-Tool Roulette` & **1200×675 HD Imperial Velvet-Violet, Ice-Diamond & Sovereign Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXI — 🚀 EPOCH XIII LAUNCH: `248 / 250` SYSTEMS (`99.2%`!) & `296 / 300` WAVE COUNTDOWN — 100% COMPLETE! (61 Acts · 267 Giga-Waves · 248/250 Live Systems!)
+- [x] **Wave CCXCIII — Ascension Tier Badge Cinema (`game/ascension-badge-cinema.js`, `.css`)**
+  - Tiered emerald/sapphire/gold/crimson-apex glow on `#ascension-fight-badge` reading live Ascension level (hooked on `G.refreshVitals`, reduced-motion safe)!
+- [x] **Wave CCXCIV — Combo Callout Kinetic Pop FX (`game/combo-banner-cinema.js`, `.css`)**
+  - Dark-fantasy ember typography shadow & kinetic scale-fade pop via `MutationObserver` on `#combo-text` (reduced-motion safe)!
+- [x] **Wave CCXCV — Corridor Arcane Scouter & Dash Polish (`game/corridor-scouter-fx.js`, `.css`)**
+  - Brass compass rims, teal-gold arcane glass glow & hover lift across `#s-corridor .scouter-hud`, `.scouter-view` & `#btn-corr-dash`!
+- [x] **Wave CCXCVI (`296/300!`) — 🚀 Epoch XIII Launch Vanguard (`game/epoch13-vanguard.js`, `.css`)**
+  - Tracks **248/250 Live Systems (`99.2%` — ONLY 2 LEFT!) · 296/300 Waves (ONLY 4 TO `WAVE CCC / 300`!) · 61 Acts · 267 Giga-Waves · `65 + 50 + 35 + 98 = 248`** with `🎲 248-Tool Roulette` & **1200×675 HD Imperial Crimson-Obsidian & Solar-Gold Countdown Plaque PNG**!

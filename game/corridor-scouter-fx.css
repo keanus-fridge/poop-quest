@@ -1,0 +1,50 @@
+/* Wave CCXCV — Corridor Arcane Scouter & Dash Polish */
+
+html.csf-enhanced #s-corridor .scouter-hud {
+    border: 1px solid rgba(255, 206, 128, 0.44);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 240, 200, 0.2),
+        0 8px 22px rgba(0, 0, 0, 0.42),
+        0 0 16px rgba(102, 224, 212, 0.14);
+}
+
+html.csf-enhanced #s-corridor .scouter-view {
+    border: 1px solid rgba(114, 232, 218, 0.42);
+    box-shadow: inset 0 0 14px rgba(82, 214, 204, 0.18);
+}
+
+html.csf-enhanced #btn-corr-dash {
+    border-color: rgba(255, 208, 126, 0.56);
+    box-shadow: inset 0 1px 0 rgba(255, 240, 198, 0.26), 0 4px 14px rgba(0, 0, 0, 0.34);
+    transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+html.csf-enhanced #btn-corr-dash:hover {
+    border-color: rgba(255, 226, 152, 0.92);
+    box-shadow: 0 0 18px rgba(255, 178, 92, 0.34), inset 0 1px 0 rgba(255, 248, 218, 0.4);
+    transform: translateY(-1px);
+}
+
+html.csf-enhanced.csf-pulse #s-corridor .scouter-hud,
+html.csf-enhanced.csf-pulse #btn-corr-dash {
+    animation: csfArcaneSweep 0.46s ease-out both;
+}
+
+@keyframes csfArcaneSweep {
+    0% {
+        border-color: rgba(255, 224, 152, 0.96);
+        box-shadow: 0 0 24px rgba(114, 242, 220, 0.48), inset 0 1px 0 rgba(255, 248, 216, 0.54);
+    }
+    100% {
+        border-color: rgba(255, 206, 128, 0.44);
+        box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.2), 0 8px 22px rgba(0, 0, 0, 0.42);
+    }
+}
+
+html.user-reduced-motion.csf-enhanced #btn-corr-dash,
+html.user-reduced-motion.csf-enhanced.csf-pulse #s-corridor .scouter-hud,
+html.user-reduced-motion.csf-enhanced.csf-pulse #btn-corr-dash {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}

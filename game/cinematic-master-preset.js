@@ -70,6 +70,7 @@
             this._toggle(window.StressPulseCinema, true);
             this._toggle(window.CombatLogCinema, true);
             this._toggle(window.PounceOverdriveCinema, true);
+            this._toggle(window.AscensionBadgeCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -90,6 +91,8 @@
             this._toggle(window.HandDrawGlint, !isCrisp);
             this._toggle(window.FameMuseumPolish, !isCrisp);
             this._toggle(window.HudTelemetryPolish, !isCrisp);
+            this._toggle(window.ComboBannerCinema, !isCrisp);
+            this._toggle(window.CorridorScouterFx, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

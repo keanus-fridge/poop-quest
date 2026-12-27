@@ -50,6 +50,7 @@
         { id: 'epoch12_vanguard_255', cat: 'progression', icon: '🔥', name: '255 Giga-Waves (0xFF) Vanguard', desc: 'Act LVIII · Full 8-Bit Byte (0xFF!), Wave 284, 236/240 Tools (98.3%) & PNG', run: () => Epoch12Vanguard255?.openModal?.() },
         { id: 'vanguard_240_hub', cat: 'progression', icon: '👑', name: '240/240 Systems Crown Hall', desc: 'Act LIX · 240 Live Systems Crowned, 259 Giga-Waves, Wave 288 & PNG', run: () => Vanguard240Hub?.openModal?.() },
         { id: 'epoch12_finale_60', cat: 'progression', icon: '💎', name: '60-Act Diamond Jubilee (12 Epochs)', desc: 'Act LX · 12 Epochs Sealed (I–XII ✓), 263 Giga-Waves, 244 Tools & PNG', run: () => Epoch12Finale60?.openModal?.() },
+        { id: 'epoch13_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XIII · 248/250 Countdown', desc: 'Act LXI · Only 2 Tools to 250 & 4 Waves to Wave 300 (CCC!) + PNG', run: () => Epoch13Vanguard?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -257,7 +258,10 @@
         { id: 'fame_museum_polish', cat: 'modes', icon: '🏛️', name: 'Hall of Fame & Museum Polish', desc: 'Unified Antique-Brass Bevels Across Fame, Museum, House & Breach', run: () => { FameMuseumPolish?.pulseArchive?.(); Vanguard240Hub?.openModal?.(); } },
         { id: 'combat_log_cinema', cat: 'modes', icon: '📜', name: 'Combat Chronicle Log Cinema', desc: 'Semantic DMG/BLK/HEAL/Status Left-Accents & Chronicle Frame Polish', run: () => { CombatLogCinema?.pulseLog?.(); } },
         { id: 'pounce_overdrive_cinema', cat: 'modes', icon: '⚡', name: 'Overkill & Flush Charge Aura', desc: 'Electric-Gold Paw-Slam & Crimson-Gold Flush Ready Charge Pulses', run: () => { PounceOverdriveCinema?.previewArmed?.(); } },
-        { id: 'hud_telemetry_polish', cat: 'modes', icon: '✨', name: 'Tactile Keycap & HUD Bar Polish', desc: 'Brass Inset Bevels & Keycap Depth Across All Combat HUD Controls', run: () => { HudTelemetryPolish?.pulseBar?.(); Epoch12Finale60?.openModal?.(); } }
+        { id: 'hud_telemetry_polish', cat: 'modes', icon: '✨', name: 'Tactile Keycap & HUD Bar Polish', desc: 'Brass Inset Bevels & Keycap Depth Across All Combat HUD Controls', run: () => { HudTelemetryPolish?.pulseBar?.(); Epoch12Finale60?.openModal?.(); } },
+        { id: 'ascension_badge_cinema', cat: 'modes', icon: '♜', name: 'Ascension Tier Badge Cinema', desc: 'Tiered Emerald/Sapphire/Gold/Crimson Apex Glow on #ascension-fight-badge', run: () => { AscensionBadgeCinema?.previewApex?.(); } },
+        { id: 'combo_banner_cinema', cat: 'modes', icon: '🔥', name: 'Combo Callout Kinetic Pop FX', desc: 'Dark-Fantasy Ember Glow & Kinetic Scale Pop on #combo-text', run: () => { ComboBannerCinema?.previewCombo?.(); } },
+        { id: 'corridor_scouter_fx', cat: 'modes', icon: '🧭', name: 'Corridor Arcane Scouter FX', desc: 'Brass Compass Rims, Teal Glass Glow & Dash Lift on #s-corridor', run: () => { CorridorScouterFx?.pulseScouter?.(); Epoch13Vanguard?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -332,7 +336,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 60-Act Diamond Jubilee · 12 Epochs · 263 Waves · 244 Systems!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Epoch XIII · 248/250 Systems · 296/300 Waves!)`;
         },
 
         openModal(cat = 'all') {

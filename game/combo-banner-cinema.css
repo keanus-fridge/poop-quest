@@ -1,0 +1,36 @@
+/* Wave CCXCIV — Combo Callout Kinetic Pop FX */
+
+html.cbc-enhanced #combo-text {
+    text-shadow:
+        0 2px 0 rgba(16, 6, 8, 0.92),
+        0 0 18px rgba(255, 162, 88, 0.64),
+        0 0 32px rgba(255, 82, 92, 0.36);
+    letter-spacing: 0.06em;
+}
+
+html.cbc-enhanced #combo-text.cbc-pop {
+    animation: cbcKineticPop 0.46s cubic-bezier(0.22, 1.32, 0.38, 1) both;
+}
+
+html.cbc-enhanced #combo-text.cbc-preview {
+    filter: drop-shadow(0 0 14px rgba(255, 186, 98, 0.72));
+}
+
+@keyframes cbcKineticPop {
+    0% {
+        transform: scale(0.84) translateY(6px);
+        filter: brightness(1.38);
+    }
+    45% {
+        transform: scale(1.12) translateY(-2px);
+        filter: brightness(1.18);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        filter: brightness(1);
+    }
+}
+
+html.user-reduced-motion.cbc-enhanced #combo-text.cbc-pop {
+    animation: none !important;
+}

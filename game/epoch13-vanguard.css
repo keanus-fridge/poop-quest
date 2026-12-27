@@ -1,0 +1,240 @@
+/* Wave CCXCVI (296!) — 🚀 EPOCH XIII LAUNCH VANGUARD (248/250 SYSTEMS & 296/300 WAVES) */
+
+#game-popover:has(.e13v-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e13v-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #ffeef2;
+}
+
+.e13v-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 216, 140, 0.78);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(255, 118, 108, 0.28), transparent 58%),
+        linear-gradient(135deg, rgba(82, 24, 38, 0.96), rgba(20, 8, 14, 0.96));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), 0 0 22px rgba(255, 118, 108, 0.18);
+}
+
+.e13v-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffb49c;
+    margin-bottom: 2px;
+}
+
+.e13v-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #ffe8b4;
+}
+
+.e13v-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #f8d6d2;
+}
+
+.e13v-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.e13v-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    overflow: hidden;
+}
+
+.e13v-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #d4485a, #f59a58, #ffe69e);
+}
+
+.e13v-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffe5ac;
+    white-space: nowrap;
+}
+
+.e13v-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.e13v-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 198, 138, 0.46);
+    background: rgba(42, 12, 22, 0.88);
+    text-align: center;
+}
+
+.e13v-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffe5ac;
+}
+
+.e13v-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #f2b0a0;
+}
+
+.e13v-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.e13v-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 152, 124, 0.34);
+    background: rgba(34, 10, 18, 0.86);
+}
+
+.e13v-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffd88c;
+}
+
+.e13v-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.e13v-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 198, 138, 0.28);
+    background: rgba(58, 18, 30, 0.84);
+    font-size: 10.5px;
+    color: #fce2de;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.e13v-domains b {
+    color: #ffe5ac;
+}
+
+.e13v-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.e13v-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 152, 124, 0.44);
+    background: rgba(62, 18, 32, 0.86);
+    color: #ffeef2;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.e13v-pill:hover {
+    border-color: #ffd88c;
+}
+
+.e13v-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.e13v-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 232, 178, 0.92);
+    background: linear-gradient(135deg, #ff987c, #ffe49c);
+    color: #240a10;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.e13v-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 198, 138, 0.46);
+    background: rgba(48, 14, 24, 0.9);
+    color: #ffe5ac;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.e13v-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.e13v-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 152, 124, 0.3);
+    background: rgba(38, 12, 20, 0.82);
+    color: #ffeef2;
+    text-align: left;
+    cursor: pointer;
+}
+
+.e13v-link:hover {
+    border-color: rgba(255, 216, 140, 0.72);
+    background: rgba(62, 18, 30, 0.9);
+}
+
+.e13v-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e13v-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffe5ac;
+}
+
+.e13v-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #eaa8a0;
+}
