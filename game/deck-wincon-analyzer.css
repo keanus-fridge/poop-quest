@@ -1,0 +1,87 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXCI — PRIMARY & BACKUP WIN-CONDITION DECK CLASSIFIER
+   ═══════════════════════════════════════════════════════════════════════ */
+#game-popover:has(.dwa-shell) {
+    width: min(900px, 95vw);
+    max-width: min(900px, 95vw);
+}
+.dwa-shell { display: grid; gap: .64rem; }
+.dwa-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .56rem;
+    padding: .68rem .88rem;
+    border-radius: 10px;
+    border: 1px solid rgba(114, 232, 188, .38);
+    background: linear-gradient(125deg, rgba(16, 36, 38, .94), rgba(10, 15, 24, .96));
+}
+.dwa-kpis { display: grid; gap: .32rem; }
+.dwa-kpis strong { font: 700 .84rem/1.2 'Cinzel', serif; color: #f0fff8; }
+.dwa-pills { display: flex; flex-wrap: wrap; gap: .36rem; font: 700 .65rem/1 'JetBrains Mono', monospace; }
+.dwa-pills span {
+    padding: .2rem .48rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .06);
+    color: #dbe8f6;
+    white-space: nowrap;
+}
+.dwa-btn {
+    padding: .44rem .8rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 206, 108, .58);
+    background: linear-gradient(125deg, rgba(98, 66, 20, .92), rgba(48, 30, 14, .95));
+    color: #fff0c8;
+    font: 700 .71rem/1.2 'Inter', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.dwa-btn:hover { filter: brightness(1.16); }
+.dwa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    grid-auto-rows: max-content;
+    align-content: start;
+}
+.dwa-axis {
+    display: grid;
+    gap: .3rem;
+    padding: .62rem .72rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(12, 18, 30, .92);
+}
+.dwa-axis.is-primary { border-color: rgba(84, 240, 166, .72); background: linear-gradient(155deg, rgba(16, 52, 42, .92), rgba(10, 18, 26, .95)); }
+.dwa-axis.is-backup { border-color: rgba(255, 208, 92, .62); background: linear-gradient(155deg, rgba(48, 36, 16, .9), rgba(10, 18, 26, .95)); }
+.dwa-a-head { display: flex; justify-content: space-between; align-items: center; gap: .3rem; }
+.dwa-a-head strong { font: 700 .74rem/1.2 'Inter', sans-serif; color: #f6f8fc; }
+.dwa-a-head span {
+    padding: .14rem .4rem;
+    border-radius: 999px;
+    font: 700 .58rem/1 'JetBrains Mono', monospace;
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #c8d8e8;
+    white-space: nowrap;
+}
+.dwa-axis.is-primary .dwa-a-head span { color: #88ffc8; border-color: rgba(84, 240, 166, .7); }
+.dwa-axis.is-backup .dwa-a-head span { color: #ffe288; border-color: rgba(255, 208, 92, .68); }
+.dwa-track {
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+}
+.dwa-track > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #62c8ff, #ffd066, #6ef2b8);
+}
+.dwa-meta { font: 500 .66rem/1.28 'Inter', sans-serif; color: #c8d8e8; }
+.dwa-meta b { color: #ffe09a; }
+@media (max-width: 760px) {
+    .dwa-grid { grid-template-columns: 1fr; }
+}
