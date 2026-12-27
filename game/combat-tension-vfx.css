@@ -1,0 +1,72 @@
+/* Wave CCXIII — Dynamic Low-HP Peril Heartbeat, Boss Phase-II Climax & Execution-Range Tension Framing */
+
+.ctv-tension-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+}
+
+.ctv-tension-layer.is-off {
+    display: none;
+}
+
+.ctv-peril-edge,
+.ctv-climax-edge {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.ctv-peril-edge {
+    box-shadow:
+        inset 0 0 84px rgba(214, 34, 52, 0.56),
+        inset 0 0 26px rgba(255, 92, 92, 0.34);
+}
+
+.ctv-climax-edge {
+    background:
+        linear-gradient(180deg, rgba(255, 166, 62, 0.16) 0%, transparent 18%, transparent 82%, rgba(212, 56, 48, 0.18) 100%);
+    box-shadow: inset 0 0 58px rgba(246, 162, 68, 0.24);
+}
+
+#s-fight.ctv-hero-peril .ctv-peril-edge {
+    opacity: 1;
+    animation: ctvHeartbeat 1.25s ease-in-out infinite;
+}
+
+#s-fight.ctv-boss-climax .ctv-climax-edge {
+    opacity: 1;
+    animation: ctvClimaxBreath 2.6s ease-in-out infinite;
+}
+
+#hp-bar.ctv-execute-ready {
+    box-shadow: 0 0 14px rgba(255, 206, 98, 0.85), inset 0 0 8px rgba(255, 244, 188, 0.72) !important;
+    animation: ctvExecutePulse 0.95s ease-in-out infinite;
+}
+
+@keyframes ctvHeartbeat {
+    0%, 100% { opacity: 0.42; }
+    18% { opacity: 0.96; }
+    34% { opacity: 0.56; }
+    52% { opacity: 0.88; }
+}
+
+@keyframes ctvClimaxBreath {
+    0%, 100% { opacity: 0.62; }
+    50% { opacity: 1; }
+}
+
+@keyframes ctvExecutePulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.38); }
+}
+
+html.user-reduced-motion #s-fight.ctv-hero-peril .ctv-peril-edge,
+html.user-reduced-motion #s-fight.ctv-boss-climax .ctv-climax-edge,
+html.user-reduced-motion #hp-bar.ctv-execute-ready {
+    animation: none !important;
+}

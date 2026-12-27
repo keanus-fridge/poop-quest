@@ -1,0 +1,190 @@
+/* Wave CCXVI — Epoch IX Launch Vanguard & 168-System Command Index */
+
+#game-popover:has(.e9v-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e9v-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #efe9dc;
+}
+
+.e9v-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(164, 152, 255, 0.5);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(132, 114, 244, 0.25), transparent 55%),
+        linear-gradient(135deg, rgba(24, 20, 52, 0.96), rgba(14, 12, 28, 0.96));
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+.e9v-hero-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #b8acff;
+    margin-bottom: 2px;
+}
+
+.e9v-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #ffe59e;
+}
+
+.e9v-hero p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.32;
+    color: #dad4ec;
+}
+
+.e9v-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.e9v-kpi {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(242, 198, 112, 0.38);
+    background: rgba(18, 16, 38, 0.9);
+    text-align: center;
+}
+
+.e9v-kpi strong {
+    display: block;
+    font: 700 18px/1.1 Georgia, serif;
+    color: #ffe396;
+}
+
+.e9v-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #bdb6ea;
+    white-space: nowrap;
+}
+
+.e9v-block {
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(14, 13, 30, 0.76);
+}
+
+.e9v-block-hd {
+    font: 700 11px/1 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f0c878;
+    margin-bottom: 6px;
+}
+
+.e9v-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.e9v-btn {
+    padding: 7px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(168, 154, 255, 0.42);
+    background: linear-gradient(180deg, rgba(42, 34, 78, 0.94), rgba(22, 18, 44, 0.94));
+    color: #f6f2ff;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+
+.e9v-btn:hover {
+    transform: translateY(-1px);
+    border-color: #ffe093;
+    filter: brightness(1.1);
+}
+
+.e9v-btn.is-amber {
+    border-color: #f5c969;
+    background: linear-gradient(180deg, #a66f20, #644010);
+    color: #fff6dc;
+}
+
+.e9v-weapons {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.e9v-wbtn {
+    padding: 6px 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(242, 202, 118, 0.34);
+    background: rgba(26, 22, 50, 0.88);
+    color: #f6efe0;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.e9v-wbtn:hover {
+    transform: translateY(-1px);
+    border-color: #ffe294;
+}
+
+.e9v-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.e9v-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(24, 22, 46, 0.88);
+    color: #f2ece0;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.e9v-link:hover {
+    transform: translateY(-1px);
+    border-color: rgba(242, 200, 106, 0.65);
+}
+
+.e9v-link-ico { font-size: 16px; flex-shrink: 0; }
+.e9v-link-copy strong { display: block; font-size: 11.5px; color: #ffe8aa; }
+.e9v-link-copy small { display: block; font-size: 10px; color: #b6b4d6; }
+
+@media (max-width: 720px) {
+    .e9v-kpis,
+    .e9v-actions,
+    .e9v-weapons,
+    .e9v-links {
+        grid-template-columns: 1fr 1fr;
+    }
+}

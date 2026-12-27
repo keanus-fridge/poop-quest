@@ -30,6 +30,7 @@
         { id: 'epoch8_cinema_reel', cat: 'progression', icon: '🎞️', name: 'Epoch VIII Cinema Reel (175)', desc: 'Act XXXVIII · Wave 204, 38 Acts, 175 Giga-Waves & Live Toggles', run: () => Epoch8CinemaReel?.openModal?.() },
         { id: 'sovereign_160_hub', cat: 'progression', icon: '👑', name: '160-System Sovereign Hub', desc: 'Act XXXIX · Wave 208, 179/180 Giga-Waves, Roulette & Crest PNG', run: () => Sovereign160Hub?.openModal?.() },
         { id: 'ruby_40_finale', cat: 'progression', icon: '❤️', name: '40-Act Ruby Jubilee Finale', desc: 'Act XL · 8 Epochs Sealed, 183 Giga-Waves, 164 Tools & Ruby PNG', run: () => Ruby40Finale?.openModal?.() },
+        { id: 'epoch9_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch IX Launch Vanguard', desc: 'Act XLI · Wave 216, 187 Giga-Waves, 7-Weapon Slashes & Plaque PNG', run: () => Epoch9Vanguard?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -177,7 +178,10 @@
         { id: 'combat_typography_fx', cat: 'modes', icon: '💥', name: 'Dynamic Crit Typography FX', desc: 'Mega-Hit Starbursts, Shield Shimmer & Radiant Heal Popups', run: () => { CombatTypographyFx?.previewTypography?.(); } },
         { id: 'status_aura_vfx', cat: 'modes', icon: '🔥', name: 'Elemental Status Aura VFX', desc: 'Live Poison, Burn, Strength, Block & Vuln Ground Auras', run: () => { StatusAuraVfx?.previewAuras?.(); } },
         { id: 'breach_vortex_cinema', cat: 'modes', icon: '🌀', name: 'Living Breach Vortex Rings', desc: 'Counter-Rotating Portal Rings & Spiraling Motes on #s-breach', run: () => { Ruby40Finale?.pulseBreach?.(); } },
-        { id: 'grimoire_modal_polish', cat: 'modes', icon: '📜', name: 'Ornate Grimoire Modal Polish', desc: 'Unified Gilded Glow, Backdrop Blur & Entry Glide on All 164 Modals', run: () => { GrimoireModalPolish?.apply?.(); Ruby40Finale?.openModal?.(); } }
+        { id: 'grimoire_modal_polish', cat: 'modes', icon: '📜', name: 'Ornate Grimoire Modal Polish', desc: 'Unified Gilded Glow, Backdrop Blur & Entry Glide on All 164 Modals', run: () => { GrimoireModalPolish?.apply?.(); Ruby40Finale?.openModal?.(); } },
+        { id: 'combat_tension_vfx', cat: 'modes', icon: '🔥', name: 'Peril & Phase-II Tension VFX', desc: 'Low-HP Heartbeat Pulse, Boss Climax Framing & Execute Shimmer', run: () => { CombatTensionVfx?.previewTension?.('climax'); } },
+        { id: 'weapon_slash_vfx', cat: 'modes', icon: '⚔️', name: '7-Weapon Bespoke Slash Arcs', desc: 'SVG Cleaves, Cross-Slashes, Spiral & Torrent Hit Arcs', run: () => { WeaponSlashVfx?.playSlash?.('halberd'); Epoch9Vanguard?.openModal?.(); } },
+        { id: 'micro_juice_polish', cat: 'modes', icon: '✨', name: 'Button Ripples & Pile Pulses', desc: 'Tactile Click Ripples, Draw/Discard Bounce & Staggered Breathing', run: () => { Epoch9Vanguard?.testPulse?.(); } }
     ];
 
     const CommandHub = {
@@ -252,7 +256,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (40-Act Ruby Jubilee · 183 Giga-Waves)!`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Epoch IX Launch · 187 Giga-Waves)!`;
         },
 
         openModal(cat = 'all') {

@@ -586,3 +586,15 @@
   - Cohesive gilded edge glow, frosted backdrop blur & crisp 180ms entry glide across all 164 Veteran modals without shifting any modal geometry!
 - [x] **Wave CCXII — ❤️ 40-Act Ruby Jubilee & 8-Epoch Grand Finale Hall (`game/ruby-40-finale.js`, `.css`)**
   - Celebrates **40 Complete Acts · 8 Complete Historical Epochs · 183 Giga-Waves · Wave 212 (`CCXII`) · 164 Live Veteran Systems** with the 8-Epoch seal grid, live finale controls & downloadable **1200×675 HD Ruby-Gold Certificate PNG**!
+
+---
+
+## SEASON II · ACT XLI — 🚀 EPOCH IX LAUNCH: AAA COMBAT JUICE, WEAPON SLASH ARCS, TENSION VFX & MICRO-INTERACTIONS — 100% COMPLETE! (41 Acts · 187 Giga-Waves · 168 Systems!)
+- [x] **Wave CCXIII — Dynamic Low-HP Peril Heartbeat, Boss Phase-II Climax & Execute Tension Framing (`game/combat-tension-vfx.js`, `.css`)**
+  - Subtle crimson heartbeat pulse (`<=35%` Hero HP), amber-crimson Phase-II climax framing (`Boss <=50%` or Phase II), and golden-crimson execute shimmer on `#hp-bar` (`<=20%` foe HP), hooked onto `G.refreshVitals`!
+- [x] **Wave CCXIV — 7-Weapon Bespoke Dark-Fantasy SVG Slash & Impact Arcs (`game/weapon-slash-vfx.js`, `.css`)**
+  - Custom SVG arcs & impact glints for all 7 Veteran weapons (`Plunger`, `Halberd`, `TP Staff`, `Seat Shield`, `Bidet Jet`, `Cleaver`, `Pyro`), auto-triggered on throttled enemy damage pops!
+- [x] **Wave CCXV — Tactile Button Ripples, Draw/Discard Pile Pulse & Organic Squad Breathing (`game/micro-juice-polish.js`, `.css`)**
+  - Gilded click ripples on primary buttons, bounce-glow pulses when `#pile-draw`/`#pile-disc` counts change, and natural staggered breathing offsets across `#battle-party .battle-ally`!
+- [x] **Wave CCXVI — 🚀 Epoch IX Launch Vanguard & 168-System Command Index (`game/epoch9-vanguard.js`, `.css`)**
+  - Live juice controls, 7-weapon slash audition bar, 6 vault quick-launchers & downloadable **1200×675 HD Indigo-Amber Launch Plaque PNG** inside `⚡ Hub [K]` (**168 live tools**)!

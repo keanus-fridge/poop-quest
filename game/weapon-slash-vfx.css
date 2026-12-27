@@ -1,0 +1,69 @@
+/* Wave CCXIV — 7-Weapon Bespoke Dark-Fantasy SVG Slash & Impact Arcs */
+
+.wsv-slash-fx {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 190px;
+    height: 176px;
+    margin-left: -95px;
+    margin-top: -88px;
+    pointer-events: none;
+    z-index: 36;
+    animation: wsvFade 0.39s ease-out forwards;
+}
+
+.wsv-slash-fx svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.wsv-arc-glow {
+    fill: none;
+    stroke-width: 14;
+    stroke-linecap: round;
+    opacity: 0.45;
+    filter: blur(5px);
+    stroke-dasharray: 480;
+    stroke-dashoffset: 480;
+    animation: wsvDraw 0.24s cubic-bezier(0.16, 0.9, 0.3, 1) forwards;
+}
+
+.wsv-arc-core {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 480;
+    stroke-dashoffset: 480;
+    animation: wsvDraw 0.22s cubic-bezier(0.16, 0.9, 0.3, 1) forwards;
+}
+
+.wsv-glint {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wsvGlint 0.32s ease-out 0.08s forwards;
+}
+
+@keyframes wsvDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes wsvGlint {
+    0% { opacity: 0; transform: scale(0.3); }
+    45% { opacity: 1; transform: scale(1.6); }
+    100% { opacity: 0; transform: scale(2.3); }
+}
+
+@keyframes wsvFade {
+    0% { opacity: 1; }
+    68% { opacity: 0.92; }
+    100% { opacity: 0; }
+}
+
+html.user-reduced-motion .wsv-slash-fx {
+    display: none !important;
+    animation: none !important;
+}
