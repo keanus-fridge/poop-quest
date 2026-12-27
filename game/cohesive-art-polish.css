@@ -1,0 +1,112 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXCIII — UNIFIED DARK-FANTASY LIGHTING, CONTACT SHADOWS,
+   FLOOR REFLECTIONS & ORNATE CARD FRAMING
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Master Color Grading Presets — gently harmonize arena, house & breach */
+html[data-art-grade="ff9_gold"] #s-fight .f-arena,
+html[data-art-grade="ff9_gold"] #house-scene,
+html[data-art-grade="ff9_gold"] #s-breach {
+    filter: sepia(.12) saturate(1.12) contrast(1.04) brightness(1.02);
+}
+html[data-art-grade="abyssal_indigo"] #s-fight .f-arena,
+html[data-art-grade="abyssal_indigo"] #house-scene,
+html[data-art-grade="abyssal_indigo"] #s-breach {
+    filter: hue-rotate(-8deg) saturate(1.08) contrast(1.08) brightness(.97);
+}
+html[data-art-grade="arcade_crisp"] #s-fight .f-arena,
+html[data-art-grade="arcade_crisp"] #house-scene,
+html[data-art-grade="arcade_crisp"] #s-breach {
+    filter: saturate(1.18) contrast(1.09) brightness(1.03);
+}
+
+/* Soft Grounded Contact Shadows & Rim Light (idempotent, non-blocking) */
+html:not(.cap-lighting-off) #s-fight #hero-box,
+html:not(.cap-lighting-off) #s-fight #enemy-box,
+html:not(.cap-lighting-off) #battle-party .battle-ally {
+    position: relative;
+}
+html:not(.cap-lighting-off) #hero-fight-sprite,
+html:not(.cap-lighting-off) #enemy-sprite,
+html:not(.cap-lighting-off) #battle-party .battle-ally {
+    filter: drop-shadow(0 12px 9px rgba(4, 6, 16, .82)) drop-shadow(0 0 12px rgba(255, 214, 138, .16));
+}
+.cap-ground-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    transform: translateX(-50%);
+    width: 78%;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(2, 4, 12, .78) 0%, rgba(2, 4, 12, .42) 52%, transparent 78%);
+    pointer-events: none;
+    z-index: 0;
+}
+html.cap-lighting-off .cap-ground-shadow {
+    display: none !important;
+}
+
+/* Subtle painterly arena edge vignette + porcelain floor sheen */
+html:not(.cap-lighting-off) #s-fight .f-arena::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background:
+        radial-gradient(ellipse 84% 72% at 50% 48%, transparent 56%, rgba(4, 6, 18, .46) 100%),
+        linear-gradient(0deg, rgba(255, 224, 152, .05) 0%, transparent 24%);
+}
+
+/* Ornate Gilded Card Frames & Spring Hover Lift */
+html:not(.cap-cards-off) #hand-area .card {
+    position: relative;
+    overflow: visible;
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, .58),
+        inset 0 0 0 1px rgba(255, 224, 148, .28),
+        inset 0 1px 0 rgba(255, 246, 218, .26);
+    transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s ease, border-color .18s ease;
+}
+html:not(.cap-cards-off):not(.user-reduced-motion) #hand-area .card:hover:not(.unafford) {
+    transform: translateY(-14px) scale(1.045);
+    box-shadow:
+        0 18px 34px rgba(0, 0, 0, .74),
+        0 0 18px color-mix(in srgb, var(--card-ink, #ffd868) 46%, transparent),
+        inset 0 0 0 1.5px rgba(255, 226, 146, .72);
+    z-index: 25;
+}
+html:not(.cap-cards-off):not(.user-reduced-motion) #hand-area .card:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(120deg, transparent 22%, rgba(255, 248, 222, .22) 48%, transparent 72%);
+    background-size: 220% 220%;
+    animation: capCardShimmer .68s ease-out 1 both;
+}
+@keyframes capCardShimmer {
+    from { background-position: 120% 0; opacity: 1; }
+    to   { background-position: -30% 100%; opacity: 0; }
+}
+
+/* Stained-Glass Dark-Fantasy Frame for Veteran SVG Cards (matches painted .webp art!) */
+html:not(.cap-cards-off) .card .pg-svg-card,
+html:not(.cap-cards-off) #hand-area .pg-svg-card {
+    position: relative;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 0 1.5px rgba(255, 216, 132, .52),
+        inset 0 0 16px rgba(0, 0, 0, .76),
+        0 2px 10px rgba(0, 0, 0, .42) !important;
+    background-image:
+        radial-gradient(ellipse at 50% 24%, rgba(255, 242, 204, .22) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(28, 22, 42, .4) 0%, rgba(6, 8, 18, .65) 100%);
+}
+html.user-reduced-motion #hand-area .card,
+html.user-reduced-motion #hand-area .card::after {
+    transition: none !important;
+    animation: none !important;
+}

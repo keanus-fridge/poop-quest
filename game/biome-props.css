@@ -4,7 +4,8 @@
 #bp-arena-prop {
     position: absolute;
     left: 50%;
-    bottom: 8px;
+    top: 46px;
+    bottom: auto;
     transform: translateX(-50%);
     z-index: 44;
     display: inline-flex;

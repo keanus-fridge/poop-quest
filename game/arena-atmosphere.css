@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WAVE CXCV — LIVE BIOME AMBIENT PARTICLES & GOD-RAYS LAYER
+   ═══════════════════════════════════════════════════════════════════════ */
+#aa-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+    mix-blend-mode: screen;
+    opacity: .8;
+}
+.aa-godrays {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: .22;
+    background:
+        linear-gradient(118deg, transparent 10%, var(--aa-ray, rgba(255, 224, 148, .55)) 22%, transparent 34%),
+        linear-gradient(114deg, transparent 48%, var(--aa-ray, rgba(255, 224, 148, .4)) 58%, transparent 70%),
+        linear-gradient(122deg, transparent 74%, var(--aa-ray, rgba(255, 224, 148, .35)) 84%, transparent 94%);
+    animation: aaRaysDrift 14s ease-in-out infinite alternate;
+}
+@keyframes aaRaysDrift {
+    from { transform: translateX(-18px) skewX(-2deg); opacity: .18; }
+    to   { transform: translateX(18px) skewX(2deg);  opacity: .27; }
+}
+html.aa-atmo-off #aa-canvas,
+html.aa-atmo-off .aa-godrays,
+html.user-reduced-motion #aa-canvas,
+html.user-reduced-motion .aa-godrays {
+    display: none !important;
+}

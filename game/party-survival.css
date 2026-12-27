@@ -81,7 +81,23 @@
  border-color: #ff5c70!important;
  box-shadow: 0 0 14px rgba(255, 72, 92, .52), inset 0 0 10px rgba(255, 72, 92, .22)!important;
 }
+#hero-companions .tag-button {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding-right: 8px;
+ overflow: hidden;
+}
+#hero-companions .tag-button > span {
+ min-width: 0;
+ flex: 1 1 auto;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
 #hero-companions .ps-chip-hp {
+ position: static;
+ flex-shrink: 0;
+ align-self: center;
  margin-left: auto;
  padding: 2px 6px;
  border-radius: 999px;

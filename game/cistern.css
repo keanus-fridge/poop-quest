@@ -64,7 +64,7 @@
 #duel-table:has(.legend-choice:nth-child(4)) .legend-choice small{font-size:.82em}
 #duel-table:has(.legend-choice:nth-child(4)) .rite-stats{font-size:.86em;padding:.3em .16em;min-height:1.7em}
 #duel-table:has(.legend-choice:nth-child(7)) .cw-choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:.45em}
-#duel-table:has(.legend-choice:nth-child(7)) .cw-stage{height:min(13.2vh,11.6vw)}
+#duel-table:has(.legend-choice:nth-child(7)) .cw-stage{height:min(11.2vh,10.4vw)}
 #duel-table:has(.legend-choice:nth-child(7)) .legend-choice strong{font-size:1.05em}
 #duel-table:has(.legend-choice:nth-child(7)) .legend-choice small{font-size:.74em}
 #duel-table:has(.legend-choice:nth-child(7)) .legend-choice .rite{font-size:.76em;margin:.05em 0 .1em}
@@ -79,7 +79,7 @@
 #duel-table .cw-outcome{font:700 .94em/1.1 'Segoe UI',sans-serif;text-align:center;color:#97f5d6;padding:.15em 0}
 #duel-table:has(.echo-tray) .legend-choice:disabled{opacity:.79;filter:saturate(.64)}
 #duel-table :disabled .cw-outcome{color:#f9cca4}
-#duel-table .revive-pile{margin:.72em 0 0;padding:.48em 1em;background:linear-gradient(120deg,#132935c9,#102331c9);border-radius:8px}
+#duel-table .revive-pile{margin:.42em 0 0;padding:.36em .85em;background:linear-gradient(120deg,#132935c9,#102331c9);border-radius:8px}
 #duel-table .revive-pile strong{display:inline;font:700 1.12em/1.2 Georgia,serif;color:#b1ffe2}
 #duel-table .revive-pile>span{display:inline;margin-left:.72em;font-size:.94em}
 #duel-table .revive-pile div{margin-top:.32em}

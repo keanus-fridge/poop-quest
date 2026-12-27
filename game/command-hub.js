@@ -25,6 +25,7 @@
         { id: 'platinum_150_hall', cat: 'progression', icon: '💎', name: '150+ Wave Platinum Hall', desc: 'Act XXXII · Wave 180, 151 Giga-Waves, 132 Tools & 1200×675 PNG', run: () => Platinum150Hall?.openModal?.() },
         { id: 'vanguard_140_hub', cat: 'progression', icon: '🛡️', name: '140-System Vanguard Hall', desc: 'Act XXXIV · 159/160 Giga-Waves, 140-Tool Roulette & Epoch VII 4/5', run: () => Vanguard140Hub?.openModal?.() },
         { id: 'epoch7_finale_hall', cat: 'progression', icon: '💠', name: '35-Act Sapphire Jubilee Hall', desc: 'Act XXXV · 7 Epochs Complete, 163 Giga-Waves, 144 Tools & HD PNG', run: () => Epoch7FinaleHall?.openModal?.() },
+        { id: 'art_director_studio', cat: 'progression', icon: '🎬', name: 'Art Director Cohesion Studio', desc: 'Act XXXVI · Live Lighting, Color Grades, Choreography & God-Rays Deck', run: () => ArtDirectorStudio?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -157,7 +158,10 @@
         { id: 'mods',          cat: 'modes', icon: '🧩', name: 'JSON Card/Boss Mod Lab',    desc: 'Author, import & playtest custom Cards & Bosses', run: () => ModSandbox?.openModal?.() },
         { id: 'perf',          cat: 'modes', icon: '⚡', name: 'Performance Quality Seal',  desc: 'Live sub-8ms FPS & Frame-Budget Audit', run: () => PerfGuard?.openModal?.() },
         { id: 'photo_mode',    cat: 'modes', icon: '📸', name: 'Cinematic Photo Studio [Alt+P]', desc: '6 Arena Lighting Filters, Pose Triggers & HUD-Free Mode', run: () => PhotoMode?.openModal?.() },
-        { id: 'vfx_studio',    cat: 'modes', icon: '✨', name: 'Combat VFX & Juice Studio', desc: 'Customize Crit Flash, DMG Font, Card Glow & Test Foley SFX', run: () => VfxStudio?.openModal?.() }
+        { id: 'vfx_studio',    cat: 'modes', icon: '✨', name: 'Combat VFX & Juice Studio', desc: 'Customize Crit Flash, DMG Font, Card Glow & Test Foley SFX', run: () => VfxStudio?.openModal?.() },
+        { id: 'cohesive_art_polish', cat: 'modes', icon: '🎨', name: 'Cohesive Lighting & Foil', desc: 'Toggle Ground Contact Shadows, Floor Reflections & Painted SVG Frames', run: () => ArtDirectorStudio?.openModal?.() },
+        { id: 'combat_choreography', cat: 'modes', icon: '⚔️', name: 'Combat Choreography Engine', desc: 'Anticipation, Lunge, Hit-Stop, Shield Dome Ripple & Energy Ribbons', run: () => { CombatChoreography?.previewCombo?.(); ArtDirectorStudio?.openModal?.(); } },
+        { id: 'arena_atmosphere', cat: 'modes', icon: '✨', name: 'Biome Motes & God-Rays', desc: 'Live Sub-2ms Biome Ambient Particles & Diagonal Atmospheric Shafts', run: () => { ArenaAtmosphere?.pulseBurst?.(); ArtDirectorStudio?.openModal?.(); } }
     ];
 
     const CommandHub = {
