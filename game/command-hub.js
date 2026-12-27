@@ -26,6 +26,7 @@
         { id: 'vanguard_140_hub', cat: 'progression', icon: '🛡️', name: '140-System Vanguard Hall', desc: 'Act XXXIV · 159/160 Giga-Waves, 140-Tool Roulette & Epoch VII 4/5', run: () => Vanguard140Hub?.openModal?.() },
         { id: 'epoch7_finale_hall', cat: 'progression', icon: '💠', name: '35-Act Sapphire Jubilee Hall', desc: 'Act XXXV · 7 Epochs Complete, 163 Giga-Waves, 144 Tools & HD PNG', run: () => Epoch7FinaleHall?.openModal?.() },
         { id: 'art_director_studio', cat: 'progression', icon: '🎬', name: 'Art Director Cohesion Studio', desc: 'Act XXXVI · Live Lighting, Color Grades, Choreography & God-Rays Deck', run: () => ArtDirectorStudio?.openModal?.() },
+        { id: 'bicentennial_200_hall', cat: 'progression', icon: '🏆', name: 'Wave 200 Bicentennial Hall', desc: 'Act XXXVII · 37 Acts, 171 Giga-Waves, Cohesive Cinema & HD PNG', run: () => Bicentennial200Hall?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -161,7 +162,10 @@
         { id: 'vfx_studio',    cat: 'modes', icon: '✨', name: 'Combat VFX & Juice Studio', desc: 'Customize Crit Flash, DMG Font, Card Glow & Test Foley SFX', run: () => VfxStudio?.openModal?.() },
         { id: 'cohesive_art_polish', cat: 'modes', icon: '🎨', name: 'Cohesive Lighting & Foil', desc: 'Toggle Ground Contact Shadows, Floor Reflections & Painted SVG Frames', run: () => ArtDirectorStudio?.openModal?.() },
         { id: 'combat_choreography', cat: 'modes', icon: '⚔️', name: 'Combat Choreography Engine', desc: 'Anticipation, Lunge, Hit-Stop, Shield Dome Ripple & Energy Ribbons', run: () => { CombatChoreography?.previewCombo?.(); ArtDirectorStudio?.openModal?.(); } },
-        { id: 'arena_atmosphere', cat: 'modes', icon: '✨', name: 'Biome Motes & God-Rays', desc: 'Live Sub-2ms Biome Ambient Particles & Diagonal Atmospheric Shafts', run: () => { ArenaAtmosphere?.pulseBurst?.(); ArtDirectorStudio?.openModal?.(); } }
+        { id: 'arena_atmosphere', cat: 'modes', icon: '✨', name: 'Biome Motes & God-Rays', desc: 'Live Sub-2ms Biome Ambient Particles & Diagonal Atmospheric Shafts', run: () => { ArenaAtmosphere?.pulseBurst?.(); ArtDirectorStudio?.openModal?.(); } },
+        { id: 'combat_entrances', cat: 'modes', icon: '💥', name: 'Entrances & Death Dissolves', desc: 'Hero/Boss Fight Entrances, Phase-II Porcelain Shatter & Ash Dissolve', run: () => { CombatEntrances?.previewAll?.(); } },
+        { id: 'living_cottage', cat: 'modes', icon: '🕯️', name: 'Living Cottage Atmosphere', desc: 'Flickering Hearth, Study Lamp, Cyan Portal Aura & Dust Motes', run: () => { LivingCottage?.pulsePortal?.(); Bicentennial200Hall?.openModal?.(); } },
+        { id: 'living_dungeon_map', cat: 'modes', icon: '🗺️', name: 'Living Dungeon Map Auras', desc: 'Mist Motes, Gilded Node Beacons & Crimson Boss Crown Elevation', run: () => { LivingDungeonMap?.pulseMap?.(); Bicentennial200Hall?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -236,7 +240,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = 'Universal Command Hub [K] — Search & launch all 71 Veteran systems across 90 Giga-Waves (90-Wave Titan, Tier List, Notes, Foley Board & more)!';
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Wave 200 Bicentennial · 171 Giga-Waves)!`;
         },
 
         openModal(cat = 'all') {
@@ -252,7 +256,7 @@
 
             G.popShow('⚡ Veteran Command Hub · Quick-Launcher [K]',
                 `<section class="chub-modal" data-cat="${cat}">` +
-                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search 71 Veteran systems (e.g. Titan, Tier List, Notes, Foley, Jukebox, Solver)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
+                `<div class="chub-top"><input type="search" class="chub-search" placeholder="Search ${ACTIONS.length} Veteran systems (e.g. Wave 200, Art Director, Tier List, Foley, Solver)…" oninput="CommandHub.syncSearch(this.value)" /></div>` +
                 `<div class="chub-tabs">${tabs}</div>` +
                 `<div class="chub-grid">${this.renderGrid('', cat)}</div>` +
                 `</section>`, null, 'Close Hub');

@@ -1,0 +1,253 @@
+/* Wave CXCVII — Cohesive Combat Entrances, Phase-II Porcelain Shatter & Enemy Defeat Dissolve */
+
+@keyframes cneHeroStrideIn {
+    0% { opacity: 0.25; transform: translate3d(-68px, 12px, 0) scale(0.92); filter: brightness(0.72); }
+    62% { opacity: 1; transform: translate3d(8px, -4px, 0) scale(1.03); filter: brightness(1.12); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: brightness(1); }
+}
+
+@keyframes cneFoeDropIn {
+    0% { opacity: 0; transform: translate3d(52px, -38px, 0) scale(0.9); filter: brightness(0.6) contrast(1.18); }
+    58% { opacity: 1; transform: translate3d(-4px, 6px, 0) scale(1.05); filter: brightness(1.16) contrast(1.08); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: brightness(1) contrast(1); }
+}
+
+@keyframes cneBossSlamIn {
+    0% { opacity: 0; transform: translate3d(38px, -92px, 0) scale(1.18); filter: brightness(1.45) saturate(1.25); }
+    52% { opacity: 1; transform: translate3d(0, 10px, 0) scale(1.08); filter: brightness(1.25); }
+    72% { transform: translate3d(-5px, -3px, 0) scale(0.99); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: brightness(1); }
+}
+
+#hero-box.cne-hero-enter {
+    animation: cneHeroStrideIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#enemy-box.cne-foe-enter {
+    animation: cneFoeDropIn 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#enemy-box.cne-boss-enter {
+    animation: cneBossSlamIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cne-slam-ring {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    width: 170px;
+    height: 46px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 6;
+}
+
+.cne-slam-ring .cne-ring-core {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 224, 150, 0.8);
+    box-shadow: 0 0 18px rgba(255, 196, 105, 0.5);
+    animation: cneRingExpand 0.58s ease-out forwards;
+}
+
+.cne-slam-ring.is-boss .cne-ring-core {
+    border-width: 3px;
+    border-color: rgba(255, 130, 92, 0.92);
+    box-shadow: 0 0 28px rgba(255, 92, 58, 0.65);
+    animation-duration: 0.82s;
+}
+
+.cne-slam-ring .cne-ring-dust {
+    position: absolute;
+    inset: -6px -14px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 214, 150, 0.35), transparent 70%);
+    animation: cneDustFade 0.62s ease-out forwards;
+}
+
+@keyframes cneRingExpand {
+    0% { opacity: 0.95; transform: scale(0.35); }
+    100% { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes cneDustFade {
+    0% { opacity: 0.85; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(1.65); }
+}
+
+/* Phase-II Porcelain Screen-Shatter */
+.cne-shatter-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 42;
+    overflow: hidden;
+    animation: cneShatterFade 0.74s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cne-letterbox {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background: linear-gradient(180deg, rgba(10, 7, 18, 0.92), rgba(10, 7, 18, 0));
+    animation: cneLetterboxPulse 0.72s ease-out forwards;
+}
+
+.cne-lb-top { top: 0; }
+.cne-lb-bot {
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(10, 7, 18, 0.92), rgba(10, 7, 18, 0));
+}
+
+.cne-crack-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 10px rgba(255, 198, 92, 0.75));
+}
+
+.cne-crack-lines path {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: cneCrackDraw 0.32s ease-out forwards;
+}
+
+.cne-shatter-stamp {
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    transform: translate(-50%, -50%);
+    padding: 7px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 150, 0.75);
+    background: rgba(20, 12, 30, 0.86);
+    color: #ffe9ad;
+    font: 700 13px/1 Georgia, serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 0 14px rgba(255, 146, 84, 0.72);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    animation: cneStampPop 0.72s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+}
+
+@keyframes cneCrackDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes cneShatterFade {
+    0% { opacity: 0; }
+    14% { opacity: 1; }
+    72% { opacity: 0.92; }
+    100% { opacity: 0; }
+}
+
+@keyframes cneLetterboxPulse {
+    0% { transform: scaleY(0.15); }
+    24% { transform: scaleY(1); }
+    78% { transform: scaleY(0.95); }
+    100% { transform: scaleY(0.15); }
+}
+
+@keyframes cneStampPop {
+    0% { opacity: 0; transform: translate(-50%, -44%) scale(0.84); }
+    22% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    78% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -58%) scale(0.96); }
+}
+
+/* Defeat Luminous Ash-Dissolve */
+.cne-dissolve-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 28;
+    overflow: visible;
+}
+
+.cne-soul-ring {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 224, 156, 0.92);
+    box-shadow: 0 0 26px rgba(255, 206, 114, 0.7), inset 0 0 18px rgba(130, 224, 255, 0.45);
+    transform: translate(-50%, -50%) scale(0.35);
+    animation: cneSoulBurst 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cne-soul-pillar {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    width: 62%;
+    height: 82%;
+    transform: translateX(-50%);
+    background: linear-gradient(0deg, rgba(255, 224, 148, 0.38), rgba(140, 228, 255, 0.16) 55%, transparent);
+    filter: blur(8px);
+    animation: cnePillarFade 0.82s ease-out forwards;
+}
+
+.cne-ash-spark {
+    position: absolute;
+    bottom: 18%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff7d6 0%, #f5b95d 55%, rgba(255, 160, 88, 0) 100%);
+    box-shadow: 0 0 10px rgba(255, 212, 128, 0.85);
+    opacity: 0;
+    animation: cneSparkRise 0.82s ease-out forwards;
+}
+
+.cne-dissolve-tag {
+    position: absolute;
+    left: 50%;
+    top: 18%;
+    transform: translateX(-50%);
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(16, 12, 26, 0.84);
+    border: 1px solid rgba(255, 220, 140, 0.65);
+    color: #ffeab3;
+    font: 700 10px/1 Georgia, serif;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+    animation: cneTagRise 0.84s ease-out forwards;
+}
+
+@keyframes cneSoulBurst {
+    0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.32); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.95); }
+}
+
+@keyframes cnePillarFade {
+    0% { opacity: 0.85; transform: translateX(-50%) scaleY(0.4); transform-origin: bottom; }
+    50% { opacity: 0.6; transform: translateX(-50%) scaleY(1.1); transform-origin: bottom; }
+    100% { opacity: 0; transform: translateX(-50%) scaleY(1.3); transform-origin: bottom; }
+}
+
+@keyframes cneSparkRise {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.7); }
+    18% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(var(--cne-drift, 14px), -145px, 0) scale(0.25); }
+}
+
+@keyframes cneTagRise {
+    0% { opacity: 0; transform: translate(-50%, 6px); }
+    24% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -22px); }
+}
+
+html.user-reduced-motion #hero-box.cne-hero-enter,
+html.user-reduced-motion #enemy-box.cne-foe-enter,
+html.user-reduced-motion #enemy-box.cne-boss-enter,
+html.user-reduced-motion .cne-shatter-fx,
+html.user-reduced-motion .cne-dissolve-fx,
+html.user-reduced-motion .cne-slam-ring {
+    animation: none !important;
+    display: none !important;
+}

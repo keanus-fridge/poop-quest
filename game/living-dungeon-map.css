@@ -1,0 +1,117 @@
+/* Wave CXCIX — Living Gut Dungeon Map Atmosphere, Mist Motes & Boss Crown Elevation */
+
+#s-map .map-body {
+    position: relative;
+}
+
+#s-map .map-svg,
+#s-map .map-nodes {
+    position: relative;
+    z-index: 2;
+}
+
+.ldm-atmosphere {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.ldm-atmosphere.is-off {
+    display: none;
+}
+
+.ldm-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ldm-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(62, 92, 168, 0.08) 0%, transparent 58%),
+        radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(7, 9, 20, 0.56) 100%);
+    box-shadow: inset 0 0 60px rgba(212, 174, 96, 0.08);
+}
+
+.ldm-mist-band {
+    position: absolute;
+    left: -12%;
+    right: -12%;
+    bottom: -10%;
+    height: 44%;
+    background: linear-gradient(0deg,
+        rgba(96, 186, 232, 0.16) 0%,
+        rgba(46, 84, 152, 0.08) 54%,
+        transparent 100%);
+    filter: blur(18px);
+    animation: ldmMistDrift 9.5s ease-in-out infinite;
+}
+
+.ldm-mist-band.is-pulsing {
+    animation: ldmMistPulse 0.78s ease-out both;
+}
+
+/* Available node gilded hover lift + subtle pulsing beacon */
+#map-nodes .map-node.ldm-avail-beacon {
+    box-shadow: 0 0 0 2px rgba(246, 204, 108, 0.58), 0 0 18px rgba(246, 204, 108, 0.36);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    animation: ldmAvailPulse 2.8s ease-in-out infinite;
+}
+
+#map-nodes .map-node.ldm-avail-beacon:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 0 0 2.5px rgba(255, 228, 150, 0.9), 0 10px 26px rgba(246, 204, 108, 0.52);
+}
+
+/* Boss Crown dread aura */
+#map-nodes .map-node.ldm-boss-crown {
+    border-color: rgba(255, 112, 82, 0.85) !important;
+    box-shadow: 0 0 0 2px rgba(255, 118, 76, 0.55), 0 0 26px rgba(224, 58, 48, 0.48);
+    animation: ldmBossAura 3.2s ease-in-out infinite;
+}
+
+#map-nodes .map-node.ldm-boss-crown::after {
+    content: '♛';
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    line-height: 1;
+    color: #ffd875;
+    text-shadow: 0 0 8px rgba(255, 92, 62, 0.95), 0 1px 2px #000;
+    pointer-events: none;
+}
+
+@keyframes ldmMistDrift {
+    0%, 100% { transform: translateX(-2%); opacity: 0.7; }
+    50% { transform: translateX(2%); opacity: 1; }
+}
+
+@keyframes ldmMistPulse {
+    0% { opacity: 0.75; filter: blur(16px); }
+    45% { opacity: 1; filter: blur(22px) brightness(1.45); }
+    100% { opacity: 0.75; filter: blur(18px); }
+}
+
+@keyframes ldmAvailPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(246, 204, 108, 0.52), 0 0 14px rgba(246, 204, 108, 0.28); }
+    50% { box-shadow: 0 0 0 2.5px rgba(255, 224, 146, 0.84), 0 0 24px rgba(246, 204, 108, 0.48); }
+}
+
+@keyframes ldmBossAura {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255, 118, 76, 0.52), 0 0 20px rgba(224, 58, 48, 0.36); }
+    50% { box-shadow: 0 0 0 3px rgba(255, 212, 116, 0.75), 0 0 32px rgba(255, 86, 56, 0.62); }
+}
+
+html.user-reduced-motion .ldm-mist-band,
+html.user-reduced-motion #map-nodes .map-node.ldm-avail-beacon,
+html.user-reduced-motion #map-nodes .map-node.ldm-boss-crown {
+    animation: none !important;
+}
