@@ -1,0 +1,47 @@
+/* Wave CCXLVI — Gilded Dark-Fantasy Banter Frame & Quote Polish */
+
+#s-fight .th-banter.bfc-gilded {
+    border: 1px solid rgba(242, 198, 108, 0.62) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 232, 168, 0.16) inset,
+        0 10px 24px rgba(0, 0, 0, 0.56),
+        0 0 16px color-mix(in srgb, var(--th-ink, #f6c862) 28%, transparent) !important;
+}
+
+#s-fight .th-banter.bfc-gilded::before {
+    content: "✦";
+    position: absolute;
+    top: -7px;
+    right: 12px;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--th-ink, #ffd87a);
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+}
+
+#bfc-preview-banter {
+    position: absolute;
+    top: 38px;
+    right: 16%;
+    z-index: 20;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(16, 12, 26, 0.94);
+    color: #f8f0dc;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+#bfc-preview-banter small {
+    display: block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #f6c862;
+    margin-bottom: 2px;
+}
+
+#bfc-preview-banter q {
+    font-style: italic;
+}

@@ -50,12 +50,15 @@
             this._toggle(window.CardRarityAura, true);
             this._toggle(window.ComboChainAuraHud, true);
             this._toggle(window.EnergyOrbCinema, true);
+            this._toggle(window.LimitReadyAura, true);
+            this._toggle(window.BlockShieldCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
             this._toggle(window.DynamicStageLighting, true);
             this._toggle(window.ArenaTorchlightFx, !isCrisp);
             this._toggle(window.CombatEntrances, !isCrisp);
+            this._toggle(window.BanterFrameCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

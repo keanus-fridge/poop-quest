@@ -38,6 +38,7 @@
         { id: 'epoch10_vanguard', cat: 'progression', icon: '🌌', name: 'Epoch X Launch Vanguard', desc: 'Act XLVI · Wave 236, 207 Giga-Waves, 188/200 Tools & Plaque PNG', run: () => Epoch10Vanguard?.openModal?.() },
         { id: 'epoch10_wave240_hall', cat: 'progression', icon: '🏆', name: 'Wave 240 Milestone Hall', desc: 'Act XLVII · 211 Giga-Waves, 192/200 Tools (96%) & Plaque PNG', run: () => Epoch10Wave240Hall?.openModal?.() },
         { id: 'epoch10_final_countdown', cat: 'progression', icon: '🔥', name: '196/200 Final Countdown', desc: 'Act XLVIII · 215 Giga-Waves, Only 4 Tools to 200 (98%) & PNG', run: () => Epoch10FinalCountdown?.openModal?.() },
+        { id: 'bicentennial_200_systems_crown', cat: 'progression', icon: '👑', name: '200-System Bicentennial Crown', desc: 'Act XLIX · 200/200 Live Systems, 219 Giga-Waves, Roulette & Crown PNG', run: () => Bicentennial200SystemsCrown?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -209,7 +210,10 @@
         { id: 'arena_torchlight_fx', cat: 'modes', icon: '🕯️', name: 'Arena Pillar Torchlight FX', desc: '4-Theme Edge Torchlight Flicker & Dark-Fantasy Stage Vignette', run: () => { Epoch10Wave240Hall?.pickTorch?.('cathedral'); Epoch10Wave240Hall?.openModal?.(); } },
         { id: 'energy_orb_cinema', cat: 'modes', icon: '⚡', name: 'Energy Orb Charge Halo', desc: 'Reactive Full/Mid/Empty Energy Orb Halo & Spend Flash', run: () => { EnergyOrbCinema?.pulseSpend?.(); Epoch10FinalCountdown?.openModal?.(); } },
         { id: 'poise_shatter_cinema', cat: 'modes', icon: '💥', name: 'Poise-Break Porcelain Shatter', desc: '12-Shard Crystal Explosion & POISE BROKEN Ribbon on Staggers', run: () => { PoiseShatterCinema?.shatter?.('enemy-box'); } },
-        { id: 'relic_proc_cinema', cat: 'modes', icon: '✦', name: 'Relic & Buff Proc Crests', desc: 'Gilded Micro-Crest Banners When Charms, Relics & Synergies Proc', run: () => { RelicProcCinema?.previewSuite?.(); } }
+        { id: 'relic_proc_cinema', cat: 'modes', icon: '✦', name: 'Relic & Buff Proc Crests', desc: 'Gilded Micro-Crest Banners When Charms, Relics & Synergies Proc', run: () => { RelicProcCinema?.previewSuite?.(); } },
+        { id: 'limit_ready_aura', cat: 'modes', icon: '⚡', name: 'Limit & Duo Ready Auras', desc: 'Gilded Solar Charge Halo on Ready Limit, Duo & Flush Buttons', run: () => { LimitReadyAura?.previewReady?.(); Bicentennial200SystemsCrown?.openModal?.(); } },
+        { id: 'banter_frame_cinema', cat: 'modes', icon: '💬', name: 'Gilded Banter Quote Frames', desc: 'Ornate Dark-Fantasy Frame & Corner Diamond on All Battle Banter', run: () => { BanterFrameCinema?.previewBanter?.(); } },
+        { id: 'block_shield_cinema', cat: 'modes', icon: '🛡️', name: 'Block Shield Shimmer & Flare', desc: 'Hexagonal Porcelain Ward Flash & Rim Glow Reading Exact S.block', run: () => { BlockShieldCinema?.pulseShield?.('hero-box'); } }
     ];
 
     const CommandHub = {
@@ -284,7 +288,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Act XLVIII · 215 Giga-Waves · 196/200 Systems — 98%!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 200/200 Live Systems · 219 Giga-Waves · Bicentennial Crown!)`;
         },
 
         openModal(cat = 'all') {

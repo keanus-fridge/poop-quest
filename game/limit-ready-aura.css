@@ -1,0 +1,26 @@
+/* Wave CCXLV — Limit Break, Duo & Flush Ready Charge Auras */
+
+.lra-ready {
+    border-color: rgba(255, 224, 132, 0.85) !important;
+    box-shadow:
+        0 0 12px rgba(246, 198, 86, 0.36),
+        0 0 0 1px rgba(255, 238, 178, 0.25) inset !important;
+    animation: lraBreath 2.2s ease-in-out infinite;
+}
+
+.lra-ready.lra-duo-ready {
+    border-color: rgba(142, 232, 255, 0.82) !important;
+    box-shadow:
+        0 0 12px rgba(102, 212, 255, 0.34),
+        0 0 0 1px rgba(212, 246, 255, 0.22) inset !important;
+}
+
+@keyframes lraBreath {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.12); }
+}
+
+html.user-reduced-motion .lra-ready,
+html.user-reduced-motion .lra-ready.lra-duo-ready {
+    animation: none !important;
+}
