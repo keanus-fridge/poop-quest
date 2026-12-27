@@ -1,0 +1,207 @@
+/* Wave CCXXIV — 195/200 Giga-Wave Director's Cut Grand Cinema Command Deck */
+
+#game-popover:has(.dcd-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.dcd-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #f3ebf2;
+}
+
+.dcd-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 146, 206, 0.5);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(212, 82, 168, 0.24), transparent 55%),
+        linear-gradient(135deg, rgba(36, 16, 46, 0.96), rgba(14, 12, 28, 0.96));
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+.dcd-hero-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffb8dc;
+    margin-bottom: 2px;
+}
+
+.dcd-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #ffe59e;
+}
+
+.dcd-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #e4d6ea;
+}
+
+.dcd-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dcd-progress .track {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.dcd-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ff7cc2, #f6cf70);
+}
+
+.dcd-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffe59e;
+    white-space: nowrap;
+}
+
+.dcd-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.dcd-kpi {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(242, 198, 112, 0.38);
+    background: rgba(24, 14, 38, 0.9);
+    text-align: center;
+}
+
+.dcd-kpi strong {
+    display: block;
+    font: 700 18px/1.1 Georgia, serif;
+    color: #ffe396;
+}
+
+.dcd-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e8b6da;
+    white-space: nowrap;
+}
+
+.dcd-block {
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(16, 12, 28, 0.78);
+}
+
+.dcd-block-hd {
+    font: 700 11px/1 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f0c878;
+    margin-bottom: 6px;
+}
+
+.dcd-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.dcd-weathers {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.dcd-btn,
+.dcd-wbtn {
+    padding: 7px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 146, 206, 0.38);
+    background: linear-gradient(180deg, rgba(46, 22, 58, 0.94), rgba(24, 14, 38, 0.94));
+    color: #f8eff6;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+
+.dcd-btn:hover,
+.dcd-wbtn:hover {
+    transform: translateY(-1px);
+    border-color: #ffe093;
+    filter: brightness(1.1);
+}
+
+.dcd-wbtn.is-on {
+    border-color: #ffe294;
+    background: linear-gradient(180deg, rgba(96, 46, 110, 0.96), rgba(48, 22, 66, 0.96));
+    box-shadow: 0 0 12px rgba(255, 152, 210, 0.36);
+}
+
+.dcd-btn.is-gold {
+    border-color: #f5c969;
+    background: linear-gradient(180deg, #9b6c22, #5f3e11);
+    color: #fff6dc;
+}
+
+.dcd-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.dcd-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(26, 18, 42, 0.88);
+    color: #f4ebe8;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.dcd-link:hover {
+    transform: translateY(-1px);
+    border-color: rgba(242, 200, 106, 0.65);
+}
+
+.dcd-link-ico { font-size: 16px; flex-shrink: 0; }
+.dcd-link-copy strong { display: block; font-size: 11.5px; color: #ffe8aa; }
+.dcd-link-copy small { display: block; font-size: 10px; color: #cfb6d8; }
+
+@media (max-width: 720px) {
+    .dcd-kpis,
+    .dcd-actions,
+    .dcd-weathers,
+    .dcd-links {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,99 @@
+/* Wave CCXXII — Live Enemy Intent Threat Trajectory Arcs & Net-Damage Parry Telemetry */
+
+.btc-beam-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9;
+    overflow: hidden;
+    transition: opacity 0.22s ease;
+}
+
+.btc-beam-layer.is-off,
+.btc-beam-layer.is-idle {
+    opacity: 0;
+}
+
+.btc-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.btc-arc-glow {
+    fill: none;
+    stroke-width: 8;
+    opacity: 0.22;
+    filter: blur(4px);
+}
+
+.btc-arc-dash {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 8 8;
+    opacity: 0.72;
+    animation: btcFlow 1.1s linear infinite;
+}
+
+.btc-beam-layer.is-parry .btc-arc-glow,
+.btc-beam-layer.is-parry .btc-arc-dash {
+    stroke: #6ef2d6;
+}
+
+.btc-beam-layer.is-partial .btc-arc-glow,
+.btc-beam-layer.is-partial .btc-arc-dash {
+    stroke: #f6c45a;
+}
+
+.btc-beam-layer.is-danger .btc-arc-glow,
+.btc-beam-layer.is-danger .btc-arc-dash {
+    stroke: #ff5c6c;
+}
+
+.btc-badge {
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: 118px;
+    transform: translateX(-50%);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font: 800 10px/1.15 "JetBrains Mono", monospace;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    background: rgba(12, 10, 24, 0.9);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.56);
+}
+
+.btc-beam-layer.is-parry .btc-badge {
+    color: #96ffea;
+    border: 1px solid rgba(110, 242, 214, 0.65);
+}
+
+.btc-beam-layer.is-partial .btc-badge {
+    color: #ffe69c;
+    border: 1px solid rgba(246, 196, 90, 0.65);
+}
+
+.btc-beam-layer.is-danger .btc-badge {
+    color: #ffd8dc;
+    border: 1px solid rgba(255, 92, 108, 0.85);
+    background: rgba(68, 12, 22, 0.92);
+    animation: btcDangerPulse 1.05s ease-in-out infinite;
+}
+
+@keyframes btcFlow {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: 32; }
+}
+
+@keyframes btcDangerPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.06); }
+}
+
+html.user-reduced-motion .btc-arc-dash,
+html.user-reduced-motion .btc-beam-layer.is-danger .btc-badge {
+    animation: none !important;
+}

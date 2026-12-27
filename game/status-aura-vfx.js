@@ -43,14 +43,17 @@
             return ring;
         },
 
-        _syncUnit(ring, unit) {
+        _syncUnit(ring, unit, isHero = false) {
             if (!ring) return 0;
             const b = unit?.buffs || {};
+            const blk = isHero
+                ? (typeof S !== 'undefined' ? (Number(S.block ?? unit?.block) || 0) : (unit?.block || 0))
+                : (unit?.block || 0);
             const flags = {
                 'sav-poison': (b.poison || 0) > 0,
                 'sav-burn': (b.burn || 0) > 0,
                 'sav-strength': (b.strength || 0) > 0,
-                'sav-block': (unit?.block || 0) > 0,
+                'sav-block': blk > 0,
                 'sav-vuln': (b.vuln || 0) > 0
             };
             let active = 0;
@@ -67,7 +70,7 @@
             const eRing = this._ensureRing('enemy-sprite-wrap', 'sav-enemy-ring');
             const heroUnit = typeof S !== 'undefined' ? S.hero : null;
             const foeUnit = typeof S !== 'undefined' ? S.enemy : null;
-            return this._syncUnit(hRing, heroUnit) + this._syncUnit(eRing, foeUnit);
+            return this._syncUnit(hRing, heroUnit, true) + this._syncUnit(eRing, foeUnit, false);
         },
 
         previewAuras() {

@@ -610,3 +610,15 @@
   - 4-theme isometric SVG sigil rings (`gold`, `aqua`, `crimson`, `violet`) hooked onto Phase-II shatters and callable for Summon/Limit Break sequences!
 - [x] **Wave CCXX (`220!!` & `191 Giga-Waves!`) — 🌟 190+ Giga-Wave Milestone Hall (`game/epoch9-milestone-190.js`, `.css`)**
   - Tracks **191 / 200 Giga-Waves (95.5%)** — only **9 Giga-Waves** to **200 Giga-Waves** — with live Stage-Craft controls, 4-theme Sigil audition bar & downloadable **1200×675 HD Amber-Sapphire PNG** (`172` live tools)!
+
+---
+
+## SEASON II · ACT XLIII — 🎬 EPOCH IX ACT 3/5: ANIME FINISHER CUT-INS, THREAT TRAJECTORY BEAMS, 3D PARALLAX WEATHER & DIRECTOR'S COMMAND DECK — 100% COMPLETE! (43 Acts · 195/200 Giga-Waves · 176 Systems!)
+- [x] **Wave CCXXI — Full-Screen Anime / FF9 Finisher Slash Cut-In & Hit-Zoom Camera (`game/combo-finisher-cinema.js`, `.css`)**
+  - Skewed gilded banner, diagonal speed-lines, 2-layer SVG slash sweep & 340ms arena hit-zoom hooked live onto `G.pounce` & mega-hits / Poise Breaks (`4` styles, reduced-motion safe)!
+- [x] **Wave CCXXII — Live Enemy Intent Threat Trajectory Beams & Net-Damage Parry Telemetry (`game/boss-telegraph-cinema.js`, `.css`, `status-aura-vfx.js`)**
+  - Animated dashed SVG trajectory arc & live net-damage badge reading exact `S.block` (`FULL PARRY / −NET / LETHAL`), parked cleanly at bottom-center reflection water clear of enemy speech bubbles!
+- [x] **Wave CCXXIII — Multi-Plane Parallax 3D Atmospheric Weather & Sky Lightning (`game/battlefield-weather-3d.js`, `.css`)**
+  - 3 parallax depth planes (distant slow, mid angled, foreground bokeh) with mouse-parallax offset across 5 auto-detected biome presets (`sakura_storm`, `cathedral_ash`, `sewer_squall`, `abyssal_embers`, `astral_snow`) + sky lightning flash!
+- [x] **Wave CCXXIV — 🎬 195/200 Giga-Wave Director's Cut Grand Cinema Command Deck (`game/director-cut-command-deck.js`, `.css`)**
+  - Tracks **195 / 200 Giga-Waves (97.5%)** — only **5 Giga-Waves** to **200 Giga-Waves** — with live Cut-In/Threat/Lightning triggers, 5 live 3D Weather preset buttons & downloadable **1200×675 HD Plum-Gold Plaque PNG** (`176` live tools)!
