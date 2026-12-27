@@ -1,0 +1,51 @@
+/* Wave CCCXXX (330!) — Tactical Dock & Keycap Brass Polish (zero-shift!) */
+
+html.tdc-enhanced #limit-table,
+html.tdc-enhanced #plan-turn {
+    border-color: rgba(255, 217, 114, 0.46);
+    color: #fff3d2;
+    text-shadow: 0 1px 0 rgba(18, 12, 4, 0.88);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 218, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.34);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html.tdc-enhanced #limit-table:hover,
+html.tdc-enhanced #plan-turn:hover {
+    border-color: rgba(255, 217, 114, 0.92);
+    box-shadow:
+        0 0 14px rgba(255, 217, 114, 0.36),
+        inset 0 1px 0 rgba(255, 250, 232, 0.42);
+}
+
+html.tdc-enhanced #limit-table kbd,
+html.tdc-enhanced #plan-turn kbd {
+    border-color: rgba(216, 236, 255, 0.44);
+    color: #eef6ff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+html.tdc-enhanced.tdc-pulse #limit-table,
+html.tdc-enhanced.tdc-pulse #plan-turn {
+    animation: tdcDockGleam 0.46s ease-out both;
+}
+
+@keyframes tdcDockGleam {
+    0% {
+        border-color: #fff3cc;
+        box-shadow: 0 0 18px rgba(255, 217, 114, 0.56), inset 0 1px 0 rgba(255, 252, 240, 0.54);
+    }
+    100% {
+        border-color: rgba(255, 217, 114, 0.46);
+        box-shadow: inset 0 1px 0 rgba(255, 246, 218, 0.24), 0 4px 12px rgba(0, 0, 0, 0.34);
+    }
+}
+
+html.user-reduced-motion.tdc-enhanced #limit-table,
+html.user-reduced-motion.tdc-enhanced #plan-turn,
+html.user-reduced-motion.tdc-enhanced.tdc-pulse #limit-table,
+html.user-reduced-motion.tdc-enhanced.tdc-pulse #plan-turn {
+    animation: none !important;
+    transition: none !important;
+}

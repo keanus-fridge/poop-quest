@@ -81,6 +81,8 @@
             this._toggle(window.HpBarSparkCinema, true);
             this._toggle(window.PileCounterCinema, true);
             this._toggle(window.StatusIconsCinema, true);
+            this._toggle(window.EndTurnCinema, true);
+            this._toggle(window.TacticalDockCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -117,6 +119,7 @@
             this._toggle(window.HouseFooterCinema, !isCrisp);
             this._toggle(window.TouchPadCinema, !isCrisp);
             this._toggle(window.ResultScoreCinema, !isCrisp);
+            this._toggle(window.RunChronicleCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

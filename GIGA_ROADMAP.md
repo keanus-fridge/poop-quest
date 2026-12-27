@@ -934,3 +934,15 @@
   - Champagne-gold rating halo, orchid stats frame depth & button bevels across `#s-result #res-rating`, `#res-score`, `#res-stats` & `.res-btns button`!
 - [x] **Wave CCCXXVIII (`328!`) — 👑 299/300 Giga-Waves & 280 Systems Hall (`game/vanguard-280-hub.js`, `.css`)**
   - Tracks **`299/300` Giga-Waves (`99.7%` — ONLY 1 TO 300!!) · `280` Live Systems (`122` Modes!) · `69` Complete Acts · `73 + 50 + 35 + 122 = 280`** with `🎲 280-Tool Roulette` & **1200×675 HD Royal-Orchid, Obsidian-Plum & Champagne-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXX — 👑 `300+` GIGA-WAVES (`303!`) · `70`-ACT PLATINUM-SOLAR JUBILEE & `14/14` EPOCHS (`I–XIV ✓`) · `284` LIVE SYSTEMS (`125` MODES!) · WAVE `CCCXXXII` / `332` — 100% COMPLETE!
+- [x] **Wave CCCXXIX (`300th GIGA-WAVE!`) — Smart End-Turn Beacon Cinema (`game/end-turn-cinema.js`, `.css`)**
+  - Reactive `etc-ready / etc-spent / etc-hold` solar-gold states on `#btn-end-turn` (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCXXX (`330!`) — Tactical Dock & Keycap Brass Polish (`game/tactical-dock-cinema.js`, `.css`)**
+  - Antique-brass & platinum gleam across `#limit-table`, `#plan-turn` & inner `kbd` keycaps (zero layout shifts)!
+- [x] **Wave CCCXXXI (`331!`) — Run Chronicle Timeline Cinema (`game/run-chronicle-cinema.js`, `.css`)**
+  - Platinum-gold framing, title halo & hover sheen across `#run-chronicle`, `#chronicle-title`, `#chronicle-count` & `#chronicle-stops > li`!
+- [x] **Wave CCCXXXII (`332!`) — 👑 300+ Giga-Waves · 70 Acts · 14 Epochs Crown (`game/epoch14-finale-70.js`, `.css`)**
+  - Seals **Epoch XIV (`14/14` Epochs `I–XIV ✓`)** with **`303` Giga-Waves (`300+!`) · `70` Complete Acts · `284` Live Systems (`125` Modes!) · `74 + 50 + 35 + 125 = 284`**, `🎲 284-Tool Roulette` & **1200×675 HD Imperial Solar-Gold, Platinum-Ivory & Celestial-Obsidian Crown PNG**!
