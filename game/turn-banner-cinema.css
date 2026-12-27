@@ -1,0 +1,51 @@
+/* Wave CCXXX (230!!) — FF9 / Dark-Fantasy Turn-Start Phase Ribbon */
+
+.tbc-banner-fx {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 32%;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 41;
+    animation: tbcFade 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tbc-ribbon {
+    padding: 7px 34px;
+    border-top: 1.5px solid rgba(246, 206, 112, 0.8);
+    border-bottom: 1.5px solid rgba(246, 206, 112, 0.8);
+    background: linear-gradient(90deg, transparent, rgba(16, 14, 30, 0.92) 22%, rgba(16, 14, 30, 0.92) 78%, transparent);
+    color: #ffe8a6;
+    font: 700 13px/1 Georgia, serif;
+    letter-spacing: 0.22em;
+    white-space: nowrap;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 14px rgba(246, 204, 110, 0.55);
+    animation: tbcSlide 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tbc-banner-fx.is-enemy .tbc-ribbon {
+    border-color: rgba(255, 108, 92, 0.85);
+    color: #ffc2b6;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 16px rgba(255, 86, 72, 0.65);
+}
+
+@keyframes tbcSlide {
+    0% { transform: translateX(-28px) scaleX(0.86); }
+    24% { transform: translateX(0) scaleX(1); }
+    80% { transform: translateX(4px) scaleX(1); }
+    100% { transform: translateX(28px) scaleX(0.92); }
+}
+
+@keyframes tbcFade {
+    0% { opacity: 0; }
+    18% { opacity: 1; }
+    78% { opacity: 0.96; }
+    100% { opacity: 0; }
+}
+
+html.user-reduced-motion .tbc-banner-fx {
+    display: none !important;
+    animation: none !important;
+}

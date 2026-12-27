@@ -1,0 +1,9 @@
+/* Wave CCXXXI — 1-Click Global Visual Cohesion Master Presets */
+
+html.cmp-oil #s-fight .f-arena {
+    filter: contrast(1.07) saturate(1.09) sepia(0.08);
+}
+
+html.cmp-photo #s-fight .f-arena {
+    filter: contrast(1.03) saturate(1.05) brightness(1.04);
+}

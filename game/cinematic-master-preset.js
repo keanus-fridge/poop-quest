@@ -1,0 +1,69 @@
+/* Wave CCXXXI — 1-Click Global Visual Cohesion Master Presets */
+(() => {
+    'use strict';
+
+    const PRESETS = {
+        aaa_cinema: { label: 'AAA Cinema', icon: '🎬', desc: 'Every lighting, weather, slash, cut-in & aura engine active' },
+        competitive_crisp: { label: 'Pro Crisp', icon: '⚡', desc: 'Tactical overlays ON; ornamental cut-ins/weather paused' },
+        dark_oil: { label: 'Dark Oil', icon: '🎨', desc: 'All cinema engines + deep golden painterly contrast' },
+        photo_pure: { label: 'Photo Pure', icon: '📸', desc: 'Soft atmospheric warmth & depth lighting for showcases' }
+    };
+
+    const CinematicMasterPreset = {
+        PRESETS,
+        _current: 'aaa_cinema',
+        stats: {
+            switches: 0,
+            current: 'aaa_cinema'
+        },
+
+        current() {
+            return this._current;
+        },
+
+        _toggle(mod, flag) {
+            try {
+                if (mod && typeof mod.setEnabled === 'function') mod.setEnabled(!!flag);
+            } catch (_) {}
+        },
+
+        applyPreset(key) {
+            const p = PRESETS[key] ? key : 'aaa_cinema';
+            this._current = p;
+            this.stats.current = p;
+            this.stats.switches++;
+
+            const root = document.documentElement;
+            root.classList.remove('cmp-oil', 'cmp-photo');
+
+            const isCrisp = p === 'competitive_crisp';
+            const isPhoto = p === 'photo_pure';
+            const isOil = p === 'dark_oil';
+
+            if (isOil) root.classList.add('cmp-oil');
+            if (isPhoto) root.classList.add('cmp-photo');
+
+            // Tactical core stays ON in every preset
+            this._toggle(window.CombatHudHarmony, true);
+            this._toggle(window.StatusAuraVfx, true);
+            this._toggle(window.BossTelegraphCinema, true);
+            this._toggle(window.CardRarityAura, true);
+            this._toggle(window.ComboChainAuraHud, true);
+
+            // Ambient / cinema layers
+            this._toggle(window.ArenaFloorDepth, true);
+            this._toggle(window.CombatEntrances, !isCrisp);
+            this._toggle(window.CardHandCinema, !isCrisp);
+            this._toggle(window.WeaponSlashVfx, !isCrisp);
+            this._toggle(window.ComboFinisherCinema, !isCrisp && !isPhoto);
+            this._toggle(window.BattlefieldWeather3D, !isCrisp);
+            this._toggle(window.CombatAudioVisualizer, !isCrisp && !isPhoto);
+            this._toggle(window.BossPhaseArenaMorph, !isCrisp);
+            this._toggle(window.TurnBannerCinema, !isCrisp && !isPhoto);
+
+            return this._current;
+        }
+    };
+
+    window.CinematicMasterPreset = CinematicMasterPreset;
+})();

@@ -634,3 +634,15 @@
   - Eclipse wash + glowing SVG floor-fissure cracks hooked non-invasively onto `BossPhases.trigger` & auto-cleared on `G.startFight`!
 - [x] **Wave CCXXVIII — 👑 180-System Vanguard & 199/200 Final Approach Hub (`game/vanguard-180-hub.js`, `.css`)**
   - Tracks **199 / 200 Giga-Waves (99.5%)** — **ONLY 1 GIGA-WAVE TO 200!!** — with live 4-domain distribution (`48+50+35+47=180`), `🎲 180 Roulette`, Phase II morph/pulse triggers & **1200×675 HD Obsidian-Gold Crest PNG**!
+
+---
+
+## SEASON II · ACT XLV — 💎 200+ GIGA-WAVES BICENTENNIAL GRAND HALL · 45-ACT JUBILEE & 9-EPOCH CROWN — 100% COMPLETE! (45 Acts · 9 Complete Epochs · 203 Giga-Waves · 184 Systems!)
+- [x] **Wave CCXXIX (`🏆 200th GIGA-WAVE!!`) — Live Dynamic Combo-Counter Crest & Momentum Heat Rim (`game/combo-chain-aura-hud.js`, `.css`)**
+  - Clean far-left sky crest showing `⚡ 2 CHAIN`, `🔥 3 CHAIN · OVERDRIVE`, or `💎 4+ CHAIN · MAX 1.5×` + glowing overdrive rim on `#btn-pounce`!
+- [x] **Wave CCXXX (`230!!`) — FF9 / Dark-Fantasy Turn-Start Phase Ribbon (`game/turn-banner-cinema.js`, `.css`)**
+  - Sleek 560ms `✦ PLAYER PHASE · TURN N ✦` gilded transition ribbon watching `#hud-turn` changes (reduced-motion safe)!
+- [x] **Wave CCXXXI — 1-Click Global Visual Cohesion Master Presets (`game/cinematic-master-preset.js`, `.css`)**
+  - Switch all Epoch VIII & IX cinema engines at once between **`AAA Cinema`**, **`Pro Crisp`**, **`Dark Oil`**, and **`Photo Pure`**!
+- [x] **Wave CCXXXII — 💎 200+ Giga-Waves Diamond Hall · 45-Act Jubilee & 9-Epoch Crown (`game/bicentennial-200-giga-hall.js`, `.css`)**
+  - Celebrates **203 Giga-Waves (`200+!!`) · 45 Complete Acts · 9 Sealed Historical Epochs (`I–IX ✓`) · Wave 232 (`CCXXXII`) · 184 Live Veteran Systems** with global preset controls & downloadable **1200×675 HD Diamond-Sapphire-Gold Monument PNG**!

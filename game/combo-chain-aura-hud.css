@@ -1,0 +1,58 @@
+/* Wave CCXXIX (200th GIGA-WAVE!!) — Live Dynamic Combo-Counter Crest & Momentum Heat Rim */
+
+.ccah-crest {
+    position: absolute;
+    left: 14px;
+    top: 46px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font: 800 10.5px/1.1 "JetBrains Mono", monospace;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 12;
+    opacity: 0;
+    transform: translateY(-4px) scale(0.94);
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccah-crest.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.ccah-crest.tier2 {
+    color: #ffe9a4;
+    background: rgba(34, 24, 12, 0.9);
+    border: 1px solid rgba(246, 198, 92, 0.65);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.ccah-crest.tier3 {
+    color: #fff2cc;
+    background: linear-gradient(120deg, rgba(84, 30, 12, 0.94), rgba(44, 18, 12, 0.94));
+    border: 1.5px solid #ff9c4e;
+    box-shadow: 0 0 18px rgba(255, 134, 56, 0.55);
+}
+
+.ccah-crest.tier4 {
+    color: #f4fbff;
+    background: linear-gradient(120deg, rgba(24, 62, 98, 0.95), rgba(62, 28, 92, 0.95));
+    border: 1.5px solid #ffe494;
+    box-shadow: 0 0 22px rgba(124, 224, 255, 0.58), 0 0 10px rgba(255, 214, 108, 0.5);
+    animation: ccahPulse 1.4s ease-in-out infinite;
+}
+
+#btn-pounce.ccah-overdrive-rim {
+    border-color: #ffe08a !important;
+    box-shadow: 0 0 16px rgba(255, 174, 72, 0.62) !important;
+}
+
+@keyframes ccahPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.22); }
+}
+
+html.user-reduced-motion .ccah-crest.tier4 {
+    animation: none !important;
+}
