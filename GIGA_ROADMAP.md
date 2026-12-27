@@ -946,3 +946,15 @@
   - Platinum-gold framing, title halo & hover sheen across `#run-chronicle`, `#chronicle-title`, `#chronicle-count` & `#chronicle-stops > li`!
 - [x] **Wave CCCXXXII (`332!`) — 👑 300+ Giga-Waves · 70 Acts · 14 Epochs Crown (`game/epoch14-finale-70.js`, `.css`)**
   - Seals **Epoch XIV (`14/14` Epochs `I–XIV ✓`)** with **`303` Giga-Waves (`300+!`) · `70` Complete Acts · `284` Live Systems (`125` Modes!) · `74 + 50 + 35 + 125 = 284`**, `🎲 284-Tool Roulette` & **1200×675 HD Imperial Solar-Gold, Platinum-Ivory & Celestial-Obsidian Crown PNG**!
+
+---
+
+## SEASON II · ACT LXXI — 🚀 EPOCH XV LAUNCH VANGUARD: `75` PROGRESSION · `288/300` LIVE SYSTEMS (`96.0%`!) · `307` GIGA-WAVES · `71` ACTS · WAVE `CCCXXXVI` / `336` — 100% COMPLETE!
+- [x] **Wave CCCXXXIII (`333!`) — Title Difficulty Mode & Continue-Run Cinema (`game/tide-mode-cinema.js`, `.css`)**
+  - Azure-emerald Chill & crimson-gold Panic halos on `#tide-modes` + gilded rim on `#continue-run`!
+- [x] **Wave CCCXXXIV (`334!`) — Hero Weapon Nameplate Cinema (`game/hero-weapon-cinema.js`, `.css`)**
+  - Reactive `hwc-armed / hwc-forged / hwc-ascended` astral-gold glow on `#hero-weapon-label` (hooked on `G.refreshVitals`, zero layout shifts)!
+- [x] **Wave CCCXXXV (`335!`) — Fame Museum Grade Gallery Cinema (`game/museum-grid-cinema.js`, `.css`)**
+  - Curatorial midnight-azure & antique-gold frames + hover illumination across `#fame-museum`, `#museum-grid > *` & `#museum-note`!
+- [x] **Wave CCCXXXVI (`336!`) — 🚀 Epoch XV Launch Vanguard (`game/epoch15-vanguard.js`, `.css`)**
+  - Launches **Epoch XV (Act 1/5)** tracking **`288/300` Live Systems (`96.0%` — ONLY 12 TO 300!) · `75` Progression · `307` Giga-Waves · `71` Complete Acts · `75 + 50 + 35 + 128 = 288`**, `🎲 288-Tool Roulette` & **1200×675 HD Imperial Astral-Azure, Midnight-Cerulean & Solar-Gold Plaque PNG**!

@@ -1,0 +1,55 @@
+/* Wave CCCXXXIV (334!) — Hero Weapon Nameplate Cinema (zero-shift!) */
+
+html.hwc-enhanced #hero-box .fbox-name.hero {
+    text-shadow:
+        0 1px 0 rgba(8, 16, 28, 0.9),
+        0 0 12px rgba(110, 226, 255, 0.24);
+}
+
+#hero-weapon-label.hwc-armed {
+    color: #d4f4ff;
+    text-shadow: 0 0 8px rgba(110, 226, 255, 0.3);
+}
+
+#hero-weapon-label.hwc-forged {
+    color: #ffe8a8;
+    border-color: rgba(255, 228, 152, 0.52);
+    text-shadow: 0 0 10px rgba(255, 228, 152, 0.44);
+    box-shadow: 0 0 8px rgba(255, 228, 152, 0.2);
+}
+
+#hero-weapon-label.hwc-ascended {
+    color: #fff6d6;
+    border-color: rgba(110, 226, 255, 0.88);
+    text-shadow:
+        0 0 12px rgba(110, 226, 255, 0.72),
+        0 0 22px rgba(255, 228, 152, 0.48);
+    box-shadow:
+        0 0 14px rgba(110, 226, 255, 0.38),
+        0 0 24px rgba(255, 228, 152, 0.24);
+    animation: hwcAscendedGlow 1.9s ease-in-out infinite;
+}
+
+#hero-weapon-label.hwc-preview {
+    color: #fffdf2;
+    border-color: #ffe498;
+    text-shadow:
+        0 0 16px rgba(110, 226, 255, 0.9),
+        0 0 28px rgba(255, 228, 152, 0.66);
+    box-shadow:
+        0 0 18px rgba(110, 226, 255, 0.56),
+        0 0 32px rgba(255, 228, 152, 0.36);
+}
+
+@keyframes hwcAscendedGlow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(110, 226, 255, 0.58), 0 0 18px rgba(255, 228, 152, 0.36);
+    }
+    50% {
+        text-shadow: 0 0 18px rgba(110, 226, 255, 0.86), 0 0 28px rgba(255, 228, 152, 0.62);
+    }
+}
+
+html.user-reduced-motion #hero-weapon-label.hwc-ascended {
+    animation: none !important;
+}
