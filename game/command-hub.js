@@ -42,6 +42,7 @@
         { id: 'golden_50_finale', cat: 'progression', icon: '🏆', name: '50-Act Golden Jubilee Finale', desc: 'Act L · 10 Epochs Sealed (I–X ✓), Wave 250+, 223 Waves & Imperial PNG', run: () => Golden50Finale?.openModal?.() },
         { id: 'epoch11_vanguard', cat: 'progression', icon: '🌌', name: 'Epoch XI Launch (Wave 256)', desc: 'Act LI · Wave 256 (2⁸!!), 227/250 Giga-Waves, 208 Tools & PNG', run: () => Epoch11Vanguard?.openModal?.() },
         { id: 'epoch11_wave260_hall', cat: 'progression', icon: '🌟', name: 'Wave 260 · 52-Act Deck Hall', desc: 'Act LII · 52 Full-Deck Acts, 231/250 Giga-Waves, 212 Tools & PNG', run: () => Epoch11Wave260Hall?.openModal?.() },
+        { id: 'epoch11_vanguard_235', cat: 'progression', icon: '⚡', name: '235/250 Giga-Wave Vanguard', desc: 'Act LIII · Wave 264, 94% to 250 Giga-Waves, 216 Tools & PNG', run: () => Epoch11Vanguard235?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -225,7 +226,10 @@
         { id: 'combat_dock_polish', cat: 'modes', icon: '📜', name: 'Combat Dock & Log Polish', desc: 'Gilded Bevel Framing on Ultimate Dock & Live Log Entry Flash', run: () => { CombatDockPolish?.flashLog?.(); } },
         { id: 'card_focus_cinema', cat: 'modes', icon: '🃏', name: 'Card Hover Focus & Dimming', desc: 'Gilded Spotlight Rim & Sibling Softening on Hovered Hand Cards', run: () => { CardFocusCinema?.previewFocus?.(); } },
         { id: 'map_constellation_fx', cat: 'modes', icon: '🗺️', name: 'Map Constellation Route Glow', desc: 'Luminous Golden Trails & Node Beacon Pulses on #s-map', run: () => { MapConstellationFx?.pulseMap?.(); Epoch11Wave260Hall?.openModal?.(); } },
-        { id: 'header_bar_cinema', cat: 'modes', icon: '✨', name: 'Header Bar & Turn Pulse FX', desc: 'Metallic Bevel Polish on Combat Chips & Turn-Advance Gold Sheen', run: () => { HeaderBarCinema?.pulseTurn?.(); } }
+        { id: 'header_bar_cinema', cat: 'modes', icon: '✨', name: 'Header Bar & Turn Pulse FX', desc: 'Metallic Bevel Polish on Combat Chips & Turn-Advance Gold Sheen', run: () => { HeaderBarCinema?.pulseTurn?.(); } },
+        { id: 'ally_triage_cinema', cat: 'modes', icon: '🩺', name: 'Ally HP Triage Danger Glow', desc: 'Healthy/Wounded/Critical/KO Rim Alerts on Companion Squad Chips', run: () => { AllyTriageCinema?.previewCritical?.(); } },
+        { id: 'crit_impact_flash', cat: 'modes', icon: '⚡', name: 'Crit & Overkill Rim Flash', desc: '240ms Peripheral Gold/Crimson Arena Flash on Heavy Hits & Crits', run: () => { CritImpactFlash?.flash?.('gold'); } },
+        { id: 'sanctuary_depth_fx', cat: 'modes', icon: '🕯️', name: 'House & Corridor Depth FX', desc: 'Gilded Hearth Bevel & Portal Warmth on Starting House & Corridor', run: () => { SanctuaryDepthFx?.pulseSanctuary?.(); Epoch11Vanguard235?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -300,7 +304,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🌟 Wave 260 · 52 Full-Deck Acts · 231 Giga-Waves · 212 Systems!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (⚡ 235/250 Giga-Waves · 53 Acts · 216 Systems — 94%!)`;
         },
 
         openModal(cat = 'all') {

@@ -1,0 +1,35 @@
+/* Wave CCLXI — Companion Squad HP Triage Glow & Danger Pulse */
+
+.tag-button.atc-healthy,
+.battle-ally.atc-healthy {
+    border-color: rgba(94, 224, 178, 0.52) !important;
+}
+
+.tag-button.atc-wounded,
+.battle-ally.atc-wounded {
+    border-color: rgba(246, 186, 82, 0.72) !important;
+    box-shadow: 0 0 8px rgba(246, 174, 62, 0.24) !important;
+}
+
+.tag-button.atc-critical,
+.battle-ally.atc-critical {
+    border-color: rgba(255, 88, 82, 0.9) !important;
+    box-shadow: 0 0 12px rgba(255, 72, 68, 0.44) !important;
+    animation: atcPulse 1.4s ease-in-out infinite;
+}
+
+.tag-button.atc-ko,
+.battle-ally.atc-ko {
+    filter: grayscale(0.85) brightness(0.75);
+    border-color: rgba(132, 128, 148, 0.4) !important;
+}
+
+@keyframes atcPulse {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.18); }
+}
+
+html.user-reduced-motion .tag-button.atc-critical,
+html.user-reduced-motion .battle-ally.atc-critical {
+    animation: none !important;
+}

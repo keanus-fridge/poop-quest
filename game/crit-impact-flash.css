@@ -1,0 +1,31 @@
+/* Wave CCLXII — Critical-Hit & Overkill Peripheral Rim Flash */
+
+.cif-flash-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 22;
+    animation: cifRim 0.24s ease-out forwards;
+}
+
+.cif-flash-layer.is-gold {
+    box-shadow: inset 0 0 64px rgba(255, 214, 96, 0.56);
+}
+
+.cif-flash-layer.is-crimson {
+    box-shadow: inset 0 0 74px rgba(255, 82, 72, 0.62);
+}
+
+.cif-flash-layer.is-violet {
+    box-shadow: inset 0 0 68px rgba(196, 128, 255, 0.56);
+}
+
+@keyframes cifRim {
+    0%   { opacity: 0.95; }
+    100% { opacity: 0; }
+}
+
+html.user-reduced-motion .cif-flash-layer {
+    display: none !important;
+    animation: none !important;
+}

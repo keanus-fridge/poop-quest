@@ -730,3 +730,15 @@
   - Metallic hairline bevels on `#plan-turn` / `#limit-table` & 320ms gold sheen on `#hud-turn` changes!
 - [x] **Wave CCLX (`260!!`) — 🌟 52-Act Full Deck & Wave 260 Milestone Hall (`game/epoch11-wave260-hall.js`, `.css`)**
   - Tracks **231 / 250 Giga-Waves (92.4%)** & **212 Live Systems** with Focus/Map/Header audition triggers, `🎲 212-Tool Roulette` & **1200×675 HD Royal Amethyst-Gold Plaque PNG**!
+
+---
+
+## SEASON II · ACT LIII — ⚡ EPOCH XI ACT 3/5: 235/250 GIGA-WAVE VANGUARD (`94.0%`!) — 100% COMPLETE! (53 Acts · 235/250 Giga-Waves · 216 Live Systems!)
+- [x] **Wave CCLXI — Companion Squad HP Triage Glow & Danger Pulse (`game/ally-triage-cinema.js`, `.css`)**
+  - Auto-classifies `#hero-companions .tag-button` & `#battle-party .battle-ally` into `healthy / wounded / critical / ko` rims hooked on `G.refreshVitals` (reduced-motion safe)!
+- [x] **Wave CCLXII — Critical-Hit & Overkill Peripheral Rim Flash (`game/crit-impact-flash.js`, `.css`)**
+  - 240ms radial-transparent gold/crimson/violet arena edge flash on big hits (`>= 12 DMG` / `crit` / `overkill`)!
+- [x] **Wave CCLXIII — Starting House & Corridor Portal Depth Polish (`game/sanctuary-depth-fx.js`, `.css`)**
+  - Gilded hearth bevels & 380ms warmth pulses across `#hs-hud` and `#corr-hud` hooked on `G.show`!
+- [x] **Wave CCLXIV — ⚡ 235/250 Giga-Wave Vanguard Hall (`game/epoch11-vanguard-235.js`, `.css`)**
+  - Tracks **235 / 250 Giga-Waves (94.0%)** & **216 Live Systems** with live Triage/Crit/Sanctuary audition triggers, `🎲 216-Tool Roulette` & **1200×675 HD Royal Cobalt-Amber Plaque PNG**!

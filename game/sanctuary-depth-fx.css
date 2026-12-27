@@ -1,0 +1,24 @@
+/* Wave CCLXIII — Starting House & Corridor Portal Depth Polish */
+
+#hs-hud.sdf-polished,
+#corr-hud.sdf-polished {
+    border-color: rgba(242, 202, 114, 0.34);
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.34),
+        0 0 0 1px rgba(255, 228, 152, 0.14) inset;
+}
+
+#hs-hud.sdf-pulse,
+#corr-hud.sdf-pulse {
+    animation: sdfWarmth 0.38s ease-out;
+}
+
+@keyframes sdfWarmth {
+    0%   { box-shadow: 0 0 22px rgba(255, 206, 98, 0.48), 0 0 0 1px rgba(255, 228, 152, 0.45) inset; }
+    100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 228, 152, 0.14) inset; }
+}
+
+html.user-reduced-motion #hs-hud.sdf-pulse,
+html.user-reduced-motion #corr-hud.sdf-pulse {
+    animation: none !important;
+}
