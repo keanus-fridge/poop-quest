@@ -52,6 +52,8 @@
             this._toggle(window.EnergyOrbCinema, true);
             this._toggle(window.LimitReadyAura, true);
             this._toggle(window.BlockShieldCinema, true);
+            this._toggle(window.BristolGaugeCinema, true);
+            this._toggle(window.DeckPileCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -59,6 +61,7 @@
             this._toggle(window.ArenaTorchlightFx, !isCrisp);
             this._toggle(window.CombatEntrances, !isCrisp);
             this._toggle(window.BanterFrameCinema, !isCrisp);
+            this._toggle(window.AftermathScreenCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

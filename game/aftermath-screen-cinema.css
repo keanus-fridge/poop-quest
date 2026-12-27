@@ -1,0 +1,59 @@
+/* Wave CCL (250!!) — Living Result, Fame & Defeat Hall Atmosphere */
+
+.asc-screen-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.asc-screen-fx.is-gold .asc-wash {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 18%, rgba(255, 214, 118, 0.22), transparent 58%),
+        conic-gradient(from 190deg at 50% -10%, transparent 0deg, rgba(255, 224, 140, 0.12) 14deg, transparent 28deg, rgba(255, 212, 110, 0.09) 44deg, transparent 62deg);
+}
+
+.asc-screen-fx.is-ash .asc-wash {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(118, 18, 32, 0.34) 100%);
+}
+
+.asc-motes {
+    position: absolute;
+    inset: 0;
+}
+
+.asc-mote {
+    position: absolute;
+    bottom: -12px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: ascRise 6s ease-in-out infinite;
+}
+
+.asc-mote.is-gold {
+    background: radial-gradient(circle, #fff8d6 0%, #f4be58 64%, transparent 100%);
+    box-shadow: 0 0 8px rgba(255, 214, 118, 0.72);
+}
+
+.asc-mote.is-ash {
+    background: radial-gradient(circle, #ffab8c 0%, #c83e48 64%, transparent 100%);
+    box-shadow: 0 0 8px rgba(220, 68, 72, 0.65);
+}
+
+@keyframes ascRise {
+    0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.75); }
+    20%  { opacity: 0.78; }
+    85%  { opacity: 0.45; }
+    100% { opacity: 0; transform: translate3d(14px, -92vh, 0) scale(0.3); }
+}
+
+html.user-reduced-motion .asc-mote {
+    animation: none !important;
+    display: none !important;
+}

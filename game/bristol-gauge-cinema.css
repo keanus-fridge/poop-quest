@@ -1,0 +1,42 @@
+/* Wave CCXLIX — Living Bristol-Stance Zen Glow & Stress Gauge Cinema */
+
+#bristol-gauge.bgc-enhanced {
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#bristol-gauge.bgc-enhanced[data-bgc-stance="pebble"] {
+    box-shadow: 0 0 12px rgba(96, 188, 255, 0.3), 0 0 0 1px rgba(128, 206, 255, 0.32) inset;
+}
+
+#bristol-gauge.bgc-enhanced[data-bgc-stance="log"] {
+    box-shadow: 0 0 14px rgba(246, 202, 92, 0.36), 0 0 0 1px rgba(255, 228, 138, 0.38) inset;
+    animation: bgcZenBreath 3.2s ease-in-out infinite;
+}
+
+#bristol-gauge.bgc-enhanced[data-bgc-stance="spasm"] {
+    box-shadow: 0 0 12px rgba(208, 128, 255, 0.34), 0 0 0 1px rgba(242, 166, 98, 0.34) inset;
+}
+
+#bristol-gauge.bgc-enhanced[data-bgc-stance="purge"] {
+    box-shadow: 0 0 15px rgba(255, 96, 62, 0.42), 0 0 0 1px rgba(255, 162, 118, 0.44) inset;
+    animation: bgcPurgePulse 1.8s ease-in-out infinite;
+}
+
+#bristol-gauge.bgc-enhanced #bristol-marker {
+    box-shadow: 0 0 10px rgba(255, 232, 146, 0.92), 0 0 3px #ffffff;
+}
+
+@keyframes bgcZenBreath {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.1); }
+}
+
+@keyframes bgcPurgePulse {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.16); }
+}
+
+html.user-reduced-motion #bristol-gauge.bgc-enhanced {
+    animation: none !important;
+}

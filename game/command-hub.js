@@ -39,6 +39,7 @@
         { id: 'epoch10_wave240_hall', cat: 'progression', icon: '🏆', name: 'Wave 240 Milestone Hall', desc: 'Act XLVII · 211 Giga-Waves, 192/200 Tools (96%) & Plaque PNG', run: () => Epoch10Wave240Hall?.openModal?.() },
         { id: 'epoch10_final_countdown', cat: 'progression', icon: '🔥', name: '196/200 Final Countdown', desc: 'Act XLVIII · 215 Giga-Waves, Only 4 Tools to 200 (98%) & PNG', run: () => Epoch10FinalCountdown?.openModal?.() },
         { id: 'bicentennial_200_systems_crown', cat: 'progression', icon: '👑', name: '200-System Bicentennial Crown', desc: 'Act XLIX · 200/200 Live Systems, 219 Giga-Waves, Roulette & Crown PNG', run: () => Bicentennial200SystemsCrown?.openModal?.() },
+        { id: 'golden_50_finale', cat: 'progression', icon: '🏆', name: '50-Act Golden Jubilee Finale', desc: 'Act L · 10 Epochs Sealed (I–X ✓), Wave 250+, 223 Waves & Imperial PNG', run: () => Golden50Finale?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -213,7 +214,10 @@
         { id: 'relic_proc_cinema', cat: 'modes', icon: '✦', name: 'Relic & Buff Proc Crests', desc: 'Gilded Micro-Crest Banners When Charms, Relics & Synergies Proc', run: () => { RelicProcCinema?.previewSuite?.(); } },
         { id: 'limit_ready_aura', cat: 'modes', icon: '⚡', name: 'Limit & Duo Ready Auras', desc: 'Gilded Solar Charge Halo on Ready Limit, Duo & Flush Buttons', run: () => { LimitReadyAura?.previewReady?.(); Bicentennial200SystemsCrown?.openModal?.(); } },
         { id: 'banter_frame_cinema', cat: 'modes', icon: '💬', name: 'Gilded Banter Quote Frames', desc: 'Ornate Dark-Fantasy Frame & Corner Diamond on All Battle Banter', run: () => { BanterFrameCinema?.previewBanter?.(); } },
-        { id: 'block_shield_cinema', cat: 'modes', icon: '🛡️', name: 'Block Shield Shimmer & Flare', desc: 'Hexagonal Porcelain Ward Flash & Rim Glow Reading Exact S.block', run: () => { BlockShieldCinema?.pulseShield?.('hero-box'); } }
+        { id: 'block_shield_cinema', cat: 'modes', icon: '🛡️', name: 'Block Shield Shimmer & Flare', desc: 'Hexagonal Porcelain Ward Flash & Rim Glow Reading Exact S.block', run: () => { BlockShieldCinema?.pulseShield?.('hero-box'); } },
+        { id: 'bristol_gauge_cinema', cat: 'modes', icon: '⚖️', name: 'Bristol-Stance Gauge Cinema', desc: 'Stance-Coded Marker Beacon & Golden Zen Form Halo on #bristol-gauge', run: () => { BristolGaugeCinema?.previewStance?.('purge'); Golden50Finale?.openModal?.(); } },
+        { id: 'aftermath_screen_cinema', cat: 'modes', icon: '✨', name: 'Living Result, Fame & Defeat FX', desc: 'Completes 9/9 Living Screens With Cathedral Rays & Ash Embers', run: () => { AftermathScreenCinema?.previewAftermath?.(); Golden50Finale?.openModal?.(); } },
+        { id: 'deck_pile_cinema', cat: 'modes', icon: '🃏', name: 'Arcane Deck Pile & Deal Shimmer', desc: 'Draw/Discard Rim Auras & Hand-Deal Shimmer Sweep on New Cards', run: () => { DeckPileCinema?.pulseDeal?.(); } }
     ];
 
     const CommandHub = {
@@ -288,7 +292,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 200/200 Live Systems · 219 Giga-Waves · Bicentennial Crown!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🏆 50-Act Golden Jubilee · 10 Epochs · 223 Giga-Waves · 204 Systems!)`;
         },
 
         openModal(cat = 'all') {

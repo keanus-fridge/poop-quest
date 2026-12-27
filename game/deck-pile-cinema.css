@@ -1,0 +1,31 @@
+/* Wave CCLI — Draw/Discard Arcane Deck Swirl & Hand-Deal Shimmer */
+
+#pile-draw.dpc-draw-aura {
+    border-color: rgba(112, 224, 168, 0.56) !important;
+    box-shadow: 0 0 10px rgba(72, 208, 148, 0.24), 0 0 0 1px rgba(242, 212, 132, 0.16) inset;
+}
+
+#pile-disc.dpc-disc-aura {
+    border-color: rgba(212, 118, 178, 0.52) !important;
+    box-shadow: 0 0 10px rgba(186, 86, 152, 0.22), 0 0 0 1px rgba(255, 198, 228, 0.14) inset;
+}
+
+#pile-draw.dpc-deal-flash {
+    animation: dpcDealPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#hand-area.dpc-deal-flash {
+    filter: brightness(1.06);
+    transition: filter 0.28s ease;
+}
+
+@keyframes dpcDealPop {
+    0%   { filter: brightness(1.38); box-shadow: 0 0 18px rgba(124, 240, 182, 0.58); }
+    100% { filter: brightness(1); box-shadow: 0 0 10px rgba(72, 208, 148, 0.24); }
+}
+
+html.user-reduced-motion #pile-draw.dpc-deal-flash,
+html.user-reduced-motion #hand-area.dpc-deal-flash {
+    animation: none !important;
+    filter: none !important;
+}

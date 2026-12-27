@@ -1,0 +1,220 @@
+/* Wave CCLII — 🏆 50-ACT GOLDEN JUBILEE & 10-EPOCH GRAND FINALE HALL */
+
+#game-popover:has(.g50f-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.g50f-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #fbf3de;
+}
+
+.g50f-hero {
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 216, 118, 0.78);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(212, 158, 52, 0.34), transparent 58%),
+        linear-gradient(135deg, rgba(44, 30, 12, 0.96), rgba(14, 12, 12, 0.96));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44), 0 0 24px rgba(255, 212, 108, 0.16);
+}
+
+.g50f-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #f4d282;
+    margin-bottom: 2px;
+}
+
+.g50f-hero h3 {
+    margin: 0 0 2px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #fff0b8;
+}
+
+.g50f-hero p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #eadbb6;
+}
+
+.g50f-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.g50f-kpi {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 216, 118, 0.48);
+    background: rgba(30, 22, 12, 0.88);
+    text-align: center;
+}
+
+.g50f-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffecaa;
+}
+
+.g50f-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #d8be84;
+}
+
+.g50f-epochs {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+}
+
+.g50f-ep {
+    padding: 5px 2px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 216, 118, 0.56);
+    background: linear-gradient(180deg, rgba(72, 50, 18, 0.9), rgba(30, 20, 10, 0.92));
+    text-align: center;
+}
+
+.g50f-ep b {
+    display: block;
+    font: 700 11px/1.1 Georgia, serif;
+    color: #fff0b8;
+}
+
+.g50f-ep small {
+    display: block;
+    font-size: 8.5px;
+    color: #dec486;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.g50f-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 216, 118, 0.34);
+    background: rgba(24, 18, 12, 0.84);
+}
+
+.g50f-panel h4 {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f4d68c;
+    white-space: nowrap;
+}
+
+.g50f-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.g50f-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 216, 118, 0.45);
+    background: rgba(58, 40, 16, 0.85);
+    color: #fff2cc;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.g50f-pill:hover {
+    border-color: #fff0b2;
+}
+
+.g50f-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.g50f-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 238, 178, 0.9);
+    background: linear-gradient(135deg, #c9922c, #ffd978);
+    color: #1c1204;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.g50f-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 216, 118, 0.48);
+    background: rgba(44, 30, 14, 0.9);
+    color: #ffecaa;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.g50f-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.g50f-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 216, 118, 0.3);
+    background: rgba(26, 20, 12, 0.8);
+    color: #fbf3de;
+    text-align: left;
+    cursor: pointer;
+}
+
+.g50f-link:hover {
+    border-color: rgba(255, 224, 134, 0.72);
+    background: rgba(52, 36, 16, 0.88);
+}
+
+.g50f-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.g50f-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffecaa;
+}
+
+.g50f-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #d6be86;
+}

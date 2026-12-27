@@ -694,3 +694,15 @@
   - Subtle armored rim glow + 360ms hexagonal SVG ward flash reading exact `S.block` & `S.enemy.block` on block gains!
 - [x] **Wave CCXLVIII — 👑 200-System Bicentennial Crown Hall (`game/bicentennial-200-systems-crown.js`, `.css`)**
   - Celebrates **200 / 200 LIVE VETERAN SYSTEMS (`53 + 50 + 35 + 62 = 200`!) · 49 Complete Acts · 219 Giga-Waves · Wave CCXLVIII (248)** with `🎲 200-Tool Roulette` & **1200×675 HD Royal Diamond-Gold & Astral Sapphire Crown Certificate PNG**!
+
+---
+
+## SEASON II · ACT L — 🏆 50-ACT GOLDEN JUBILEE & 10-EPOCH GRAND FINALE (`WAVE CCL [250!!]` → `CCLII [252]`) — 100% COMPLETE! (50 Acts · 10 Sealed Epochs [I–X ✓] · 223 Giga-Waves · 204 Live Systems!!)
+- [x] **Wave CCXLIX — Living Bristol-Stance Zen Glow & Stress Gauge Cinema (`game/bristol-gauge-cinema.js`, `.css`)**
+  - Stance-matched `#bristol-gauge` aura (`Pebble / Log / Spasm / Purge`), glowing `#bristol-marker` beacon & Zen Form breathing halo hooked on `G.refreshVitals` (reduced-motion safe)!
+- [x] **Wave CCL (`🏆 250!!`) — Living Result, Fame & Defeat Hall Atmosphere (`game/aftermath-screen-cinema.js`, `.css`)**
+  - Golden cathedral sun-rays & dust motes on `#s-result` / `#s-fame` plus crimson ash embers on `#s-defeat` — completing **9/9 living screens** across the entire game!
+- [x] **Wave CCLI — Draw/Discard Arcane Deck Swirl & Hand-Deal Shimmer (`game/deck-pile-cinema.js`, `.css`)**
+  - Emerald-gold `#pile-draw` & crimson-plum `#pile-disc` rims plus `320ms` hand-deal shimmer sweeps watching `#hand-area` via `MutationObserver`!
+- [x] **Wave CCLII — 🏆 50-Act Golden Jubilee & 10-Epoch Grand Finale Hall (`game/golden-50-finale.js`, `.css`)**
+  - Crowns **50 Complete Acts · 10/10 Sealed Epochs (`I–X ✓`) · 223 Giga-Waves · 204 Live Veteran Systems** with `🎲 204-Tool Roulette` & **1200×675 HD Imperial Gold-Obsidian Monument PNG**!
