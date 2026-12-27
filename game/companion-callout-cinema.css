@@ -1,0 +1,45 @@
+/* Wave CCXXXV — Persona / JRPG Ally Assist & Tag-In Battle Callout Strips */
+
+.ccc-callout-fx {
+    position: absolute;
+    left: 16px;
+    bottom: 132px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    border-radius: 6px;
+    border-left: 4px solid var(--ccc-accent, #f6c86a);
+    background: linear-gradient(90deg, rgba(16, 14, 28, 0.94), rgba(24, 20, 42, 0.84) 78%, transparent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.56);
+    pointer-events: none;
+    z-index: 43;
+    transform: skewX(-10deg);
+    animation: cccSlide 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ccc-name {
+    font: 900 11.5px/1 "JetBrains Mono", monospace;
+    letter-spacing: 0.14em;
+    color: var(--ccc-accent, #f6c86a);
+    white-space: nowrap;
+}
+
+.ccc-line {
+    font: 700 12.5px/1.1 Georgia, serif;
+    font-style: italic;
+    color: #fff6e4;
+    white-space: nowrap;
+}
+
+@keyframes cccSlide {
+    0% { opacity: 0; transform: skewX(-10deg) translateX(-34px); }
+    16% { opacity: 1; transform: skewX(-10deg) translateX(0); }
+    78% { opacity: 1; transform: skewX(-10deg) translateX(4px); }
+    100% { opacity: 0; transform: skewX(-10deg) translateX(22px); }
+}
+
+html.user-reduced-motion .ccc-callout-fx {
+    display: none !important;
+    animation: none !important;
+}

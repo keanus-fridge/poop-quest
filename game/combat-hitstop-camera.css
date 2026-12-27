@@ -1,0 +1,39 @@
+/* Wave CCXXXIII — Directional Micro Camera Recoil, Hit-Stop Gleam & Parry Thud */
+
+@keyframes chscRecoilRight {
+    0% { transform: translate3d(0, 0, 0); }
+    25% { transform: translate3d(calc(5px * var(--chsc-pow, 1)), -2px, 0); filter: brightness(1.09); }
+    62% { transform: translate3d(calc(-2px * var(--chsc-pow, 1)), 1px, 0); }
+    100% { transform: translate3d(0, 0, 0); filter: brightness(1); }
+}
+
+@keyframes chscRecoilLeft {
+    0% { transform: translate3d(0, 0, 0); }
+    25% { transform: translate3d(calc(-5px * var(--chsc-pow, 1)), 2px, 0); filter: brightness(1.08); }
+    62% { transform: translate3d(calc(2px * var(--chsc-pow, 1)), -1px, 0); }
+    100% { transform: translate3d(0, 0, 0); filter: brightness(1); }
+}
+
+@keyframes chscParryThud {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    28% { transform: translate3d(0, 2px, 0) scale(0.992); filter: brightness(1.1); }
+    100% { transform: translate3d(0, 0, 0) scale(1); filter: brightness(1); }
+}
+
+#s-fight .f-arena.chsc-right {
+    animation: chscRecoilRight 0.17s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+#s-fight .f-arena.chsc-left {
+    animation: chscRecoilLeft 0.17s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+#s-fight .f-arena.chsc-parry {
+    animation: chscParryThud 0.17s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+html.user-reduced-motion #s-fight .f-arena.chsc-right,
+html.user-reduced-motion #s-fight .f-arena.chsc-left,
+html.user-reduced-motion #s-fight .f-arena.chsc-parry {
+    animation: none !important;
+}

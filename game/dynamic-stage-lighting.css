@@ -1,0 +1,59 @@
+/* Wave CCXXXIV — Dynamic Bristol-Stance Reactive Stage Spotlights */
+
+.dsl-spotlight-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+    transition: opacity 0.35s ease;
+}
+
+.dsl-spotlight-layer.is-off {
+    display: none;
+}
+
+.dsl-beam {
+    position: absolute;
+    left: 10%;
+    top: -12%;
+    width: 46%;
+    height: 120%;
+    transform: rotate(-14deg);
+    opacity: 0.45;
+    transition: background 0.4s ease;
+}
+
+.dsl-wash {
+    position: absolute;
+    inset: 0;
+    transition: background 0.4s ease;
+}
+
+.dsl-spotlight-layer[data-stance="pebble"] .dsl-beam {
+    background: linear-gradient(180deg, rgba(108, 196, 255, 0.24), transparent 76%);
+}
+.dsl-spotlight-layer[data-stance="pebble"] .dsl-wash {
+    background: radial-gradient(ellipse at 26% 52%, rgba(82, 168, 240, 0.14), transparent 54%);
+}
+
+.dsl-spotlight-layer[data-stance="log"] .dsl-beam {
+    background: linear-gradient(180deg, rgba(255, 224, 146, 0.2), transparent 76%);
+}
+.dsl-spotlight-layer[data-stance="log"] .dsl-wash {
+    background: radial-gradient(ellipse at 26% 52%, rgba(246, 206, 118, 0.12), transparent 54%);
+}
+
+.dsl-spotlight-layer[data-stance="spasm"] .dsl-beam {
+    background: linear-gradient(180deg, rgba(196, 126, 255, 0.24), transparent 76%);
+}
+.dsl-spotlight-layer[data-stance="spasm"] .dsl-wash {
+    background: radial-gradient(ellipse at 26% 52%, rgba(246, 146, 78, 0.14), transparent 54%);
+}
+
+.dsl-spotlight-layer[data-stance="purge"] .dsl-beam {
+    background: linear-gradient(180deg, rgba(255, 116, 62, 0.3), transparent 76%);
+}
+.dsl-spotlight-layer[data-stance="purge"] .dsl-wash {
+    background: radial-gradient(ellipse at 26% 52%, rgba(255, 76, 56, 0.2), transparent 56%);
+}

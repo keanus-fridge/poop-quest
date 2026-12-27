@@ -646,3 +646,15 @@
   - Switch all Epoch VIII & IX cinema engines at once between **`AAA Cinema`**, **`Pro Crisp`**, **`Dark Oil`**, and **`Photo Pure`**!
 - [x] **Wave CCXXXII — 💎 200+ Giga-Waves Diamond Hall · 45-Act Jubilee & 9-Epoch Crown (`game/bicentennial-200-giga-hall.js`, `.css`)**
   - Celebrates **203 Giga-Waves (`200+!!`) · 45 Complete Acts · 9 Sealed Historical Epochs (`I–IX ✓`) · Wave 232 (`CCXXXII`) · 184 Live Veteran Systems** with global preset controls & downloadable **1200×675 HD Diamond-Sapphire-Gold Monument PNG**!
+
+---
+
+## SEASON II · ACT XLVI — 🌌 EPOCH X LAUNCH: LIVING LEGENDS, HIT-STOP CAMERA, STANCE SPOTLIGHTS & ALLY CALLOUTS — 100% COMPLETE! (46 Acts · 207 Giga-Waves · 188/200 Systems!)
+- [x] **Wave CCXXXIII — Directional Micro Camera Recoil, Hit-Stop Gleam & Parry Thud (`game/combat-hitstop-camera.js`, `.css`)**
+  - Directional left/right recoil impulse on Hero & Enemy hits + parry thud on Block, throttled at 180ms & reduced-motion safe!
+- [x] **Wave CCXXXIV — Dynamic Bristol-Stance Reactive Stage Spotlights (`game/dynamic-stage-lighting.js`, `.css`)**
+  - Reactive diagonal stage beams & aura washes matching `Pebble` (steel-sapphire), `Sacred Log` (golden sunbeam), `Spasm` (amber-violet), and `Purge` (solar-crimson)!
+- [x] **Wave CCXXXV — Persona / JRPG Ally Tag-In Battle Callout Strips (`game/companion-callout-cinema.js`, `.css`)**
+  - Skewed battle-bark strips with bespoke gritty quotes for all 9 companions hooked cleanly onto `G.tagIn`!
+- [x] **Wave CCXXXVI — 🌌 Epoch X Launch Vanguard (`game/epoch10-vanguard.js`, `.css`)**
+  - Tracks **188 / 200 Live Systems (94.0%)** — only **12 tools** to **200 Live Systems** — with 4-Stance Spotlight audition bar, live Punch/Callout triggers & **1200×675 HD Cosmic Astral-Gold Plaque PNG**!
