@@ -31,6 +31,7 @@
         { id: 'sovereign_160_hub', cat: 'progression', icon: '👑', name: '160-System Sovereign Hub', desc: 'Act XXXIX · Wave 208, 179/180 Giga-Waves, Roulette & Crest PNG', run: () => Sovereign160Hub?.openModal?.() },
         { id: 'ruby_40_finale', cat: 'progression', icon: '❤️', name: '40-Act Ruby Jubilee Finale', desc: 'Act XL · 8 Epochs Sealed, 183 Giga-Waves, 164 Tools & Ruby PNG', run: () => Ruby40Finale?.openModal?.() },
         { id: 'epoch9_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch IX Launch Vanguard', desc: 'Act XLI · Wave 216, 187 Giga-Waves, 7-Weapon Slashes & Plaque PNG', run: () => Epoch9Vanguard?.openModal?.() },
+        { id: 'epoch9_milestone_190', cat: 'progression', icon: '🌟', name: '190+ Giga-Wave Milestone Hall', desc: 'Act XLII · Wave 220, 191/200 Giga-Waves, Arcane Sigils & PNG', run: () => Epoch9Milestone190?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -181,7 +182,10 @@
         { id: 'grimoire_modal_polish', cat: 'modes', icon: '📜', name: 'Ornate Grimoire Modal Polish', desc: 'Unified Gilded Glow, Backdrop Blur & Entry Glide on All 164 Modals', run: () => { GrimoireModalPolish?.apply?.(); Ruby40Finale?.openModal?.(); } },
         { id: 'combat_tension_vfx', cat: 'modes', icon: '🔥', name: 'Peril & Phase-II Tension VFX', desc: 'Low-HP Heartbeat Pulse, Boss Climax Framing & Execute Shimmer', run: () => { CombatTensionVfx?.previewTension?.('climax'); } },
         { id: 'weapon_slash_vfx', cat: 'modes', icon: '⚔️', name: '7-Weapon Bespoke Slash Arcs', desc: 'SVG Cleaves, Cross-Slashes, Spiral & Torrent Hit Arcs', run: () => { WeaponSlashVfx?.playSlash?.('halberd'); Epoch9Vanguard?.openModal?.(); } },
-        { id: 'micro_juice_polish', cat: 'modes', icon: '✨', name: 'Button Ripples & Pile Pulses', desc: 'Tactile Click Ripples, Draw/Discard Bounce & Staggered Breathing', run: () => { Epoch9Vanguard?.testPulse?.(); } }
+        { id: 'micro_juice_polish', cat: 'modes', icon: '✨', name: 'Button Ripples & Pile Pulses', desc: 'Tactile Click Ripples, Draw/Discard Bounce & Staggered Breathing', run: () => { Epoch9Vanguard?.testPulse?.(); } },
+        { id: 'arena_floor_depth', cat: 'modes', icon: '🏛️', name: 'Wet-Porcelain Floor Depth', desc: 'Specular Ground Sheen & Directional Rim-Light Fighter Pools', run: () => { ArenaFloorDepth?.apply?.(); Epoch9Milestone190?.openModal?.(); } },
+        { id: 'boss_intro_plates', cat: 'modes', icon: '📜', name: 'Encounter & Boss Title Plates', desc: 'Dark-Fantasy Lore Subtitle Ribbons on Fight Start', run: () => { BossIntroPlates?.previewBoss?.(); } },
+        { id: 'summon_circle_fx', cat: 'modes', icon: '🔮', name: 'Rotating Arcane Floor Sigils', desc: '4-Theme Isometric Sacred Circles for Summons & Phase Shifts', run: () => { SummonCircleFx?.playCircle?.('gold', 'hero-box'); } }
     ];
 
     const CommandHub = {
@@ -256,7 +260,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Epoch IX Launch · 187 Giga-Waves)!`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Wave 220 · 191 Giga-Waves)!`;
         },
 
         openModal(cat = 'all') {

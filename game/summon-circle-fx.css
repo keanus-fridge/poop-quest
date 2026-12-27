@@ -1,0 +1,41 @@
+/* Wave CCXIX — Ornate Rotating Sacred Arcane Floor Circles */
+
+.scf-circle-fx {
+    position: absolute;
+    left: 50%;
+    bottom: 2%;
+    width: 220px;
+    height: 220px;
+    margin-left: -110px;
+    margin-bottom: -62px;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 0 18px var(--scf-glow, rgba(255, 206, 98, 0.65)));
+    transform: perspective(500px) rotateX(68deg);
+    animation: scfFade 1.15s ease-out forwards;
+}
+
+.scf-circle-fx svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: scfSpin 1.15s linear forwards;
+}
+
+@keyframes scfSpin {
+    0% { transform: scale(0.55) rotate(0deg); }
+    24% { transform: scale(1.06) rotate(48deg); }
+    100% { transform: scale(1.16) rotate(160deg); }
+}
+
+@keyframes scfFade {
+    0% { opacity: 0; }
+    16% { opacity: 1; }
+    72% { opacity: 0.9; }
+    100% { opacity: 0; }
+}
+
+html.user-reduced-motion .scf-circle-fx {
+    display: none !important;
+    animation: none !important;
+}

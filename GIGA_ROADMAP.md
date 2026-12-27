@@ -598,3 +598,15 @@
   - Gilded click ripples on primary buttons, bounce-glow pulses when `#pile-draw`/`#pile-disc` counts change, and natural staggered breathing offsets across `#battle-party .battle-ally`!
 - [x] **Wave CCXVI — 🚀 Epoch IX Launch Vanguard & 168-System Command Index (`game/epoch9-vanguard.js`, `.css`)**
   - Live juice controls, 7-weapon slash audition bar, 6 vault quick-launchers & downloadable **1200×675 HD Indigo-Amber Launch Plaque PNG** inside `⚡ Hub [K]` (**168 live tools**)!
+
+---
+
+## SEASON II · ACT XLII — 🌟 EPOCH IX ACT 2/5: 190+ GIGA-WAVES, ARENA FLOOR DEPTH, BOSS INTRO PLATES & ARCANE CIRCLES — 100% COMPLETE! (42 Acts · 191/200 Giga-Waves · 172 Systems!)
+- [x] **Wave CCXVII — Wet-Porcelain Arena Floor Depth & Directional Rim-Light Pools (`game/arena-floor-depth.js`, `.css`)**
+  - Subtle horizon mist separation, sweeping wet-porcelain specular sheen & warm-gold / crimson-violet directional floor pools grounding Hero and Enemy into every painted stage!
+- [x] **Wave CCXVIII — Cinematic Dark-Fantasy Encounter & Boss Title Plates (`game/boss-intro-plates.js`, `.css`)**
+  - Lore-subtitled dark-fantasy encounter ribbons (`CAT NINJA — BLADE OF THE CISTERN`, `EMPEROR CLOG — SOVEREIGN OF THE DEEP`, etc.) hooked onto `G.startFight`!
+- [x] **Wave CCXIX — Ornate Rotating Sacred Arcane Floor Circles (`game/summon-circle-fx.js`, `.css`)**
+  - 4-theme isometric SVG sigil rings (`gold`, `aqua`, `crimson`, `violet`) hooked onto Phase-II shatters and callable for Summon/Limit Break sequences!
+- [x] **Wave CCXX (`220!!` & `191 Giga-Waves!`) — 🌟 190+ Giga-Wave Milestone Hall (`game/epoch9-milestone-190.js`, `.css`)**
+  - Tracks **191 / 200 Giga-Waves (95.5%)** — only **9 Giga-Waves** to **200 Giga-Waves** — with live Stage-Craft controls, 4-theme Sigil audition bar & downloadable **1200×675 HD Amber-Sapphire PNG** (`172` live tools)!

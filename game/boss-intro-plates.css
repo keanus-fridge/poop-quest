@@ -1,0 +1,64 @@
+/* Wave CCXVIII — Cinematic Dark-Fantasy Encounter & Boss Title Plates */
+
+.bip-plate-fx {
+    position: absolute;
+    left: 50%;
+    top: 15%;
+    transform: translateX(-50%);
+    min-width: 280px;
+    max-width: 560px;
+    padding: 8px 28px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 39;
+    background: linear-gradient(90deg, transparent 0%, rgba(14, 10, 26, 0.88) 18%, rgba(14, 10, 26, 0.88) 82%, transparent 100%);
+    animation: bipSlideFade 1.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bip-rule {
+    height: 1.5px;
+    margin: 3px auto;
+    background: linear-gradient(90deg, transparent, rgba(242, 202, 118, 0.82), transparent);
+}
+
+.bip-plate-fx.is-boss .bip-rule {
+    background: linear-gradient(90deg, transparent, rgba(255, 118, 86, 0.92), rgba(255, 224, 140, 0.95), rgba(255, 118, 86, 0.92), transparent);
+}
+
+.bip-sub {
+    font: 700 10px/1.2 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9ce2ff;
+    white-space: nowrap;
+}
+
+.bip-plate-fx.is-boss .bip-sub {
+    color: #ffa690;
+}
+
+.bip-name {
+    font: 700 20px/1.15 Georgia, serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffe8a6;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 18px rgba(246, 198, 102, 0.52);
+    white-space: nowrap;
+}
+
+.bip-plate-fx.is-boss .bip-name {
+    font-size: 24px;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95), 0 0 24px rgba(255, 98, 64, 0.72);
+}
+
+@keyframes bipSlideFade {
+    0% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+    16% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    76% { opacity: 1; transform: translate(-50%, 0) scale(1.02); }
+    100% { opacity: 0; transform: translate(-50%, 8px) scale(1.04); }
+}
+
+html.user-reduced-motion .bip-plate-fx {
+    display: none !important;
+    animation: none !important;
+}

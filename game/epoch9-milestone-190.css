@@ -1,0 +1,196 @@
+/* Wave CCXX (220!! & 191 Giga-Waves!) — 190+ Giga-Wave Epoch IX Milestone Hall */
+
+#game-popover:has(.m190-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.m190-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #efe9dc;
+}
+
+.m190-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(114, 196, 255, 0.5);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(72, 148, 240, 0.25), transparent 55%),
+        linear-gradient(135deg, rgba(16, 28, 52, 0.96), rgba(10, 14, 28, 0.96));
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+.m190-hero-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #92dcff;
+    margin-bottom: 2px;
+}
+
+.m190-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #ffe59e;
+}
+
+.m190-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #d4e2f2;
+}
+
+.m190-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.m190-progress .track {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.m190-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #56b8ff, #f6cf70);
+}
+
+.m190-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffe59e;
+    white-space: nowrap;
+}
+
+.m190-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.m190-kpi {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(242, 198, 112, 0.38);
+    background: rgba(14, 22, 42, 0.9);
+    text-align: center;
+}
+
+.m190-kpi strong {
+    display: block;
+    font: 700 18px/1.1 Georgia, serif;
+    color: #ffe396;
+}
+
+.m190-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9fd4f8;
+    white-space: nowrap;
+}
+
+.m190-block {
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(12, 18, 34, 0.76);
+}
+
+.m190-block-hd {
+    font: 700 11px/1 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f0c878;
+    margin-bottom: 6px;
+}
+
+.m190-actions,
+.m190-sigils {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.m190-btn,
+.m190-sbtn {
+    padding: 7px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(114, 196, 255, 0.4);
+    background: linear-gradient(180deg, rgba(24, 42, 74, 0.94), rgba(14, 24, 46, 0.94));
+    color: #f2f6ff;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+
+.m190-btn:hover,
+.m190-sbtn:hover {
+    transform: translateY(-1px);
+    border-color: #ffe093;
+    filter: brightness(1.1);
+}
+
+.m190-btn.is-gold {
+    border-color: #f5c969;
+    background: linear-gradient(180deg, #9b6c22, #5f3e11);
+    color: #fff6dc;
+}
+
+.m190-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.m190-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(18, 28, 48, 0.88);
+    color: #f2ece0;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.m190-link:hover {
+    transform: translateY(-1px);
+    border-color: rgba(242, 200, 106, 0.65);
+}
+
+.m190-link-ico { font-size: 16px; flex-shrink: 0; }
+.m190-link-copy strong { display: block; font-size: 11.5px; color: #ffe8aa; }
+.m190-link-copy small { display: block; font-size: 10px; color: #a8c4e0; }
+
+@media (max-width: 720px) {
+    .m190-kpis,
+    .m190-actions,
+    .m190-sigils,
+    .m190-links {
+        grid-template-columns: 1fr 1fr;
+    }
+}
