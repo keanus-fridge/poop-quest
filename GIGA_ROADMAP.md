@@ -982,3 +982,15 @@
   - Candlelit-bronze bevels & hover illumination across `#s-house .room-quick-bar button` & `#corr-title`!
 - [x] **Wave CCCXLIV (`344!`) — 🔥 296/300 Final Countdown Hall (`game/epoch15-countdown-296.js`, `.css`)**
   - Final countdown: **`296/300` Live Systems (`98.7%` — ONLY 4 TO 300!) · `315` Giga-Waves · `73` Complete Acts · `77 + 50 + 35 + 134 = 296`**, `🎲 296-Tool Roulette` & **1200×675 HD Imperial Inferno-Crimson, Burnished Solar-Bronze & Obsidian-Charcoal Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXXIV — 👑 `300/300` LIVE SYSTEMS TRICENTENNIAL CROWN (`100.0%`!!) · `319` GIGA-WAVES · `74` ACTS · `137` MODES · WAVE `CCCXLVIII` / `348` — 100% COMPLETE!
+- [x] **Wave CCCXLV (`345!`) — Battle Biome Scout & Last-Ply Cinema (`game/battle-biome-cinema.js`, `.css`)**
+  - Diamond-gold bevels & scout glow on `#battle-biome`, `#battle-biome kbd` & `#dc-life` (zero layout shifts)!
+- [x] **Wave CCCXLVI (`346!`) — Combat Log Header Starlight Cinema (`game/battle-log-btn-cinema.js`, `.css`)**
+  - Sovereign-gold & starlight polish across `#open-battle-log`, `#open-battle-log kbd` & `#s-fight .combat-log` (zero layout shifts)!
+- [x] **Wave CCCXLVII (`347!`) — House Ritual Readiness Sidebar Cinema (`game/house-sidebar-cinema.js`, `.css`)**
+  - Starlight-diamond cards & gleaming progress fill across `#s-house .house-sidebar .sb-card`, `.sb-title` & `#sb-progress-fill`!
+- [x] **Wave CCCXLVIII (`348!`) — 👑 300/300 Live Systems Tricentennial Crown (`game/tricentennial-300-systems-crown.js`, `.css`)**
+  - Crowns **`300/300` Live Systems (`100.0%`!!) · `319` Giga-Waves · `74` Complete Acts · `137` Modes · `78 + 50 + 35 + 137 = 300`**, `🎲 300-Tool Roulette` & **1200×675 HD Imperial Starlight-Diamond, Sovereign Platinum-Gold & Deep Royal-Obsidian Crown PNG**!
