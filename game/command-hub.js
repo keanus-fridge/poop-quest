@@ -27,6 +27,7 @@
         { id: 'epoch7_finale_hall', cat: 'progression', icon: '💠', name: '35-Act Sapphire Jubilee Hall', desc: 'Act XXXV · 7 Epochs Complete, 163 Giga-Waves, 144 Tools & HD PNG', run: () => Epoch7FinaleHall?.openModal?.() },
         { id: 'art_director_studio', cat: 'progression', icon: '🎬', name: 'Art Director Cohesion Studio', desc: 'Act XXXVI · Live Lighting, Color Grades, Choreography & God-Rays Deck', run: () => ArtDirectorStudio?.openModal?.() },
         { id: 'bicentennial_200_hall', cat: 'progression', icon: '🏆', name: 'Wave 200 Bicentennial Hall', desc: 'Act XXXVII · 37 Acts, 171 Giga-Waves, Cohesive Cinema & HD PNG', run: () => Bicentennial200Hall?.openModal?.() },
+        { id: 'epoch8_cinema_reel', cat: 'progression', icon: '🎞️', name: 'Epoch VIII Cinema Reel (175)', desc: 'Act XXXVIII · Wave 204, 38 Acts, 175 Giga-Waves & Live Toggles', run: () => Epoch8CinemaReel?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -165,7 +166,10 @@
         { id: 'arena_atmosphere', cat: 'modes', icon: '✨', name: 'Biome Motes & God-Rays', desc: 'Live Sub-2ms Biome Ambient Particles & Diagonal Atmospheric Shafts', run: () => { ArenaAtmosphere?.pulseBurst?.(); ArtDirectorStudio?.openModal?.(); } },
         { id: 'combat_entrances', cat: 'modes', icon: '💥', name: 'Entrances & Death Dissolves', desc: 'Hero/Boss Fight Entrances, Phase-II Porcelain Shatter & Ash Dissolve', run: () => { CombatEntrances?.previewAll?.(); } },
         { id: 'living_cottage', cat: 'modes', icon: '🕯️', name: 'Living Cottage Atmosphere', desc: 'Flickering Hearth, Study Lamp, Cyan Portal Aura & Dust Motes', run: () => { LivingCottage?.pulsePortal?.(); Bicentennial200Hall?.openModal?.(); } },
-        { id: 'living_dungeon_map', cat: 'modes', icon: '🗺️', name: 'Living Dungeon Map Auras', desc: 'Mist Motes, Gilded Node Beacons & Crimson Boss Crown Elevation', run: () => { LivingDungeonMap?.pulseMap?.(); Bicentennial200Hall?.openModal?.(); } }
+        { id: 'living_dungeon_map', cat: 'modes', icon: '🗺️', name: 'Living Dungeon Map Auras', desc: 'Mist Motes, Gilded Node Beacons & Crimson Boss Crown Elevation', run: () => { LivingDungeonMap?.pulseMap?.(); Bicentennial200Hall?.openModal?.(); } },
+        { id: 'card_hand_cinema', cat: 'modes', icon: '🃏', name: 'Card Hand Fan & Play Trails', desc: 'Magnetic Hover Sheen, Parabolic Hand Fan & SVG Play-Arc Launch', run: () => { CardHandCinema?.syncHand?.(); CardHandCinema?.launchTrail?.(null, true); } },
+        { id: 'title_corridor_cinema', cat: 'modes', icon: '🕯️', name: 'Title & Corridor Atmosphere', desc: 'Torchlit Title Poster Halo & Misty Sewer Passage Motes', run: () => { TitleCorridorCinema?.pulseTitle?.(); Epoch8CinemaReel?.openModal?.(); } },
+        { id: 'combat_hud_harmony', cat: 'modes', icon: '❤️', name: 'HP Drain Trails & HUD Harmony', desc: 'Fighting-Game Damage Drain Bars & Zero-Energy Turn Beacon', run: () => { CombatHudHarmony?.triggerDrainDemo?.(); Epoch8CinemaReel?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -240,7 +244,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Wave 200 Bicentennial · 171 Giga-Waves)!`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (Wave 204 · 175 Giga-Waves)!`;
         },
 
         openModal(cat = 'all') {

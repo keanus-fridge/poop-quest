@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════════════ */
 #bp-arena-prop {
     position: absolute;
-    left: 50%;
+    left: 33%;
     top: 46px;
     bottom: auto;
     transform: translateX(-50%);

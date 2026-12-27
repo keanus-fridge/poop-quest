@@ -1,0 +1,131 @@
+/* Wave CCI — Tactile Card Hand Fan, Magnetic Hover Sheen & Play-Arc Launch Trails */
+
+#hand-area:not(.chc-disabled) > .chc-card {
+    position: relative;
+    overflow: hidden;
+    transform: translateY(var(--chc-lift, 0px)) rotate(var(--chc-rot, 0deg));
+    transform-origin: 50% 110%;
+    transition:
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+}
+
+#hand-area:not(.chc-disabled) > .chc-card::after {
+    content: "";
+    position: absolute;
+    inset: -20% -60%;
+    pointer-events: none;
+    background: linear-gradient(
+        112deg,
+        transparent 38%,
+        rgba(255, 240, 196, 0.32) 50%,
+        transparent 62%
+    );
+    transform: translateX(-85%) skewX(-16deg);
+    opacity: 0;
+    transition: transform 0.42s ease, opacity 0.2s ease;
+}
+
+#hand-area:not(.chc-disabled) > .chc-card:hover {
+    z-index: 25;
+    transform: translateY(-16px) scale(1.06) rotate(0deg);
+    box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.56),
+        0 0 18px rgba(246, 204, 110, 0.38);
+    filter: brightness(1.06);
+}
+
+#hand-area:not(.chc-disabled) > .chc-card:hover::after {
+    opacity: 1;
+    transform: translateX(85%) skewX(-16deg);
+}
+
+@keyframes chcDealIn {
+    0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.9) rotate(var(--chc-rot, 0deg));
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(calc(var(--chc-lift, 0px) - 4px)) scale(1.02) rotate(var(--chc-rot, 0deg));
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(var(--chc-lift, 0px)) scale(1) rotate(var(--chc-rot, 0deg));
+    }
+}
+
+#hand-area:not(.chc-disabled) > .chc-card.chc-deal-in {
+    animation: chcDealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--chc-delay, 0ms) both;
+}
+
+/* SVG Play-Arc Launch Trail */
+.chc-trail-fx {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 46;
+    animation: chcTrailFade 0.46s ease-out forwards;
+}
+
+.chc-trail-fx svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.chc-arc-glow {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+    opacity: 0.42;
+    filter: blur(4px);
+    stroke-dasharray: 980;
+    stroke-dashoffset: 980;
+    animation: chcArcDraw 0.32s cubic-bezier(0.18, 0.9, 0.3, 1) forwards;
+}
+
+.chc-arc-core {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 980;
+    stroke-dashoffset: 980;
+    animation: chcArcDraw 0.28s cubic-bezier(0.18, 0.9, 0.3, 1) forwards;
+}
+
+.chc-arc-spark {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chcSparkPop 0.34s ease-out 0.14s forwards;
+}
+
+@keyframes chcArcDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes chcSparkPop {
+    0% { opacity: 0; transform: scale(0.3); }
+    45% { opacity: 1; transform: scale(1.45); }
+    100% { opacity: 0; transform: scale(2.2); }
+}
+
+@keyframes chcTrailFade {
+    0% { opacity: 1; }
+    70% { opacity: 0.95; }
+    100% { opacity: 0; }
+}
+
+html.user-reduced-motion #hand-area > .chc-card,
+html.user-reduced-motion #hand-area > .chc-card.chc-deal-in,
+html.user-reduced-motion .chc-trail-fx {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+html.user-reduced-motion #hand-area > .chc-card::after {
+    display: none !important;
+}

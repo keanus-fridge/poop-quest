@@ -94,6 +94,12 @@
  overflow: hidden;
  text-overflow: ellipsis;
 }
+#hero-companions .tag-button small {
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ max-width: 100%;
+}
 #hero-companions .ps-chip-hp {
  position: static;
  flex-shrink: 0;

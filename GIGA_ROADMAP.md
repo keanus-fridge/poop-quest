@@ -550,3 +550,15 @@
   - Sub-1ms waterfall mist & cathedral mote canvas (`#ldm-canvas`, auto-paused off `#s-map`), gilded hover-lift beacons on available `.map-node` stops, and pulsing crimson-gold `♛` Boss Crowns across Boss/Elite/Optional nodes!
 - [x] **Wave CC (`200!!`) — 🏆 Wave 200 Bicentennial Grand Monument & Live Cohesive Cinema Showcase (`game/bicentennial-200-hall.js`, `.css`)**
   - Celebrates **WAVE 200 (`Wave CC`) · 37 Complete Acts · 171 Giga-Waves · 152 Live Veteran Systems · Epoch VIII Act 2/5** with dead-center `1280×720` layout, live cinema trigger buttons, pipeline status grid, 6 vault quick-launchers & downloadable **1200×675 HD Gold-Obsidian Monument PNG** inside `⚡ Hub [K]`!
+
+---
+
+## SEASON II · ACT XXXVIII — 🎞️ EPOCH VIII ACT 3/5: TACTILE CARD HAND CINEMA, LIVING TITLE & CORRIDOR, HUD HARMONY & 175-WAVE CINEMA REEL — 100% COMPLETE! (38 Acts · 175 Giga-Waves · 156 Systems!)
+- [x] **Wave CCI — Tactile Card Hand Fan, Magnetic Hover Sheen & Play-Arc Launch Trails (`game/card-hand-cinema.js`, `.css`)**
+  - Parabolic card hand fan (`--chc-rot`, `--chc-lift`), crisp deal-in entrance, magnetic hover lift + diagonal specular sheen, and 460ms SVG Bezier play-arc launch trails flying from clicked cards to `#enemy-box`/`#hero-box` (reduced-motion safe)!
+- [x] **Wave CCII — Living Title Poster Atmosphere & Living Gut Passage Corridor (`game/title-corridor-cinema.js`, `.css`)**
+  - Subtle warm/cool breathing halos & drifting golden/cyan motes over `#s-title` (framing the Veteran Hero vs Fat Evil Boss Cat poster cleanly!) + drifting bioluminescent mist & motes over `#corr-viewport` (both auto-paused off-screen)!
+- [x] **Wave CCIII — Delayed Fighting-Game HP Drain Trails, Zero-Energy Turn Beacon & Live HUD Fixes (`game/combat-hud-harmony.js`, `.css`, `biome-props.css`, `party-survival.css`)**
+  - Delayed white-gold damage-drain trails behind `#hero-hp-bar` & `#hp-bar`, gilded bevel bar frames, intuitive `#btn-end-turn` beacon at `0` energy, plus moved `#bp-arena-prop` clear of enemy speech bubbles (`left: 33%`) and single-line ellipsis on `#hero-companions .tag-button small`!
+- [x] **Wave CCIV — 🎞️ 175-Giga-Wave Epoch VIII Cinema Reel & All-Screen Cohesion Inspector (`game/epoch8-cinema-reel.js`, `.css`)**
+  - Celebrates **Wave 204 (`CCIV`) · 38 Complete Acts · 175 Giga-Waves · 156 Live Veteran Systems** with 4 live `ON ✓ / OFF` engine toggles, full cinema demo trigger, 6 vault quick-launchers & downloadable **1200×675 HD Film-Sprocket Reel PNG** inside `⚡ Hub [K]`!
