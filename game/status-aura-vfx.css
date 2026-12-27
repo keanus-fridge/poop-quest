@@ -1,0 +1,62 @@
+/* Wave CCIX (180th Giga-Wave!) — Live Elemental Status Auras on Hero & Enemy Sprites */
+
+.sav-aura-ring {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 78%;
+    height: 28%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sav-aura-ring.is-off {
+    display: none;
+}
+
+.sav-aura-ring.sav-block,
+.sav-aura-ring.sav-strength,
+.sav-aura-ring.sav-poison,
+.sav-aura-ring.sav-burn,
+.sav-aura-ring.sav-vuln {
+    opacity: 1;
+    animation: savAuraPulse 2.4s ease-in-out infinite;
+}
+
+.sav-aura-ring.sav-block {
+    background: radial-gradient(ellipse at center, rgba(98, 232, 224, 0.28), transparent 72%);
+    box-shadow: 0 0 18px rgba(98, 232, 224, 0.42), inset 0 0 10px rgba(212, 255, 248, 0.34);
+}
+
+.sav-aura-ring.sav-strength {
+    background: radial-gradient(ellipse at center, rgba(255, 206, 98, 0.32), transparent 72%);
+    box-shadow: 0 0 20px rgba(255, 192, 78, 0.5), inset 0 0 10px rgba(255, 240, 176, 0.4);
+}
+
+.sav-aura-ring.sav-poison {
+    background: radial-gradient(ellipse at center, rgba(132, 232, 92, 0.3), transparent 72%);
+    box-shadow: 0 0 20px rgba(108, 212, 76, 0.48), inset 0 0 10px rgba(188, 255, 146, 0.34);
+}
+
+.sav-aura-ring.sav-burn {
+    background: radial-gradient(ellipse at center, rgba(255, 118, 52, 0.36), transparent 72%);
+    box-shadow: 0 0 22px rgba(255, 96, 42, 0.56), inset 0 0 12px rgba(255, 218, 134, 0.38);
+}
+
+.sav-aura-ring.sav-vuln {
+    background: radial-gradient(ellipse at center, rgba(226, 96, 255, 0.28), transparent 72%);
+    box-shadow: 0 0 18px rgba(206, 78, 244, 0.46), inset 0 0 10px rgba(244, 186, 255, 0.32);
+}
+
+@keyframes savAuraPulse {
+    0%, 100% { transform: translateX(-50%) scale(0.95); opacity: 0.72; }
+    50% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+}
+
+html.user-reduced-motion .sav-aura-ring {
+    animation: none !important;
+}

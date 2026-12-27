@@ -1,0 +1,218 @@
+/* Wave CCXII — 40-Act Ruby Jubilee & 8-Epoch Grand Finale Hall */
+
+#game-popover:has(.r40-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.r40-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #f4ebe8;
+}
+
+.r40-hero {
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 128, 146, 0.52);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(224, 62, 92, 0.28), transparent 55%),
+        linear-gradient(135deg, rgba(44, 14, 28, 0.96), rgba(16, 10, 22, 0.96));
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+.r40-hero-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffa6b6;
+    margin-bottom: 2px;
+}
+
+.r40-hero h3 {
+    margin: 0 0 2px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #ffe59e;
+}
+
+.r40-hero p {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: #ead6dc;
+}
+
+.r40-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.r40-kpi {
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(242, 198, 112, 0.38);
+    background: rgba(24, 12, 22, 0.9);
+    text-align: center;
+}
+
+.r40-kpi strong {
+    display: block;
+    font: 700 18px/1.1 Georgia, serif;
+    color: #ffe396;
+}
+
+.r40-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f0b6c2;
+    white-space: nowrap;
+}
+
+.r40-block {
+    padding: 7px 11px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(18, 10, 20, 0.78);
+}
+
+.r40-block-hd {
+    font: 700 10.5px/1 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f0c878;
+    margin-bottom: 6px;
+}
+
+.r40-epochs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.r40-ep {
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(242, 178, 128, 0.24);
+    background: rgba(32, 16, 26, 0.85);
+}
+
+.r40-ep-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+}
+
+.r40-ep-top strong {
+    font-size: 10.5px;
+    color: #ffe6a4;
+}
+
+.r40-pill {
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #96f7db;
+    background: rgba(18, 62, 54, 0.72);
+    border: 1px solid rgba(110, 242, 214, 0.5);
+    white-space: nowrap;
+}
+
+.r40-ep-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #f8ecef;
+    margin-top: 1px;
+}
+
+.r40-ep small {
+    display: block;
+    font-size: 9.5px;
+    color: #cfb4be;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.r40-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.r40-btn {
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(242, 198, 112, 0.42);
+    background: linear-gradient(180deg, rgba(58, 22, 36, 0.94), rgba(30, 12, 22, 0.94));
+    color: #fdf2ee;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+
+.r40-btn:hover {
+    transform: translateY(-1px);
+    border-color: #ffe093;
+    filter: brightness(1.1);
+}
+
+.r40-btn.is-ruby {
+    border-color: #ff8ea4;
+    background: linear-gradient(180deg, #9d203a, #5c1022);
+    color: #fff6f2;
+}
+
+.r40-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.r40-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(28, 16, 26, 0.88);
+    color: #f4ebe8;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.r40-link:hover {
+    transform: translateY(-1px);
+    border-color: rgba(242, 200, 106, 0.65);
+}
+
+.r40-link-ico { font-size: 15px; flex-shrink: 0; }
+.r40-link-copy strong { display: block; font-size: 11px; color: #ffe8aa; }
+.r40-link-copy small { display: block; font-size: 9.5px; color: #ccb0ba; }
+
+@media (max-width: 720px) {
+    .r40-kpis,
+    .r40-epochs,
+    .r40-actions,
+    .r40-links {
+        grid-template-columns: 1fr 1fr;
+    }
+}

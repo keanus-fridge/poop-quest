@@ -574,3 +574,15 @@
   - Mega-hit golden-crimson outline + 6-point impact starburst SVG, shield/radiant shimmer pops hooked onto `G.spawnFloatingText`, plus crisp 1-line ellipsis on `#hero-companions .tag-button small`!
 - [x] **Wave CCVIII — 👑 160-System Sovereign Monument & 179/180 Countdown (`game/sovereign-160-hub.js`, `.css`)**
   - Tracks **179 / 180 Giga-Waves (99.4%)** — only **1 Giga-Wave** to **180 & Epoch VIII Grand Finale** — with live 4-domain distribution bars (`43+50+35+32=160`), `🎲 160 Roulette`, live curtain/fanfare triggers & **1200×675 HD Emerald-Gold Crest PNG**!
+
+---
+
+## SEASON II · ACT XL — ❤️ 40-ACT RUBY JUBILEE & EPOCH VIII GRAND FINALE — 100% COMPLETE! (40 Acts · 8 Complete Epochs · 183 Giga-Waves · 164 Systems!)
+- [x] **Wave CCIX (`180th Giga-Wave!`) — Live Elemental Status Auras on Hero & Enemy Sprites (`game/status-aura-vfx.js`, `.css`)**
+  - Glowing ground-aura rings driven by live `S.hero` / `S.enemy` buffs (`Block`, `Strength`, `Poison`, `Burn`, `Vuln`) hooked cleanly onto `G.refreshVitals` (reduced-motion safe)!
+- [x] **Wave CCX (`210!!`) — Living Porcelain Breach Vortex & Descent Atmosphere (`game/breach-vortex-cinema.js`, `.css`)**
+  - Completes **6/6 All-Screen Living World** coverage with counter-rotating portal rings, abyssal vignette & 28 spiraling portal motes on `#s-breach` (auto-paused off-screen)!
+- [x] **Wave CCXI — Unified Ornate Grimoire Popover Framing & Entry Polish (`game/grimoire-modal-polish.js`, `.css`)**
+  - Cohesive gilded edge glow, frosted backdrop blur & crisp 180ms entry glide across all 164 Veteran modals without shifting any modal geometry!
+- [x] **Wave CCXII — ❤️ 40-Act Ruby Jubilee & 8-Epoch Grand Finale Hall (`game/ruby-40-finale.js`, `.css`)**
+  - Celebrates **40 Complete Acts · 8 Complete Historical Epochs · 183 Giga-Waves · Wave 212 (`CCXII`) · 164 Live Veteran Systems** with the 8-Epoch seal grid, live finale controls & downloadable **1200×675 HD Ruby-Gold Certificate PNG**!
