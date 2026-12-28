@@ -1,0 +1,240 @@
+/* Wave CDXLVIII (448!) — 👑 400/400 LIVE SYSTEMS CROWN (100%!) */
+
+#game-popover:has(.v400-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.v400-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #fff9ec;
+}
+
+.v400-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 216, 107, 0.86);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(210, 194, 255, 0.24), transparent 58%),
+        linear-gradient(135deg, rgba(41, 30, 107, 0.96), rgba(5, 4, 26, 0.97));
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.58), 0 0 24px rgba(210, 194, 255, 0.22);
+}
+
+.v400-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #d2c2ff;
+    margin-bottom: 2px;
+}
+
+.v400-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #fff9ec;
+}
+
+.v400-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #d9cef5;
+}
+
+.v400-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.v400-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.v400-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #4635a8, #d2c2ff, #ffd86b);
+}
+
+.v400-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffd86b;
+    white-space: nowrap;
+}
+
+.v400-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.v400-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(210, 194, 255, 0.46);
+    background: rgba(20, 16, 66, 0.94);
+    text-align: center;
+}
+
+.v400-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffd86b;
+}
+
+.v400-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #d2c2ff;
+}
+
+.v400-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.v400-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 216, 107, 0.38);
+    background: rgba(12, 9, 42, 0.92);
+}
+
+.v400-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffd86b;
+}
+
+.v400-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.v400-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(210, 194, 255, 0.3);
+    background: rgba(34, 26, 88, 0.88);
+    font-size: 10.5px;
+    color: #fff9ec;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.v400-domains b {
+    color: #ffd86b;
+}
+
+.v400-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.v400-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(210, 194, 255, 0.5);
+    background: rgba(38, 28, 96, 0.92);
+    color: #fff9ec;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.v400-pill:hover {
+    border-color: #ffd86b;
+}
+
+.v400-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.v400-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 249, 236, 0.94);
+    background: linear-gradient(135deg, #d2c2ff, #ffd86b);
+    color: #140d3d;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.v400-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(210, 194, 255, 0.5);
+    background: rgba(30, 22, 82, 0.94);
+    color: #ffd86b;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.v400-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.v400-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(210, 194, 255, 0.3);
+    background: rgba(15, 11, 50, 0.88);
+    color: #fff9ec;
+    text-align: left;
+    cursor: pointer;
+}
+
+.v400-link:hover {
+    border-color: rgba(255, 216, 107, 0.84);
+    background: rgba(42, 31, 108, 0.94);
+}
+
+.v400-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.v400-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffd86b;
+}
+
+.v400-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #c2b5e6;
+}

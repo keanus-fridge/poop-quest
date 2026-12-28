@@ -88,6 +88,7 @@
         { id: 'epoch20_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XX · 100 Prog · 388/400 Systems', desc: 'Act XCVI · 100 PROG CROWNED!, 407 Giga-Waves, Only 4 Acts to Act C (100!), 203 Modes & Arctic-Sapphire PNG', run: () => Epoch20Vanguard?.openModal?.() },
         { id: 'epoch20_wave440_hall', cat: 'progression', icon: '🌟', name: 'Wave 440 (CDXL!) · 392/400 · 200 QA', desc: 'Act XCVII · 98.0% to 400 Systems (Only 8 Left!), 411 Waves, Only 3 Acts to Act C, 206 Modes & Bronze-Emerald PNG', run: () => Epoch20Wave440Hall?.openModal?.() },
         { id: 'epoch20_countdown_396', cat: 'progression', icon: '🔥', name: '396/400 Systems (99%!) · Wave 444 · 98 Acts', desc: 'Act XCVIII · Only 4 to 400 Systems & 2 Acts to Act C (100!), 415 Waves, 209 Modes & Vermilion-Gold PNG', run: () => Epoch20Countdown396?.openModal?.() },
+        { id: 'vanguard_400_hub', cat: 'progression', icon: '👑', name: '400/400 Systems Crown (100%!) · 99 Acts', desc: 'Act XCIX · 400 LIVE SYSTEMS CROWNED!, Only 1 Act to Act C (100!), 419 Waves, 212 Modes & Starlight-Gold PNG', run: () => Vanguard400Hub?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -409,7 +410,10 @@
         { id: 'combat_pile_chips_cinema', cat: 'modes', icon: '🎴', name: 'Combat Pile Chips, Log & Turn Rim Cinema', desc: 'Zero-Shift Bronze-Emerald Rim on .pile-chip.draw, .pile-chip.disc, #log-entries & .hud-turn', run: () => { CombatPileChipsCinema?.pulsePileChips?.(); Epoch20Wave440Hall?.openModal?.(); } },
         { id: 'map_bestiary_btns_cinema', cat: 'modes', icon: '🗺️', name: 'Map Bestiary Sheen & Route Header Cinema', desc: 'Vermilion-Gold Sheen Across .map-hdr h2, .map-bestiary, .map-route-brief & .map-run-kit', run: () => { MapBestiaryBtnsCinema?.pulseMapBestiary?.(); Epoch20Countdown396?.openModal?.(); } },
         { id: 'corridor_bg_layers_cinema', cat: 'modes', icon: '🚪', name: 'Corridor Depth Glow & Scouter Label Cinema', desc: 'Zero-Shift Molten-Gold Glow Across .corr-bg-far, .corr-bg-mid, .scouter-lbl & .ci-txt', run: () => { CorridorBgLayersCinema?.pulseCorridorLayers?.(); Epoch20Countdown396?.openModal?.(); } },
-        { id: 'combat_end_btn_cinema', cat: 'modes', icon: '🔥', name: 'Combat End-Turn, HUD Label & Status Rim Cinema', desc: 'Zero-Shift Vermilion-Gold Rim on .btn-end, .hud-lbl, .status-icons & .f-status', run: () => { CombatEndBtnCinema?.pulseEndBtn?.(); Epoch20Countdown396?.openModal?.(); } }
+        { id: 'combat_end_btn_cinema', cat: 'modes', icon: '🔥', name: 'Combat End-Turn, HUD Label & Status Rim Cinema', desc: 'Zero-Shift Vermilion-Gold Rim on .btn-end, .hud-lbl, .status-icons & .f-status', run: () => { CombatEndBtnCinema?.pulseEndBtn?.(); Epoch20Countdown396?.openModal?.(); } },
+        { id: 'fame_museum_bounty_cinema', cat: 'modes', icon: '🏛️', name: 'Fame Museum Halo & Bounty Glow Cinema', desc: 'Starlight-Gold Framing Across #fame-list, #museum-grid, #museum-bounty & .fame-book', run: () => { FameMuseumBountyCinema?.pulseFameMuseum?.(); Vanguard400Hub?.openModal?.(); } },
+        { id: 'result_chronicle_stops_cinema', cat: 'modes', icon: '📜', name: 'Result Chronicle Sheen & Winner Halo Cinema', desc: 'Pearl-Champagne Glow Across #run-chronicle, .chronicle-header, #chronicle-stops & #roll-winner', run: () => { ResultChronicleStopsCinema?.pulseChronicleStops?.(); Vanguard400Hub?.openModal?.(); } },
+        { id: 'combat_mid_rail_cinema', cat: 'modes', icon: '⚔️', name: 'Combat Mid-Rail, Bar Wrap & Fbox Top Rim Cinema', desc: 'Zero-Shift Starlight-Gold Rim on .f-mid, .pr-bar-wrap, .hp-bar-wrap & .fbox-top', run: () => { CombatMidRailCinema?.pulseMidRail?.(); Vanguard400Hub?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -484,7 +488,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 396/400 Systems [99.0% · Only 4 Left!] · Wave 444 · 415 Waves · 98 Acts [2 to Act C!] · 205/205 QA!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 400/400 Systems CROWNED [100%!] · 419 Waves [1 to 420!] · 99 Acts [1 to Act C!] · 212 Modes · 210/210 QA!)`;
         },
 
         openModal(cat = 'all') {

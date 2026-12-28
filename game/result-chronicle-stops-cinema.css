@@ -1,0 +1,43 @@
+/* Wave CDXLVI (446!) — Result Chronicle Sheen & Winner Halo Cinema (zero-shift!) */
+
+html.rcsc-enhanced #s-result #run-chronicle {
+    border-color: rgba(255, 216, 107, 0.42);
+    box-shadow: 0 8px 24px rgba(5, 4, 26, 0.5);
+}
+
+html.rcsc-enhanced #s-result .chronicle-header {
+    color: #ffd86b;
+    text-shadow: 0 0 10px rgba(255, 216, 107, 0.3);
+}
+
+html.rcsc-enhanced #s-result #chronicle-stops {
+    border-color: rgba(210, 194, 255, 0.3);
+}
+
+html.rcsc-enhanced #s-result #roll-winner {
+    color: #fff9ec;
+    text-shadow: 0 0 12px rgba(210, 194, 255, 0.36);
+}
+
+html.rcsc-enhanced.rcsc-pulse #s-result #run-chronicle,
+html.rcsc-enhanced.rcsc-pulse #s-result .chronicle-header {
+    animation: rcscChronicleGleam 0.46s ease-out both;
+}
+
+@keyframes rcscChronicleGleam {
+    0% {
+        border-color: rgba(210, 194, 255, 0.92);
+        box-shadow: 0 0 20px rgba(255, 216, 107, 0.54);
+        text-shadow: 0 0 16px rgba(255, 216, 107, 0.72);
+    }
+    100% {
+        border-color: rgba(255, 216, 107, 0.42);
+        box-shadow: 0 8px 24px rgba(5, 4, 26, 0.5);
+        text-shadow: 0 0 10px rgba(255, 216, 107, 0.3);
+    }
+}
+
+html.user-reduced-motion.rcsc-enhanced.rcsc-pulse #s-result #run-chronicle,
+html.user-reduced-motion.rcsc-enhanced.rcsc-pulse #s-result .chronicle-header {
+    animation: none !important;
+}

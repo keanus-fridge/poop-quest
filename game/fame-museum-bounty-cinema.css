@@ -1,0 +1,42 @@
+/* Wave CDXLV (445!) — Fame Museum Halo & Bounty Glow Cinema (zero-shift!) */
+
+html.fmbc-enhanced #s-fame #fame-list {
+    border-color: rgba(255, 216, 107, 0.34);
+    box-shadow: inset 0 1px 0 rgba(210, 194, 255, 0.14);
+}
+
+html.fmbc-enhanced #s-fame #museum-grid {
+    border-color: rgba(210, 194, 255, 0.34);
+}
+
+html.fmbc-enhanced #s-fame #museum-bounty {
+    color: #ffd86b;
+    text-shadow: 0 0 10px rgba(255, 216, 107, 0.34);
+}
+
+html.fmbc-enhanced #s-fame .fame-book {
+    box-shadow: 0 10px 28px rgba(5, 4, 26, 0.56), inset 0 1px 0 rgba(255, 216, 107, 0.18);
+}
+
+html.fmbc-enhanced.fmbc-pulse #s-fame #fame-list,
+html.fmbc-enhanced.fmbc-pulse #s-fame #museum-bounty {
+    animation: fmbcMuseumGleam 0.46s ease-out both;
+}
+
+@keyframes fmbcMuseumGleam {
+    0% {
+        border-color: rgba(255, 216, 107, 0.92);
+        box-shadow: 0 0 20px rgba(210, 194, 255, 0.52);
+        text-shadow: 0 0 16px rgba(255, 216, 107, 0.72);
+    }
+    100% {
+        border-color: rgba(255, 216, 107, 0.34);
+        box-shadow: inset 0 1px 0 rgba(210, 194, 255, 0.14);
+        text-shadow: 0 0 10px rgba(255, 216, 107, 0.34);
+    }
+}
+
+html.user-reduced-motion.fmbc-enhanced.fmbc-pulse #s-fame #fame-list,
+html.user-reduced-motion.fmbc-enhanced.fmbc-pulse #s-fame #museum-bounty {
+    animation: none !important;
+}
