@@ -1,0 +1,35 @@
+/* Wave CDXXI (421!) — Title Content Aura & Volume Slider Cinema (zero-shift!) */
+
+html.tcac-enhanced #s-title .title-content {
+    box-shadow: 0 0 36px rgba(79, 20, 20, 0.34);
+}
+
+html.tcac-enhanced #s-title .t-btns,
+html.tcac-enhanced #s-title .title-volume {
+    filter: drop-shadow(0 6px 18px rgba(12, 2, 2, 0.44));
+}
+
+html.tcac-enhanced #s-title #grok-vol {
+    filter: drop-shadow(0 0 8px rgba(255, 122, 41, 0.38));
+}
+
+html.tcac-enhanced.tcac-pulse #s-title .title-content,
+html.tcac-enhanced.tcac-pulse #s-title #grok-vol {
+    animation: tcacVolcanicGleam 0.46s ease-out both;
+}
+
+@keyframes tcacVolcanicGleam {
+    0% {
+        box-shadow: 0 0 42px rgba(255, 122, 41, 0.52);
+        filter: drop-shadow(0 0 14px rgba(255, 207, 112, 0.84));
+    }
+    100% {
+        box-shadow: 0 0 36px rgba(79, 20, 20, 0.34);
+        filter: drop-shadow(0 0 8px rgba(255, 122, 41, 0.38));
+    }
+}
+
+html.user-reduced-motion.tcac-enhanced.tcac-pulse #s-title .title-content,
+html.user-reduced-motion.tcac-enhanced.tcac-pulse #s-title #grok-vol {
+    animation: none !important;
+}

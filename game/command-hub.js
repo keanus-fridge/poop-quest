@@ -82,6 +82,7 @@
         { id: 'epoch18_finale_90', cat: 'progression', icon: '💎', name: '90-Act Jubilee · 18 Epochs · 364 Systems', desc: 'Act XC · 18/18 Epochs Sealed (I–XVIII ✓), 383 Giga-Waves (380+!), 185 Modes & Jade-Champagne PNG', run: () => Epoch18Finale90?.openModal?.() },
         { id: 'epoch19_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XIX · 95 Prog · 368/380 Systems', desc: 'Act XCI · 95 Prog Crowned!, 387/400 Giga-Waves, Only 9 Acts to Act C (100!), 188 Modes & Cobalt-Copper PNG', run: () => Epoch19Vanguard?.openModal?.() },
         { id: 'epoch19_wave420_hall', cat: 'progression', icon: '🌟', name: 'Wave 420 (CDXX!) · 391/400 Waves · 191 Modes', desc: 'Act XCII · Single-Digit Countdown (Only 9 to 400 Waves!), 372/380 Systems, 190+ Modes & Velvet-Forest PNG', run: () => Epoch19Wave420Hall?.openModal?.() },
+        { id: 'epoch19_countdown_395', cat: 'progression', icon: '🔥', name: '395/400 Waves · 376/380 Systems · 93 Acts', desc: 'Act XCIII · Only 5 to 400 Giga-Waves & Only 4 to 380 Systems, 194 Modes & Volcanic-Crimson PNG', run: () => Epoch19Countdown395?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -385,7 +386,10 @@
         { id: 'combat_ultimate_live_cinema', cat: 'modes', icon: '⚡', name: 'Ultimate Stage Rim & Portrait Cinema', desc: 'Zero-Shift Cobalt-Copper Halo on .f-stage-portrait, #fight-warp, .fn-title & .fn-kicker', run: () => { CombatUltimateLiveCinema?.pulseUltimateStage?.(); Epoch19Vanguard?.openModal?.(); } },
         { id: 'fame_stage_eye_cinema', cat: 'modes', icon: '🏛️', name: 'Fame Stage Eye & Footer Cinema', desc: 'Velvet-Forest & Solar-Amber Framing Across .fame-stage, .fame-eye, #fame-party & footer', run: () => { FameStageEyeCinema?.pulseFameStage?.(); Epoch19Wave420Hall?.openModal?.(); } },
         { id: 'defeat_screen_halo_cinema', cat: 'modes', icon: '🔥', name: 'Defeat Halo, House Main & Breach Wrap Cinema', desc: 'Zero-Shift Amber Halo Across #defeat-msg, #defeat-stats, .house-main & .breach-wrap', run: () => { DefeatScreenHaloCinema?.pulseDefeatHalo?.(); Epoch19Wave420Hall?.openModal?.(); } },
-        { id: 'combat_sprite_stage_cinema', cat: 'modes', icon: '⚔️', name: 'Combat Sprite Stage & Nameplates Cinema', desc: '390th Giga-Wave! Zero-Shift Dewdrop-Gold Glow on #hero-lineup, .fight-sprite-wrap & Fighter Nameplates', run: () => { CombatSpriteStageCinema?.pulseSpriteStage?.(); Epoch19Wave420Hall?.openModal?.(); } }
+        { id: 'combat_sprite_stage_cinema', cat: 'modes', icon: '⚔️', name: 'Combat Sprite Stage & Nameplates Cinema', desc: '390th Giga-Wave! Zero-Shift Dewdrop-Gold Glow on #hero-lineup, .fight-sprite-wrap & Fighter Nameplates', run: () => { CombatSpriteStageCinema?.pulseSpriteStage?.(); Epoch19Wave420Hall?.openModal?.(); } },
+        { id: 'title_content_aura_cinema', cat: 'modes', icon: '👑', name: 'Title Content Aura & Volume Slider Cinema', desc: 'Volcanic-Crimson & Molten-Amber Halo Across .title-content, .t-btns, .title-volume & #grok-vol', run: () => { TitleContentAuraCinema?.pulseTitleContent?.(); Epoch19Countdown395?.openModal?.(); } },
+        { id: 'map_route_svg_cinema', cat: 'modes', icon: '🗺️', name: 'Map Route SVG Glow & Tools Cinema', desc: 'Zero-Shift Amber Depth Across .map-svg, .map-nodes, .route-tools & .slbl', run: () => { MapRouteSvgCinema?.pulseMapSvg?.(); Epoch19Countdown395?.openModal?.(); } },
+        { id: 'combat_action_rail_cinema', cat: 'modes', icon: '⚔️', name: 'Combat Action Rail & Track Cinema', desc: 'Zero-Shift Molten-Amber Rim on .f-actions, .combat-log, .hp-bar.hero-hp & .bristol-track', run: () => { CombatActionRailCinema?.pulseActionRail?.(); Epoch19Countdown395?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -460,7 +464,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🌟 Wave 420 [CDXX!] · 391/400 Waves [Only 9 Left!] · 372 Systems · 191 Modes · 92 Acts!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 395/400 Waves [Only 5 Left!] · 376/380 Systems [Only 4 Left!] · 194 Modes · Wave 424 · 93 Acts!)`;
         },
 
         openModal(cat = 'all') {

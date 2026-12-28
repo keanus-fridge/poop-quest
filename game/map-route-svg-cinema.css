@@ -1,0 +1,39 @@
+/* Wave CDXXII (422!) — Map Route SVG Glow & Tools Cinema (zero-shift!) */
+
+html.mrsc-enhanced #s-map .map-svg {
+    filter: drop-shadow(0 0 10px rgba(255, 122, 41, 0.28));
+}
+
+html.mrsc-enhanced #s-map .map-nodes {
+    filter: drop-shadow(0 4px 14px rgba(12, 2, 2, 0.42));
+}
+
+html.mrsc-enhanced #s-map .route-tools {
+    border-color: rgba(255, 207, 112, 0.28);
+}
+
+html.mrsc-enhanced #s-map .slbl {
+    color: #ffcf70;
+    text-shadow: 0 0 10px rgba(255, 122, 41, 0.36);
+}
+
+html.mrsc-enhanced.mrsc-pulse #s-map .map-svg,
+html.mrsc-enhanced.mrsc-pulse #s-map .slbl {
+    animation: mrscRouteGleam 0.46s ease-out both;
+}
+
+@keyframes mrscRouteGleam {
+    0% {
+        filter: drop-shadow(0 0 16px rgba(255, 207, 112, 0.72));
+        text-shadow: 0 0 16px rgba(255, 207, 112, 0.88);
+    }
+    100% {
+        filter: drop-shadow(0 0 10px rgba(255, 122, 41, 0.28));
+        text-shadow: 0 0 10px rgba(255, 122, 41, 0.36);
+    }
+}
+
+html.user-reduced-motion.mrsc-enhanced.mrsc-pulse #s-map .map-svg,
+html.user-reduced-motion.mrsc-enhanced.mrsc-pulse #s-map .slbl {
+    animation: none !important;
+}
