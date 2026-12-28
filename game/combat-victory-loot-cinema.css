@@ -1,0 +1,45 @@
+/* Wave CDVII (407!) — Combat Victory Loot Rim & Bristol Desc Cinema (zero-shift!) */
+
+html.cvlc-enhanced #s-fight .victory-title {
+    color: #f7d88b;
+    text-shadow: 0 0 18px rgba(247, 216, 139, 0.56);
+}
+
+html.cvlc-enhanced #s-fight .victory-loot {
+    border-color: rgba(247, 216, 139, 0.34);
+    box-shadow: inset 0 1px 0 rgba(243, 240, 255, 0.14);
+}
+
+html.cvlc-enhanced #s-fight .f-layout {
+    border-color: rgba(200, 164, 255, 0.16);
+}
+
+html.cvlc-enhanced #s-fight .bristol-desc-wrap {
+    color: #d6ccff;
+    text-shadow: 0 0 6px rgba(200, 164, 255, 0.22);
+}
+
+html.cvlc-enhanced.cvlc-pulse #s-fight .victory-title,
+html.cvlc-enhanced.cvlc-pulse #s-fight .victory-loot,
+html.cvlc-enhanced.cvlc-pulse #s-fight .bristol-desc-wrap {
+    animation: cvlcLootGleam 0.46s ease-out both;
+}
+
+@keyframes cvlcLootGleam {
+    0% {
+        border-color: rgba(247, 216, 139, 0.86);
+        box-shadow: 0 0 20px rgba(200, 164, 255, 0.5);
+        text-shadow: 0 0 16px rgba(247, 216, 139, 0.86);
+    }
+    100% {
+        border-color: rgba(247, 216, 139, 0.34);
+        box-shadow: inset 0 1px 0 rgba(243, 240, 255, 0.14);
+        text-shadow: 0 0 6px rgba(200, 164, 255, 0.22);
+    }
+}
+
+html.user-reduced-motion.cvlc-enhanced.cvlc-pulse #s-fight .victory-title,
+html.user-reduced-motion.cvlc-enhanced.cvlc-pulse #s-fight .victory-loot,
+html.user-reduced-motion.cvlc-enhanced.cvlc-pulse #s-fight .bristol-desc-wrap {
+    animation: none !important;
+}
