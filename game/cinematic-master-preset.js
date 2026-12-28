@@ -115,6 +115,7 @@
             this._toggle(window.CombatPileChipsCinema, true);
             this._toggle(window.CombatEndBtnCinema, true);
             this._toggle(window.CombatMidRailCinema, true);
+            this._toggle(window.CombatCentennialSealCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -207,6 +208,8 @@
             this._toggle(window.CorridorBgLayersCinema, !isCrisp);
             this._toggle(window.FameMuseumBountyCinema, !isCrisp);
             this._toggle(window.ResultChronicleStopsCinema, !isCrisp);
+            this._toggle(window.HouseRitualCopyCinema, !isCrisp);
+            this._toggle(window.BreachChoicePanelCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

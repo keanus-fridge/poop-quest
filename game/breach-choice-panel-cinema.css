@@ -1,0 +1,39 @@
+/* Wave CDLI (451!) — Breach Choice Halo & Panel Kicker Cinema (zero-shift!) */
+
+html.bcpc-enhanced #s-breach .b-choice-head {
+    border-color: rgba(255, 226, 138, 0.36);
+}
+
+html.bcpc-enhanced #s-breach .b-panel-kicker {
+    color: #ffe28a;
+    text-shadow: 0 0 8px rgba(255, 226, 138, 0.3);
+}
+
+html.bcpc-enhanced #s-breach .b-companion-line {
+    color: #d8ecff;
+    text-shadow: 0 0 8px rgba(216, 236, 255, 0.24);
+}
+
+html.bcpc-enhanced #s-breach .b-top {
+    color: #ffe28a;
+    text-shadow: 0 0 14px rgba(255, 226, 138, 0.52);
+}
+
+html.bcpc-enhanced.bcpc-pulse #s-breach .b-panel-kicker,
+html.bcpc-enhanced.bcpc-pulse #s-breach .b-top {
+    animation: bcpcChoiceGleam 0.46s ease-out both;
+}
+
+@keyframes bcpcChoiceGleam {
+    0% {
+        text-shadow: 0 0 22px rgba(255, 226, 138, 0.85), 0 0 12px rgba(216, 236, 255, 0.62);
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(255, 226, 138, 0.34);
+    }
+}
+
+html.user-reduced-motion.bcpc-enhanced.bcpc-pulse #s-breach .b-panel-kicker,
+html.user-reduced-motion.bcpc-enhanced.bcpc-pulse #s-breach .b-top {
+    animation: none !important;
+}
