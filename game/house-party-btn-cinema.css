@@ -1,0 +1,50 @@
+/* Wave CCCLXXIII (373!) — House Party Entry & Floor Badge Cinema (zero-shift!) */
+
+html.hpbc-enhanced #s-house .house-party-entry {
+    border-color: rgba(255, 191, 208, 0.48);
+    box-shadow:
+        0 0 14px rgba(82, 18, 36, 0.42),
+        inset 0 1px 0 rgba(255, 225, 148, 0.2);
+}
+
+html.hpbc-enhanced #house-party-entry-status {
+    color: rgba(255, 225, 148, 0.92);
+    text-shadow: 0 1px 0 rgba(12, 2, 6, 0.9);
+}
+
+html.hpbc-enhanced #s-house .rq-btn.rq-auto {
+    border-color: rgba(255, 155, 84, 0.56);
+    box-shadow:
+        0 0 12px rgba(255, 155, 84, 0.22),
+        inset 0 1px 0 rgba(255, 240, 244, 0.18);
+}
+
+html.hpbc-enhanced #s-house #hs-floor-badge {
+    border-color: rgba(255, 225, 148, 0.46);
+    color: #fff0f4;
+    text-shadow: 0 1px 0 rgba(12, 2, 6, 0.92);
+    box-shadow: 0 0 10px rgba(82, 18, 36, 0.48);
+}
+
+html.hpbc-enhanced.hpbc-pulse #s-house .house-party-entry,
+html.hpbc-enhanced.hpbc-pulse #s-house #hs-floor-badge {
+    animation: hpbcPartyGleam 0.46s ease-out both;
+}
+
+@keyframes hpbcPartyGleam {
+    0% {
+        box-shadow:
+            0 0 22px rgba(255, 225, 148, 0.8),
+            0 0 34px rgba(184, 37, 76, 0.62);
+    }
+    100% {
+        box-shadow:
+            0 0 14px rgba(82, 18, 36, 0.42),
+            inset 0 1px 0 rgba(255, 225, 148, 0.2);
+    }
+}
+
+html.user-reduced-motion.hpbc-enhanced.hpbc-pulse #s-house .house-party-entry,
+html.user-reduced-motion.hpbc-enhanced.hpbc-pulse #s-house #hs-floor-badge {
+    animation: none !important;
+}

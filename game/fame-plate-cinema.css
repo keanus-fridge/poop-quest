@@ -1,0 +1,52 @@
+/* Wave CCCLXXIV (374!) — Hall of Fame Plate & Toggle Cinema (zero-shift!) */
+
+html.fpc-enhanced #s-fame .fame-plate {
+    border-color: rgba(255, 225, 148, 0.44);
+    box-shadow:
+        0 6px 20px rgba(12, 2, 6, 0.55),
+        inset 0 1px 0 rgba(255, 191, 208, 0.2);
+}
+
+html.fpc-enhanced #fame-squad {
+    color: #fff0f4;
+    text-shadow: 0 0 10px rgba(255, 225, 148, 0.36);
+}
+
+html.fpc-enhanced #fame-weapon {
+    color: rgba(255, 225, 148, 0.9);
+    text-shadow: 0 1px 0 rgba(12, 2, 6, 0.9);
+}
+
+html.fpc-enhanced #fame-party {
+    filter: drop-shadow(0 6px 16px rgba(82, 18, 36, 0.52));
+}
+
+html.fpc-enhanced #museum-toggle {
+    border-color: rgba(255, 155, 84, 0.54);
+    box-shadow:
+        0 0 10px rgba(184, 37, 76, 0.26),
+        inset 0 1px 0 rgba(255, 240, 244, 0.16);
+}
+
+html.fpc-enhanced.fpc-pulse #s-fame .fame-plate,
+html.fpc-enhanced.fpc-pulse #museum-toggle {
+    animation: fpcPlateGleam 0.46s ease-out both;
+}
+
+@keyframes fpcPlateGleam {
+    0% {
+        box-shadow:
+            0 0 22px rgba(255, 225, 148, 0.78),
+            0 0 34px rgba(184, 37, 76, 0.58);
+    }
+    100% {
+        box-shadow:
+            0 6px 20px rgba(12, 2, 6, 0.55),
+            inset 0 1px 0 rgba(255, 191, 208, 0.2);
+    }
+}
+
+html.user-reduced-motion.fpc-enhanced.fpc-pulse #s-fame .fame-plate,
+html.user-reduced-motion.fpc-enhanced.fpc-pulse #museum-toggle {
+    animation: none !important;
+}

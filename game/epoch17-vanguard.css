@@ -1,0 +1,240 @@
+/* Wave CCCLXXVI (376!) — 🚀 EPOCH XVII LAUNCH VANGUARD (347/350 WAVES & 85 PROG) */
+
+#game-popover:has(.e17v-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e17v-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #fff0f4;
+}
+
+.e17v-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 225, 148, 0.78);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(184, 37, 76, 0.34), transparent 58%),
+        linear-gradient(135deg, rgba(82, 18, 36, 0.96), rgba(28, 6, 14, 0.96));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52), 0 0 22px rgba(255, 155, 84, 0.18);
+}
+
+.e17v-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffbfd0;
+    margin-bottom: 2px;
+}
+
+.e17v-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #fff0f4;
+}
+
+.e17v-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #f2c8d4;
+}
+
+.e17v-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.e17v-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.e17v-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b8254c, #ff9b54, #ffe194);
+}
+
+.e17v-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffe194;
+    white-space: nowrap;
+}
+
+.e17v-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.e17v-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 191, 208, 0.44);
+    background: rgba(42, 10, 20, 0.92);
+    text-align: center;
+}
+
+.e17v-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffe194;
+}
+
+.e17v-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffbfd0;
+}
+
+.e17v-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.e17v-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 225, 148, 0.34);
+    background: rgba(32, 8, 16, 0.9);
+}
+
+.e17v-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffe194;
+}
+
+.e17v-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.e17v-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 191, 208, 0.28);
+    background: rgba(54, 14, 26, 0.86);
+    font-size: 10.5px;
+    color: #fff0f4;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.e17v-domains b {
+    color: #ffe194;
+}
+
+.e17v-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.e17v-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 225, 148, 0.48);
+    background: rgba(58, 16, 28, 0.9);
+    color: #fff0f4;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.e17v-pill:hover {
+    border-color: #ffe194;
+}
+
+.e17v-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.e17v-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 246, 248, 0.94);
+    background: linear-gradient(135deg, #ff9b54, #ffe194);
+    color: #2b0812;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.e17v-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 191, 208, 0.48);
+    background: rgba(46, 12, 22, 0.92);
+    color: #ffe194;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.e17v-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.e17v-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 191, 208, 0.28);
+    background: rgba(36, 9, 18, 0.86);
+    color: #fff0f4;
+    text-align: left;
+    cursor: pointer;
+}
+
+.e17v-link:hover {
+    border-color: rgba(255, 225, 148, 0.78);
+    background: rgba(60, 16, 28, 0.94);
+}
+
+.e17v-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e17v-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffe194;
+}
+
+.e17v-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #d6a6b4;
+}

@@ -1,0 +1,45 @@
+/* Wave CCCLXXV (375!) — Combat Stage Rim & Hero Name Cinema (zero-shift!) */
+
+html.csrc-enhanced #s-fight .f-arena .hall-frame {
+    border-color: rgba(255, 225, 148, 0.28);
+    box-shadow: inset 0 0 28px rgba(82, 18, 36, 0.26);
+}
+
+html.csrc-enhanced #s-fight .f-stage-sigil {
+    opacity: 0.92;
+    filter: drop-shadow(0 0 12px rgba(255, 155, 84, 0.22));
+}
+
+html.csrc-enhanced #s-fight #fight-intro-title {
+    color: #fff0f4;
+    text-shadow:
+        0 0 16px rgba(255, 225, 148, 0.56),
+        0 2px 0 rgba(12, 2, 6, 0.92);
+}
+
+html.csrc-enhanced #s-fight .fbox-name.hero {
+    text-shadow:
+        0 0 10px rgba(255, 225, 148, 0.34),
+        0 1px 0 rgba(12, 2, 6, 0.9);
+}
+
+html.csrc-enhanced.csrc-pulse #s-fight .f-arena .hall-frame,
+html.csrc-enhanced.csrc-pulse #s-fight .fbox-name.hero {
+    animation: csrcRimGleam 0.46s ease-out both;
+}
+
+@keyframes csrcRimGleam {
+    0% {
+        box-shadow: inset 0 0 42px rgba(255, 225, 148, 0.42);
+        text-shadow: 0 0 16px rgba(255, 225, 148, 0.88);
+    }
+    100% {
+        box-shadow: inset 0 0 28px rgba(82, 18, 36, 0.26);
+        text-shadow: 0 0 10px rgba(255, 225, 148, 0.34);
+    }
+}
+
+html.user-reduced-motion.csrc-enhanced.csrc-pulse #s-fight .f-arena .hall-frame,
+html.user-reduced-motion.csrc-enhanced.csrc-pulse #s-fight .fbox-name.hero {
+    animation: none !important;
+}
