@@ -1,0 +1,55 @@
+/* Wave CCCLXXXI (381!) — Result Rating & Trophy Buttons Cinema (zero-shift!) */
+
+html.rbc-enhanced #s-result .res-eye {
+    color: rgba(255, 225, 148, 0.92);
+    text-shadow: 0 0 10px rgba(255, 179, 71, 0.42);
+}
+
+html.rbc-enhanced #s-result #res-rating {
+    color: #fff4e4;
+    text-shadow:
+        0 0 18px rgba(255, 179, 71, 0.56),
+        0 2px 0 rgba(10, 5, 2, 0.94);
+}
+
+html.rbc-enhanced #s-result #res-stats {
+    border-color: rgba(255, 179, 71, 0.36);
+    box-shadow:
+        0 0 16px rgba(66, 36, 20, 0.46),
+        inset 0 1px 0 rgba(255, 244, 228, 0.14);
+}
+
+html.rbc-enhanced #s-result .res-btns button {
+    border-color: rgba(255, 179, 71, 0.52);
+    box-shadow:
+        0 0 12px rgba(66, 36, 20, 0.44),
+        inset 0 1px 0 rgba(255, 244, 228, 0.18);
+}
+
+html.rbc-enhanced #s-result .res-btns button:hover {
+    border-color: rgba(255, 225, 148, 0.9);
+    box-shadow:
+        0 0 18px rgba(255, 179, 71, 0.46),
+        inset 0 1px 0 rgba(255, 244, 228, 0.32);
+}
+
+html.rbc-enhanced.rbc-pulse #s-result #res-rating,
+html.rbc-enhanced.rbc-pulse #s-result .res-btns button {
+    animation: rbcBtnsGleam 0.46s ease-out both;
+}
+
+@keyframes rbcBtnsGleam {
+    0% {
+        box-shadow: 0 0 22px rgba(255, 179, 71, 0.78);
+        text-shadow: 0 0 24px rgba(255, 225, 148, 0.92);
+    }
+    100% {
+        box-shadow: 0 0 12px rgba(66, 36, 20, 0.44);
+        text-shadow: 0 0 18px rgba(255, 179, 71, 0.56);
+    }
+}
+
+html.user-reduced-motion.rbc-enhanced.rbc-pulse #s-result #res-rating,
+html.user-reduced-motion.rbc-enhanced.rbc-pulse #s-result .res-btns button {
+    animation: none !important;
+}

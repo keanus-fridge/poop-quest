@@ -1,0 +1,43 @@
+/* Wave CCCLXXXII (382!) — House Frame & Keys Hint Cinema (zero-shift!) */
+
+html.hkhc-enhanced #s-house .hs-keys-hint {
+    border-color: rgba(255, 179, 71, 0.42);
+    color: rgba(255, 244, 228, 0.92);
+    text-shadow: 0 1px 0 rgba(10, 5, 2, 0.92);
+    box-shadow: 0 0 10px rgba(66, 36, 20, 0.5);
+}
+
+html.hkhc-enhanced #s-house .hs-house-frame {
+    box-shadow: inset 0 0 26px rgba(255, 179, 71, 0.14);
+}
+
+html.hkhc-enhanced #s-house #house-pprev {
+    color: rgba(245, 207, 168, 0.92);
+    text-shadow: 0 1px 0 rgba(10, 5, 2, 0.9);
+}
+
+html.hkhc-enhanced #s-house #house-readyline {
+    color: rgba(255, 225, 148, 0.94);
+    text-shadow: 0 1px 0 rgba(10, 5, 2, 0.9);
+}
+
+html.hkhc-enhanced.hkhc-pulse #s-house .hs-keys-hint,
+html.hkhc-enhanced.hkhc-pulse #s-house #house-readyline {
+    animation: hkhcKeysGleam 0.46s ease-out both;
+}
+
+@keyframes hkhcKeysGleam {
+    0% {
+        box-shadow: 0 0 20px rgba(255, 179, 71, 0.78);
+        text-shadow: 0 0 14px rgba(255, 225, 148, 0.9);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(66, 36, 20, 0.5);
+        text-shadow: 0 1px 0 rgba(10, 5, 2, 0.92);
+    }
+}
+
+html.user-reduced-motion.hkhc-enhanced.hkhc-pulse #s-house .hs-keys-hint,
+html.user-reduced-motion.hkhc-enhanced.hkhc-pulse #s-house #house-readyline {
+    animation: none !important;
+}

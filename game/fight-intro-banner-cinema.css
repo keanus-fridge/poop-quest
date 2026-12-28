@@ -1,0 +1,41 @@
+/* Wave CCCLXXXIII (383!) — Fight Intro & HP Bar Sheen Cinema (zero-shift!) */
+
+html.fibc-enhanced #s-fight #fight-intro-kicker {
+    color: #ffe194;
+    text-shadow: 0 0 10px rgba(255, 179, 71, 0.54);
+}
+
+html.fibc-enhanced #s-fight #fight-intro-sub {
+    color: rgba(255, 244, 228, 0.9);
+    text-shadow: 0 1px 0 rgba(10, 5, 2, 0.9);
+}
+
+html.fibc-enhanced #s-fight #hero-hp-bar,
+html.fibc-enhanced #s-fight #hp-bar {
+    box-shadow:
+        0 0 10px rgba(255, 179, 71, 0.28),
+        inset 0 1px 0 rgba(255, 244, 228, 0.26);
+}
+
+html.fibc-enhanced.fibc-pulse #s-fight #hero-hp-bar,
+html.fibc-enhanced.fibc-pulse #s-fight #hp-bar {
+    animation: fibcIntroGleam 0.46s ease-out both;
+}
+
+@keyframes fibcIntroGleam {
+    0% {
+        box-shadow:
+            0 0 18px rgba(255, 225, 148, 0.86),
+            inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    100% {
+        box-shadow:
+            0 0 10px rgba(255, 179, 71, 0.28),
+            inset 0 1px 0 rgba(255, 244, 228, 0.26);
+    }
+}
+
+html.user-reduced-motion.fibc-enhanced.fibc-pulse #s-fight #hero-hp-bar,
+html.user-reduced-motion.fibc-enhanced.fibc-pulse #s-fight #hp-bar {
+    animation: none !important;
+}
