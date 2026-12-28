@@ -1,0 +1,49 @@
+/* Wave CDX (410!) — Breach Weapons Grid & Choice Halo Cinema (zero-shift!) */
+
+html.bwgc-enhanced #s-breach .b-choice-section {
+    border-color: rgba(142, 245, 220, 0.34);
+    box-shadow:
+        0 10px 26px rgba(1, 12, 10, 0.48),
+        inset 0 1px 0 rgba(255, 230, 160, 0.14);
+}
+
+html.bwgc-enhanced #s-breach #b-weapons {
+    border-color: rgba(255, 230, 160, 0.24);
+}
+
+html.bwgc-enhanced #s-breach #b-shared-note,
+html.bwgc-enhanced #s-breach .b-sub {
+    color: #8ef5dc;
+    text-shadow: 0 0 10px rgba(142, 245, 220, 0.3);
+}
+
+html.bwgc-enhanced.bwgc-pulse #s-breach .b-choice-section,
+html.bwgc-enhanced.bwgc-pulse #s-breach #b-weapons,
+html.bwgc-enhanced.bwgc-pulse #s-breach #b-shared-note,
+html.bwgc-enhanced.bwgc-pulse #s-breach .b-sub {
+    animation: bwgcArmoryGleam 0.46s ease-out both;
+}
+
+@keyframes bwgcArmoryGleam {
+    0% {
+        border-color: rgba(255, 230, 160, 0.88);
+        box-shadow:
+            0 0 22px rgba(142, 245, 220, 0.52),
+            inset 0 1px 0 rgba(230, 255, 249, 0.4);
+        text-shadow: 0 0 14px rgba(142, 245, 220, 0.8);
+    }
+    100% {
+        border-color: rgba(142, 245, 220, 0.34);
+        box-shadow:
+            0 10px 26px rgba(1, 12, 10, 0.48),
+            inset 0 1px 0 rgba(255, 230, 160, 0.14);
+        text-shadow: 0 0 10px rgba(142, 245, 220, 0.3);
+    }
+}
+
+html.user-reduced-motion.bwgc-enhanced.bwgc-pulse #s-breach .b-choice-section,
+html.user-reduced-motion.bwgc-enhanced.bwgc-pulse #s-breach #b-weapons,
+html.user-reduced-motion.bwgc-enhanced.bwgc-pulse #s-breach #b-shared-note,
+html.user-reduced-motion.bwgc-enhanced.bwgc-pulse #s-breach .b-sub {
+    animation: none !important;
+}

@@ -1,0 +1,50 @@
+/* Wave CDXI (411!) — Result Plaque & Fame Wrap Cinema (zero-shift!) */
+
+html.rwpc-enhanced #s-result .result-wrap,
+html.rwpc-enhanced #s-fame .fame-wrap {
+    border-color: rgba(142, 245, 220, 0.36);
+    box-shadow:
+        0 12px 32px rgba(1, 12, 10, 0.54),
+        inset 0 1px 0 rgba(255, 230, 160, 0.16);
+}
+
+html.rwpc-enhanced #s-result #res-score {
+    color: #ffe6a0;
+    text-shadow: 0 0 14px rgba(255, 230, 160, 0.42);
+}
+
+html.rwpc-enhanced #s-result #chronicle-title {
+    color: #e6fff9;
+    text-shadow: 0 0 10px rgba(142, 245, 220, 0.32);
+}
+
+html.rwpc-enhanced.rwpc-pulse #s-result .result-wrap,
+html.rwpc-enhanced.rwpc-pulse #s-fame .fame-wrap,
+html.rwpc-enhanced.rwpc-pulse #s-result #res-score,
+html.rwpc-enhanced.rwpc-pulse #s-result #chronicle-title {
+    animation: rwpcPlaqueGleam 0.46s ease-out both;
+}
+
+@keyframes rwpcPlaqueGleam {
+    0% {
+        border-color: rgba(255, 230, 160, 0.9);
+        box-shadow:
+            0 0 24px rgba(142, 245, 220, 0.54),
+            inset 0 1px 0 rgba(230, 255, 249, 0.44);
+        text-shadow: 0 0 16px rgba(255, 230, 160, 0.84);
+    }
+    100% {
+        border-color: rgba(142, 245, 220, 0.36);
+        box-shadow:
+            0 12px 32px rgba(1, 12, 10, 0.54),
+            inset 0 1px 0 rgba(255, 230, 160, 0.16);
+        text-shadow: 0 0 10px rgba(142, 245, 220, 0.32);
+    }
+}
+
+html.user-reduced-motion.rwpc-enhanced.rwpc-pulse #s-result .result-wrap,
+html.user-reduced-motion.rwpc-enhanced.rwpc-pulse #s-fame .fame-wrap,
+html.user-reduced-motion.rwpc-enhanced.rwpc-pulse #s-result #res-score,
+html.user-reduced-motion.rwpc-enhanced.rwpc-pulse #s-result #chronicle-title {
+    animation: none !important;
+}

@@ -79,6 +79,7 @@
         { id: 'quadricentennial_400_hall', cat: 'progression', icon: '🏆', name: 'WAVE 400 (CD!) · 352 Systems Monument', desc: 'Act LXXXVII · Quadricentennial Wave 400, 350+ Live Systems (352!), 371 Giga-Waves, 176 Modes & Sun-Gold PNG', run: () => Quadricentennial400Hall?.openModal?.() },
         { id: 'epoch18_countdown_356', cat: 'progression', icon: '🔥', name: '356/360 Systems · 375 Waves (3/4 to 500!)', desc: 'Act LXXXVIII · 98.9% to 360° (Only 4 Left!), 375 Giga-Waves, 179 Modes (1 to 180!) & Obsidian-Garnet PNG', run: () => Epoch18Countdown356?.openModal?.() },
         { id: 'vanguard_360_hub', cat: 'progression', icon: '👑', name: '360/360 Systems Crown · 182 Modes (180+!)', desc: 'Act LXXXIX · Full-Circle 360 Live Systems Crowned (100%!), 182 Modes, 379 Waves (1 to 380!) & Sapphire PNG', run: () => Vanguard360Hub?.openModal?.() },
+        { id: 'epoch18_finale_90', cat: 'progression', icon: '💎', name: '90-Act Jubilee · 18 Epochs · 364 Systems', desc: 'Act XC · 18/18 Epochs Sealed (I–XVIII ✓), 383 Giga-Waves (380+!), 185 Modes & Jade-Champagne PNG', run: () => Epoch18Finale90?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -373,7 +374,10 @@
         { id: 'combat_vitals_rail_cinema', cat: 'modes', icon: '❤️', name: 'Combat Vitals Rail & Hand Trim Cinema', desc: 'Zero-Shift Molten-Gold Rim on .pr-label, .bristol-hdr, .f-hand & .f-pressure', run: () => { CombatVitalsRailCinema?.pulseVitalsRail?.(); Epoch18Countdown356?.openModal?.(); } },
         { id: 'map_nodes_frame_cinema', cat: 'modes', icon: '🗺️', name: 'Map Nodes Frame & Route Halo Cinema', desc: 'Sapphire-Gold Framing Across .map-body, .map-hdr, .map-ftr & #save-return', run: () => { MapNodesFrameCinema?.pulseMapNodes?.(); Vanguard360Hub?.openModal?.(); } },
         { id: 'house_scene_frame_cinema', cat: 'modes', icon: '🏠', name: 'House Scene Halo & Sigil Cinema', desc: 'Zero-Shift Sapphire-Gold Depth Across .house-scene, .hs-ritual-sigil, .house-hdr h2 & .house-ftr', run: () => { HouseSceneFrameCinema?.pulseHouseScene?.(); Vanguard360Hub?.openModal?.(); } },
-        { id: 'combat_victory_loot_cinema', cat: 'modes', icon: '🏆', name: 'Combat Victory Loot Rim Cinema', desc: 'Zero-Shift Sovereign-Gold Halo on .victory-title, .victory-loot, .f-layout & .bristol-desc-wrap', run: () => { CombatVictoryLootCinema?.pulseVictoryLoot?.(); Vanguard360Hub?.openModal?.(); } }
+        { id: 'combat_victory_loot_cinema', cat: 'modes', icon: '🏆', name: 'Combat Victory Loot Rim Cinema', desc: 'Zero-Shift Sovereign-Gold Halo on .victory-title, .victory-loot, .f-layout & .bristol-desc-wrap', run: () => { CombatVictoryLootCinema?.pulseVictoryLoot?.(); Vanguard360Hub?.openModal?.(); } },
+        { id: 'combat_endgame_rail_cinema', cat: 'modes', icon: '⚔️', name: 'Combat Endgame Rail & Sigil Cinema', desc: '380th Giga-Wave! Zero-Shift Jade-Gold Rim on #btn-pounce, .pile-counters, .f-stage-sigil & .f-stage-clash', run: () => { CombatEndgameRailCinema?.pulseEndgameRail?.(); Epoch18Finale90?.openModal?.(); } },
+        { id: 'breach_weapons_grid_cinema', cat: 'modes', icon: '🗡️', name: 'Breach Weapons Grid & Choice Halo Cinema', desc: 'Zero-Shift Moonstone-Mint Framing Across .b-choice-section, #b-weapons, #b-shared-note & .b-sub', run: () => { BreachWeaponsGridCinema?.pulseWeaponsGrid?.(); Epoch18Finale90?.openModal?.(); } },
+        { id: 'result_wrap_plaque_cinema', cat: 'modes', icon: '🏆', name: 'Result Plaque & Fame Wrap Cinema', desc: 'Champagne-Gold Halo Across .result-wrap, #res-score, #chronicle-title & .fame-wrap', run: () => { ResultWrapPlaqueCinema?.pulseResultPlaque?.(); Epoch18Finale90?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -448,7 +452,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 360/360 Systems Crown [100%!] · 182 Modes [180+!] · 379 Waves · Wave 408 · 89 Acts!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 90-Act Jubilee · 18/18 Epochs [I–XVIII ✓] · 383 Giga-Waves · 364 Systems [185 Modes!]!)`;
         },
 
         openModal(cat = 'all') {
