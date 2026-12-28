@@ -1,0 +1,45 @@
+/* Wave CDXXXI (431!) — House Deck Preview & Party Copy Cinema (zero-shift!) */
+
+html.hdpc-enhanced #s-house .sb-stat {
+    border-color: rgba(255, 217, 230, 0.3);
+    box-shadow: inset 0 1px 0 rgba(255, 245, 248, 0.14);
+}
+
+html.hdpc-enhanced #s-house .sb-stat-num {
+    color: #ffe08a;
+    text-shadow: 0 0 10px rgba(242, 185, 73, 0.38);
+}
+
+html.hdpc-enhanced #s-house .sb-progress-bar {
+    border-color: rgba(255, 224, 138, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 245, 248, 0.12);
+}
+
+html.hdpc-enhanced #s-house .house-party-entry-copy {
+    text-shadow: 0 0 8px rgba(255, 217, 230, 0.24);
+}
+
+html.hdpc-enhanced.hdpc-pulse #s-house .sb-stat,
+html.hdpc-enhanced.hdpc-pulse #s-house .sb-stat-num,
+html.hdpc-enhanced.hdpc-pulse #s-house .sb-progress-bar {
+    animation: hdpcDeckGleam 0.46s ease-out both;
+}
+
+@keyframes hdpcDeckGleam {
+    0% {
+        border-color: rgba(255, 224, 138, 0.88);
+        box-shadow: 0 0 18px rgba(255, 217, 230, 0.56);
+        text-shadow: 0 0 16px rgba(255, 224, 138, 0.84);
+    }
+    100% {
+        border-color: rgba(255, 217, 230, 0.3);
+        box-shadow: inset 0 1px 0 rgba(255, 245, 248, 0.14);
+        text-shadow: 0 0 10px rgba(242, 185, 73, 0.38);
+    }
+}
+
+html.user-reduced-motion.hdpc-enhanced.hdpc-pulse #s-house .sb-stat,
+html.user-reduced-motion.hdpc-enhanced.hdpc-pulse #s-house .sb-stat-num,
+html.user-reduced-motion.hdpc-enhanced.hdpc-pulse #s-house .sb-progress-bar {
+    animation: none !important;
+}

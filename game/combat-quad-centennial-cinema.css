@@ -1,0 +1,46 @@
+/* Wave CDXXIX (429! · 400th Giga-Wave!!) — Combat Vitals & Bars Quad-Centennial Cinema (zero-shift!) */
+
+html.cqcc-enhanced #s-fight .fbox-tag {
+    border-color: rgba(255, 224, 138, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255, 245, 248, 0.14);
+}
+
+html.cqcc-enhanced #s-fight .fbox-stats {
+    color: #fff5f8;
+    text-shadow: 0 0 8px rgba(255, 217, 230, 0.28);
+}
+
+html.cqcc-enhanced #s-fight .hp-bar {
+    box-shadow: 0 0 10px rgba(242, 185, 73, 0.34);
+}
+
+html.cqcc-enhanced #s-fight .pr-bar {
+    box-shadow: 0 0 8px rgba(255, 217, 230, 0.28);
+}
+
+html.cqcc-enhanced.cqcc-pulse #s-fight .fbox-tag,
+html.cqcc-enhanced.cqcc-pulse #s-fight .fbox-stats,
+html.cqcc-enhanced.cqcc-pulse #s-fight .hp-bar,
+html.cqcc-enhanced.cqcc-pulse #s-fight .pr-bar {
+    animation: cqccRubyGleam 0.46s ease-out both;
+}
+
+@keyframes cqccRubyGleam {
+    0% {
+        border-color: rgba(255, 224, 138, 0.88);
+        box-shadow: 0 0 20px rgba(255, 217, 230, 0.62);
+        text-shadow: 0 0 14px rgba(255, 224, 138, 0.88);
+    }
+    100% {
+        border-color: rgba(255, 224, 138, 0.36);
+        box-shadow: inset 0 1px 0 rgba(255, 245, 248, 0.14);
+        text-shadow: 0 0 8px rgba(255, 217, 230, 0.28);
+    }
+}
+
+html.user-reduced-motion.cqcc-enhanced.cqcc-pulse #s-fight .fbox-tag,
+html.user-reduced-motion.cqcc-enhanced.cqcc-pulse #s-fight .fbox-stats,
+html.user-reduced-motion.cqcc-enhanced.cqcc-pulse #s-fight .hp-bar,
+html.user-reduced-motion.cqcc-enhanced.cqcc-pulse #s-fight .pr-bar {
+    animation: none !important;
+}

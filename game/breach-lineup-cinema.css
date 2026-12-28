@@ -1,0 +1,44 @@
+/* Wave CDXXX (430!) — Breach Lineup Frame & Archetype Cinema (zero-shift!) */
+
+html.bluc-enhanced #s-breach .b-class-lbl {
+    color: #ffe08a;
+    text-shadow: 0 0 12px rgba(242, 185, 73, 0.42);
+}
+
+html.bluc-enhanced #s-breach .b-stats-bar,
+html.bluc-enhanced #s-breach .b-archetype-badge {
+    border-color: rgba(255, 217, 230, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255, 245, 248, 0.14);
+}
+
+html.bluc-enhanced #s-breach .lineup-info {
+    color: #ffd9e6;
+    text-shadow: 0 0 8px rgba(255, 217, 230, 0.3);
+}
+
+html.bluc-enhanced.bluc-pulse #s-breach .b-class-lbl,
+html.bluc-enhanced.bluc-pulse #s-breach .b-stats-bar,
+html.bluc-enhanced.bluc-pulse #s-breach .b-archetype-badge,
+html.bluc-enhanced.bluc-pulse #s-breach .lineup-info {
+    animation: blucLineupGleam 0.46s ease-out both;
+}
+
+@keyframes blucLineupGleam {
+    0% {
+        border-color: rgba(255, 224, 138, 0.88);
+        box-shadow: 0 0 20px rgba(255, 217, 230, 0.56);
+        text-shadow: 0 0 16px rgba(255, 224, 138, 0.84);
+    }
+    100% {
+        border-color: rgba(255, 217, 230, 0.36);
+        box-shadow: inset 0 1px 0 rgba(255, 245, 248, 0.14);
+        text-shadow: 0 0 8px rgba(255, 217, 230, 0.3);
+    }
+}
+
+html.user-reduced-motion.bluc-enhanced.bluc-pulse #s-breach .b-class-lbl,
+html.user-reduced-motion.bluc-enhanced.bluc-pulse #s-breach .b-stats-bar,
+html.user-reduced-motion.bluc-enhanced.bluc-pulse #s-breach .b-archetype-badge,
+html.user-reduced-motion.bluc-enhanced.bluc-pulse #s-breach .lineup-info {
+    animation: none !important;
+}
