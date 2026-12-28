@@ -1,0 +1,49 @@
+/* Wave CCCLXVII (367!) — Fighter Vitals & Chips Zero-Shift Cinema */
+
+html.fcc-enhanced #hero-stats,
+html.fcc-enhanced #en-stats {
+    border-color: rgba(255, 217, 125, 0.34);
+    box-shadow:
+        0 0 10px rgba(255, 217, 125, 0.14),
+        inset 0 1px 0 rgba(238, 244, 255, 0.14);
+}
+
+html.fcc-enhanced #s-fight .chips {
+    text-shadow: 0 1px 0 rgba(16, 10, 32, 0.85);
+    filter: drop-shadow(0 0 5px rgba(182, 204, 255, 0.22));
+}
+
+html.fcc-enhanced #victory-overlay .victory-headline {
+    color: #fff6de;
+    text-shadow:
+        0 0 18px rgba(255, 217, 125, 0.62),
+        0 2px 0 rgba(28, 12, 48, 0.92);
+}
+
+html.fcc-enhanced.fcc-pulse #hero-stats,
+html.fcc-enhanced.fcc-pulse #en-stats,
+html.fcc-enhanced.fcc-pulse #s-fight .chips {
+    animation: fccChipsGleam 0.46s ease-out both;
+}
+
+@keyframes fccChipsGleam {
+    0% {
+        box-shadow:
+            0 0 18px rgba(255, 217, 125, 0.72),
+            0 0 28px rgba(130, 88, 232, 0.46),
+            inset 0 1px 0 rgba(238, 244, 255, 0.36);
+        filter: drop-shadow(0 0 10px rgba(255, 217, 125, 0.6));
+    }
+    100% {
+        box-shadow:
+            0 0 10px rgba(255, 217, 125, 0.14),
+            inset 0 1px 0 rgba(238, 244, 255, 0.14);
+        filter: drop-shadow(0 0 5px rgba(182, 204, 255, 0.22));
+    }
+}
+
+html.user-reduced-motion.fcc-enhanced.fcc-pulse #hero-stats,
+html.user-reduced-motion.fcc-enhanced.fcc-pulse #en-stats,
+html.user-reduced-motion.fcc-enhanced.fcc-pulse #s-fight .chips {
+    animation: none !important;
+}
