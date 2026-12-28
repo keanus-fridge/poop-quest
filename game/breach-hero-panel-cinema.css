@@ -1,0 +1,43 @@
+/* Wave CDLVIII (458!) — Breach Hero Sheen & Party Frame Cinema (zero-shift!) */
+
+html.bhpc-enhanced #s-breach #b-dim {
+    color: #f3b6a0;
+    text-shadow: 0 0 10px rgba(243, 182, 160, 0.34);
+}
+
+html.bhpc-enhanced #s-breach #breach-flav {
+    color: #eadbf7;
+}
+
+html.bhpc-enhanced #s-breach #b-loadout-count {
+    color: #f3b6a0;
+    text-shadow: 0 0 8px rgba(243, 182, 160, 0.3);
+}
+
+html.bhpc-enhanced #s-breach #breach-party {
+    border-color: rgba(227, 194, 255, 0.36);
+    box-shadow: 0 6px 18px rgba(17, 5, 26, 0.48);
+}
+
+html.bhpc-enhanced.bhpc-pulse #s-breach #b-dim,
+html.bhpc-enhanced.bhpc-pulse #s-breach #breach-party {
+    animation: bhpcHeroGleam 0.46s ease-out both;
+}
+
+@keyframes bhpcHeroGleam {
+    0% {
+        border-color: rgba(243, 182, 160, 0.92);
+        box-shadow: 0 0 20px rgba(227, 194, 255, 0.54);
+        text-shadow: 0 0 16px rgba(243, 182, 160, 0.7);
+    }
+    100% {
+        border-color: rgba(227, 194, 255, 0.36);
+        box-shadow: 0 6px 18px rgba(17, 5, 26, 0.48);
+        text-shadow: 0 0 10px rgba(243, 182, 160, 0.34);
+    }
+}
+
+html.user-reduced-motion.bhpc-enhanced.bhpc-pulse #s-breach #b-dim,
+html.user-reduced-motion.bhpc-enhanced.bhpc-pulse #s-breach #breach-party {
+    animation: none !important;
+}

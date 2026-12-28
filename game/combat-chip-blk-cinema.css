@@ -1,0 +1,41 @@
+/* Wave CDLIX (459! · 430th Giga-Wave!) — 430th-Wave Block Chip & Dock Rim Cinema (zero-shift!) */
+
+html.ccbc-enhanced #s-fight #chip-blk {
+    border-color: rgba(227, 194, 255, 0.56);
+    box-shadow: 0 0 12px rgba(227, 194, 255, 0.26);
+}
+
+html.ccbc-enhanced #s-fight #limit-table {
+    border-color: rgba(243, 182, 160, 0.44);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 252, 0.12);
+}
+
+html.ccbc-enhanced #s-fight #plan-turn {
+    border-color: rgba(227, 194, 255, 0.44);
+    box-shadow: inset 0 1px 0 rgba(243, 182, 160, 0.12);
+}
+
+html.ccbc-enhanced #s-fight #bristol-desc {
+    color: #eadbf7;
+}
+
+html.ccbc-enhanced.ccbc-pulse #s-fight #chip-blk,
+html.ccbc-enhanced.ccbc-pulse #s-fight #limit-table {
+    animation: ccbcBlkGleam 0.46s ease-out both;
+}
+
+@keyframes ccbcBlkGleam {
+    0% {
+        border-color: rgba(255, 246, 252, 0.94);
+        box-shadow: 0 0 22px rgba(227, 194, 255, 0.62);
+    }
+    100% {
+        border-color: rgba(227, 194, 255, 0.56);
+        box-shadow: 0 0 12px rgba(227, 194, 255, 0.26);
+    }
+}
+
+html.user-reduced-motion.ccbc-enhanced.ccbc-pulse #s-fight #chip-blk,
+html.user-reduced-motion.ccbc-enhanced.ccbc-pulse #s-fight #limit-table {
+    animation: none !important;
+}
