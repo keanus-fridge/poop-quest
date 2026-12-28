@@ -1,0 +1,40 @@
+/* Wave CDXXVI (426!) — House Ritual Grid & Player Halo Cinema (zero-shift!) */
+
+html.hfac-enhanced #s-house .hs-house-bg {
+    box-shadow: inset 0 0 26px rgba(54, 20, 82, 0.34);
+}
+
+html.hfac-enhanced #s-house .hs-ritual-grid {
+    opacity: 0.92;
+    filter: drop-shadow(0 0 8px rgba(223, 184, 255, 0.24));
+}
+
+html.hfac-enhanced #s-house #hs-player {
+    filter: drop-shadow(0 0 10px rgba(255, 224, 138, 0.34));
+}
+
+html.hfac-enhanced #s-house .slbl {
+    color: #dfb8ff;
+    text-shadow: 0 0 10px rgba(223, 184, 255, 0.36);
+}
+
+html.hfac-enhanced.hfac-pulse #s-house #hs-player,
+html.hfac-enhanced.hfac-pulse #s-house .slbl {
+    animation: hfacAuraGleam 0.46s ease-out both;
+}
+
+@keyframes hfacAuraGleam {
+    0% {
+        filter: drop-shadow(0 0 16px rgba(255, 224, 138, 0.8));
+        text-shadow: 0 0 16px rgba(255, 224, 138, 0.86);
+    }
+    100% {
+        filter: drop-shadow(0 0 10px rgba(255, 224, 138, 0.34));
+        text-shadow: 0 0 10px rgba(223, 184, 255, 0.36);
+    }
+}
+
+html.user-reduced-motion.hfac-enhanced.hfac-pulse #s-house #hs-player,
+html.user-reduced-motion.hfac-enhanced.hfac-pulse #s-house .slbl {
+    animation: none !important;
+}

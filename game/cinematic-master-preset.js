@@ -109,6 +109,7 @@
             this._toggle(window.CombatUltimateLiveCinema, true);
             this._toggle(window.CombatSpriteStageCinema, true);
             this._toggle(window.CombatActionRailCinema, true);
+            this._toggle(window.CombatStageParallaxCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -189,6 +190,8 @@
             this._toggle(window.DefeatScreenHaloCinema, !isCrisp);
             this._toggle(window.TitleContentAuraCinema, !isCrisp);
             this._toggle(window.MapRouteSvgCinema, !isCrisp);
+            this._toggle(window.CorridorParallaxCinema, !isCrisp);
+            this._toggle(window.HouseFloorAuraCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

@@ -1,0 +1,45 @@
+/* Wave CDXXVII (427!) — Combat Stage Depth & Victory Scroll Cinema (zero-shift!) */
+
+html.cspc-enhanced #s-fight .f-bg-parallax {
+    filter: drop-shadow(0 0 12px rgba(223, 184, 255, 0.16));
+}
+
+html.cspc-enhanced #s-fight .unit-shadow {
+    filter: drop-shadow(0 0 8px rgba(54, 20, 82, 0.44));
+}
+
+html.cspc-enhanced #s-fight .victory-scroll {
+    border-color: rgba(255, 224, 138, 0.44);
+    box-shadow:
+        0 10px 28px rgba(8, 2, 13, 0.56),
+        inset 0 1px 0 rgba(250, 242, 255, 0.16);
+}
+
+html.cspc-enhanced #s-fight .victory-headline {
+    text-shadow: 0 0 14px rgba(223, 184, 255, 0.36);
+}
+
+html.cspc-enhanced.cspc-pulse #s-fight .victory-scroll,
+html.cspc-enhanced.cspc-pulse #s-fight .victory-headline {
+    animation: cspcDepthGleam 0.46s ease-out both;
+}
+
+@keyframes cspcDepthGleam {
+    0% {
+        border-color: rgba(255, 224, 138, 0.88);
+        box-shadow: 0 0 22px rgba(223, 184, 255, 0.56);
+        text-shadow: 0 0 18px rgba(255, 224, 138, 0.84);
+    }
+    100% {
+        border-color: rgba(255, 224, 138, 0.44);
+        box-shadow:
+            0 10px 28px rgba(8, 2, 13, 0.56),
+            inset 0 1px 0 rgba(250, 242, 255, 0.16);
+        text-shadow: 0 0 14px rgba(223, 184, 255, 0.36);
+    }
+}
+
+html.user-reduced-motion.cspc-enhanced.cspc-pulse #s-fight .victory-scroll,
+html.user-reduced-motion.cspc-enhanced.cspc-pulse #s-fight .victory-headline {
+    animation: none !important;
+}
