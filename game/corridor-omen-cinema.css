@@ -1,0 +1,43 @@
+/* Wave CCCLXXXV (385!) — Corridor Omen & Throne Beacon Cinema (zero-shift!) */
+
+html.coc-enhanced #s-corridor .corr-destination-beacon {
+    box-shadow:
+        0 0 22px rgba(232, 184, 255, 0.42),
+        0 0 38px rgba(255, 224, 138, 0.28);
+}
+
+html.coc-enhanced #s-corridor #corr-omens {
+    filter: drop-shadow(0 0 10px rgba(232, 184, 255, 0.34));
+}
+
+html.coc-enhanced #s-corridor .corr-throne {
+    filter: drop-shadow(0 0 16px rgba(255, 224, 138, 0.3));
+}
+
+html.coc-enhanced #s-corridor .corr-ftr {
+    border-color: rgba(232, 184, 255, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 224, 138, 0.16);
+}
+
+html.coc-enhanced.coc-pulse #s-corridor .corr-ftr,
+html.coc-enhanced.coc-pulse #s-corridor .corr-destination-beacon {
+    animation: cocOmenGleam 0.46s ease-out both;
+}
+
+@keyframes cocOmenGleam {
+    0% {
+        box-shadow:
+            0 0 28px rgba(232, 184, 255, 0.8),
+            0 0 44px rgba(255, 224, 138, 0.56);
+    }
+    100% {
+        box-shadow:
+            0 0 22px rgba(232, 184, 255, 0.42),
+            0 0 38px rgba(255, 224, 138, 0.28);
+    }
+}
+
+html.user-reduced-motion.coc-enhanced.coc-pulse #s-corridor .corr-ftr,
+html.user-reduced-motion.coc-enhanced.coc-pulse #s-corridor .corr-destination-beacon {
+    animation: none !important;
+}

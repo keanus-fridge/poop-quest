@@ -1,0 +1,39 @@
+/* Wave CCCLXXXVII (387!) — Battle Stage Beam & Vitals Label Cinema (zero-shift!) */
+
+html.bsbc-enhanced #s-fight .f-stage-beam {
+    opacity: 0.94;
+    filter: drop-shadow(0 0 18px rgba(232, 184, 255, 0.24));
+}
+
+html.bsbc-enhanced #s-fight #dc-life {
+    border-color: rgba(255, 224, 138, 0.56);
+    box-shadow: 0 0 12px rgba(232, 184, 255, 0.34);
+    text-shadow: 0 1px 0 rgba(9, 2, 12, 0.9);
+}
+
+html.bsbc-enhanced #s-fight .bristol-lbl,
+html.bsbc-enhanced #s-fight .pr-lbl-l {
+    color: rgba(253, 238, 255, 0.9);
+    text-shadow: 0 0 8px rgba(232, 184, 255, 0.32);
+}
+
+html.bsbc-enhanced.bsbc-pulse #s-fight .f-stage-beam,
+html.bsbc-enhanced.bsbc-pulse #s-fight .bristol-lbl {
+    animation: bsbcBeamGleam 0.46s ease-out both;
+}
+
+@keyframes bsbcBeamGleam {
+    0% {
+        filter: drop-shadow(0 0 28px rgba(255, 224, 138, 0.65));
+        text-shadow: 0 0 14px rgba(232, 184, 255, 0.92);
+    }
+    100% {
+        filter: drop-shadow(0 0 18px rgba(232, 184, 255, 0.24));
+        text-shadow: 0 0 8px rgba(232, 184, 255, 0.32);
+    }
+}
+
+html.user-reduced-motion.bsbc-enhanced.bsbc-pulse #s-fight .f-stage-beam,
+html.user-reduced-motion.bsbc-enhanced.bsbc-pulse #s-fight .bristol-lbl {
+    animation: none !important;
+}

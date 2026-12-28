@@ -1,0 +1,46 @@
+/* Wave CCCLXXXVI (386!) — Breach Choice & Loadout Kicker Cinema (zero-shift!) */
+
+html.bchc-enhanced #s-breach .b-choice-kicker {
+    color: rgba(232, 184, 255, 0.94);
+    text-shadow: 0 1px 0 rgba(9, 2, 12, 0.92);
+}
+
+html.bchc-enhanced #s-breach #b-weapon-heading {
+    color: #fdeeff;
+    text-shadow:
+        0 0 14px rgba(232, 184, 255, 0.34),
+        0 1px 0 rgba(9, 2, 12, 0.94);
+}
+
+html.bchc-enhanced #s-breach .b-panel-kicker {
+    color: rgba(255, 224, 138, 0.9);
+    text-shadow: 0 1px 0 rgba(9, 2, 12, 0.92);
+}
+
+html.bchc-enhanced #s-breach #b-loadout-count {
+    color: #ffe08a;
+    text-shadow: 0 0 10px rgba(255, 224, 138, 0.42);
+}
+
+html.bchc-enhanced.bchc-pulse #s-breach #b-weapon-heading,
+html.bchc-enhanced.bchc-pulse #s-breach #b-loadout-count {
+    animation: bchcChoiceGleam 0.46s ease-out both;
+}
+
+@keyframes bchcChoiceGleam {
+    0% {
+        text-shadow:
+            0 0 22px rgba(232, 184, 255, 0.92),
+            0 0 36px rgba(255, 224, 138, 0.66);
+    }
+    100% {
+        text-shadow:
+            0 0 14px rgba(232, 184, 255, 0.34),
+            0 1px 0 rgba(9, 2, 12, 0.94);
+    }
+}
+
+html.user-reduced-motion.bchc-enhanced.bchc-pulse #s-breach #b-weapon-heading,
+html.user-reduced-motion.bchc-enhanced.bchc-pulse #s-breach #b-loadout-count {
+    animation: none !important;
+}

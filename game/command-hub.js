@@ -73,6 +73,7 @@
         { id: 'epoch17_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XVII · 347/350 Waves · 85 Prog', desc: 'Act LXXXI (9²!) · 99.1% to 350 Giga-Waves (Only 3 Left!), 328 Systems (158 Modes!) & Ruby PNG', run: () => Epoch17Vanguard?.openModal?.() },
         { id: 'epoch17_wave350_monument', cat: 'progression', icon: '🏆', name: '350+ Giga-Waves · Wave 380 Monument', desc: 'Act LXXXII · 351 Giga-Waves (350+!), Wave 380 (CCCLXXX!), 332 Systems (161 Modes!) & Sapphire PNG', run: () => Epoch17Wave350Monument?.openModal?.() },
         { id: 'epoch17_countdown_336', cat: 'progression', icon: '🔥', name: '336/340 Systems · 355 Waves Countdown', desc: 'Act LXXXIII · 98.8% to 340 Systems (Only 4 Left!), 355 Giga-Waves, 164 Modes & Copper PNG', run: () => Epoch17Countdown336?.openModal?.() },
+        { id: 'vanguard_340_hub', cat: 'progression', icon: '👑', name: '340/340 Systems · 359/360 Waves Crown', desc: 'Act LXXXIV · 340 Live Systems Crowned (100%!), Only 1 Wave to 360°, 167 Modes & Plum PNG', run: () => Vanguard340Hub?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -349,7 +350,10 @@
         { id: 'battle_flush_btn_cinema', cat: 'modes', icon: '🚽', name: 'Sacred Flush Action Rail Cinema', desc: '350th Giga-Wave! Zero-Shift Gold & Cyan Halo on #s-fight .f-actions, #btn-flush & #victory-continue', run: () => { BattleFlushBtnCinema?.pulseFlush?.(); Epoch17Wave350Monument?.openModal?.(); } },
         { id: 'result_btns_cinema', cat: 'modes', icon: '🏆', name: 'Result Rating & Trophy Buttons Cinema', desc: 'Molten-Amber & Copper Glow Across #s-result .res-eye, #res-rating, #res-stats & .res-btns', run: () => { ResultBtnsCinema?.pulseResultBtns?.(); Epoch17Countdown336?.openModal?.(); } },
         { id: 'house_keys_hint_cinema', cat: 'modes', icon: '🔑', name: 'House Frame & Keys Hint Cinema', desc: 'Warm Copper-Amber Bevels Across .hs-keys-hint, .hs-house-frame, #house-pprev & #house-readyline', run: () => { HouseKeysHintCinema?.pulseHouseKeys?.(); Epoch17Countdown336?.openModal?.(); } },
-        { id: 'fight_intro_banner_cinema', cat: 'modes', icon: '❤️', name: 'Fight Intro & HP Bar Sheen Cinema', desc: 'Zero-Shift Molten-Amber Highlight on #fight-intro-kicker, #fight-intro-sub, #hero-hp-bar & #hp-bar', run: () => { FightIntroBannerCinema?.pulseIntro?.(); Epoch17Countdown336?.openModal?.(); } }
+        { id: 'fight_intro_banner_cinema', cat: 'modes', icon: '❤️', name: 'Fight Intro & HP Bar Sheen Cinema', desc: 'Zero-Shift Molten-Amber Highlight on #fight-intro-kicker, #fight-intro-sub, #hero-hp-bar & #hp-bar', run: () => { FightIntroBannerCinema?.pulseIntro?.(); Epoch17Countdown336?.openModal?.(); } },
+        { id: 'corridor_omen_cinema', cat: 'modes', icon: '🕯️', name: 'Corridor Omen & Throne Beacon Cinema', desc: 'Orchid-Gold Illumination Across .corr-destination-beacon, #corr-omens, .corr-throne & .corr-ftr', run: () => { CorridorOmenCinema?.pulseOmen?.(); Vanguard340Hub?.openModal?.(); } },
+        { id: 'breach_choice_head_cinema', cat: 'modes', icon: '⚔️', name: 'Breach Choice & Loadout Kicker Cinema', desc: 'Orchid-Pearl & Gold Polish Across .b-choice-kicker, #b-weapon-heading, .b-panel-kicker & #b-loadout-count', run: () => { BreachChoiceHeadCinema?.pulseChoiceHead?.(); Vanguard340Hub?.openModal?.(); } },
+        { id: 'battle_stage_beam_cinema', cat: 'modes', icon: '✨', name: 'Battle Stage Beam & Vitals Label Cinema', desc: 'Zero-Shift Starlight-Gold Halo on .f-stage-beam, #dc-life, .bristol-lbl & .pr-lbl-l', run: () => { BattleStageBeamCinema?.pulseBeam?.(); Vanguard340Hub?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -424,7 +428,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 336/340 Systems [98.8% · 164 Modes!] · 355 Giga-Waves · 83 Acts · Wave 384!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 340/340 Systems [100% · 167 Modes!] · 359/360 Giga-Waves · 84 Acts · Wave 388!)`;
         },
 
         openModal(cat = 'all') {
