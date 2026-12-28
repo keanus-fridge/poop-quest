@@ -1,0 +1,35 @@
+/* Wave CDXIX (419! · 390th Giga-Wave!) — Combat Sprite Stage & Nameplates Cinema (zero-shift!) */
+
+html.cssc-enhanced #s-fight #hero-lineup,
+html.cssc-enhanced #s-fight .fight-sprite-wrap {
+    filter: drop-shadow(0 0 8px rgba(159, 245, 182, 0.2));
+}
+
+html.cssc-enhanced #s-fight .fbox-name.hero {
+    color: #9ff5b6;
+    text-shadow: 0 0 10px rgba(159, 245, 182, 0.36);
+}
+
+html.cssc-enhanced #s-fight .fbox-name.enemy {
+    color: #ffe082;
+    text-shadow: 0 0 10px rgba(232, 168, 56, 0.36);
+}
+
+html.cssc-enhanced.cssc-pulse #s-fight .fbox-name.hero,
+html.cssc-enhanced.cssc-pulse #s-fight .fbox-name.enemy {
+    animation: csscSpriteGleam 0.46s ease-out both;
+}
+
+@keyframes csscSpriteGleam {
+    0% {
+        text-shadow: 0 0 18px rgba(255, 224, 130, 0.88);
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(159, 245, 182, 0.36);
+    }
+}
+
+html.user-reduced-motion.cssc-enhanced.cssc-pulse #s-fight .fbox-name.hero,
+html.user-reduced-motion.cssc-enhanced.cssc-pulse #s-fight .fbox-name.enemy {
+    animation: none !important;
+}

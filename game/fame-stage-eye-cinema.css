@@ -1,0 +1,48 @@
+/* Wave CDXVII (417!) — Fame Stage Eye & Footer Cinema (zero-shift!) */
+
+html.fsec-enhanced #s-fame .fame-stage {
+    border-color: rgba(159, 245, 182, 0.36);
+    box-shadow:
+        0 10px 26px rgba(3, 10, 5, 0.5),
+        inset 0 0 22px rgba(24, 61, 34, 0.36);
+}
+
+html.fsec-enhanced #s-fame .fame-eye {
+    color: #9ff5b6;
+    text-shadow: 0 0 10px rgba(159, 245, 182, 0.36);
+}
+
+html.fsec-enhanced #s-fame #fame-party {
+    filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.28));
+}
+
+html.fsec-enhanced #s-fame footer {
+    border-color: rgba(255, 224, 130, 0.24);
+}
+
+html.fsec-enhanced.fsec-pulse #s-fame .fame-stage,
+html.fsec-enhanced.fsec-pulse #s-fame .fame-eye,
+html.fsec-enhanced.fsec-pulse #s-fame footer {
+    animation: fsecForestGleam 0.46s ease-out both;
+}
+
+@keyframes fsecForestGleam {
+    0% {
+        border-color: rgba(255, 224, 130, 0.88);
+        box-shadow: 0 0 22px rgba(159, 245, 182, 0.5);
+        text-shadow: 0 0 14px rgba(159, 245, 182, 0.82);
+    }
+    100% {
+        border-color: rgba(159, 245, 182, 0.36);
+        box-shadow:
+            0 10px 26px rgba(3, 10, 5, 0.5),
+            inset 0 0 22px rgba(24, 61, 34, 0.36);
+        text-shadow: 0 0 10px rgba(159, 245, 182, 0.36);
+    }
+}
+
+html.user-reduced-motion.fsec-enhanced.fsec-pulse #s-fame .fame-stage,
+html.user-reduced-motion.fsec-enhanced.fsec-pulse #s-fame .fame-eye,
+html.user-reduced-motion.fsec-enhanced.fsec-pulse #s-fame footer {
+    animation: none !important;
+}
