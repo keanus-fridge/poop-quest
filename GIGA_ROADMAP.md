@@ -1030,3 +1030,15 @@
   - Antique-gold glow across `#pop-title`, `#res-flavor`, `#b-companions` & `#s-fame .fame-eye`!
 - [x] **Wave CCCLX (`360°!`) — 🌟 Wave 360° Full Circle Hall (`game/epoch16-wave360-hall.js`, `.css`)**
   - Tracks **`312/320` Live Systems (`97.5%` — ONLY 8 TO 320!) · `331` Giga-Waves (`330+!`) · `77` Complete Acts · `81 + 50 + 35 + 146 = 312`**, `🎲 312-Tool Roulette` & **1200×675 HD Imperial Sunlit-Turquoise, Solar-Ochre & Abyssal-Teal Plaque PNG**! (**`100/100` consecutive QA suite passes!!**)
+
+---
+
+## SEASON II · ACT LXXVIII — 🔥 `316/320` SYSTEMS COUNTDOWN (`98.8%` — ONLY 4 TO 320!) · `335` GIGA-WAVES · `149` MODES (1 TO `150`!) · `78` ACTS · WAVE `CCCLXIV` / `364` — 100% COMPLETE!
+- [x] **Wave CCCLXI (`361!`) — Bristol Needle Beacon & Description Cinema (`game/bristol-marker-cinema.js`, `.css`)**
+  - Zero-shift molten-gold needle beacon on `#bristol-marker` & warm shadow on `#bristol-desc`!
+- [x] **Wave CCCLXII (`362!`) — Pressure Bar & Sphincter Crisis Banner Cinema (`game/pressure-bar-cinema.js`, `.css`)**
+  - Zero-shift warm amber halo across `#pr-bar`, `.pr-ideal` & `#sphincter-banner`!
+- [x] **Wave CCCLXIII (`363!`) — House Chapter Heading & Map Sublabel Cinema (`game/house-heading-cinema.js`, `.css`)**
+  - Burnt-sienna & gold depth shadows across `#s-house .house-hdr .slbl`, `h2` & `#s-map .map-hdr .slbl`!
+- [x] **Wave CCCLXIV (`364!`) — 🔥 316/320 Systems · 149 Modes Countdown Hall (`game/epoch16-countdown-316.js`, `.css`)**
+  - Tracks **`316/320` Live Systems (`98.8%` — ONLY 4 TO 320!) · `335` Giga-Waves · `149` Modes (`1` to `150`!) · `78` Complete Acts · `82 + 50 + 35 + 149 = 316`**, `🎲 316-Tool Roulette` & **1200×675 HD Imperial Burnt-Sienna, Molten-Gold & Obsidian-Bronze Plaque PNG**!

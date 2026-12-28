@@ -67,6 +67,7 @@
         { id: 'epoch15_finale_75', cat: 'progression', icon: '💎', name: '75-Act Jubilee · 15 Epochs · 304 Systems', desc: 'Act LXXV · 15/15 Epochs Sealed (I–XV ✓), 323 Giga-Waves, 140 Modes & Rose-Quartz PNG', run: () => Epoch15Finale75?.openModal?.() },
         { id: 'epoch16_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XVI · 80 Prog · 308 Systems', desc: 'Act LXXVI · 80 Progression Tools Crowned!, 327 Giga-Waves, 143 Modes & Cobalt-Amber PNG', run: () => Epoch16Vanguard?.openModal?.() },
         { id: 'epoch16_wave360_hall', cat: 'progression', icon: '🌟', name: 'Wave 360° Full Circle · 312 Systems', desc: 'Act LXXVII · 97.5% to 320 Systems (Only 8 Left!), 331 Giga-Waves & Turquoise-Ochre PNG', run: () => Epoch16Wave360Hall?.openModal?.() },
+        { id: 'epoch16_countdown_316', cat: 'progression', icon: '🔥', name: '316/320 Systems · 149 Modes', desc: 'Act LXXVIII · 98.8% Countdown (Only 4 to 320 & 1 to 150 Modes!), 335 Waves & Sienna PNG', run: () => Epoch16Countdown316?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -325,7 +326,10 @@
         { id: 'bristol_name_cinema', cat: 'modes', icon: '🔥', name: 'Bristol Stance Nameplate Cinema', desc: 'Reactive Zen/Pebble/Surge Amber-Gold Glow on #bristol-name (Zero Shift!)', run: () => { BristolNameCinema?.previewZen?.(); Epoch16Vanguard?.openModal?.(); } },
         { id: 'bristol_badge_cinema', cat: 'modes', icon: '🏅', name: 'Bristol Form Badge & Segment Cinema', desc: 'Sunlit-Turquoise & Solar-Ochre Zero-Shift Glow on #bristol-badge & Active Segment', run: () => { BristolBadgeCinema?.pulseBadge?.(); Epoch16Wave360Hall?.openModal?.(); } },
         { id: 'interact_hud_cinema', cat: 'modes', icon: '🚪', name: 'Corridor & House Interact HUD Cinema', desc: 'Turquoise-Gold Bevels & Hover Glow Across #corr-hud & #hs-hud Controls', run: () => { InteractHudCinema?.pulseInteract?.(); Epoch16Wave360Hall?.openModal?.(); } },
-        { id: 'modal_header_cinema', cat: 'modes', icon: '✨', name: 'Popover Title & Squad Banner Cinema', desc: 'Antique-Gold Glow Across #pop-title, #res-flavor, #b-companions & Fame Header', run: () => { ModalHeaderCinema?.pulseHeader?.(); Epoch16Wave360Hall?.openModal?.(); } }
+        { id: 'modal_header_cinema', cat: 'modes', icon: '✨', name: 'Popover Title & Squad Banner Cinema', desc: 'Antique-Gold Glow Across #pop-title, #res-flavor, #b-companions & Fame Header', run: () => { ModalHeaderCinema?.pulseHeader?.(); Epoch16Wave360Hall?.openModal?.(); } },
+        { id: 'bristol_marker_cinema', cat: 'modes', icon: '📍', name: 'Bristol Needle Beacon Cinema', desc: 'Zero-Shift Molten-Gold Glow on #bristol-marker & #bristol-desc', run: () => { BristolMarkerCinema?.pulseMarker?.(); Epoch16Countdown316?.openModal?.(); } },
+        { id: 'pressure_bar_cinema', cat: 'modes', icon: '⚠', name: 'Pressure Bar & Crisis Banner Cinema', desc: 'Zero-Shift Warm Amber Halo on #pr-bar, .pr-ideal & #sphincter-banner', run: () => { PressureBarCinema?.pulsePressure?.(); Epoch16Countdown316?.openModal?.(); } },
+        { id: 'house_heading_cinema', cat: 'modes', icon: '🏠', name: 'House Chapter Heading Cinema', desc: 'Burnt-Sienna & Gold Depth Shadows Across #s-house Header & Map Sublabel', run: () => { HouseHeadingCinema?.pulseHeading?.(); Epoch16Countdown316?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -400,7 +404,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🌟 Wave 360° Full Circle · 312/320 Systems [97.5%] · 331 Giga-Waves!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 316/320 Systems [98.8% · 149 Modes!] · 335 Giga-Waves · Wave 364!)`;
         },
 
         openModal(cat = 'all') {

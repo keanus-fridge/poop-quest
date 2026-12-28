@@ -91,6 +91,8 @@
             this._toggle(window.BattlePartyCinema, true);
             this._toggle(window.BristolNameCinema, true);
             this._toggle(window.BristolBadgeCinema, true);
+            this._toggle(window.BristolMarkerCinema, true);
+            this._toggle(window.PressureBarCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -141,6 +143,7 @@
             this._toggle(window.HouseStatsCinema, !isCrisp);
             this._toggle(window.InteractHudCinema, !isCrisp);
             this._toggle(window.ModalHeaderCinema, !isCrisp);
+            this._toggle(window.HouseHeadingCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

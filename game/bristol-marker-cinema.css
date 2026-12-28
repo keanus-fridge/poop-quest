@@ -1,0 +1,29 @@
+/* Wave CCCLXI (361!) — Bristol Needle Beacon & Description Cinema (zero-shift!) */
+
+html.bmc-enhanced #bristol-marker {
+    box-shadow:
+        0 0 12px rgba(255, 224, 142, 0.78),
+        0 0 22px rgba(255, 155, 84, 0.42);
+}
+
+html.bmc-enhanced #bristol-desc {
+    color: rgba(255, 240, 224, 0.92);
+    text-shadow: 0 1px 0 rgba(18, 8, 4, 0.9);
+}
+
+html.bmc-enhanced.bmc-pulse #bristol-marker {
+    animation: bmcMarkerGleam 0.46s ease-out both;
+}
+
+@keyframes bmcMarkerGleam {
+    0% {
+        box-shadow: 0 0 20px rgba(255, 244, 210, 0.95), 0 0 34px rgba(255, 155, 84, 0.68);
+    }
+    100% {
+        box-shadow: 0 0 12px rgba(255, 224, 142, 0.78), 0 0 22px rgba(255, 155, 84, 0.42);
+    }
+}
+
+html.user-reduced-motion.bmc-enhanced.bmc-pulse #bristol-marker {
+    animation: none !important;
+}

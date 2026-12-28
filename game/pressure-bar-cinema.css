@@ -1,0 +1,40 @@
+/* Wave CCCLXII (362!) — Pressure Bar & Sphincter Crisis Banner Cinema (zero-shift!) */
+
+html.pbc-enhanced #pr-bar {
+    box-shadow:
+        0 0 10px rgba(255, 196, 108, 0.34),
+        inset 0 1px 0 rgba(255, 250, 232, 0.28);
+}
+
+html.pbc-enhanced .pr-ideal {
+    border-color: rgba(255, 224, 142, 0.7);
+    box-shadow: 0 0 8px rgba(255, 224, 142, 0.34);
+}
+
+html.pbc-enhanced #sphincter-banner {
+    border-color: rgba(255, 155, 84, 0.88);
+    color: #fff2e6;
+    text-shadow: 0 0 10px rgba(255, 102, 72, 0.56);
+    box-shadow:
+        0 0 16px rgba(255, 118, 72, 0.38),
+        inset 0 1px 0 rgba(255, 240, 224, 0.28);
+}
+
+html.pbc-enhanced.pbc-pulse #pr-bar,
+html.pbc-enhanced.pbc-pulse #sphincter-banner {
+    animation: pbcPressureGleam 0.48s ease-out both;
+}
+
+@keyframes pbcPressureGleam {
+    0% {
+        box-shadow: 0 0 18px rgba(255, 155, 84, 0.7), 0 0 28px rgba(255, 224, 142, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(255, 196, 108, 0.34), inset 0 1px 0 rgba(255, 250, 232, 0.28);
+    }
+}
+
+html.user-reduced-motion.pbc-enhanced.pbc-pulse #pr-bar,
+html.user-reduced-motion.pbc-enhanced.pbc-pulse #sphincter-banner {
+    animation: none !important;
+}

@@ -1,0 +1,34 @@
+/* Wave CCCLXIII (363!) — House Chapter Heading & Map Sublabel Cinema */
+
+html.hhc-enhanced #s-house .house-hdr .slbl,
+html.hhc-enhanced #s-map .map-hdr .slbl {
+    color: #ffbb80;
+    text-shadow: 0 1px 0 rgba(18, 8, 4, 0.9), 0 0 10px rgba(255, 155, 84, 0.34);
+}
+
+html.hhc-enhanced #s-house .house-hdr h2 {
+    color: #fff2e6;
+    text-shadow:
+        0 2px 0 rgba(22, 10, 4, 0.92),
+        0 0 18px rgba(255, 155, 84, 0.32),
+        0 0 30px rgba(255, 224, 142, 0.2);
+}
+
+html.hhc-enhanced.hhc-pulse #s-house .house-hdr h2,
+html.hhc-enhanced.hhc-pulse #s-house .house-hdr .slbl {
+    animation: hhcHeadingGleam 0.48s ease-out both;
+}
+
+@keyframes hhcHeadingGleam {
+    0% {
+        text-shadow: 0 2px 0 rgba(22, 10, 4, 0.92), 0 0 28px rgba(255, 224, 142, 0.72), 0 0 42px rgba(255, 155, 84, 0.48);
+    }
+    100% {
+        text-shadow: 0 2px 0 rgba(22, 10, 4, 0.92), 0 0 18px rgba(255, 155, 84, 0.32), 0 0 30px rgba(255, 224, 142, 0.2);
+    }
+}
+
+html.user-reduced-motion.hhc-enhanced.hhc-pulse #s-house .house-hdr h2,
+html.user-reduced-motion.hhc-enhanced.hhc-pulse #s-house .house-hdr .slbl {
+    animation: none !important;
+}
