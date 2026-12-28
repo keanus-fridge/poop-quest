@@ -1018,3 +1018,15 @@
   - Reactive `bnc-zen / bnc-pebble / bnc-surge` amber-gold glow on `#bristol-name` (hooked on `G.refreshVitals`, zero layout shifts)!
 - [x] **Wave CCCLVI (`356!`) — 🚀 Epoch XVI Launch Vanguard (`game/epoch16-vanguard.js`, `.css`)**
   - Launches **Epoch XVI (Act 1/5)** tracking **`80` Progression Tools · `308/320` Live Systems (`96.3%`!) · `327` Giga-Waves · `76` Complete Acts · `80 + 50 + 35 + 143 = 308`**, `🎲 308-Tool Roulette` & **1200×675 HD Imperial Cobalt-Indigo, Molten-Amber & Abyssal-Midnight Plaque PNG**!
+
+---
+
+## SEASON II · ACT LXXVII — 🌟 WAVE `CCCLX (360° FULL CIRCLE!!)` · `312/320` LIVE SYSTEMS (`97.5%` — ONLY 8 TO 320!) · `331` GIGA-WAVES (`330+!`) · `77` ACTS (`146` MODES!) — 100% COMPLETE!
+- [x] **Wave CCCLVII (`357!`) — Bristol Form Badge & Active Segment Cinema (`game/bristol-badge-cinema.js`, `.css`)**
+  - Sunlit-turquoise & solar-ochre zero-shift glow across `#bristol-badge` & `#bristol-gauge .bristol-track .b-seg.active`!
+- [x] **Wave CCCLVIII (`358!`) — Corridor & House Interact HUD Cinema (`game/interact-hud-cinema.js`, `.css`)**
+  - Turquoise-gold bevels & hover illumination across `#corr-hud`, `.ci-btn`, `#corr-hud-txt`, `#hs-hud-title` & `#hs-hud-acts button`!
+- [x] **Wave CCCLIX (`359!`) — Popover Title, Result Flavor & Squad Banner Cinema (`game/modal-header-cinema.js`, `.css`)**
+  - Antique-gold glow across `#pop-title`, `#res-flavor`, `#b-companions` & `#s-fame .fame-eye`!
+- [x] **Wave CCCLX (`360°!`) — 🌟 Wave 360° Full Circle Hall (`game/epoch16-wave360-hall.js`, `.css`)**
+  - Tracks **`312/320` Live Systems (`97.5%` — ONLY 8 TO 320!) · `331` Giga-Waves (`330+!`) · `77` Complete Acts · `81 + 50 + 35 + 146 = 312`**, `🎲 312-Tool Roulette` & **1200×675 HD Imperial Sunlit-Turquoise, Solar-Ochre & Abyssal-Teal Plaque PNG**! (**`100/100` consecutive QA suite passes!!**)

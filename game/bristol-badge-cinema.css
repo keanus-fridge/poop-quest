@@ -1,0 +1,42 @@
+/* Wave CCCLVII (357!) — Bristol Form Badge & Active Segment Cinema (zero-shift!) */
+
+html.bbc2-enhanced #bristol-badge {
+    border-color: rgba(94, 242, 255, 0.72);
+    color: #fff0c4;
+    text-shadow:
+        0 1px 0 rgba(4, 16, 22, 0.92),
+        0 0 10px rgba(255, 209, 120, 0.44);
+    box-shadow:
+        0 0 12px rgba(94, 242, 255, 0.28),
+        inset 0 1px 0 rgba(232, 253, 255, 0.34);
+}
+
+html.bbc2-enhanced #bristol-gauge .bristol-track .b-seg.active {
+    border-color: rgba(255, 209, 120, 0.88);
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(94, 242, 255, 0.62);
+    box-shadow:
+        0 0 12px rgba(94, 242, 255, 0.38),
+        inset 0 1px 0 rgba(255, 250, 232, 0.36);
+}
+
+html.bbc2-enhanced.bbc2-pulse #bristol-badge,
+html.bbc2-enhanced.bbc2-pulse #bristol-gauge .bristol-track .b-seg.active {
+    animation: bbc2BadgeGleam 0.46s ease-out both;
+}
+
+@keyframes bbc2BadgeGleam {
+    0% {
+        border-color: #ffd178;
+        box-shadow: 0 0 18px rgba(94, 242, 255, 0.62), 0 0 28px rgba(255, 209, 120, 0.38);
+    }
+    100% {
+        border-color: rgba(94, 242, 255, 0.72);
+        box-shadow: 0 0 12px rgba(94, 242, 255, 0.28), inset 0 1px 0 rgba(232, 253, 255, 0.34);
+    }
+}
+
+html.user-reduced-motion.bbc2-enhanced.bbc2-pulse #bristol-badge,
+html.user-reduced-motion.bbc2-enhanced.bbc2-pulse #bristol-gauge .bristol-track .b-seg.active {
+    animation: none !important;
+}

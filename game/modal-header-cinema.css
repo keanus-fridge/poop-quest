@@ -1,0 +1,43 @@
+/* Wave CCCLIX (359!) — Popover Title, Result Flavor & Squad Banner Cinema */
+
+html.mhc2-enhanced #pop-title {
+    color: #ffe29e;
+    text-shadow:
+        0 1px 0 rgba(4, 14, 20, 0.92),
+        0 0 14px rgba(94, 242, 255, 0.24),
+        0 0 24px rgba(255, 209, 120, 0.18);
+}
+
+html.mhc2-enhanced #res-flavor {
+    color: rgba(232, 253, 255, 0.9);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+html.mhc2-enhanced #b-companions {
+    color: #c2f8ff;
+    text-shadow: 0 1px 0 rgba(4, 14, 20, 0.88), 0 0 10px rgba(94, 242, 255, 0.24);
+}
+
+html.mhc2-enhanced #s-fame .fame-eye {
+    color: rgba(255, 224, 158, 0.92);
+    text-shadow: 0 1px 0 rgba(4, 14, 20, 0.88);
+}
+
+html.mhc2-enhanced.mhc2-pulse #pop-title {
+    animation: mhc2TitleGleam 0.48s ease-out both;
+}
+
+@keyframes mhc2TitleGleam {
+    0% {
+        color: #fff6dc;
+        text-shadow: 0 1px 0 rgba(4, 14, 20, 0.92), 0 0 24px rgba(94, 242, 255, 0.64), 0 0 38px rgba(255, 209, 120, 0.44);
+    }
+    100% {
+        color: #ffe29e;
+        text-shadow: 0 1px 0 rgba(4, 14, 20, 0.92), 0 0 14px rgba(94, 242, 255, 0.24), 0 0 24px rgba(255, 209, 120, 0.18);
+    }
+}
+
+html.user-reduced-motion.mhc2-enhanced.mhc2-pulse #pop-title {
+    animation: none !important;
+}
