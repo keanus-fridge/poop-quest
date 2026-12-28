@@ -1,0 +1,50 @@
+/* Wave CDI (401!) — Title Seal Buttons & Volume Label Cinema (zero-shift!) */
+
+html.tgbc-enhanced #s-title .t-btns .btn-ghost {
+    border-color: rgba(240, 154, 54, 0.44);
+    box-shadow:
+        0 6px 18px rgba(10, 2, 4, 0.5),
+        inset 0 1px 0 rgba(255, 243, 245, 0.14);
+}
+
+html.tgbc-enhanced #s-title #royal-seal-count,
+html.tgbc-enhanced #s-title #bestiary-count {
+    color: #ffd77a;
+    text-shadow: 0 0 10px rgba(240, 154, 54, 0.48);
+}
+
+html.tgbc-enhanced #s-title .title-volume label {
+    color: #ffc9d4;
+    text-shadow: 0 0 8px rgba(240, 154, 54, 0.3);
+}
+
+html.tgbc-enhanced.tgbc-pulse #s-title .t-btns .btn-ghost,
+html.tgbc-enhanced.tgbc-pulse #s-title #royal-seal-count,
+html.tgbc-enhanced.tgbc-pulse #s-title #bestiary-count,
+html.tgbc-enhanced.tgbc-pulse #s-title .title-volume label {
+    animation: tgbcGarnetGleam 0.46s ease-out both;
+}
+
+@keyframes tgbcGarnetGleam {
+    0% {
+        border-color: rgba(255, 215, 122, 0.9);
+        box-shadow:
+            0 0 22px rgba(240, 154, 54, 0.62),
+            inset 0 1px 0 rgba(255, 243, 245, 0.46);
+        text-shadow: 0 0 14px rgba(255, 215, 122, 0.88);
+    }
+    100% {
+        border-color: rgba(240, 154, 54, 0.44);
+        box-shadow:
+            0 6px 18px rgba(10, 2, 4, 0.5),
+            inset 0 1px 0 rgba(255, 243, 245, 0.14);
+        text-shadow: 0 0 10px rgba(240, 154, 54, 0.48);
+    }
+}
+
+html.user-reduced-motion.tgbc-enhanced.tgbc-pulse #s-title .t-btns .btn-ghost,
+html.user-reduced-motion.tgbc-enhanced.tgbc-pulse #s-title #royal-seal-count,
+html.user-reduced-motion.tgbc-enhanced.tgbc-pulse #s-title #bestiary-count,
+html.user-reduced-motion.tgbc-enhanced.tgbc-pulse #s-title .title-volume label {
+    animation: none !important;
+}

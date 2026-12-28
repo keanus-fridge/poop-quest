@@ -1,0 +1,46 @@
+/* Wave CDIII (403!) — Combat Vitals Rail & Hand Trim Cinema (zero-shift!) */
+
+html.cvrc-enhanced #s-fight .pr-label,
+html.cvrc-enhanced #s-fight .bristol-hdr {
+    color: #fff3f5;
+    text-shadow: 0 0 8px rgba(240, 154, 54, 0.28);
+}
+
+html.cvrc-enhanced #s-fight .f-pressure {
+    border-color: rgba(240, 154, 54, 0.26);
+    box-shadow: inset 0 1px 0 rgba(255, 243, 245, 0.1);
+}
+
+html.cvrc-enhanced #s-fight .f-hand {
+    border-color: rgba(255, 215, 122, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 201, 212, 0.08);
+}
+
+html.cvrc-enhanced.cvrc-pulse #s-fight .pr-label,
+html.cvrc-enhanced.cvrc-pulse #s-fight .bristol-hdr,
+html.cvrc-enhanced.cvrc-pulse #s-fight .f-pressure,
+html.cvrc-enhanced.cvrc-pulse #s-fight .f-hand {
+    animation: cvrcRailGleam 0.46s ease-out both;
+}
+
+@keyframes cvrcRailGleam {
+    0% {
+        border-color: rgba(255, 215, 122, 0.78);
+        box-shadow:
+            0 0 18px rgba(240, 154, 54, 0.48),
+            inset 0 1px 0 rgba(255, 243, 245, 0.36);
+        text-shadow: 0 0 12px rgba(255, 215, 122, 0.78);
+    }
+    100% {
+        border-color: rgba(240, 154, 54, 0.26);
+        box-shadow: inset 0 1px 0 rgba(255, 243, 245, 0.1);
+        text-shadow: 0 0 8px rgba(240, 154, 54, 0.28);
+    }
+}
+
+html.user-reduced-motion.cvrc-enhanced.cvrc-pulse #s-fight .pr-label,
+html.user-reduced-motion.cvrc-enhanced.cvrc-pulse #s-fight .bristol-hdr,
+html.user-reduced-motion.cvrc-enhanced.cvrc-pulse #s-fight .f-pressure,
+html.user-reduced-motion.cvrc-enhanced.cvrc-pulse #s-fight .f-hand {
+    animation: none !important;
+}

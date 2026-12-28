@@ -1,0 +1,240 @@
+/* Wave CDIV (404!) — 🔥 356/360 SYSTEMS COUNTDOWN & 375 GIGA-WAVES (3/4 TO 500!) */
+
+#game-popover:has(.e18c-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e18c-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #fff3f5;
+}
+
+.e18c-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 215, 122, 0.82);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(240, 154, 54, 0.24), transparent 58%),
+        linear-gradient(135deg, rgba(74, 16, 29, 0.96), rgba(10, 2, 4, 0.97));
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.56), 0 0 22px rgba(240, 154, 54, 0.2);
+}
+
+.e18c-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffd77a;
+    margin-bottom: 2px;
+}
+
+.e18c-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #fff3f5;
+}
+
+.e18c-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #ffc9d4;
+}
+
+.e18c-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.e18c-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.e18c-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #8f2238, #f09a36, #fff3f5);
+}
+
+.e18c-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffd77a;
+    white-space: nowrap;
+}
+
+.e18c-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.e18c-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 122, 0.46);
+    background: rgba(34, 6, 13, 0.94);
+    text-align: center;
+}
+
+.e18c-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #fff3f5;
+}
+
+.e18c-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #f09a36;
+}
+
+.e18c-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.e18c-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(240, 154, 54, 0.36);
+    background: rgba(24, 5, 10, 0.92);
+}
+
+.e18c-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffd77a;
+}
+
+.e18c-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.e18c-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 215, 122, 0.28);
+    background: rgba(54, 12, 22, 0.88);
+    font-size: 10.5px;
+    color: #fff3f5;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.e18c-domains b {
+    color: #f09a36;
+}
+
+.e18c-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.e18c-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 215, 122, 0.48);
+    background: rgba(62, 14, 26, 0.92);
+    color: #fff3f5;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.e18c-pill:hover {
+    border-color: #ffc9d4;
+}
+
+.e18c-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.e18c-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 243, 245, 0.96);
+    background: linear-gradient(135deg, #ffd77a, #f09a36);
+    color: #22060d;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.e18c-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 215, 122, 0.46);
+    background: rgba(48, 10, 20, 0.94);
+    color: #ffd77a;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.e18c-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.e18c-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 215, 122, 0.28);
+    background: rgba(28, 6, 12, 0.88);
+    color: #fff3f5;
+    text-align: left;
+    cursor: pointer;
+}
+
+.e18c-link:hover {
+    border-color: rgba(255, 201, 212, 0.82);
+    background: rgba(66, 14, 27, 0.94);
+}
+
+.e18c-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e18c-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffd77a;
+}
+
+.e18c-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #e3b0bc;
+}
