@@ -1,0 +1,240 @@
+/* Wave CD (400!!) — 🏆 QUADRICENTENNIAL MONUMENT (352 Live Systems · 371 Waves · 87 Acts) */
+
+#game-popover:has(.q400-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.q400-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #fffdf4;
+}
+
+.q400-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 232, 158, 0.86);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(255, 232, 158, 0.28), transparent 58%),
+        linear-gradient(135deg, rgba(78, 53, 8, 0.96), rgba(12, 7, 1, 0.97));
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.56), 0 0 24px rgba(245, 194, 66, 0.22);
+}
+
+.q400-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffe89e;
+    margin-bottom: 2px;
+}
+
+.q400-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #fffdf4;
+}
+
+.q400-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #fff2c2;
+}
+
+.q400-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.q400-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.q400-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #8f6211, #f5c242, #fffdf4);
+}
+
+.q400-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffe89e;
+    white-space: nowrap;
+}
+
+.q400-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.q400-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 232, 158, 0.48);
+    background: rgba(36, 23, 4, 0.94);
+    text-align: center;
+}
+
+.q400-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #fffdf4;
+}
+
+.q400-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #f5c242;
+}
+
+.q400-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.q400-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(245, 194, 66, 0.36);
+    background: rgba(28, 18, 3, 0.92);
+}
+
+.q400-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffe89e;
+}
+
+.q400-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.q400-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 232, 158, 0.3);
+    background: rgba(54, 36, 6, 0.88);
+    font-size: 10.5px;
+    color: #fffdf4;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.q400-domains b {
+    color: #f5c242;
+}
+
+.q400-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.q400-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 232, 158, 0.5);
+    background: rgba(62, 42, 7, 0.92);
+    color: #fffdf4;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.q400-pill:hover {
+    border-color: #fff2c2;
+}
+
+.q400-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.q400-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 253, 244, 0.96);
+    background: linear-gradient(135deg, #ffe89e, #f5c242);
+    color: #241704;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.q400-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 232, 158, 0.48);
+    background: rgba(50, 33, 5, 0.94);
+    color: #ffe89e;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.q400-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.q400-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 232, 158, 0.28);
+    background: rgba(30, 19, 3, 0.88);
+    color: #fffdf4;
+    text-align: left;
+    cursor: pointer;
+}
+
+.q400-link:hover {
+    border-color: rgba(255, 242, 194, 0.84);
+    background: rgba(68, 46, 8, 0.94);
+}
+
+.q400-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.q400-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffe89e;
+}
+
+.q400-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #e5cf93;
+}

@@ -1,0 +1,54 @@
+/* Wave CCCXCVIII (398!) — House Sidebar Cards & Meta Cinema (zero-shift!) */
+
+html.hcc-enhanced #s-house .house-sidebar .sb-card {
+    border-color: rgba(245, 194, 66, 0.34);
+    box-shadow:
+        0 6px 18px rgba(12, 7, 1, 0.42),
+        inset 0 1px 0 rgba(255, 253, 244, 0.14);
+}
+
+html.hcc-enhanced #s-house .house-sidebar .sb-card .sb-title {
+    color: #ffe89e;
+    text-shadow: 0 0 10px rgba(245, 194, 66, 0.36);
+}
+
+html.hcc-enhanced #s-house .house-sidebar .sb-card-amber {
+    border-color: rgba(255, 232, 158, 0.56);
+    box-shadow:
+        0 0 16px rgba(78, 53, 8, 0.46),
+        inset 0 1px 0 rgba(255, 253, 244, 0.22);
+}
+
+html.hcc-enhanced #s-house .house-ftr-meta {
+    color: #fff2c2;
+    text-shadow: 0 0 8px rgba(245, 194, 66, 0.24);
+}
+
+html.hcc-enhanced.hcc-pulse #s-house .house-sidebar .sb-card,
+html.hcc-enhanced.hcc-pulse #s-house .house-sidebar .sb-card-amber,
+html.hcc-enhanced.hcc-pulse #s-house .house-ftr-meta {
+    animation: hccCardGleam 0.46s ease-out both;
+}
+
+@keyframes hccCardGleam {
+    0% {
+        border-color: rgba(255, 242, 194, 0.88);
+        box-shadow:
+            0 0 20px rgba(245, 194, 66, 0.58),
+            inset 0 1px 0 rgba(255, 253, 244, 0.44);
+        text-shadow: 0 0 14px rgba(255, 232, 158, 0.82);
+    }
+    100% {
+        border-color: rgba(245, 194, 66, 0.34);
+        box-shadow:
+            0 6px 18px rgba(12, 7, 1, 0.42),
+            inset 0 1px 0 rgba(255, 253, 244, 0.14);
+        text-shadow: 0 0 8px rgba(245, 194, 66, 0.24);
+    }
+}
+
+html.user-reduced-motion.hcc-enhanced.hcc-pulse #s-house .house-sidebar .sb-card,
+html.user-reduced-motion.hcc-enhanced.hcc-pulse #s-house .house-sidebar .sb-card-amber,
+html.user-reduced-motion.hcc-enhanced.hcc-pulse #s-house .house-ftr-meta {
+    animation: none !important;
+}
