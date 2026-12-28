@@ -69,6 +69,7 @@
         { id: 'epoch16_wave360_hall', cat: 'progression', icon: '🌟', name: 'Wave 360° Full Circle · 312 Systems', desc: 'Act LXXVII · 97.5% to 320 Systems (Only 8 Left!), 331 Giga-Waves & Turquoise-Ochre PNG', run: () => Epoch16Wave360Hall?.openModal?.() },
         { id: 'epoch16_countdown_316', cat: 'progression', icon: '🔥', name: '316/320 Systems · 149 Modes', desc: 'Act LXXVIII · 98.8% Countdown (Only 4 to 320 & 1 to 150 Modes!), 335 Waves & Sienna PNG', run: () => Epoch16Countdown316?.openModal?.() },
         { id: 'vanguard_320_hub', cat: 'progression', icon: '👑', name: '320/320 Systems · 152 Modes Crown', desc: 'Act LXXIX · 320 Live Systems Crowned (100%!), 150+ Modes (152!), 339 Waves & Amethyst PNG', run: () => Vanguard320Hub?.openModal?.() },
+        { id: 'epoch16_finale_80', cat: 'progression', icon: '💎', name: '80-Act Jubilee · 16 Epochs · 324 Systems', desc: 'Act LXXX · 16/16 Epochs Sealed (I–XVI ✓), 343 Giga-Waves, 155 Modes & Emerald Crown PNG', run: () => Epoch16Finale80?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -333,7 +334,10 @@
         { id: 'house_heading_cinema', cat: 'modes', icon: '🏠', name: 'House Chapter Heading Cinema', desc: 'Burnt-Sienna & Gold Depth Shadows Across #s-house Header & Map Sublabel', run: () => { HouseHeadingCinema?.pulseHeading?.(); Epoch16Countdown316?.openModal?.(); } },
         { id: 'popover_cta_cinema', cat: 'modes', icon: '🔘', name: 'Modal Popover CTA Cinema', desc: 'Zero-Shift Amethyst-Gold Halo on #game-popover .pop-actions & #pop-ok Across All 320 Modals', run: () => { PopoverCtaCinema?.pulseCta?.(); Vanguard320Hub?.openModal?.(); } },
         { id: 'breach_squad_cinema', cat: 'modes', icon: '⚔️', name: 'Breach Squad & Ritual Cinema', desc: 'Amethyst-Sapphire & Gold Framing Across #b-arch-desc, #b-ritual-grid & #breach-party', run: () => { BreachSquadCinema?.pulseSquad?.(); Vanguard320Hub?.openModal?.(); } },
-        { id: 'fighter_chips_cinema', cat: 'modes', icon: '✨', name: 'Fighter Vitals & Chips Cinema', desc: 'Zero-Shift Sovereign-Gold Rim on #s-fight .chips, #hero-stats, #en-stats & Victory Headline', run: () => { FighterChipsCinema?.pulseChips?.(); Vanguard320Hub?.openModal?.(); } }
+        { id: 'fighter_chips_cinema', cat: 'modes', icon: '✨', name: 'Fighter Vitals & Chips Cinema', desc: 'Zero-Shift Sovereign-Gold Rim on #s-fight .chips, #hero-stats, #en-stats & Victory Headline', run: () => { FighterChipsCinema?.pulseChips?.(); Vanguard320Hub?.openModal?.(); } },
+        { id: 'corridor_header_cinema', cat: 'modes', icon: '🚪', name: 'Corridor Header & Status Cinema', desc: 'Emerald-Gold Chapter Framing Across #s-corridor .corr-hdr, #corr-title & #corr-status', run: () => { CorridorHeaderCinema?.pulseCorridor?.(); Epoch16Finale80?.openModal?.(); } },
+        { id: 'house_progress_cinema', cat: 'modes', icon: '🏠', name: 'House Readiness Progress Cinema', desc: 'Prism-Mint & Gold Glow Across #sb-progress-fill, #sb-progress-meta, #sb-choices & #sb-deck', run: () => { HouseProgressCinema?.pulseProgress?.(); Epoch16Finale80?.openModal?.(); } },
+        { id: 'stress_readout_cinema', cat: 'modes', icon: '🌡️', name: 'Stress Readout & Cue Telemetry Cinema', desc: 'Zero-Shift Emerald-Gold Illumination on #pr-status, #pr-val, #dc-cue & Settings Gear', run: () => { StressReadoutCinema?.pulseStress?.(); Epoch16Finale80?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -408,7 +412,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 320/320 Systems [100% · 152 Modes!] · 339 Giga-Waves · Wave 368!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 80 Acts · 16 Epochs [I–XVI ✓] · 324 Systems [155 Modes!] · 343 Giga-Waves · Wave 372!)`;
         },
 
         openModal(cat = 'all') {

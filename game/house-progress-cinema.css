@@ -1,0 +1,48 @@
+/* Wave CCCLXX (370!) — House Readiness Progress & Choices Cinema (zero-shift!) */
+
+html.hpc-enhanced #s-house .sb-progress-bar {
+    border-color: rgba(111, 255, 224, 0.42);
+    box-shadow:
+        0 0 12px rgba(15, 66, 54, 0.45),
+        inset 0 1px 0 rgba(232, 255, 249, 0.14);
+}
+
+html.hpc-enhanced #sb-progress-fill {
+    box-shadow:
+        0 0 12px rgba(111, 255, 224, 0.62),
+        0 0 20px rgba(255, 224, 142, 0.34);
+}
+
+html.hpc-enhanced #sb-progress-meta {
+    color: rgba(232, 255, 249, 0.92);
+    text-shadow: 0 1px 0 rgba(3, 16, 13, 0.85);
+}
+
+html.hpc-enhanced #sb-choices,
+html.hpc-enhanced #sb-deck {
+    color: rgba(232, 255, 249, 0.9);
+    text-shadow: 0 1px 0 rgba(3, 16, 13, 0.82);
+}
+
+html.hpc-enhanced.hpc-pulse #sb-progress-fill,
+html.hpc-enhanced.hpc-pulse #s-house .sb-progress-bar {
+    animation: hpcProgressGleam 0.46s ease-out both;
+}
+
+@keyframes hpcProgressGleam {
+    0% {
+        box-shadow:
+            0 0 22px rgba(111, 255, 224, 0.9),
+            0 0 34px rgba(255, 224, 142, 0.68);
+    }
+    100% {
+        box-shadow:
+            0 0 12px rgba(111, 255, 224, 0.62),
+            0 0 20px rgba(255, 224, 142, 0.34);
+    }
+}
+
+html.user-reduced-motion.hpc-enhanced.hpc-pulse #sb-progress-fill,
+html.user-reduced-motion.hpc-enhanced.hpc-pulse #s-house .sb-progress-bar {
+    animation: none !important;
+}

@@ -1,0 +1,52 @@
+/* Wave CCCLXXI (371!) — Stress Readout & Cue Telemetry Cinema (zero-shift!) */
+
+html.src2-enhanced #s-fight .f-pressure .pr-label {
+    text-shadow: 0 1px 0 rgba(3, 16, 13, 0.88);
+}
+
+html.src2-enhanced #pr-status {
+    text-shadow: 0 0 8px rgba(111, 255, 224, 0.36);
+}
+
+html.src2-enhanced #pr-val {
+    color: #e8fff9;
+    text-shadow: 0 0 6px rgba(255, 224, 142, 0.28);
+}
+
+html.src2-enhanced #dc-cue {
+    text-shadow: 0 0 10px rgba(255, 224, 142, 0.42);
+}
+
+html.src2-enhanced #s-fight .combat-settings-btn {
+    border-color: rgba(111, 255, 224, 0.44);
+    box-shadow:
+        0 0 10px rgba(15, 66, 54, 0.42),
+        inset 0 1px 0 rgba(232, 255, 249, 0.18);
+}
+
+html.src2-enhanced.src2-pulse #pr-status,
+html.src2-enhanced.src2-pulse #pr-val,
+html.src2-enhanced.src2-pulse #s-fight .combat-settings-btn {
+    animation: src2StressGleam 0.46s ease-out both;
+}
+
+@keyframes src2StressGleam {
+    0% {
+        box-shadow:
+            0 0 18px rgba(111, 255, 224, 0.82),
+            0 0 28px rgba(255, 224, 142, 0.56);
+        text-shadow: 0 0 14px rgba(111, 255, 224, 0.92);
+    }
+    100% {
+        box-shadow:
+            0 0 10px rgba(15, 66, 54, 0.42),
+            inset 0 1px 0 rgba(232, 255, 249, 0.18);
+        text-shadow: 0 0 8px rgba(111, 255, 224, 0.36);
+    }
+}
+
+html.user-reduced-motion.src2-enhanced.src2-pulse #pr-status,
+html.user-reduced-motion.src2-enhanced.src2-pulse #pr-val,
+html.user-reduced-motion.src2-enhanced.src2-pulse #s-fight .combat-settings-btn {
+    animation: none !important;
+}

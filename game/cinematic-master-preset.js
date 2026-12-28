@@ -95,6 +95,7 @@
             this._toggle(window.PressureBarCinema, true);
             this._toggle(window.PopoverCtaCinema, true);
             this._toggle(window.FighterChipsCinema, true);
+            this._toggle(window.StressReadoutCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -147,6 +148,8 @@
             this._toggle(window.ModalHeaderCinema, !isCrisp);
             this._toggle(window.HouseHeadingCinema, !isCrisp);
             this._toggle(window.BreachSquadCinema, !isCrisp);
+            this._toggle(window.CorridorHeaderCinema, !isCrisp);
+            this._toggle(window.HouseProgressCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

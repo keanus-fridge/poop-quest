@@ -1,0 +1,50 @@
+/* Wave CCCLXIX (369!) — Corridor Header & Status Banner Cinema (zero-shift!) */
+
+html.chc-enhanced #s-corridor .corr-hdr {
+    border-color: rgba(111, 255, 224, 0.36);
+    box-shadow:
+        0 2px 14px rgba(7, 36, 30, 0.55),
+        inset 0 -1px 0 rgba(255, 224, 142, 0.24);
+}
+
+html.chc-enhanced #corr-title {
+    color: #e8fff9;
+    text-shadow:
+        0 0 10px rgba(111, 255, 224, 0.38),
+        0 1px 0 rgba(3, 16, 13, 0.9);
+}
+
+html.chc-enhanced #corr-zone-lbl {
+    color: rgba(255, 224, 142, 0.88);
+    text-shadow: 0 1px 0 rgba(3, 16, 13, 0.9);
+}
+
+html.chc-enhanced #corr-status {
+    color: #e8fff9;
+    text-shadow: 0 1px 0 rgba(3, 16, 13, 0.85);
+}
+
+html.chc-enhanced.chc-pulse #s-corridor .corr-hdr,
+html.chc-enhanced.chc-pulse #corr-status {
+    animation: chcCorridorGleam 0.46s ease-out both;
+}
+
+@keyframes chcCorridorGleam {
+    0% {
+        box-shadow:
+            0 0 22px rgba(111, 255, 224, 0.62),
+            inset 0 -1px 0 rgba(255, 224, 142, 0.72);
+        text-shadow: 0 0 14px rgba(111, 255, 224, 0.85);
+    }
+    100% {
+        box-shadow:
+            0 2px 14px rgba(7, 36, 30, 0.55),
+            inset 0 -1px 0 rgba(255, 224, 142, 0.24);
+        text-shadow: 0 1px 0 rgba(3, 16, 13, 0.85);
+    }
+}
+
+html.user-reduced-motion.chc-enhanced.chc-pulse #s-corridor .corr-hdr,
+html.user-reduced-motion.chc-enhanced.chc-pulse #corr-status {
+    animation: none !important;
+}
