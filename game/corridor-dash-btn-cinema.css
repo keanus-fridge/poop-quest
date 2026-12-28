@@ -1,0 +1,47 @@
+/* Wave CCCXCIII (393!) — Corridor Dash & Scouter Cinema (zero-shift!) */
+
+html.cdbc-enhanced #s-corridor #btn-corr-dash {
+    border-color: rgba(124, 242, 232, 0.52);
+    box-shadow:
+        0 0 12px rgba(13, 59, 70, 0.5),
+        inset 0 1px 0 rgba(255, 217, 120, 0.2);
+}
+
+html.cdbc-enhanced #s-corridor #btn-corr-dash kbd {
+    border-color: rgba(255, 217, 120, 0.56);
+    color: #ffd978;
+}
+
+html.cdbc-enhanced #s-corridor #scouter-dist {
+    color: #7cf2e8;
+    text-shadow: 0 0 8px rgba(124, 242, 232, 0.42);
+}
+
+html.cdbc-enhanced #s-corridor #scouter-em {
+    filter: drop-shadow(0 0 8px rgba(255, 217, 120, 0.42));
+}
+
+html.cdbc-enhanced.cdbc-pulse #s-corridor #btn-corr-dash,
+html.cdbc-enhanced.cdbc-pulse #s-corridor #scouter-dist {
+    animation: cdbcDashGleam 0.46s ease-out both;
+}
+
+@keyframes cdbcDashGleam {
+    0% {
+        box-shadow:
+            0 0 22px rgba(124, 242, 232, 0.8),
+            0 0 34px rgba(255, 217, 120, 0.56);
+        text-shadow: 0 0 14px rgba(124, 242, 232, 0.92);
+    }
+    100% {
+        box-shadow:
+            0 0 12px rgba(13, 59, 70, 0.5),
+            inset 0 1px 0 rgba(255, 217, 120, 0.2);
+        text-shadow: 0 0 8px rgba(124, 242, 232, 0.42);
+    }
+}
+
+html.user-reduced-motion.cdbc-enhanced.cdbc-pulse #s-corridor #btn-corr-dash,
+html.user-reduced-motion.cdbc-enhanced.cdbc-pulse #s-corridor #scouter-dist {
+    animation: none !important;
+}

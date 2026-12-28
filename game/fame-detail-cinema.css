@@ -1,0 +1,48 @@
+/* Wave CCCXCIV (394!) — Fame Chronicle & Path Detail Cinema (zero-shift!) */
+
+html.fdc-enhanced #s-fame .fame-detail {
+    border-color: rgba(124, 242, 232, 0.36);
+    box-shadow:
+        0 6px 20px rgba(2, 12, 16, 0.56),
+        inset 0 1px 0 rgba(255, 217, 120, 0.16);
+}
+
+html.fdc-enhanced #s-fame #fame-legend {
+    color: #e8fffe;
+    text-shadow: 0 1px 0 rgba(2, 12, 16, 0.9);
+}
+
+html.fdc-enhanced #s-fame #fame-path {
+    color: rgba(255, 217, 120, 0.9);
+    text-shadow: 0 1px 0 rgba(2, 12, 16, 0.9);
+}
+
+html.fdc-enhanced #s-fame #fame-notice {
+    color: rgba(124, 242, 232, 0.9);
+    text-shadow: 0 1px 0 rgba(2, 12, 16, 0.88);
+}
+
+html.fdc-enhanced.fdc-pulse #s-fame .fame-detail,
+html.fdc-enhanced.fdc-pulse #s-fame #fame-legend {
+    animation: fdcDetailGleam 0.46s ease-out both;
+}
+
+@keyframes fdcDetailGleam {
+    0% {
+        box-shadow:
+            0 0 22px rgba(124, 242, 232, 0.72),
+            0 0 34px rgba(255, 217, 120, 0.5);
+        text-shadow: 0 0 12px rgba(255, 217, 120, 0.85);
+    }
+    100% {
+        box-shadow:
+            0 6px 20px rgba(2, 12, 16, 0.56),
+            inset 0 1px 0 rgba(255, 217, 120, 0.16);
+        text-shadow: 0 1px 0 rgba(2, 12, 16, 0.9);
+    }
+}
+
+html.user-reduced-motion.fdc-enhanced.fdc-pulse #s-fame .fame-detail,
+html.user-reduced-motion.fdc-enhanced.fdc-pulse #s-fame #fame-legend {
+    animation: none !important;
+}
