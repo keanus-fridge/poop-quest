@@ -1,0 +1,42 @@
+/* Wave CDXLI (441!) — Map Bestiary Sheen & Route Header Cinema (zero-shift!) */
+
+html.mbbc-enhanced #s-map .map-hdr h2 {
+    color: #fff6ee;
+    text-shadow: 0 0 12px rgba(255, 155, 115, 0.3);
+}
+
+html.mbbc-enhanced #s-map .map-bestiary {
+    border-color: rgba(255, 155, 115, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 224, 130, 0.14);
+}
+
+html.mbbc-enhanced #s-map .map-route-brief {
+    border-color: rgba(255, 155, 115, 0.28);
+}
+
+html.mbbc-enhanced #s-map .map-run-kit {
+    border-color: rgba(255, 224, 130, 0.3);
+}
+
+html.mbbc-enhanced.mbbc-pulse #s-map .map-bestiary,
+html.mbbc-enhanced.mbbc-pulse #s-map .map-hdr h2 {
+    animation: mbbcMapGleam 0.46s ease-out both;
+}
+
+@keyframes mbbcMapGleam {
+    0% {
+        border-color: rgba(255, 224, 130, 0.92);
+        box-shadow: 0 0 18px rgba(255, 155, 115, 0.54);
+        text-shadow: 0 0 16px rgba(255, 224, 130, 0.68);
+    }
+    100% {
+        border-color: rgba(255, 155, 115, 0.42);
+        box-shadow: inset 0 1px 0 rgba(255, 224, 130, 0.14);
+        text-shadow: 0 0 12px rgba(255, 155, 115, 0.3);
+    }
+}
+
+html.user-reduced-motion.mbbc-enhanced.mbbc-pulse #s-map .map-bestiary,
+html.user-reduced-motion.mbbc-enhanced.mbbc-pulse #s-map .map-hdr h2 {
+    animation: none !important;
+}

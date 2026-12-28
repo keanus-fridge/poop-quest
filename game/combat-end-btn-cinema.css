@@ -1,0 +1,40 @@
+/* Wave CDXLIII (443!) — Combat End-Turn, HUD Label & Status Rim Cinema (zero-shift!) */
+
+html.cebc-enhanced #s-fight .btn-end {
+    border-color: rgba(255, 224, 130, 0.62);
+    box-shadow: 0 0 14px rgba(255, 155, 115, 0.24);
+}
+
+html.cebc-enhanced #s-fight .hud-lbl {
+    border-color: rgba(255, 155, 115, 0.38);
+    text-shadow: 0 0 8px rgba(255, 224, 130, 0.26);
+}
+
+html.cebc-enhanced #s-fight .status-icons {
+    filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.22));
+}
+
+html.cebc-enhanced #s-fight .f-status {
+    border-color: rgba(255, 155, 115, 0.24);
+}
+
+html.cebc-enhanced.cebc-pulse #s-fight .btn-end,
+html.cebc-enhanced.cebc-pulse #s-fight .hud-lbl {
+    animation: cebcEndGleam 0.46s ease-out both;
+}
+
+@keyframes cebcEndGleam {
+    0% {
+        border-color: rgba(255, 246, 238, 0.94);
+        box-shadow: 0 0 22px rgba(255, 155, 115, 0.62);
+    }
+    100% {
+        border-color: rgba(255, 224, 130, 0.62);
+        box-shadow: 0 0 14px rgba(255, 155, 115, 0.24);
+    }
+}
+
+html.user-reduced-motion.cebc-enhanced.cebc-pulse #s-fight .btn-end,
+html.user-reduced-motion.cebc-enhanced.cebc-pulse #s-fight .hud-lbl {
+    animation: none !important;
+}

@@ -1,0 +1,38 @@
+/* Wave CDXLII (442!) — Corridor Depth Glow & Scouter Label Cinema (zero-shift!) */
+
+html.cblc-enhanced #s-corridor .corr-bg-far {
+    filter: drop-shadow(0 0 10px rgba(255, 155, 115, 0.16));
+}
+
+html.cblc-enhanced #s-corridor .corr-bg-mid {
+    filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.16));
+}
+
+html.cblc-enhanced #s-corridor .scouter-lbl {
+    color: #ffe082;
+    text-shadow: 0 0 8px rgba(255, 155, 115, 0.34);
+}
+
+html.cblc-enhanced #s-corridor .ci-txt {
+    color: #fff6ee;
+    text-shadow: 0 0 8px rgba(255, 224, 130, 0.26);
+}
+
+html.cblc-enhanced.cblc-pulse #s-corridor .scouter-lbl,
+html.cblc-enhanced.cblc-pulse #s-corridor .ci-txt {
+    animation: cblcLayerGleam 0.46s ease-out both;
+}
+
+@keyframes cblcLayerGleam {
+    0% {
+        text-shadow: 0 0 18px rgba(255, 224, 130, 0.72), 0 0 10px rgba(255, 155, 115, 0.62);
+    }
+    100% {
+        text-shadow: 0 0 8px rgba(255, 155, 115, 0.34);
+    }
+}
+
+html.user-reduced-motion.cblc-enhanced.cblc-pulse #s-corridor .scouter-lbl,
+html.user-reduced-motion.cblc-enhanced.cblc-pulse #s-corridor .ci-txt {
+    animation: none !important;
+}
