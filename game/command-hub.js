@@ -90,6 +90,7 @@
         { id: 'epoch20_countdown_396', cat: 'progression', icon: '🔥', name: '396/400 Systems (99%!) · Wave 444 · 98 Acts', desc: 'Act XCVIII · Only 4 to 400 Systems & 2 Acts to Act C (100!), 415 Waves, 209 Modes & Vermilion-Gold PNG', run: () => Epoch20Countdown396?.openModal?.() },
         { id: 'vanguard_400_hub', cat: 'progression', icon: '👑', name: '400/400 Systems Crown (100%!) · 99 Acts', desc: 'Act XCIX · 400 LIVE SYSTEMS CROWNED!, Only 1 Act to Act C (100!), 419 Waves, 212 Modes & Starlight-Gold PNG', run: () => Vanguard400Hub?.openModal?.() },
         { id: 'epoch20_finale_100', cat: 'progression', icon: '💎', name: '100-Act Centennial · 20/20 Epochs · 404 Systems', desc: 'ACT C GRAND FINALE · 20/20 Epochs Sealed (I–XX ✓), 423 Giga-Waves (420+!), 404 Systems (215 Modes!) & Diamond-Gold PNG', run: () => Epoch20Finale100?.openModal?.() },
+        { id: 'epoch21_season3_vanguard', cat: 'progression', icon: '🚀', name: 'Season III · Epoch XXI · 408/420 Systems', desc: 'Act CI (101!) · Season III Launch, 105 Prog Crowned!, Wave 456 (CDLVI!), 427 Waves, 218 Modes & Aurora-Cyan PNG', run: () => Epoch21Season3Vanguard?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -417,7 +418,10 @@
         { id: 'combat_mid_rail_cinema', cat: 'modes', icon: '⚔️', name: 'Combat Mid-Rail, Bar Wrap & Fbox Top Rim Cinema', desc: 'Zero-Shift Starlight-Gold Rim on .f-mid, .pr-bar-wrap, .hp-bar-wrap & .fbox-top', run: () => { CombatMidRailCinema?.pulseMidRail?.(); Vanguard400Hub?.openModal?.(); } },
         { id: 'combat_centennial_seal_cinema', cat: 'modes', icon: '🏆', name: '420th-Wave Centennial Seal & Hall Frame Cinema', desc: '420th Giga-Wave! Zero-Shift Diamond-Gold Seal on .hall-frame, .bristol-hdr, .bristol-lbl & .pr-lbl-l', run: () => { CombatCentennialSealCinema?.pulseCentennialSeal?.(); Epoch20Finale100?.openModal?.(); } },
         { id: 'house_ritual_copy_cinema', cat: 'modes', icon: '🏠', name: 'House Ritual Sheen & Readyline Cinema', desc: 'Centennial Sun-Gold Polish Across .ritual-btn-icon, .ritual-btn-arrow, .sb-card-status & .house-readyline', run: () => { HouseRitualCopyCinema?.pulseRitualCopy?.(); Epoch20Finale100?.openModal?.(); } },
-        { id: 'breach_choice_panel_cinema', cat: 'modes', icon: '⚔️', name: 'Breach Choice Halo & Panel Kicker Cinema', desc: 'Prism-Diamond Glow Across .b-choice-head, .b-panel-kicker, .b-companion-line & .b-top', run: () => { BreachChoicePanelCinema?.pulseBreachChoice?.(); Epoch20Finale100?.openModal?.(); } }
+        { id: 'breach_choice_panel_cinema', cat: 'modes', icon: '⚔️', name: 'Breach Choice Halo & Panel Kicker Cinema', desc: 'Prism-Diamond Glow Across .b-choice-head, .b-panel-kicker, .b-companion-line & .b-top', run: () => { BreachChoicePanelCinema?.pulseBreachChoice?.(); Epoch20Finale100?.openModal?.(); } },
+        { id: 'title_throne_btn_cinema', cat: 'modes', icon: '👑', name: 'Title Throne, Settings & Tide Buttons Cinema', desc: 'Aurora-Cyan Glow Across .throne-title-button, .title-settings-button, #tide-modes & #continue-run', run: () => { TitleThroneBtnCinema?.pulseTitleThrone?.(); Epoch21Season3Vanguard?.openModal?.(); } },
+        { id: 'house_hud_acts_cinema', cat: 'modes', icon: '🏠', name: 'House HUD Sheen & Progress Grade Cinema', desc: 'Cobalt-Gold Glow Across #hs-hud, #hs-hud-title, #sb-progress-fill & #sb-progress-grade', run: () => { HouseHudActsCinema?.pulseHouseHud?.(); Epoch21Season3Vanguard?.openModal?.(); } },
+        { id: 'combat_duel_btn_cinema', cat: 'modes', icon: '⚔️', name: 'Combat Duel, Log, Settings & Energy Rim Cinema', desc: 'Zero-Shift Aurora-Cyan Rim on #duel-btn, #open-battle-log, .combat-settings-btn & #chip-nrg', run: () => { CombatDuelBtnCinema?.pulseDuelBtn?.(); Epoch21Season3Vanguard?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -492,7 +496,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 ACT C: 100-Act Centennial Finale · 20/20 Epochs [I–XX ✓] · 423 Waves [420+!] · 404 Systems [215 Modes!] · 215/215 QA!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Season III · Epoch XXI · Act CI [101!] · 408/420 Systems [97.1%!] · 427 Waves · 218 Modes · 220/220 QA!)`;
         },
 
         openModal(cat = 'all') {

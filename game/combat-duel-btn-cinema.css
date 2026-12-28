@@ -1,0 +1,41 @@
+/* Wave CDLV (455!) — Combat Duel, Log, Settings & Energy Rim Cinema (zero-shift!) */
+
+html.cdbc-enhanced #s-fight #duel-btn {
+    border-color: rgba(94, 242, 230, 0.46);
+    box-shadow: inset 0 1px 0 rgba(255, 217, 120, 0.14);
+}
+
+html.cdbc-enhanced #s-fight #open-battle-log {
+    border-color: rgba(94, 242, 230, 0.42);
+    color: #edfffd;
+}
+
+html.cdbc-enhanced #s-fight .combat-settings-btn {
+    border-color: rgba(255, 217, 120, 0.44);
+}
+
+html.cdbc-enhanced #s-fight #chip-nrg {
+    border-color: rgba(94, 242, 230, 0.56);
+    box-shadow: 0 0 12px rgba(94, 242, 230, 0.28);
+}
+
+html.cdbc-enhanced.cdbc-pulse #s-fight #duel-btn,
+html.cdbc-enhanced.cdbc-pulse #s-fight #chip-nrg {
+    animation: cdbcDuelGleam 0.46s ease-out both;
+}
+
+@keyframes cdbcDuelGleam {
+    0% {
+        border-color: rgba(255, 217, 120, 0.94);
+        box-shadow: 0 0 22px rgba(94, 242, 230, 0.62);
+    }
+    100% {
+        border-color: rgba(94, 242, 230, 0.56);
+        box-shadow: 0 0 12px rgba(94, 242, 230, 0.28);
+    }
+}
+
+html.user-reduced-motion.cdbc-enhanced.cdbc-pulse #s-fight #duel-btn,
+html.user-reduced-motion.cdbc-enhanced.cdbc-pulse #s-fight #chip-nrg {
+    animation: none !important;
+}
