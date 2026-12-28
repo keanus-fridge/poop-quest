@@ -1,0 +1,46 @@
+/* Wave CCCXC (390!) — Hall of Fame Book Title Cinema (zero-shift!) */
+
+html.fbc-enhanced #s-fame #fame-title {
+    color: #eef6ff;
+    text-shadow:
+        0 0 14px rgba(180, 212, 255, 0.38),
+        0 2px 0 rgba(6, 9, 16, 0.94);
+}
+
+html.fbc-enhanced #s-fame #fame-count {
+    color: #ffe084;
+    text-shadow: 0 0 8px rgba(255, 224, 132, 0.42);
+}
+
+html.fbc-enhanced #s-fame #fame-keys {
+    color: rgba(180, 212, 255, 0.88);
+    text-shadow: 0 1px 0 rgba(6, 9, 16, 0.9);
+}
+
+html.fbc-enhanced #s-fame #museum-note {
+    color: rgba(238, 246, 255, 0.9);
+    text-shadow: 0 1px 0 rgba(6, 9, 16, 0.88);
+}
+
+html.fbc-enhanced.fbc-pulse #s-fame #fame-title,
+html.fbc-enhanced.fbc-pulse #s-fame #fame-count {
+    animation: fbcBookGleam 0.46s ease-out both;
+}
+
+@keyframes fbcBookGleam {
+    0% {
+        text-shadow:
+            0 0 22px rgba(180, 212, 255, 0.92),
+            0 0 36px rgba(255, 224, 132, 0.68);
+    }
+    100% {
+        text-shadow:
+            0 0 14px rgba(180, 212, 255, 0.38),
+            0 2px 0 rgba(6, 9, 16, 0.94);
+    }
+}
+
+html.user-reduced-motion.fbc-enhanced.fbc-pulse #s-fame #fame-title,
+html.user-reduced-motion.fbc-enhanced.fbc-pulse #s-fame #fame-count {
+    animation: none !important;
+}

@@ -1,0 +1,45 @@
+/* Wave CCCLXXXIX (389! · 360th GIGA-WAVE!) — Combat Bar & Track Rail Cinema (zero-shift!) */
+
+html.btic-enhanced #s-fight .fbox-top {
+    border-color: rgba(180, 212, 255, 0.28);
+    text-shadow: 0 1px 0 rgba(6, 9, 16, 0.9);
+}
+
+html.btic-enhanced #s-fight .hp-bar-wrap {
+    border-color: rgba(255, 224, 132, 0.36);
+    box-shadow:
+        0 0 10px rgba(44, 56, 78, 0.44),
+        inset 0 1px 0 rgba(238, 246, 255, 0.16);
+}
+
+html.btic-enhanced #s-fight .pr-bar-wrap,
+html.btic-enhanced #s-fight .bristol-track-wrap {
+    border-color: rgba(180, 212, 255, 0.34);
+    box-shadow:
+        0 0 8px rgba(44, 56, 78, 0.36),
+        inset 0 1px 0 rgba(238, 246, 255, 0.14);
+}
+
+html.btic-enhanced.btic-pulse #s-fight .hp-bar-wrap,
+html.btic-enhanced.btic-pulse #s-fight .bristol-track-wrap {
+    animation: bticRailGleam 0.46s ease-out both;
+}
+
+@keyframes bticRailGleam {
+    0% {
+        box-shadow:
+            0 0 18px rgba(255, 224, 132, 0.72),
+            0 0 28px rgba(180, 212, 255, 0.48),
+            inset 0 1px 0 rgba(238, 246, 255, 0.36);
+    }
+    100% {
+        box-shadow:
+            0 0 10px rgba(44, 56, 78, 0.44),
+            inset 0 1px 0 rgba(238, 246, 255, 0.16);
+    }
+}
+
+html.user-reduced-motion.btic-enhanced.btic-pulse #s-fight .hp-bar-wrap,
+html.user-reduced-motion.btic-enhanced.btic-pulse #s-fight .bristol-track-wrap {
+    animation: none !important;
+}
