@@ -1,0 +1,240 @@
+/* Wave CDXXXVI (436!) — 🚀 EPOCH XX LAUNCH VANGUARD (100 Prog · 388/400 Systems) */
+
+#game-popover:has(.e20v-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e20v-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #f0faff;
+}
+
+.e20v-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(156, 228, 255, 0.82);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(156, 228, 255, 0.22), transparent 58%),
+        linear-gradient(135deg, rgba(15, 53, 87, 0.96), rgba(2, 9, 18, 0.97));
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.56), 0 0 22px rgba(156, 228, 255, 0.2);
+}
+
+.e20v-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #9ce4ff;
+    margin-bottom: 2px;
+}
+
+.e20v-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #f0faff;
+}
+
+.e20v-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #bde2f5;
+}
+
+.e20v-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.e20v-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.e20v-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #145896, #9ce4ff, #ffe28a);
+}
+
+.e20v-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #ffe28a;
+    white-space: nowrap;
+}
+
+.e20v-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.e20v-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(156, 228, 255, 0.44);
+    background: rgba(6, 26, 46, 0.94);
+    text-align: center;
+}
+
+.e20v-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffe28a;
+}
+
+.e20v-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9ce4ff;
+}
+
+.e20v-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.e20v-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 226, 138, 0.36);
+    background: rgba(4, 18, 32, 0.92);
+}
+
+.e20v-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffe28a;
+}
+
+.e20v-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.e20v-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(156, 228, 255, 0.28);
+    background: rgba(12, 42, 70, 0.88);
+    font-size: 10.5px;
+    color: #f0faff;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.e20v-domains b {
+    color: #ffe28a;
+}
+
+.e20v-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.e20v-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(156, 228, 255, 0.48);
+    background: rgba(14, 48, 80, 0.92);
+    color: #f0faff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.e20v-pill:hover {
+    border-color: #ffe28a;
+}
+
+.e20v-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.e20v-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(240, 250, 255, 0.94);
+    background: linear-gradient(135deg, #9ce4ff, #ffe28a);
+    color: #051c33;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.e20v-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(156, 228, 255, 0.48);
+    background: rgba(10, 36, 62, 0.94);
+    color: #ffe28a;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.e20v-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.e20v-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(156, 228, 255, 0.28);
+    background: rgba(5, 20, 36, 0.88);
+    color: #f0faff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.e20v-link:hover {
+    border-color: rgba(255, 226, 138, 0.8);
+    background: rgba(16, 50, 84, 0.94);
+}
+
+.e20v-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e20v-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffe28a;
+}
+
+.e20v-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #9bc4de;
+}

@@ -1,0 +1,40 @@
+/* Wave CDXXXIV (434!) — Corridor Throne Glow & Vault Depth Cinema (zero-shift!) */
+
+html.ctgc-enhanced #s-corridor .vault-depth {
+    filter: drop-shadow(0 0 12px rgba(156, 228, 255, 0.2));
+}
+
+html.ctgc-enhanced #s-corridor .ledge-art {
+    filter: drop-shadow(0 0 8px rgba(245, 189, 66, 0.24));
+}
+
+html.ctgc-enhanced #s-corridor .corr-interact-hud {
+    border-color: rgba(156, 228, 255, 0.44);
+    box-shadow: 0 6px 18px rgba(2, 9, 18, 0.5);
+}
+
+html.ctgc-enhanced #s-corridor .ci-btn {
+    border-color: rgba(255, 226, 138, 0.62);
+    color: #ffe28a;
+}
+
+html.ctgc-enhanced.ctgc-pulse #s-corridor .corr-interact-hud,
+html.ctgc-enhanced.ctgc-pulse #s-corridor .ci-btn {
+    animation: ctgcThroneGleam 0.46s ease-out both;
+}
+
+@keyframes ctgcThroneGleam {
+    0% {
+        border-color: rgba(156, 228, 255, 0.92);
+        box-shadow: 0 0 22px rgba(156, 228, 255, 0.56);
+    }
+    100% {
+        border-color: rgba(156, 228, 255, 0.44);
+        box-shadow: 0 6px 18px rgba(2, 9, 18, 0.5);
+    }
+}
+
+html.user-reduced-motion.ctgc-enhanced.ctgc-pulse #s-corridor .corr-interact-hud,
+html.user-reduced-motion.ctgc-enhanced.ctgc-pulse #s-corridor .ci-btn {
+    animation: none !important;
+}

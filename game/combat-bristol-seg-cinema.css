@@ -1,0 +1,39 @@
+/* Wave CDXXXV (435!) — Bristol Segment, Morale & Chip Rim Cinema (zero-shift!) */
+
+html.cbsc-enhanced #s-fight .b-seg {
+    box-shadow: inset 0 1px 0 rgba(240, 250, 255, 0.14);
+}
+
+html.cbsc-enhanced #s-fight .bristol-gauge {
+    border-color: rgba(156, 228, 255, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 226, 138, 0.12);
+}
+
+html.cbsc-enhanced #s-fight .morale-display {
+    text-shadow: 0 0 8px rgba(156, 228, 255, 0.28);
+}
+
+html.cbsc-enhanced #s-fight .chip {
+    border-color: rgba(156, 228, 255, 0.34);
+}
+
+html.cbsc-enhanced.cbsc-pulse #s-fight .bristol-gauge,
+html.cbsc-enhanced.cbsc-pulse #s-fight .chip {
+    animation: cbscSegGleam 0.46s ease-out both;
+}
+
+@keyframes cbscSegGleam {
+    0% {
+        border-color: rgba(255, 226, 138, 0.88);
+        box-shadow: 0 0 18px rgba(156, 228, 255, 0.56);
+    }
+    100% {
+        border-color: rgba(156, 228, 255, 0.28);
+        box-shadow: inset 0 1px 0 rgba(255, 226, 138, 0.12);
+    }
+}
+
+html.user-reduced-motion.cbsc-enhanced.cbsc-pulse #s-fight .bristol-gauge,
+html.user-reduced-motion.cbsc-enhanced.cbsc-pulse #s-fight .chip {
+    animation: none !important;
+}

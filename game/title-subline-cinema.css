@@ -1,0 +1,45 @@
+/* Wave CDXXXIII (433!) — Title Subline, Eyebrow & Start CTA Cinema (zero-shift!) */
+
+html.tslc-enhanced #s-title .t-eye {
+    color: #9ce4ff;
+    text-shadow: 0 0 10px rgba(156, 228, 255, 0.42);
+}
+
+html.tslc-enhanced #s-title .t-sub {
+    color: #f0faff;
+    text-shadow: 0 0 10px rgba(15, 53, 87, 0.56);
+}
+
+html.tslc-enhanced #s-title .t-main {
+    filter: drop-shadow(0 0 18px rgba(156, 228, 255, 0.24));
+}
+
+html.tslc-enhanced #s-title #btn-start {
+    border-color: rgba(255, 226, 138, 0.8);
+    box-shadow: 0 0 22px rgba(245, 189, 66, 0.28);
+}
+
+html.tslc-enhanced.tslc-pulse #s-title .t-eye,
+html.tslc-enhanced.tslc-pulse #s-title .t-sub,
+html.tslc-enhanced.tslc-pulse #s-title #btn-start {
+    animation: tslcArcticGleam 0.46s ease-out both;
+}
+
+@keyframes tslcArcticGleam {
+    0% {
+        border-color: rgba(156, 228, 255, 0.94);
+        box-shadow: 0 0 26px rgba(156, 228, 255, 0.62);
+        text-shadow: 0 0 16px rgba(255, 226, 138, 0.86);
+    }
+    100% {
+        border-color: rgba(255, 226, 138, 0.8);
+        box-shadow: 0 0 22px rgba(245, 189, 66, 0.28);
+        text-shadow: 0 0 10px rgba(156, 228, 255, 0.42);
+    }
+}
+
+html.user-reduced-motion.tslc-enhanced.tslc-pulse #s-title .t-eye,
+html.user-reduced-motion.tslc-enhanced.tslc-pulse #s-title .t-sub,
+html.user-reduced-motion.tslc-enhanced.tslc-pulse #s-title #btn-start {
+    animation: none !important;
+}
