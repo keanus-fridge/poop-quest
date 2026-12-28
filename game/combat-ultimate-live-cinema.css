@@ -1,0 +1,38 @@
+/* Wave CDXV (415!) — Ultimate Stage Rim & Portrait Cinema (zero-shift!) */
+
+html.culc-enhanced #s-fight .f-stage-portrait {
+    filter: drop-shadow(0 0 12px rgba(154, 216, 255, 0.24));
+}
+
+html.culc-enhanced #s-fight #fight-warp {
+    box-shadow: inset 0 0 28px rgba(28, 43, 89, 0.26);
+}
+
+html.culc-enhanced #s-fight .fn-title {
+    color: #edf7ff;
+    text-shadow: 0 0 16px rgba(255, 207, 135, 0.56);
+}
+
+html.culc-enhanced #s-fight .fn-kicker {
+    color: #9ad8ff;
+    text-shadow: 0 0 10px rgba(154, 216, 255, 0.44);
+}
+
+html.culc-enhanced.culc-pulse #s-fight .fn-title,
+html.culc-enhanced.culc-pulse #s-fight .fn-kicker {
+    animation: culcUltimateGleam 0.46s ease-out both;
+}
+
+@keyframes culcUltimateGleam {
+    0% {
+        text-shadow: 0 0 22px rgba(255, 207, 135, 0.9);
+    }
+    100% {
+        text-shadow: 0 0 16px rgba(255, 207, 135, 0.56);
+    }
+}
+
+html.user-reduced-motion.culc-enhanced.culc-pulse #s-fight .fn-title,
+html.user-reduced-motion.culc-enhanced.culc-pulse #s-fight .fn-kicker {
+    animation: none !important;
+}

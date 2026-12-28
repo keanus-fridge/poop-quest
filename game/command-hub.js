@@ -80,6 +80,7 @@
         { id: 'epoch18_countdown_356', cat: 'progression', icon: '🔥', name: '356/360 Systems · 375 Waves (3/4 to 500!)', desc: 'Act LXXXVIII · 98.9% to 360° (Only 4 Left!), 375 Giga-Waves, 179 Modes (1 to 180!) & Obsidian-Garnet PNG', run: () => Epoch18Countdown356?.openModal?.() },
         { id: 'vanguard_360_hub', cat: 'progression', icon: '👑', name: '360/360 Systems Crown · 182 Modes (180+!)', desc: 'Act LXXXIX · Full-Circle 360 Live Systems Crowned (100%!), 182 Modes, 379 Waves (1 to 380!) & Sapphire PNG', run: () => Vanguard360Hub?.openModal?.() },
         { id: 'epoch18_finale_90', cat: 'progression', icon: '💎', name: '90-Act Jubilee · 18 Epochs · 364 Systems', desc: 'Act XC · 18/18 Epochs Sealed (I–XVIII ✓), 383 Giga-Waves (380+!), 185 Modes & Jade-Champagne PNG', run: () => Epoch18Finale90?.openModal?.() },
+        { id: 'epoch19_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XIX · 95 Prog · 368/380 Systems', desc: 'Act XCI · 95 Prog Crowned!, 387/400 Giga-Waves, Only 9 Acts to Act C (100!), 188 Modes & Cobalt-Copper PNG', run: () => Epoch19Vanguard?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -377,7 +378,10 @@
         { id: 'combat_victory_loot_cinema', cat: 'modes', icon: '🏆', name: 'Combat Victory Loot Rim Cinema', desc: 'Zero-Shift Sovereign-Gold Halo on .victory-title, .victory-loot, .f-layout & .bristol-desc-wrap', run: () => { CombatVictoryLootCinema?.pulseVictoryLoot?.(); Vanguard360Hub?.openModal?.(); } },
         { id: 'combat_endgame_rail_cinema', cat: 'modes', icon: '⚔️', name: 'Combat Endgame Rail & Sigil Cinema', desc: '380th Giga-Wave! Zero-Shift Jade-Gold Rim on #btn-pounce, .pile-counters, .f-stage-sigil & .f-stage-clash', run: () => { CombatEndgameRailCinema?.pulseEndgameRail?.(); Epoch18Finale90?.openModal?.(); } },
         { id: 'breach_weapons_grid_cinema', cat: 'modes', icon: '🗡️', name: 'Breach Weapons Grid & Choice Halo Cinema', desc: 'Zero-Shift Moonstone-Mint Framing Across .b-choice-section, #b-weapons, #b-shared-note & .b-sub', run: () => { BreachWeaponsGridCinema?.pulseWeaponsGrid?.(); Epoch18Finale90?.openModal?.(); } },
-        { id: 'result_wrap_plaque_cinema', cat: 'modes', icon: '🏆', name: 'Result Plaque & Fame Wrap Cinema', desc: 'Champagne-Gold Halo Across .result-wrap, #res-score, #chronicle-title & .fame-wrap', run: () => { ResultWrapPlaqueCinema?.pulseResultPlaque?.(); Epoch18Finale90?.openModal?.(); } }
+        { id: 'result_wrap_plaque_cinema', cat: 'modes', icon: '🏆', name: 'Result Plaque & Fame Wrap Cinema', desc: 'Champagne-Gold Halo Across .result-wrap, #res-score, #chronicle-title & .fame-wrap', run: () => { ResultWrapPlaqueCinema?.pulseResultPlaque?.(); Epoch18Finale90?.openModal?.(); } },
+        { id: 'homecoming_seal_cinema', cat: 'modes', icon: '🌅', name: 'Homecoming Seal Halo & Epilogue Cinema', desc: 'Cobalt-Copper Framing Across #pq-homecoming .pqh-frame, .pqh-kicker, #pq-homecoming-title & #pqh-next', run: () => { HomecomingSealCinema?.pulseHomecomingSeal?.(); Epoch19Vanguard?.openModal?.(); } },
+        { id: 'corridor_world_rail_cinema', cat: 'modes', icon: '🚪', name: 'Corridor World Rail & Zone Label Cinema', desc: 'Zero-Shift Celestial-Copper Rim Across .corr-world, .corr-floor, .corr-ceiling & #corr-zone-lbl', run: () => { CorridorWorldRailCinema?.pulseCorridorRail?.(); Epoch19Vanguard?.openModal?.(); } },
+        { id: 'combat_ultimate_live_cinema', cat: 'modes', icon: '⚡', name: 'Ultimate Stage Rim & Portrait Cinema', desc: 'Zero-Shift Cobalt-Copper Halo on .f-stage-portrait, #fight-warp, .fn-title & .fn-kicker', run: () => { CombatUltimateLiveCinema?.pulseUltimateStage?.(); Epoch19Vanguard?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -452,7 +456,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 90-Act Jubilee · 18/18 Epochs [I–XVIII ✓] · 383 Giga-Waves · 364 Systems [185 Modes!]!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Epoch XIX · 95 Prog · 368/380 Systems [96.8%!] · 387 Waves · Wave 416 · 91 Acts!)`;
         },
 
         openModal(cat = 'all') {

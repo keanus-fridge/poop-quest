@@ -1,0 +1,50 @@
+/* Wave CDXIII (413!) — Homecoming Seal Halo & Epilogue CTA Cinema (zero-shift!) */
+
+html.hosc-enhanced #pq-homecoming .pqh-frame {
+    border-color: rgba(154, 216, 255, 0.44);
+    box-shadow:
+        0 10px 28px rgba(4, 7, 18, 0.56),
+        inset 0 0 20px rgba(235, 149, 72, 0.16);
+}
+
+html.hosc-enhanced #pq-homecoming .pqh-kicker {
+    color: #9ad8ff;
+    text-shadow: 0 0 10px rgba(154, 216, 255, 0.42);
+}
+
+html.hosc-enhanced #pq-homecoming #pq-homecoming-title {
+    color: #edf7ff;
+    text-shadow: 0 0 14px rgba(255, 207, 135, 0.36);
+}
+
+html.hosc-enhanced #pq-homecoming #pqh-next {
+    border-color: rgba(255, 207, 135, 0.58);
+    box-shadow: 0 4px 14px rgba(235, 149, 72, 0.28);
+}
+
+html.hosc-enhanced.hosc-pulse #pq-homecoming .pqh-frame,
+html.hosc-enhanced.hosc-pulse #pq-homecoming .pqh-kicker,
+html.hosc-enhanced.hosc-pulse #pq-homecoming #pq-homecoming-title,
+html.hosc-enhanced.hosc-pulse #pq-homecoming #pqh-next {
+    animation: hoscCopperGleam 0.46s ease-out both;
+}
+
+@keyframes hoscCopperGleam {
+    0% {
+        border-color: rgba(255, 207, 135, 0.9);
+        box-shadow: 0 0 22px rgba(154, 216, 255, 0.56);
+        text-shadow: 0 0 16px rgba(255, 207, 135, 0.86);
+    }
+    100% {
+        border-color: rgba(154, 216, 255, 0.44);
+        box-shadow: 0 10px 28px rgba(4, 7, 18, 0.56);
+        text-shadow: 0 0 10px rgba(154, 216, 255, 0.42);
+    }
+}
+
+html.user-reduced-motion.hosc-enhanced.hosc-pulse #pq-homecoming .pqh-frame,
+html.user-reduced-motion.hosc-enhanced.hosc-pulse #pq-homecoming .pqh-kicker,
+html.user-reduced-motion.hosc-enhanced.hosc-pulse #pq-homecoming #pq-homecoming-title,
+html.user-reduced-motion.hosc-enhanced.hosc-pulse #pq-homecoming #pqh-next {
+    animation: none !important;
+}
