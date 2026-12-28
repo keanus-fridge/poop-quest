@@ -1,0 +1,51 @@
+/* Wave CCCLXXVII (377!) — Breach Descent Heading Cinema (zero-shift!) */
+
+html.bhc-enhanced #s-breach .b-top {
+    color: #ffd97d;
+    text-shadow: 0 0 14px rgba(124, 232, 255, 0.56);
+}
+
+html.bhc-enhanced #s-breach #b-dim {
+    color: rgba(124, 232, 255, 0.92);
+    text-shadow: 0 1px 0 rgba(3, 8, 22, 0.92);
+}
+
+html.bhc-enhanced #s-breach .b-title {
+    color: #eef9ff;
+    text-shadow:
+        0 0 18px rgba(124, 232, 255, 0.36),
+        0 2px 0 rgba(3, 8, 22, 0.92);
+}
+
+html.bhc-enhanced #s-breach .b-sub {
+    color: rgba(255, 217, 125, 0.9);
+    text-shadow: 0 1px 0 rgba(3, 8, 22, 0.92);
+}
+
+html.bhc-enhanced #s-breach #breach-flav {
+    color: rgba(218, 236, 255, 0.92);
+    text-shadow: 0 1px 0 rgba(3, 8, 22, 0.85);
+}
+
+html.bhc-enhanced.bhc-pulse #s-breach .b-title,
+html.bhc-enhanced.bhc-pulse #s-breach .b-top {
+    animation: bhcHeadingGleam 0.46s ease-out both;
+}
+
+@keyframes bhcHeadingGleam {
+    0% {
+        text-shadow:
+            0 0 24px rgba(124, 232, 255, 0.92),
+            0 0 38px rgba(255, 217, 125, 0.68);
+    }
+    100% {
+        text-shadow:
+            0 0 18px rgba(124, 232, 255, 0.36),
+            0 2px 0 rgba(3, 8, 22, 0.92);
+    }
+}
+
+html.user-reduced-motion.bhc-enhanced.bhc-pulse #s-breach .b-title,
+html.user-reduced-motion.bhc-enhanced.bhc-pulse #s-breach .b-top {
+    animation: none !important;
+}

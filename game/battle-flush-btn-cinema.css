@@ -1,0 +1,43 @@
+/* Wave CCCLXXIX (379! · 350th GIGA-WAVE!) — Sacred Flush Action Rail Cinema (zero-shift!) */
+
+html.bfbc-enhanced #s-fight .f-actions {
+    border-color: rgba(124, 232, 255, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 217, 125, 0.14);
+}
+
+html.bfbc-enhanced #s-fight #btn-flush:not(:disabled) {
+    border-color: rgba(255, 217, 125, 0.82);
+    box-shadow:
+        0 0 16px rgba(124, 232, 255, 0.42),
+        0 0 26px rgba(255, 217, 125, 0.32);
+    text-shadow: 0 1px 0 rgba(3, 8, 22, 0.8);
+}
+
+html.bfbc-enhanced #s-fight #victory-continue {
+    border-color: rgba(255, 217, 125, 0.86);
+    box-shadow:
+        0 0 18px rgba(124, 232, 255, 0.34),
+        0 0 28px rgba(255, 217, 125, 0.26);
+}
+
+html.bfbc-enhanced.bfbc-pulse #s-fight .f-actions,
+html.bfbc-enhanced.bfbc-pulse #s-fight #victory-continue {
+    animation: bfbcFlushGleam 0.46s ease-out both;
+}
+
+@keyframes bfbcFlushGleam {
+    0% {
+        box-shadow:
+            0 0 24px rgba(255, 217, 125, 0.72),
+            0 0 36px rgba(124, 232, 255, 0.56),
+            inset 0 1px 0 rgba(238, 249, 255, 0.4);
+    }
+    100% {
+        box-shadow: inset 0 1px 0 rgba(255, 217, 125, 0.14);
+    }
+}
+
+html.user-reduced-motion.bfbc-enhanced.bfbc-pulse #s-fight .f-actions,
+html.user-reduced-motion.bfbc-enhanced.bfbc-pulse #s-fight #victory-continue {
+    animation: none !important;
+}
