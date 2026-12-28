@@ -1,0 +1,40 @@
+/* Wave CDXXXIX (439!) — Combat Pile Chips, Log & Turn Rim Cinema (zero-shift!) */
+
+html.cpcc-enhanced #s-fight .pile-chip.draw {
+    border-color: rgba(142, 242, 196, 0.44);
+    box-shadow: inset 0 1px 0 rgba(247, 255, 249, 0.14);
+}
+
+html.cpcc-enhanced #s-fight .pile-chip.disc {
+    border-color: rgba(247, 207, 114, 0.42);
+    box-shadow: inset 0 1px 0 rgba(247, 207, 114, 0.14);
+}
+
+html.cpcc-enhanced #s-fight #log-entries {
+    border-color: rgba(142, 242, 196, 0.22);
+}
+
+html.cpcc-enhanced #s-fight .hud-turn {
+    text-shadow: 0 0 10px rgba(247, 207, 114, 0.34);
+}
+
+html.cpcc-enhanced.cpcc-pulse #s-fight .pile-chip.draw,
+html.cpcc-enhanced.cpcc-pulse #s-fight .pile-chip.disc {
+    animation: cpccPileGleam 0.46s ease-out both;
+}
+
+@keyframes cpccPileGleam {
+    0% {
+        border-color: rgba(247, 207, 114, 0.92);
+        box-shadow: 0 0 18px rgba(142, 242, 196, 0.56);
+    }
+    100% {
+        border-color: rgba(142, 242, 196, 0.44);
+        box-shadow: inset 0 1px 0 rgba(247, 255, 249, 0.14);
+    }
+}
+
+html.user-reduced-motion.cpcc-enhanced.cpcc-pulse #s-fight .pile-chip.draw,
+html.user-reduced-motion.cpcc-enhanced.cpcc-pulse #s-fight .pile-chip.disc {
+    animation: none !important;
+}

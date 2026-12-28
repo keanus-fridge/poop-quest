@@ -1,0 +1,42 @@
+/* Wave CDXXXVII (437!) — House Exterior Aura & Progress Meta Cinema (zero-shift!) */
+
+html.hexc-enhanced #s-house .hs-exterior {
+    filter: drop-shadow(0 0 12px rgba(142, 242, 196, 0.16));
+}
+
+html.hexc-enhanced #s-house .hs-player-shadow {
+    filter: drop-shadow(0 0 8px rgba(247, 207, 114, 0.24));
+}
+
+html.hexc-enhanced #s-house .room-quick-bar {
+    border-color: rgba(142, 242, 196, 0.34);
+    box-shadow: 0 4px 16px rgba(4, 20, 13, 0.45);
+}
+
+html.hexc-enhanced #s-house .sb-progress-meta {
+    color: #d7f7e7;
+    text-shadow: 0 0 8px rgba(142, 242, 196, 0.22);
+}
+
+html.hexc-enhanced.hexc-pulse #s-house .room-quick-bar,
+html.hexc-enhanced.hexc-pulse #s-house .sb-progress-meta {
+    animation: hexcExteriorGleam 0.46s ease-out both;
+}
+
+@keyframes hexcExteriorGleam {
+    0% {
+        border-color: rgba(247, 207, 114, 0.9);
+        box-shadow: 0 0 20px rgba(142, 242, 196, 0.52);
+        text-shadow: 0 0 14px rgba(247, 207, 114, 0.62);
+    }
+    100% {
+        border-color: rgba(142, 242, 196, 0.34);
+        box-shadow: 0 4px 16px rgba(4, 20, 13, 0.45);
+        text-shadow: 0 0 8px rgba(142, 242, 196, 0.22);
+    }
+}
+
+html.user-reduced-motion.hexc-enhanced.hexc-pulse #s-house .room-quick-bar,
+html.user-reduced-motion.hexc-enhanced.hexc-pulse #s-house .sb-progress-meta {
+    animation: none !important;
+}

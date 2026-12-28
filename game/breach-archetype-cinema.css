@@ -1,0 +1,43 @@
+/* Wave CDXXXVIII (438!) — Breach Archetype Sheen & Ritual Grid Cinema (zero-shift!) */
+
+html.barc-enhanced #s-breach .b-ritual-grid {
+    border-color: rgba(142, 242, 196, 0.32);
+    box-shadow: inset 0 1px 0 rgba(247, 207, 114, 0.12);
+}
+
+html.barc-enhanced #s-breach .sb-arch-name {
+    color: #f7cf72;
+    text-shadow: 0 0 10px rgba(247, 207, 114, 0.32);
+}
+
+html.barc-enhanced #s-breach .sb-arch-tag {
+    border-color: rgba(142, 242, 196, 0.56);
+    color: #8ef2c4;
+}
+
+html.barc-enhanced #s-breach .sb-arch-desc {
+    color: #c8ead9;
+}
+
+html.barc-enhanced.barc-pulse #s-breach .sb-arch-name,
+html.barc-enhanced.barc-pulse #s-breach .sb-arch-tag {
+    animation: barcArchetypeGleam 0.46s ease-out both;
+}
+
+@keyframes barcArchetypeGleam {
+    0% {
+        border-color: rgba(247, 207, 114, 0.92);
+        box-shadow: 0 0 18px rgba(142, 242, 196, 0.5);
+        text-shadow: 0 0 16px rgba(247, 207, 114, 0.68);
+    }
+    100% {
+        border-color: rgba(142, 242, 196, 0.56);
+        box-shadow: none;
+        text-shadow: 0 0 10px rgba(247, 207, 114, 0.32);
+    }
+}
+
+html.user-reduced-motion.barc-enhanced.barc-pulse #s-breach .sb-arch-name,
+html.user-reduced-motion.barc-enhanced.barc-pulse #s-breach .sb-arch-tag {
+    animation: none !important;
+}

@@ -1,0 +1,240 @@
+/* Wave CDXL (440!) — 🌟 WAVE 440 HALL & 200/200 QA MILESTONE (392/400 Systems) */
+
+#game-popover:has(.e20w-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e20w-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #f7fff9;
+}
+
+.e20w-hero {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(142, 242, 196, 0.82);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(142, 242, 196, 0.2), transparent 58%),
+        linear-gradient(135deg, rgba(13, 56, 38, 0.96), rgba(2, 11, 7, 0.97));
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.56), 0 0 22px rgba(142, 242, 196, 0.18);
+}
+
+.e20w-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #8ef2c4;
+    margin-bottom: 2px;
+}
+
+.e20w-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #f7fff9;
+}
+
+.e20w-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #c8ead9;
+}
+
+.e20w-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.e20w-progress .track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.e20w-progress .track > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #126b46, #8ef2c4, #f7cf72);
+}
+
+.e20w-progress span {
+    font: 700 11px/1 "JetBrains Mono", monospace;
+    color: #f7cf72;
+    white-space: nowrap;
+}
+
+.e20w-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.e20w-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(142, 242, 196, 0.44);
+    background: rgba(6, 32, 22, 0.94);
+    text-align: center;
+}
+
+.e20w-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #f7cf72;
+}
+
+.e20w-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #8ef2c4;
+}
+
+.e20w-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.e20w-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(247, 207, 114, 0.36);
+    background: rgba(4, 20, 13, 0.92);
+}
+
+.e20w-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f7cf72;
+}
+
+.e20w-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.e20w-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(142, 242, 196, 0.28);
+    background: rgba(11, 46, 31, 0.88);
+    font-size: 10.5px;
+    color: #f7fff9;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.e20w-domains b {
+    color: #f7cf72;
+}
+
+.e20w-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.e20w-pill {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(142, 242, 196, 0.48);
+    background: rgba(13, 52, 36, 0.92);
+    color: #f7fff9;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.e20w-pill:hover {
+    border-color: #f7cf72;
+}
+
+.e20w-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.e20w-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(247, 255, 249, 0.94);
+    background: linear-gradient(135deg, #8ef2c4, #f7cf72);
+    color: #041d13;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.e20w-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(142, 242, 196, 0.48);
+    background: rgba(10, 42, 29, 0.94);
+    color: #f7cf72;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.e20w-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.e20w-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(142, 242, 196, 0.28);
+    background: rgba(5, 24, 16, 0.88);
+    color: #f7fff9;
+    text-align: left;
+    cursor: pointer;
+}
+
+.e20w-link:hover {
+    border-color: rgba(247, 207, 114, 0.82);
+    background: rgba(15, 58, 40, 0.94);
+}
+
+.e20w-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e20w-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #f7cf72;
+}
+
+.e20w-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #a8d5be;
+}

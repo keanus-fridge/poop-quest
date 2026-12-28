@@ -86,6 +86,7 @@
         { id: 'vanguard_380_hub', cat: 'progression', icon: '👑', name: '380/380 Systems Crown · 399/400 Waves', desc: 'Act XCIV · 380 Live Systems Crowned (100%!), Only 1 Wave to 400 Giga-Waves!, 197 Modes & Royal-Amethyst PNG', run: () => Vanguard380Hub?.openModal?.() },
         { id: 'epoch19_finale_95', cat: 'progression', icon: '💎', name: '95-Act Jubilee · 400+ Waves · 200 Modes', desc: 'Act XCV · 19/19 Epochs Sealed (I–XIX ✓), 403 Giga-Waves (400+!), 200 Modes, 384 Systems & Ruby-Platinum PNG', run: () => Epoch19Finale95?.openModal?.() },
         { id: 'epoch20_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XX · 100 Prog · 388/400 Systems', desc: 'Act XCVI · 100 PROG CROWNED!, 407 Giga-Waves, Only 4 Acts to Act C (100!), 203 Modes & Arctic-Sapphire PNG', run: () => Epoch20Vanguard?.openModal?.() },
+        { id: 'epoch20_wave440_hall', cat: 'progression', icon: '🌟', name: 'Wave 440 (CDXL!) · 392/400 · 200 QA', desc: 'Act XCVII · 98.0% to 400 Systems (Only 8 Left!), 411 Waves, Only 3 Acts to Act C, 206 Modes & Bronze-Emerald PNG', run: () => Epoch20Wave440Hall?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -401,7 +402,10 @@
         { id: 'house_deck_preview_cinema', cat: 'modes', icon: '🏠', name: 'House Deck Preview & Party Copy Cinema', desc: 'Ruby-Platinum Polish Across .sb-stat, .sb-stat-num, .sb-progress-bar & .house-party-entry-copy', run: () => { HouseDeckPreviewCinema?.pulseDeckPreview?.(); Epoch19Finale95?.openModal?.(); } },
         { id: 'title_subline_cinema', cat: 'modes', icon: '✨', name: 'Title Subline, Eyebrow & Start CTA Cinema', desc: 'Arctic-Sapphire & Solar-Gold Glow Across .t-eye, .t-sub, .t-main & #btn-start', run: () => { TitleSublineCinema?.pulseTitleSubline?.(); Epoch20Vanguard?.openModal?.(); } },
         { id: 'corridor_throne_glow_cinema', cat: 'modes', icon: '🚪', name: 'Corridor Throne Glow & Vault Depth Cinema', desc: 'Zero-Shift Frost-Diamond Depth Across .vault-depth, .ledge-art, .corr-interact-hud & .ci-btn', run: () => { CorridorThroneGlowCinema?.pulseThroneGlow?.(); Epoch20Vanguard?.openModal?.(); } },
-        { id: 'combat_bristol_seg_cinema', cat: 'modes', icon: '🔥', name: 'Bristol Segment, Morale & Chip Rim Cinema', desc: 'Zero-Shift Arctic-Gold Rim on .b-seg, .bristol-gauge, .morale-display & .chip', run: () => { CombatBristolSegCinema?.pulseBristolSegs?.(); Epoch20Vanguard?.openModal?.(); } }
+        { id: 'combat_bristol_seg_cinema', cat: 'modes', icon: '🔥', name: 'Bristol Segment, Morale & Chip Rim Cinema', desc: 'Zero-Shift Arctic-Gold Rim on .b-seg, .bristol-gauge, .morale-display & .chip', run: () => { CombatBristolSegCinema?.pulseBristolSegs?.(); Epoch20Vanguard?.openModal?.(); } },
+        { id: 'house_exterior_cinema', cat: 'modes', icon: '🏠', name: 'House Exterior Aura & Progress Meta Cinema', desc: 'Bronze-Emerald Glow Across .hs-exterior, .hs-player-shadow, .room-quick-bar & .sb-progress-meta', run: () => { HouseExteriorCinema?.pulseHouseExterior?.(); Epoch20Wave440Hall?.openModal?.(); } },
+        { id: 'breach_archetype_cinema', cat: 'modes', icon: '⚗️', name: 'Breach Archetype Sheen & Ritual Grid Cinema', desc: 'Jade-Gold Sheen Across .b-ritual-grid, .sb-arch-name, .sb-arch-tag & .sb-arch-desc', run: () => { BreachArchetypeCinema?.pulseBreachArchetype?.(); Epoch20Wave440Hall?.openModal?.(); } },
+        { id: 'combat_pile_chips_cinema', cat: 'modes', icon: '🎴', name: 'Combat Pile Chips, Log & Turn Rim Cinema', desc: 'Zero-Shift Bronze-Emerald Rim on .pile-chip.draw, .pile-chip.disc, #log-entries & .hud-turn', run: () => { CombatPileChipsCinema?.pulsePileChips?.(); Epoch20Wave440Hall?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -476,7 +480,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Epoch XX · 100 Prog Crowned! · 388/400 Systems [97.0%!] · 407 Waves · 96 Acts [4 to Act C!])`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🌟 Wave 440 [CDXL!] · 392/400 Systems [98.0%!] · 411 Waves · 97 Acts [3 to Act C!] · 200/200 QA!)`;
         },
 
         openModal(cat = 'all') {
