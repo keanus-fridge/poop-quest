@@ -389,8 +389,29 @@ html.user-reduced-motion .ffac-enemy-slash::after,
     100% { scale: 1; }
 }
 
+.ffac-spark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    rotate: 45deg;
+    background: #fffdf0;
+    box-shadow: 0 0 12px var(--ffac-ink, #ffd874), 0 0 4px #fff;
+    pointer-events: none;
+    z-index: 16;
+    animation: ffacSparkFly 0.42s ease-out forwards;
+}
+
+@keyframes ffacSparkFly {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 40px)), calc(-50% + var(--sy, -40px))) scale(0.2); }
+}
+
 html.user-reduced-motion .ffac-parry-burst,
 html.user-reduced-motion .ffac-ward-ring,
+html.user-reduced-motion .ffac-spark,
 html.user-reduced-motion .ffac-ally-flash,
 html.user-reduced-motion .ffac-finisher-stamp,
 html.user-reduced-motion .ffac-chain-meter.ffac-chain-pop,

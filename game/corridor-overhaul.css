@@ -218,7 +218,20 @@
     position: relative;
     height: 16px;
     border-radius: 999px;
+    overflow: hidden;
     background: linear-gradient(90deg, rgba(44, 62, 74, 0.72), rgba(74, 52, 34, 0.72), rgba(34, 72, 78, 0.78));
+}
+
+.co-mm-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(116, 240, 220, 0.34), rgba(255, 216, 107, 0.56));
+    box-shadow: 0 0 10px rgba(255, 216, 107, 0.42);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .co-mm-dot {
@@ -232,6 +245,7 @@
     line-height: 1;
     pointer-events: auto;
     cursor: pointer;
+    z-index: 2;
     transition: scale 0.14s ease;
 }
 

@@ -33,6 +33,7 @@
         _raf: 0,
         _cutinTimer: 0,
         _threatTimer: 0,
+        _turnTimer: 0,
         _lastThreatKey: '',
         _orbs: Array.from({ length: 22 }, (_, i) => ({
             x: ((i * 37) % 100) / 100,
@@ -41,7 +42,7 @@
             s: 0.015 + (i % 5) * 0.008,
             p: i * 1.17
         })),
-        stats: { bgFrames: 0, cutins: 0, threats: 0, shieldSyncs: 0, biome: 'default' },
+        stats: { bgFrames: 0, cutins: 0, threats: 0, turnBanners: 0, shieldSyncs: 0, biome: 'default' },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -72,6 +73,7 @@
                 epithet: document.getElementById('ffp-foe-epithet')?.textContent || '',
                 cutinActive: !!document.querySelector('#s-fight .ffp-cutin'),
                 threatLive: !!document.querySelector('#s-fight .ffp-threat-strip'),
+                turnRibbonLive: !!document.querySelector('#s-fight .ffp-turn-ribbon'),
                 stats: { ...this.stats }
             };
         },
@@ -302,6 +304,26 @@
             document.querySelectorAll('#s-fight .ffp-threat-strip').forEach(n => n.remove());
         },
 
+        announceTurnStart(turnNum) {
+            if (!this._enabled || !(Number(turnNum) >= 1)) return false;
+            const arena = document.querySelector('#s-fight .f-arena');
+            if (!arena) return false;
+            this.clearTurnBanner();
+            this.stats.turnBanners++;
+            const el = document.createElement('div');
+            el.className = 'ffp-turn-ribbon';
+            el.setAttribute('aria-hidden', 'true');
+            el.textContent = `✦ TURN ${turnNum} · HERO PHASE ✦`;
+            arena.appendChild(el);
+            this._turnTimer = setTimeout(() => this.clearTurnBanner(), 950);
+            return true;
+        },
+
+        clearTurnBanner() {
+            clearTimeout(this._turnTimer);
+            document.querySelectorAll('#s-fight .ffp-turn-ribbon').forEach(n => n.remove());
+        },
+
         syncEnemyEpithet(ew, en) {
             if (!ew || !en) return '';
             const name = en.name || '';
@@ -371,6 +393,9 @@
                         try {
                             FFCombatPolish.ensureBackdrop();
                             FFCombatPolish.syncShieldAndAuras();
+                            if (fn === 'startPlayerTurn' && window.S?.screen === 'fight') {
+                                FFCombatPolish.announceTurnStart(window.S?.turn || 1);
+                            }
                         } catch (_) {}
                         return res;
                     };

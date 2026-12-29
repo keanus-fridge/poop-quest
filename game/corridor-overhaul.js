@@ -584,7 +584,7 @@
                 const ico = e.type === 'enemy' ? (e.tier === 'captain' ? '☠' : '⚔') : e.type === 'door' ? '🚪' : e.em;
                 return `<button type="button" class="co-mm-dot is-${e.type}" style="left:${pct}%" title="Walk to ${e.name} (${Math.round(e.x)}m)" onclick="CorridorOverhaul.walkToId('${e.id}')">${ico}</button>`;
             }).join('');
-            mm.innerHTML = `<div class="co-mm-track">${markers}<span class="co-mm-hero" style="left:${px}%">🐱</span></div>`;
+            mm.innerHTML = `<div class="co-mm-track"><span class="co-mm-fill" style="width:${px}%"></span>${markers}<span class="co-mm-hero" style="left:${px}%">🐱</span></div>`;
         },
 
         clearAllyQuip() {
@@ -592,13 +592,13 @@
             document.querySelectorAll('#corr-viewport .co-ally-quip').forEach(n => n.remove());
         },
 
-        sayAllyQuip() {
+        sayAllyQuip(customLine = null) {
             const vp = document.getElementById('corr-viewport');
             if (!vp) return false;
             this.clearAllyQuip();
             const ally = (window.S?.companions || [])[0];
             const name = ally?.name || 'Stray Cat';
-            const line = ALLY_QUIPS[this.stats.allyQuips % ALLY_QUIPS.length];
+            const line = customLine || ALLY_QUIPS[this.stats.allyQuips % ALLY_QUIPS.length];
             this.stats.allyQuips++;
             const box = document.createElement('div');
             box.className = 'co-ally-quip';
@@ -620,6 +620,7 @@
                 s.potions = (s.potions || 0) + 1;
                 this.toast('🏆 CORRIDOR SWEEP! +50 ATP · +1 POTION!', '#ffe27a');
                 try { window.SFX?.play?.('win', 0.72); } catch (_) {}
+                this.sayAllyQuip('“Hall swept clean! That +50 ATP Sweep Bounty is ours!”');
                 this.renderHUD();
                 return true;
             }
@@ -690,6 +691,7 @@
             if (el) el.classList.add('co-looted');
             try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
             try { window.SFX?.play?.('win', 0.65); } catch (_) {}
+            this.sayAllyQuip('“Now THAT is a proper pedestal blessing.”');
             this.renderHUD();
             return true;
         },
@@ -878,8 +880,11 @@
                             CorridorOverhaul.sayAllyQuip();
                         }
                         const heroDot = document.querySelector('#co-minimap .co-mm-hero');
-                        if (heroDot && typeof charX === 'number') {
-                            heroDot.style.left = Math.max(0, Math.min(100, (charX / 300) * 100)) + '%';
+                        const mmFill = document.querySelector('#co-minimap .co-mm-fill');
+                        if (typeof charX === 'number') {
+                            const pct = Math.max(0, Math.min(100, (charX / 300) * 100)) + '%';
+                            if (heroDot) heroDot.style.left = pct;
+                            if (mmFill) mmFill.style.width = pct;
                         }
                     } catch (_) {}
                     return res;
@@ -929,7 +934,7 @@
                 `<p><strong>3 Distinct Sewer Entities Per Corridor:</strong> Vanguard Skirmisher, Mid-Hall Patrol, and Corridor Captain guarding the exit gate!</p>` +
                 `<p><strong>3 Branching Paths Inside Every Corridor:</strong> Switch at the Fork or Top Bar between <b>🏛️ Main Causeway</b> (Gilded Chest), <b>☠️ Flooded Drain Vault</b> (Sovereign Vault: +45 ATP, +1 STR, +1 Seal), and <b>⛲ Royal Bidet Alcove</b> (Bidet Fountain + Steam Valve).</p>` +
                 `<p><strong>Active Tactics:</strong> Click <b>⚡ Ambush</b> near an enemy for <b>+5 Opening DMG &amp; +4 Block</b>. Click any marker on the live minimap to travel straight there.</p>` +
-                `<p style="opacity:.8">Current Branch: <b>${sum.branch}</b> · Enemies: ${sum.activeEnemies}/${sum.totalEnemies} · Active Loot: ${sum.activeLoot}</p>` +
+                `<p style="opacity:.8">Current Branch: <b>${sum.branch}</b> · Enemies: ${sum.activeEnemies}/${sum.totalEnemies} · Active Loot: ${sum.activeLoot} · Coins: ${sum.stats.coinsCollected} · Lantern Lit: ${sum.stats.lanternsLit ? '✓' : '—'} · Pedestal: ${sum.stats.pedestalsUsed ? '✓' : '—'} · Sweeps: ${sum.stats.sweeps}</p>` +
                 `</div>`,
                 null,
                 'Close'
