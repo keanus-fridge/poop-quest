@@ -92,6 +92,7 @@
             centennialCasts: 0,
             chainLinksTriggered: 0,
             maxChainLink: 0,
+            maxChainsFired: 0,
             bossReactions: 0,
             grimoireOpens: 0,
             gauntletsStarted: 0,
@@ -120,6 +121,7 @@
             if (typeof s._activeField === 'undefined') s._activeField = null;
             if (typeof s._duelChain !== 'number') s._duelChain = 0;
             if (typeof s._duelChain3Paid !== 'boolean') s._duelChain3Paid = false;
+            if (typeof s._duelChain4Paid !== 'boolean') s._duelChain4Paid = false;
             return s;
         },
 
@@ -144,6 +146,7 @@
             s._setTraps = [];
             s._duelChain = 0;
             s._duelChain3Paid = false;
+            s._duelChain4Paid = false;
             if (!this._launchingGauntletBout) s._duelGauntlet = null;
             this.clearOverlays();
             this.syncBattleHUD();
@@ -218,6 +221,18 @@
                     window.G?.addLog?.(`⛓️ CHAIN LINK ${s._duelChain} OVERCHAIN (${label})! +6 Block, +1⚡ & Draw 1!`, 'sys');
                     this.bossReact('overchain');
                 }
+                if (s._duelChain >= 4 && !s._duelChain4Paid) {
+                    s._duelChain4Paid = true;
+                    this.stats.maxChainsFired++;
+                    if (s.enemy && s.enemy.hp > 0) {
+                        s.enemy.hp = Math.max(0, s.enemy.hp - 8);
+                        window.G?.spawnFloatingText?.('enemy-box', '⛓️ -8 MAX CHAIN!', 'ft-damage');
+                        try { window.FFAttackChoreo?.triggerSpeedlines?.('#ff7cf0'); } catch (_) {}
+                        try { window.G?.refreshVitals?.(); } catch (_) {}
+                    }
+                    this._playChord([392, 523.25, 659.25, 783.99], 0.52, 0.09);
+                    window.G?.addLog?.(`⛓️⚡ CHAIN LINK ${s._duelChain} MAX CHAIN (${label})! 8 piercing lightning DMG!`, 'dmg');
+                }
             }
             this.syncBattleHUD();
             return s._duelChain;
@@ -276,17 +291,23 @@
             const traps = (s._setTraps || []).length
                 ? s._setTraps.map(k => k === 'mirror_flush' ? 'Mirror Flush' : k === 'solemn_flush' ? 'Solemn Flush' : 'Drain Hole').join(' · ')
                 : 'None armed';
+            const mTr = (s._enemyMinion && s._enemyMinion.hp > 0) ? this.minionTraitFor(s._enemyMinion.name) : null;
+            const minionLine = mTr
+                ? `${mTr.icon} ${s._enemyMinion.name} (${s._enemyMinion.hp}/${s._enemyMinion.maxHp} HP — ${mTr.tag} · Mind Drain = 2× HP!)`
+                : 'None';
             window.G.popShow(
                 '📜 Live Duel Field Grimoire',
                 `<div class="dl-grimoire-modal">` +
                 `<div class="dl-grim-seals">${sealRows}</div>` +
                 `<p><strong>Field Spell:</strong> ${fieldLbl}</p>` +
                 `<p><strong>Armed Traps:</strong> ${traps}</p>` +
+                `<p><strong>Enemy Minion:</strong> ${minionLine}</p>` +
                 `<p><strong>Fused Beast:</strong> ${s._fusedBeast ? `${s._fusedBeast.name} (+${s._fusedBeast.atk} DMG / +${s._fusedBeast.blk} Blk)` : 'None'}</p>` +
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}</p>` +
-                `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1)</em></p>` +
+                `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
+                `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
                 null,
                 'Close'
@@ -990,6 +1011,7 @@
             }
             s._duelChain = 0;
             s._duelChain3Paid = false;
+            s._duelChain4Paid = false;
             if (en.hp <= 0) {
                 window.G?.enemyDefeated?.();
                 return;
@@ -1058,6 +1080,16 @@
             return 'assets/sprites/enemy_sewer_whelp.png';
         },
 
+        minionTraitFor(name = '') {
+            if (/gargoyle/i.test(name)) {
+                return { icon: '🔮', tag: '+1 STRESS', desc: 'Hexes Hero +1 Stress & deals ATK each turn!' };
+            }
+            if (/golem/i.test(name)) {
+                return { icon: '🗿', tag: '+6 BLK', desc: 'Reinforces Boss +6 Block & slams each turn!' };
+            }
+            return { icon: '🐉', tag: '+3 BLK', desc: 'Nibbles Hero & bolsters Boss +3 Block each turn!' };
+        },
+
         // ── 4. LIVE BATTLE HUD (5-Seal Tracker, Chimera Guardian, Minion Sprite, Bond/Equip Badges) ──
         syncBattleHUD() {
             const s = this.ensureState();
@@ -1102,20 +1134,35 @@
                     arena.appendChild(chainEl);
                 }
                 chainEl.classList.toggle('is-overchain', s._duelChain >= 3);
-                chainEl.textContent = `⛓️ CHAIN LINK ${s._duelChain}${s._duelChain >= 3 ? ' · OVERCHAIN!' : ' · +4 BLK'}`;
+                chainEl.classList.toggle('is-maxchain', s._duelChain >= 4);
+                chainEl.textContent = `⛓️ CHAIN LINK ${s._duelChain}${s._duelChain >= 4 ? ' · MAX CHAIN!!' : s._duelChain >= 3 ? ' · OVERCHAIN!' : ' · +4 BLK'}`;
             } else {
                 chainEl?.remove();
             }
 
-            // B. Fused Companion Beast Sprite (Cyber-Plunger Chimera!)
+            // B. Fused Companion Beast Sprite (Interactive — click to inspect!)
             let chimEl = document.getElementById('dl-fusion-beast');
             if (s._fusedBeast) {
                 if (!chimEl) {
-                    chimEl = document.createElement('div');
+                    chimEl = document.createElement('button');
+                    chimEl.type = 'button';
                     chimEl.id = 'dl-fusion-beast';
                     chimEl.className = 'dl-fusion-beast';
+                    chimEl.title = 'Click to inspect your Fused Beast stats & materials!';
                     arena.appendChild(chimEl);
                 }
+                const fKey = s._fusedBeast.fusionKey === 'seraph' ? 'seraph' : 'chimera';
+                chimEl.classList.toggle('is-seraph', fKey === 'seraph');
+                chimEl.classList.toggle('is-chimera', fKey === 'chimera');
+                chimEl.onclick = () => {
+                    const fb = window.S?._fusedBeast;
+                    if (!fb) return;
+                    this.showBanner(
+                        `🌀 ${fb.name.toUpperCase()}`,
+                        `Materials: ${fb.materials} · +${fb.atk} DMG / +${fb.blk} BLK${fb.poison ? ' / +1 PSN' : ''} turn · +8 Card #100 Bonus!`,
+                        fb.fusionKey === 'seraph' ? 'aqua' : 'violet'
+                    );
+                };
                 chimEl.innerHTML =
                     `<img src="${s._fusedBeast.sprite || 'assets/sprites/fusion_chimera_ally.png'}" alt="${s._fusedBeast.name}">` +
                     `<span class="dl-unit-plate is-ally">🌀 ${s._fusedBeast.name}<br><small>+${s._fusedBeast.atk} DMG · +${s._fusedBeast.blk} BLK${s._fusedBeast.poison ? ' · +1 PSN' : ''}</small></span>`;
@@ -1175,23 +1222,29 @@
                 gauntEl?.remove();
             }
 
-            // C. Enemy Companion Minion Sprite (Drain Whelp!)
+            // C. Enemy Companion Minion Sprite (Drain Whelp / Gargoyle / Golem!)
             let minEl = document.getElementById('dl-enemy-minion');
             if (s._enemyMinion && s._enemyMinion.hp > 0) {
+                const tr = this.minionTraitFor(s._enemyMinion.name);
                 if (!minEl) {
                     minEl = document.createElement('button');
                     minEl.type = 'button';
                     minEl.id = 'dl-enemy-minion';
                     minEl.className = 'dl-enemy-minion';
                     minEl.title = 'Enemy Minion — Your attacks cleave 50% onto it! Click for info.';
-                    minEl.onclick = () => this.showBanner(`🐉 ${s._enemyMinion?.name || 'MINION'}`, `${s._enemyMinion?.hp || 0}/${s._enemyMinion?.maxHp || 24} HP · Slay for +1⚡ & +10 ATP · Tip: Mind Drain Control = 2× HP pierce!`, 'crimson');
                     arena.appendChild(minEl);
                 }
+                minEl.onclick = () => {
+                    const mn = window.S?._enemyMinion;
+                    if (!mn) return;
+                    const t2 = this.minionTraitFor(mn.name);
+                    this.showBanner(`${t2.icon} ${mn.name}`, `${mn.hp}/${mn.maxHp} HP · ${t2.desc} · Slay for +1⚡/+10 ATP (Mind Drain = 2× HP!)`, 'crimson');
+                };
                 const pct = Math.max(0, Math.min(100, Math.round((s._enemyMinion.hp / Math.max(1, s._enemyMinion.maxHp)) * 100)));
                 const mSprite = this.minionSpriteFor(s._enemyMinion.name);
                 minEl.innerHTML =
                     `<img src="${mSprite}" alt="${s._enemyMinion.name}">` +
-                    `<span class="dl-unit-plate is-foe">${s._enemyMinion.name} · ${s._enemyMinion.hp}/${s._enemyMinion.maxHp}<i style="width:${pct}%"></i></span>`;
+                    `<span class="dl-unit-plate is-foe">${s._enemyMinion.name} · ${s._enemyMinion.hp}/${s._enemyMinion.maxHp}<small class="dl-minion-trait">${tr.icon} ${tr.tag}</small><i style="width:${pct}%"></i></span>`;
             } else {
                 minEl?.remove();
             }

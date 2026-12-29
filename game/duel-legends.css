@@ -88,6 +88,13 @@
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 110, 200, 0.68);
 }
 
+.dl-chain-badge.is-maxchain {
+    border-color: #ffd86b;
+    background: linear-gradient(120deg, rgba(108, 16, 72, 0.98), rgba(104, 62, 10, 0.98));
+    color: #fffef2;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.78), 0 0 22px rgba(255, 216, 107, 0.78), 0 0 12px rgba(255, 110, 232, 0.65);
+}
+
 .battle-ally.dl-ally-danger {
     filter: drop-shadow(0 0 14px rgba(255, 76, 92, 0.85)) drop-shadow(0 5px 5px #000b) !important;
 }
@@ -131,7 +138,7 @@
 .dl-grim-seal.is-played { border-color: #ffd86b; color: #ffe89e; background: rgba(62, 42, 12, 0.88); }
 .dl-grim-seal.is-hand { border-color: #6ef2ff; color: #aef8ff; background: rgba(14, 42, 56, 0.88); }
 
-/* Fused Companion Beast (Cyber-Plunger Chimera) */
+/* Fused Companion Beast (Interactive button — Cyber-Plunger Chimera / Astral Seraph-Wolf) */
 .dl-fusion-beast {
     position: absolute;
     left: 21%;
@@ -140,8 +147,20 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    pointer-events: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
     animation: dlUnitFloat 2.4s ease-in-out infinite;
+}
+
+.dl-fusion-beast.is-seraph:hover img {
+    filter: drop-shadow(0 0 22px rgba(124, 248, 255, 0.95)) drop-shadow(0 0 10px rgba(255, 218, 112, 0.7)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
+}
+
+.dl-fusion-beast.is-chimera:hover img {
+    filter: drop-shadow(0 0 22px rgba(196, 128, 255, 0.95)) drop-shadow(0 0 10px rgba(255, 218, 112, 0.7)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
 }
 
 .dl-fusion-beast img {
@@ -181,6 +200,17 @@
     width: clamp(72px, 7.6vw, 104px);
     height: auto;
     filter: drop-shadow(0 0 14px rgba(118, 255, 138, 0.56)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.82));
+}
+
+.dl-minion-trait {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(255, 216, 107, 0.16);
+    color: #ffe484;
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
 }
 
 .dl-unit-plate {

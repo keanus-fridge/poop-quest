@@ -656,6 +656,12 @@
             return claimed;
         },
 
+        collectAllBonuses() {
+            const total = this.collectGroundBonuses() + this.collectUpstairsBonuses();
+            if (total > 0) this.floatText(`👑 ALL ${total} HOUSE BONUSES CLAIMED!`, '#ffe478');
+            return total;
+        },
+
         openBonusTracker() {
             if (typeof window.G?.popShow !== 'function') return false;
             const s = window.S || {};
@@ -693,9 +699,13 @@
                 ? `<button type="button" class="ho-deck-btn" style="margin-top:8px;margin-right:6px" onclick="HouseOverhaul.collectUpstairsBonuses();HouseOverhaul.openBonusTracker();">⚡ Quick-Claim Upstairs (${upLeft})</button>`
                 : '';
             const duelCta = `<button type="button" class="ho-duel-btn is-max-prep" style="margin-top:8px;margin-left:6px" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button>`;
+            const allLeft = groundLeft + upLeft;
+            const allCta = allLeft > 0
+                ? `<button type="button" class="ho-deck-btn" style="margin-top:8px;margin-left:6px;border-color:#ffd86b" onclick="HouseOverhaul.collectAllBonuses();HouseOverhaul.openBonusTracker();">✨ Claim All (${allLeft})</button>`
+                : '';
             window.G.popShow(
                 `✨ Starting House Bonus Tracker (${bonusCnt}/10)`,
-                `${masterBanner}<div class="ho-bonus-bar" aria-label="House bonuses progress"><i style="width:${Math.min(100, bonusCnt * 10)}%"></i></div><div class="ho-bonus-grid">${rows}</div><div>${groundCta}${upCta}${duelCta}</div>`,
+                `${masterBanner}<div class="ho-bonus-bar" aria-label="House bonuses progress"><i style="width:${Math.min(100, bonusCnt * 10)}%"></i></div><div class="ho-bonus-grid">${rows}</div><div>${groundCta}${upCta}${allCta}${duelCta}</div>`,
                 null,
                 'Back to House'
             );

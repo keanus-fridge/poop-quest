@@ -522,21 +522,25 @@
             const s = window.S;
             if (!s || s.screen !== 'corridor' || !Array.isArray(s.corrEnts)) return 0;
             const px = typeof charX === 'number' ? charX : 40;
+            const isVault = s._coBranch === 'vault';
+            const perCoin = isVault ? 4 : 3;
             let gained = 0;
             s.corrEnts.forEach(ent => {
                 if (ent.type !== 'coin' || !ent.active) return;
                 if (Math.abs(ent.x - px) <= 6.5) {
                     ent.active = false;
                     this.stats.coinsCollected++;
-                    s.atp = (s.atp || 0) + 3;
-                    gained += 3;
+                    s.atp = (s.atp || 0) + perCoin;
+                    const streakBonus = this.bumpLootStreak();
+                    gained += perCoin + streakBonus;
                     const el = document.getElementById('cent-' + ent.id);
                     if (el) el.remove();
                 }
             });
             if (gained > 0) {
-                this.toast(`🪙 +${gained} ATP!`, '#ffe27a');
+                this.toast(`🪙 +${gained} ATP${isVault ? ' (Vault!)' : ''}!`, '#ffe27a');
                 try { window.SFX?.play?.('click', 0.5); } catch (_) {}
+                this.renderHUD();
             }
             return gained;
         },
