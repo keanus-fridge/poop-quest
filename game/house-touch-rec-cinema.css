@@ -1,0 +1,44 @@
+/* Wave CDLXXXV (485!) — House HUD, Player Shadow & Rec Badge Cinema (zero-shift!) */
+
+html.htpc-enhanced #s-house .hs-hud {
+    border-color: rgba(212, 184, 255, 0.42);
+    box-shadow: 0 0 18px rgba(27, 14, 54, 0.46);
+}
+
+html.htpc-enhanced #s-house #hs-player-shadow {
+    filter: drop-shadow(0 0 10px rgba(212, 184, 255, 0.28));
+}
+
+html.htpc-enhanced #s-house .touch-action {
+    border-color: rgba(255, 224, 122, 0.42);
+    opacity: 0.96;
+}
+
+html.htpc-enhanced #s-house .rq-rec {
+    color: #ffe07a;
+    border-color: rgba(255, 224, 122, 0.56);
+    text-shadow: 0 0 10px rgba(212, 184, 255, 0.34);
+}
+
+html.htpc-enhanced.htpc-pulse #s-house .hs-hud,
+html.htpc-enhanced.htpc-pulse #s-house .rq-rec {
+    animation: htpcVioletGleam 0.46s ease-out both;
+}
+
+@keyframes htpcVioletGleam {
+    0% {
+        border-color: rgba(255, 224, 122, 0.94);
+        box-shadow: 0 0 24px rgba(212, 184, 255, 0.54);
+        text-shadow: 0 0 18px rgba(255, 224, 122, 0.72);
+    }
+    100% {
+        border-color: rgba(212, 184, 255, 0.42);
+        box-shadow: 0 0 18px rgba(27, 14, 54, 0.46);
+        text-shadow: 0 0 10px rgba(212, 184, 255, 0.34);
+    }
+}
+
+html.user-reduced-motion.htpc-enhanced.htpc-pulse #s-house .hs-hud,
+html.user-reduced-motion.htpc-enhanced.htpc-pulse #s-house .rq-rec {
+    animation: none !important;
+}

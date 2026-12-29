@@ -1,0 +1,43 @@
+/* Wave CDLXXXVI (486!) — Corridor Status, Dash & Parallax Far Glow Cinema (zero-shift!) */
+
+html.csfc-enhanced #s-corridor .corr-status {
+    color: #f8f4ff;
+    border-color: rgba(212, 184, 255, 0.44);
+    text-shadow: 0 0 10px rgba(212, 184, 255, 0.34);
+}
+
+html.csfc-enhanced #s-corridor .corr-dash-btn {
+    border-color: rgba(255, 224, 122, 0.56);
+    box-shadow: 0 0 16px rgba(50, 26, 97, 0.46);
+}
+
+html.csfc-enhanced #s-corridor #corr-bg-far {
+    opacity: 0.96;
+}
+
+html.csfc-enhanced #s-corridor #corr-bg-mid {
+    filter: drop-shadow(0 0 10px rgba(50, 26, 97, 0.24));
+}
+
+html.csfc-enhanced.csfc-pulse #s-corridor .corr-status,
+html.csfc-enhanced.csfc-pulse #s-corridor .corr-dash-btn {
+    animation: csfcLavenderSurge 0.46s ease-out both;
+}
+
+@keyframes csfcLavenderSurge {
+    0% {
+        border-color: rgba(255, 224, 122, 0.94);
+        box-shadow: 0 0 24px rgba(212, 184, 255, 0.58);
+        text-shadow: 0 0 18px rgba(212, 184, 255, 0.72);
+    }
+    100% {
+        border-color: rgba(212, 184, 255, 0.44);
+        box-shadow: 0 0 16px rgba(50, 26, 97, 0.46);
+        text-shadow: 0 0 10px rgba(212, 184, 255, 0.34);
+    }
+}
+
+html.user-reduced-motion.csfc-enhanced.csfc-pulse #s-corridor .corr-status,
+html.user-reduced-motion.csfc-enhanced.csfc-pulse #s-corridor .corr-dash-btn {
+    animation: none !important;
+}

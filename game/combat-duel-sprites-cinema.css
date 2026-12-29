@@ -1,0 +1,43 @@
+/* Wave CDLXXXVII (487!) — Combat Duel Label, Ultimate Live & Sprite Rim Cinema (zero-shift!) */
+
+html.cefc-enhanced #s-fight #hero-fight-sprite {
+    filter: drop-shadow(0 0 10px rgba(212, 184, 255, 0.22));
+}
+
+html.cefc-enhanced #s-fight #enemy-fight-sprite {
+    filter: drop-shadow(0 0 10px rgba(255, 224, 122, 0.22));
+}
+
+html.cefc-enhanced #s-fight #duel-label {
+    color: #ffe07a;
+    text-shadow: 0 0 10px rgba(212, 184, 255, 0.36);
+}
+
+html.cefc-enhanced #s-fight #ultimate-live {
+    border-color: rgba(255, 224, 122, 0.48);
+    box-shadow: 0 0 16px rgba(50, 26, 97, 0.42);
+}
+
+html.cefc-enhanced.cefc-pulse #s-fight #duel-label,
+html.cefc-enhanced.cefc-pulse #s-fight #ultimate-live {
+    animation: cefcRoyalFlare 0.46s ease-out both;
+}
+
+@keyframes cefcRoyalFlare {
+    0% {
+        color: #f8f4ff;
+        text-shadow: 0 0 22px rgba(255, 224, 122, 0.78);
+        border-color: rgba(255, 224, 122, 0.96);
+        box-shadow: 0 0 24px rgba(212, 184, 255, 0.62);
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(212, 184, 255, 0.36);
+        border-color: rgba(255, 224, 122, 0.48);
+        box-shadow: 0 0 16px rgba(50, 26, 97, 0.42);
+    }
+}
+
+html.user-reduced-motion.cefc-enhanced.cefc-pulse #s-fight #duel-label,
+html.user-reduced-motion.cefc-enhanced.cefc-pulse #s-fight #ultimate-live {
+    animation: none !important;
+}
