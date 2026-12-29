@@ -1,0 +1,40 @@
+/* Wave DXI (511!) — House Sanctuary Header, Footer & HUD Frame Cinema (zero-shift!) */
+
+html.hfmc-enhanced #s-house .house-hdr {
+    border-color: rgba(255, 226, 133, 0.46);
+    box-shadow: 0 0 14px rgba(8, 36, 29, 0.46);
+}
+
+html.hfmc-enhanced #s-house .house-footer {
+    border-color: rgba(184, 255, 232, 0.36);
+    box-shadow: 0 0 12px rgba(16, 66, 53, 0.4);
+}
+
+html.hfmc-enhanced #s-house .house-main {
+    filter: drop-shadow(0 0 12px rgba(184, 255, 232, 0.16));
+}
+
+html.hfmc-enhanced #s-house #hs-hud {
+    text-shadow: 0 0 10px rgba(255, 226, 133, 0.36);
+}
+
+html.hfmc-enhanced.hfmc-pulse #s-house .house-hdr,
+html.hfmc-enhanced.hfmc-pulse #s-house .house-footer {
+    animation: hfmcSanctuaryGleam 0.46s ease-out both;
+}
+
+@keyframes hfmcSanctuaryGleam {
+    0% {
+        border-color: rgba(255, 226, 133, 0.94);
+        box-shadow: 0 0 22px rgba(184, 255, 232, 0.56);
+    }
+    100% {
+        border-color: rgba(255, 226, 133, 0.46);
+        box-shadow: 0 0 14px rgba(8, 36, 29, 0.46);
+    }
+}
+
+html.user-reduced-motion.hfmc-enhanced.hfmc-pulse #s-house .house-hdr,
+html.user-reduced-motion.hfmc-enhanced.hfmc-pulse #s-house .house-footer {
+    animation: none !important;
+}

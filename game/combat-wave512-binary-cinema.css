@@ -1,0 +1,42 @@
+/* Wave DIX (509!) — 480th Giga-Wave! Combat Wave 512 Binary HUD & Victory Cinema (zero-shift!) */
+
+html.c512-enhanced #s-fight .f-hud {
+    border-color: rgba(184, 255, 232, 0.44);
+    box-shadow: 0 0 14px rgba(16, 66, 53, 0.44);
+}
+
+html.c512-enhanced #s-fight .victory-overlay {
+    filter: drop-shadow(0 0 14px rgba(184, 255, 232, 0.24));
+}
+
+html.c512-enhanced #s-fight #ultimate-result {
+    color: #ffe285;
+    text-shadow: 0 0 14px rgba(255, 226, 133, 0.46);
+}
+
+html.c512-enhanced #s-fight #combo-text {
+    text-shadow: 0 0 14px rgba(184, 255, 232, 0.5);
+}
+
+html.c512-enhanced.c512-pulse #s-fight .f-hud,
+html.c512-enhanced.c512-pulse #s-fight #ultimate-result {
+    animation: c512JadePrismFlare 0.46s ease-out both;
+}
+
+@keyframes c512JadePrismFlare {
+    0% {
+        border-color: rgba(255, 226, 133, 0.96);
+        box-shadow: 0 0 24px rgba(184, 255, 232, 0.62);
+        text-shadow: 0 0 22px rgba(255, 226, 133, 0.8);
+    }
+    100% {
+        border-color: rgba(184, 255, 232, 0.44);
+        box-shadow: 0 0 14px rgba(16, 66, 53, 0.44);
+        text-shadow: 0 0 14px rgba(255, 226, 133, 0.46);
+    }
+}
+
+html.user-reduced-motion.c512-enhanced.c512-pulse #s-fight .f-hud,
+html.user-reduced-motion.c512-enhanced.c512-pulse #s-fight #ultimate-result {
+    animation: none !important;
+}

@@ -1,0 +1,44 @@
+/* Wave DX (510!) — Corridor Header, Title, Zone & Dash Glow Cinema (zero-shift!) */
+
+html.ctpc-enhanced #s-corridor .corr-hdr {
+    border-color: rgba(184, 255, 232, 0.42);
+    box-shadow: 0 0 14px rgba(8, 36, 29, 0.48);
+}
+
+html.ctpc-enhanced #s-corridor #corr-title {
+    color: #ffe285;
+    text-shadow: 0 0 14px rgba(255, 226, 133, 0.42);
+}
+
+html.ctpc-enhanced #s-corridor #corr-zone-lbl {
+    color: #b8ffe8;
+    text-shadow: 0 0 10px rgba(184, 255, 232, 0.44);
+}
+
+html.ctpc-enhanced #s-corridor #btn-corr-dash {
+    border-color: rgba(255, 226, 133, 0.54);
+    box-shadow: 0 0 12px rgba(16, 66, 53, 0.44);
+}
+
+html.ctpc-enhanced.ctpc-pulse #s-corridor #corr-title,
+html.ctpc-enhanced.ctpc-pulse #s-corridor #btn-corr-dash {
+    animation: ctpcEmeraldSurge 0.46s ease-out both;
+}
+
+@keyframes ctpcEmeraldSurge {
+    0% {
+        border-color: rgba(184, 255, 232, 0.96);
+        box-shadow: 0 0 22px rgba(184, 255, 232, 0.58);
+        text-shadow: 0 0 22px rgba(255, 226, 133, 0.78);
+    }
+    100% {
+        border-color: rgba(255, 226, 133, 0.54);
+        box-shadow: 0 0 12px rgba(16, 66, 53, 0.44);
+        text-shadow: 0 0 14px rgba(255, 226, 133, 0.42);
+    }
+}
+
+html.user-reduced-motion.ctpc-enhanced.ctpc-pulse #s-corridor #corr-title,
+html.user-reduced-motion.ctpc-enhanced.ctpc-pulse #s-corridor #btn-corr-dash {
+    animation: none !important;
+}
