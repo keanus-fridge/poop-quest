@@ -27,7 +27,7 @@
         _stampTimer: 0,
         _chainTimer: 0,
         _turnChain: 0,
-        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, sparks: 0, heavyFlashes: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0, maxChain: 0 },
+        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, sparks: 0, heavyFlashes: 0, speedlines: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0, maxChain: 0 },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -62,7 +62,21 @@
             clearTimeout(this._stampTimer);
             clearTimeout(this._chainTimer);
             this.setHoverPreview(null);
-            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-spark, #s-fight .ffac-impact-flash, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst, #s-fight .ffac-finisher-stamp, #s-fight .ffac-chain-meter').forEach(n => n.remove());
+            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-spark, #s-fight .ffac-impact-flash, #s-fight .ffac-speedlines, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst, #s-fight .ffac-finisher-stamp, #s-fight .ffac-chain-meter').forEach(n => n.remove());
+        },
+
+        spawnSpeedlines(color = '#ffd874') {
+            if (!this._enabled || this.reducedMotion()) return false;
+            const arena = document.querySelector('#s-fight .f-arena');
+            if (!arena) return false;
+            const sl = document.createElement('span');
+            sl.className = 'ffac-speedlines';
+            sl.setAttribute('aria-hidden', 'true');
+            sl.style.setProperty('--ffac-ink', color);
+            arena.appendChild(sl);
+            this.stats.speedlines++;
+            setTimeout(() => sl.remove(), 230);
+            return true;
         },
 
         spawnHeavyFlash(color = '#ffd874') {
@@ -114,7 +128,10 @@
             const rank = n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
             el.classList.toggle('is-overdrive', n >= 3);
             el.innerHTML = `<strong>${n} HIT${n >= 4 ? '!!!' : n === 3 ? '!!' : '!'}</strong><small>${rank}</small>`;
-            if (n >= 4) this.spawnHeavyFlash('#ffd874');
+            if (n >= 4) {
+                this.spawnHeavyFlash('#ffd874');
+                this.spawnSpeedlines('#ffd874');
+            }
             if (!this.reducedMotion()) {
                 el.classList.remove('ffac-chain-pop');
                 void el.offsetWidth;
@@ -324,7 +341,10 @@
                     arena.classList.add('ffac-shake');
                     setTimeout(() => arena.classList.remove('ffac-shake'), 220);
                 }
-                if ((card.val || 0) >= 12) this.spawnHeavyFlash(color);
+                if ((card.val || 0) >= 12) {
+                    this.spawnHeavyFlash(color);
+                    this.spawnSpeedlines(color);
+                }
             } else {
                 this.stats.guards++;
                 if (card.type === 'block') this.spawnImpactFx('block', color);

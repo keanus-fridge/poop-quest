@@ -18499,6 +18499,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             : ent.type === 'lantern' ? 'BRASS LANTERN'
                             : ent.type === 'peddler' ? 'SEWER PEDDLER'
                             : ent.type === 'boost' ? 'TURBO GRATE'
+                            : ent.type === 'mirror' ? 'BIDET MIRROR'
                             : 'Exit Gate';
                         const detail = ent.type === 'enemy'
                             ? `${S._corridorIsBoss ? 'Throne approach' : (ent.tier === 'captain' ? 'Corridor guardian' : 'Threat')} · ${dist}m`
@@ -18530,7 +18531,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                                                                 ? `Field deals · Tonic / Limit / Lint · ${dist}m`
                                                                                 : ent.type === 'boost'
                                                                                     ? `Launch +32m · +5 ATP · +2 Block · ${dist}m`
-                                                                                    : `Threshold in ${dist}m`;
+                                                                                    : ent.type === 'mirror'
+                                                                                        ? `Hero pose · +1 Opening ⚡ · −1 Stress · ${dist}m`
+                                                                                        : `Threshold in ${dist}m`;
                         return `<button type="button" class="corr-omen ${ent.type} show" data-walk="${ent.id}" aria-label="Walk to ${ent.name}"><span class="corr-omen-icon">${Journey.omen(ent)}</span><span class="corr-omen-copy"><span class="corr-omen-title">${ent.name}</span><span class="corr-omen-meta">${label} • ${detail}</span></span></button>`;
                     }).join('');
                     }
@@ -18941,6 +18944,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         S.limit = (S.limit || 0) + S._hoPracticeLimit;
                         G.addLog(`💥 Plunger Form: +${S._hoPracticeLimit} opening Limit charge!`, 'sys');
                         S._hoPracticeLimit = 0;
+                    }
+                    if ((S._hoOpeningPierce || 0) > 0) {
+                        const p = S._hoOpeningPierce;
+                        S._hoOpeningPierce = 0;
+                        if (S.enemy && S.enemy.block > 0) S.enemy.block = Math.max(0, S.enemy.block - p * 3);
+                        else if (S.enemy) S.enemy.hp = Math.max(1, S.enemy.hp - p * 2);
+                        G.addLog(`⚔️ Weapon Calibration: pierced enemy guard (+${p} Opening Pierce)!`, 'sys');
                     }
                 }
                 if (!S.hero.buffs) S.hero.buffs = {poison:0, weak:0, vuln:0, strength:0, dizzy:0, stomachAche:0};

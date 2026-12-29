@@ -77,12 +77,14 @@
             const scene = document.getElementById('house-scene');
             const anchor = targetEl || document.getElementById('hs-player');
             if (!scene || !anchor) return;
+            const activeFloats = scene.querySelectorAll('.ho-float').length;
             const el = document.createElement('div');
             el.className = 'ho-float';
             el.textContent = msg;
             el.style.color = color;
             el.style.left = anchor.style.left || '32%';
             el.style.top = anchor.style.top || '44%';
+            el.style.marginTop = `${-Math.min(4, activeFloats) * 20}px`;
             scene.appendChild(el);
             setTimeout(() => el.remove(), this.reducedMotion() ? 700 : 1250);
         },
@@ -163,7 +165,7 @@
                     `<span class="ho-pv-stat">INT <b>${pv.int >= 0 ? '+' + pv.int : pv.int}</b></span>` +
                     `<span class="ho-pv-stat">AGI <b>${pv.agi >= 0 ? '+' + pv.agi : pv.agi}</b></span>` +
                     maxPrepHtml +
-                    `<button type="button" class="ho-bonus-pill" onclick="HouseOverhaul.openDeckPreview()" title="Interactive house bonuses claimed">${bonusCnt}/10 ✨</button>` +
+                    `<button type="button" class="ho-bonus-pill" onclick="HouseOverhaul.openBonusTracker()" title="Interactive house bonuses claimed">${bonusCnt}/10 ✨</button>` +
                     `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
                 `</div>`;
             return true;
@@ -612,6 +614,41 @@
                 this.showBanter('“Breeze is nice, dungeon is waiting.”');
             }
             try { window.SFX?.play?.('win', 0.5); } catch (_) {}
+            return true;
+        },
+
+        openBonusTracker() {
+            if (typeof window.G?.popShow !== 'function') return false;
+            const s = window.S || {};
+            const items = [
+                { key: '_hoPetted',        floor: 0, label: '🐾 Pet Companion',      reward: '+10 ATP · +2 Block' },
+                { key: '_hoPracticed',     floor: 0, label: '💥 Plunger Spar',       reward: '+1 Limit Charge' },
+                { key: '_hoRackTested',    floor: 0, label: '⚔ Weapon Rack',         reward: '+1 Pierce · +2 Block' },
+                { key: '_hoChefSampled',   floor: 0, label: '🌶️ Chef’s Spicy Sample', reward: '+10 ATP · +2 Block' },
+                { key: '_hoDiningToasted', floor: 0, label: '🥂 Dining Royal Toast', reward: '+10 ATP · −1 Stress' },
+                { key: '_hoStashClaimed',  floor: 0, label: '✨ Hidden Stash',        reward: '+15 ATP · +1 Potion' },
+                { key: '_hoRackUsed',      floor: 1, label: '🏋 Heavy Plunger Rack', reward: '+3 Opening Block' },
+                { key: '_hoNapUsed',       floor: 1, label: '😴 Power-Nap Cushion',  reward: '−2 Stress' },
+                { key: '_hoAtticOpened',   floor: 1, label: '🧰 Attic Heirloom Chest', reward: '+15 ATP · +2 Block' },
+                { key: '_hoChimeRung',     floor: 1, label: '🎐 Balcony Wind Chime', reward: '−2 Stress · +10 ATP' }
+            ];
+            const rows = items.map(it => {
+                const done = !!s[it.key];
+                return `<div class="ho-bonus-row${done ? ' is-claimed' : ''}">` +
+                    `<strong>${done ? '✓' : '○'} ${it.label}</strong>` +
+                    `<small>F${it.floor} · ${it.reward}</small></div>`;
+            }).join('');
+            const upLeft = items.filter(it => it.floor === 1 && !s[it.key]).length;
+            const curFloor = typeof charFloor === 'number' ? charFloor : 0;
+            const cta = (curFloor === 0 && upLeft > 0)
+                ? `<button type="button" class="ho-deck-btn" style="margin-top:8px" onclick="document.getElementById('game-popover')?.hidePopover?.();G.switchFloor();">⬆ Go Upstairs (${upLeft} left)</button>`
+                : '';
+            window.G.popShow(
+                `✨ Starting House Bonus Tracker (${this.countHouseBonuses()}/10)`,
+                `<div class="ho-bonus-grid">${rows}</div>${cta}`,
+                null,
+                'Back to House'
+            );
             return true;
         },
 

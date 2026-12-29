@@ -266,6 +266,7 @@
                 ew.classList.toggle('ffp-enemy-enraged', !!(en?.phaseTwo || en?.berserked));
                 ew.classList.toggle('ffp-enemy-vuln', !!(en?.buffs?.vuln > 0));
                 ew.classList.toggle('ffp-enemy-staggered', !!en?._staggered);
+                ew.classList.toggle('ffp-enemy-execute', !!(en && en.hp > 0 && en.maxHp > 0 && (en.hp / en.maxHp) <= 0.25));
                 if (en?.isBoss && en?.phaseTwo && !en._ffpPhase2Announced) {
                     en._ffpPhase2Announced = true;
                     this.announceEnemyIntent('PHASE II · ' + (en.name || 'BOSS'), 'THE PIPES ARE SCREAMING!');

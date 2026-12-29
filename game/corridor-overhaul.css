@@ -347,9 +347,61 @@
     font: 700 10.5px/1.2 "JetBrains Mono", Consolas, monospace;
     letter-spacing: 0.02em;
     white-space: nowrap;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
+
+.co-progress-pill:hover {
+    border-color: #ffd86b;
+    color: #fff8de;
+}
+
+.co-progress-pill.is-s-rank {
+    border-color: #ffd86b;
+    box-shadow: 0 0 18px rgba(255, 216, 107, 0.52);
+    color: #fff6d2;
+}
+
+.co-ent-boost .co-prop-ico {
+    filter: drop-shadow(0 0 14px rgba(108, 240, 255, 0.85));
+}
+
+.co-ent-mirror .co-prop-ico {
+    filter: drop-shadow(0 0 14px rgba(255, 224, 124, 0.88));
+}
+
+.co-report-modal {
+    color: #f5f0e6;
+    font-size: 13px;
+    line-height: 1.45;
+    min-width: min(400px, 78vw);
+}
+
+.co-report-foes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.co-report-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 218, 120, 0.42);
+    background: rgba(20, 24, 34, 0.94);
+    color: #fff4d8;
+    font: 700 12px/1.2 "Segoe UI", sans-serif;
+    cursor: pointer;
+}
+
+.co-report-btn:hover { border-color: #ffd86b; }
+.co-report-btn small { color: #9fffe9; }
+.co-report-clear { color: #8cffc8; font-weight: 700; }
 
 .co-ally-quip {
     position: absolute;

@@ -293,16 +293,6 @@
     100% { opacity: 0; scale: 2.7; }
 }
 
-html.user-reduced-motion .ffac-afterimage,
-html.user-reduced-motion .ffac-callout,
-html.user-reduced-motion #s-fight .f-arena.ffac-shake,
-html.user-reduced-motion #enemy-sprite-wrap.ffac-enemy-hit,
-html.user-reduced-motion #enemy-sprite-wrap.ffac-enemy-lunge,
-html.user-reduced-motion #hero-sprite-wrap.ffac-hero-hit,
-html.user-reduced-motion .ffac-slash-beam::before,
-html.user-reduced-motion .ffac-slash-beam::after,
-html.user-reduced-motion .ffac-enemy-slash::before,
-html.user-reduced-motion .ffac-enemy-slash::after,
 .ffac-finisher-stamp {
     position: fixed;
     left: 50%;
@@ -423,10 +413,41 @@ html.user-reduced-motion .ffac-enemy-slash::after,
     100% { opacity: 0; }
 }
 
+.ffac-speedlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 18;
+    background: repeating-conic-gradient(
+        from 0deg at 65% 50%,
+        color-mix(in srgb, var(--ffac-ink, #ffd874) 48%, #fffdf0) 0deg 1.8deg,
+        transparent 1.8deg 11deg
+    );
+    -webkit-mask-image: radial-gradient(circle at 65% 50%, transparent 18%, rgba(0, 0, 0, 0.9) 56%, black 100%);
+    mask-image: radial-gradient(circle at 65% 50%, transparent 18%, rgba(0, 0, 0, 0.9) 56%, black 100%);
+    animation: ffacSpeedlinesOut 0.22s ease-out forwards;
+}
+
+@keyframes ffacSpeedlinesOut {
+    0% { opacity: 0.78; transform: scale(1.06); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+html.user-reduced-motion .ffac-afterimage,
+html.user-reduced-motion .ffac-callout,
+html.user-reduced-motion #s-fight .f-arena.ffac-shake,
+html.user-reduced-motion #enemy-sprite-wrap.ffac-enemy-hit,
+html.user-reduced-motion #enemy-sprite-wrap.ffac-enemy-lunge,
+html.user-reduced-motion #hero-sprite-wrap.ffac-hero-hit,
+html.user-reduced-motion .ffac-slash-beam::before,
+html.user-reduced-motion .ffac-slash-beam::after,
+html.user-reduced-motion .ffac-enemy-slash::before,
+html.user-reduced-motion .ffac-enemy-slash::after,
 html.user-reduced-motion .ffac-parry-burst,
 html.user-reduced-motion .ffac-ward-ring,
 html.user-reduced-motion .ffac-spark,
 html.user-reduced-motion .ffac-impact-flash,
+html.user-reduced-motion .ffac-speedlines,
 html.user-reduced-motion .ffac-ally-flash,
 html.user-reduced-motion .ffac-finisher-stamp,
 html.user-reduced-motion .ffac-chain-meter.ffac-chain-pop,
