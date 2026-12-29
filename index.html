@@ -14943,6 +14943,9 @@
             equip_porcelain_plate: { name: 'Porcelain Plate Mail', cost: 1, type: 'power', val: 6, sp: 'equip_porcelain_plate', desc: 'Equip Allies: −35% Incoming DMG, +6 Hero Block & Shield Aura!', em: 'PLAT' },
             spell_sewer_reborn: { name: 'Sewer Reborn', cost: 1, type: 'skill', val: 8, sp: 'spell_sewer_reborn', desc: 'Revive a KO’d Companion at 75% HP (+2 STR & +5 Block) — or heal Ally +8 HP & +6 Block!', em: 'REBN' },
             spell_poly_flush: { name: 'Polymerization Flush', cost: 2, type: 'power', val: 10, sp: 'spell_poly_flush', desc: 'FUSE 2 living Companions into the Cyber-Plunger Chimera (+10 DMG & +4 Block/turn)!', em: 'FUSE' },
+            trap_mirror_flush: { name: 'Mirror Flush Force', cost: 1, type: 'skill', val: 12, sp: 'trap_mirror_flush', desc: 'SET TRAP: On enemy attack, FLIP to gain +12 Block, reflect 12 Holy Flush dmg & wipe Minions!', em: 'TRAP' },
+            trap_clog_hole: { name: 'Bottomless Drain Hole', cost: 1, type: 'skill', val: 10, sp: 'trap_clog_hole', desc: 'SET TRAP: When foe summons/morphs/buffs, FLIP to strip 10 Blk, +2 Vuln, +3 Poison & halve Minion HP!', em: 'TRAP' },
+            spell_seal_tutor: { name: 'Millennium Plunger Search', cost: 1, type: 'skill', val: 1, sp: 'spell_seal_tutor', desc: 'Pull 1 missing Seal of Thronexis straight to hand (or Draw 2 & +1⚡ if all collected)!', em: 'FIND' },
 
         };
         // Explicit atlas coordinates keep art stable when new cards join the deck.
@@ -15195,6 +15198,11 @@
             { type: 'def', val: 12, lbl: 'Porcelain Dragon Shell — +12 block', cls: 'int-def' },
             { type: 'weakHit', val: 10, weak: 1, lbl: 'Toxic Bidet Fang — 10 + Weak', cls: 'int-atk' },
         ];
+        const MORVEX_PHASES = [
+            { type: 'atk', val: 13, lbl: 'Dark Drain Bolt — 13 dmg', cls: 'int-atk' },
+            { type: 'def', val: 12, lbl: 'Cistern Ward Circle — +12 block', cls: 'int-def' },
+            { type: 'weakHit', val: 9, weak: 2, lbl: 'Curse of Two-Ply — 9 + 2 Weak', cls: 'int-atk' },
+        ];
         const ENEMIES = [
             { name: 'Cat Ninja', em: '🐱', hp: 40, atkBonus: 0, sprite: 'assets/sprites/enemy_cat_ninja_painted.png', sheet: 'assets/sprites/dc-enemy_cat_ninja_painted_sheet.webp', phases: CAT_PHASES, intro: 'Watch for its three-plunger fan and twin suction slash.' },
             { name: 'Gut Goblin', em: '👹', hp: 35, atkBonus: 2, ...Dojo.guestArt('goblin'), phases: GOBLIN_PHASES, intro: 'Its pastel toot cloud can make your next attack dizzy; watch for a paper pickpocket too.' },
@@ -15215,6 +15223,7 @@
             Duel.guardian,
             { name: 'The Mega Cat', em: '💀', hp: Regent.hp, atkBonus: 0, sprite: 'assets/sprites/dc-royal.webp' },
             { name: 'Hydradrain, Triple-Headed Sewer Dragon', em: '🐉', hp: 155, atkBonus: 1, isElite: true, threePhase: true, sprite: 'assets/sprites/boss_hydradrain_3head.png', phases: HYDRADRAIN_PHASES, intro: 'Three porcelain dragon heads hiss from the abyssal main. Watch for Drain Whelp summons, Polymerization Phase II & Reborn Phase III!' },
+            { name: 'Arch-Plumber Morvex, Dark Cistern Sorcerer', em: '🔮', hp: 165, atkBonus: 1, isElite: true, threePhase: true, sprite: 'assets/sprites/boss_dark_plumber_sorcerer.png', phases: MORVEX_PHASES, intro: 'The Dark Cistern Sorcerer sets arcane drain traps, summons Pipe Gargoyles, and ascends through 3 shadowy phases!' },
         ];
         const FIGHT_BOX_ART = {
             hero: { art: 'assets/fight_portrait_hero_fight.png', pos: 'left -16px bottom -18px', size: '56% auto', opacity: '.24', accent: 'rgba(94, 205, 148, 0.18)' },
@@ -20101,6 +20110,24 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         const blk = cardBlock(6);
                         S.block += blk;
                         if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.castPolymerization();
+                        break;
+                    }
+                    case 'trap_mirror_flush': {
+                        G.playSpriteAnim('hero', 'block');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.setTrap('mirror_flush');
+                        else S.block += cardBlock(4);
+                        break;
+                    }
+                    case 'trap_clog_hole': {
+                        G.playSpriteAnim('hero', 'block');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.setTrap('clog_hole');
+                        else S.block += cardBlock(4);
+                        break;
+                    }
+                    case 'spell_seal_tutor': {
+                        G.playSpriteAnim('hero', 'block');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.castSealTutor();
+                        else G.drawCards(1);
                         break;
                     }
                     case 'croc_chomper': {

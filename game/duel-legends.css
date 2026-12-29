@@ -173,9 +173,9 @@
 .dl-event-banner {
     position: absolute;
     left: 50%;
-    top: 14%;
+    top: 6px;
     transform: translate(-50%, 0) skewX(-5deg);
-    z-index: 36;
+    z-index: 39;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -428,6 +428,83 @@
     background: linear-gradient(135deg, rgba(92, 18, 34, 0.96), rgba(40, 10, 24, 0.96));
 }
 
+.dl-hub-btn.is-morvex {
+    border-color: #c68eff;
+    background: linear-gradient(135deg, rgba(64, 22, 92, 0.96), rgba(24, 12, 42, 0.96));
+}
+
+/* Face-Down Trap Card Slot & Trap Flip Cut-In */
+.dl-trap-slot {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 21;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #ff6ec8;
+    background: linear-gradient(125deg, rgba(58, 14, 52, 0.95), rgba(22, 10, 32, 0.94));
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 110, 200, 0.42);
+    pointer-events: none;
+}
+
+.dl-trap-slot span {
+    display: block;
+    font: 800 9.5px/1.15 Georgia, serif;
+    letter-spacing: 0.08em;
+    color: #ffd0f2;
+}
+
+.dl-trap-slot small {
+    display: block;
+    font: 600 8.5px/1.15 "Segoe UI", sans-serif;
+    color: #ffd874;
+}
+
+.dl-trap-cutin {
+    position: fixed;
+    inset: 0;
+    z-index: 99995;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+    background: #0a0414;
+    animation: dlOblitFade 2.2s ease-out forwards;
+}
+
+.dl-trap-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.94;
+    animation: dlOblitZoom 2.2s ease-out forwards;
+}
+
+.dl-trap-copy {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    text-shadow: 0 4px 22px rgba(0, 0, 0, 0.96);
+}
+
+.dl-trap-copy small { display: block; font: 900 13px/1.2 "Segoe UI", sans-serif; letter-spacing: 0.24em; color: #ff8de0; }
+.dl-trap-copy strong { display: block; font: 900 clamp(30px, 4.6vw, 58px)/1.05 Georgia, serif; color: #fffdf8; margin: 5px 0; }
+.dl-trap-copy em { display: block; font: 800 clamp(14px, 1.8vw, 21px)/1.2 "Segoe UI", sans-serif; font-style: normal; letter-spacing: 0.12em; color: #9fffe9; }
+
+.ps-tgt-tag.is-predator {
+    background: linear-gradient(135deg, #c81834, #5c0818) !important;
+    border: 1px solid #ffd86b !important;
+    color: #fff8dc !important;
+    animation: dlPredatorPulse 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes dlPredatorPulse {
+    from { scale: 0.96; }
+    to { scale: 1.08; }
+}
+
 .dl-hub-btn:hover { filter: brightness(1.14); }
 
 .ho-duel-btn {
@@ -453,6 +530,9 @@ html.user-reduced-motion #s-fight #enemy-fight-sprite.dl-hydradrain-sprite,
 html.user-reduced-motion .dl-event-banner,
 html.user-reduced-motion .dl-obliterate-cutin,
 html.user-reduced-motion .dl-oblit-bg,
+html.user-reduced-motion .dl-trap-cutin,
+html.user-reduced-motion .dl-trap-bg,
+html.user-reduced-motion .ps-tgt-tag.is-predator,
 html.user-reduced-motion .dl-fusion-cutin,
 html.user-reduced-motion .dl-fusion-vortex {
     animation: none !important;

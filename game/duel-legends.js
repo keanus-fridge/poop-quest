@@ -24,10 +24,15 @@
         'equip_metal_claws',
         'equip_porcelain_plate',
         'spell_sewer_reborn',
-        'spell_poly_flush'
+        'spell_poly_flush',
+        'trap_mirror_flush',
+        'trap_clog_hole',
+        'spell_seal_tutor'
     ];
 
     const HYDRADRAIN_NAME = 'Hydradrain, Triple-Headed Sewer Dragon';
+    const MORVEX_NAME = 'Arch-Plumber Morvex, Dark Cistern Sorcerer';
+    const ARCANE_ALLY_IDS = new Set(['star_fox', 'paper_mouse', 'plague_crow', 'phantom_moth', 'storm_owl']);
 
     const DuelLegends = {
         _hooked: false,
@@ -48,7 +53,10 @@
             phase3Awakenings: 0,
             pissedMorphs: 0,
             shatteredBonds: 0,
-            thornProcs: 0
+            thornProcs: 0,
+            trapsSet: 0,
+            trapsTriggered: 0,
+            sealSearches: 0
         },
 
         SEAL_IDS,
@@ -64,6 +72,7 @@
             if (!s._allyEquips || typeof s._allyEquips !== 'object') {
                 s._allyEquips = { metalClaws: false, porcelainPlate: false };
             }
+            if (!Array.isArray(s._setTraps)) s._setTraps = [];
             return s;
         },
 
@@ -83,6 +92,7 @@
             s._shatteredBond = false;
             s._predatorLock = false;
             s._thronexisFired = false;
+            s._setTraps = [];
             this.clearOverlays();
             this.syncBattleHUD();
         },
@@ -90,7 +100,7 @@
         clearOverlays() {
             clearTimeout(this._bannerTimer);
             clearTimeout(this._oblitTimer);
-            document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-event-banner').forEach(n => n.remove());
+            document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-trap-cutin, #dl-event-banner').forEach(n => n.remove());
         },
 
         summary() {
@@ -107,6 +117,7 @@
                 enemyDarkFused: !!s?._enemyDarkFused,
                 enemyPhase3: !!s?._enemyPhase3,
                 shatteredBond: !!s?._shatteredBond,
+                setTraps: [...(s?._setTraps || [])],
                 stats: { ...this.stats }
             };
         },
@@ -178,7 +189,7 @@
             this._playChord([110, 164.81, 220, 329.63, 440, 659.25], 1.15, 0.1);
 
             const fight = document.getElementById('s-fight') || document.body;
-            document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-event-banner').forEach(n => n.remove());
+            document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-trap-cutin, #dl-event-banner').forEach(n => n.remove());
             const ov = document.createElement('div');
             ov.id = 'dl-obliterate-cutin';
             ov.className = 'dl-obliterate-cutin';
@@ -284,6 +295,108 @@
             return true;
         },
 
+        // ── 2b. FACE-DOWN TRAP CARDS & MILLENNIUM PLUNGER SEARCH ──
+        setTrap(kind) {
+            const s = this.ensureState();
+            if (!s || !['mirror_flush', 'clog_hole'].includes(kind)) return false;
+            if (!s._setTraps.includes(kind)) s._setTraps.push(kind);
+            this.stats.trapsSet++;
+            const lbl = kind === 'mirror_flush' ? 'Mirror Flush Force' : 'Bottomless Drain Hole';
+            this.showBanner('🃏 FACE-DOWN TRAP SET!', `${lbl} awaits enemy triggers!`, 'violet');
+            window.G?.addLog?.(`🃏 Set face-down Trap Card: ${lbl}!`, 'sys');
+            this._playChord([220, 293.66, 392], 0.28, 0.07);
+            this.syncBattleHUD();
+            return true;
+        },
+
+        triggerTrap(kind) {
+            const s = this.ensureState();
+            if (!s) return false;
+            const idx = s._setTraps.indexOf(kind);
+            if (idx === -1) return false;
+            s._setTraps.splice(idx, 1);
+            this.stats.trapsTriggered++;
+            this._playChord([196, 293.66, 440, 587.33], 0.65, 0.09);
+
+            if (kind === 'mirror_flush') {
+                s.block = (s.block || 0) + 12;
+                if (s.enemy && s.enemy.hp > 0) {
+                    s.enemy.hp = Math.max(0, s.enemy.hp - 12);
+                    window.G?.spawnFloatingText?.('enemy-box', '🪞 -12 MIRROR FLUSH!', 'ft-damage');
+                }
+                const wiped = s._enemyMinion ? s._enemyMinion.name : null;
+                if (s._enemyMinion) {
+                    s._enemyMinion = null;
+                    s._enemyMinionSlain = true;
+                }
+                const fight = document.getElementById('s-fight') || document.body;
+                document.querySelectorAll('#dl-trap-cutin').forEach(n => n.remove());
+                const cut = document.createElement('div');
+                cut.id = 'dl-trap-cutin';
+                cut.className = 'dl-trap-cutin';
+                cut.innerHTML =
+                    `<div class="dl-trap-bg" style="background-image:url('assets/sprites/trap_mirror_flush_cutin.png')"></div>` +
+                    `<div class="dl-trap-copy">` +
+                    `<small>✦ YOU ACTIVATED MY TRAP CARD!! ✦</small>` +
+                    `<strong>MIRROR FLUSH FORCE</strong>` +
+                    `<em>+12 BLOCK · 12 REFLECT DMG${wiped ? ` · ${wiped.toUpperCase()} WIPED!` : '!'}</em>` +
+                    `</div>`;
+                fight.appendChild(cut);
+                setTimeout(() => cut.remove(), 2200);
+                window.G?.addLog?.(`🪞 TRAP FLIPPED: MIRROR FLUSH FORCE! +12 Block, 12 DMG reflected${wiped ? ` & wiped ${wiped}` : ''}!`, 'sys');
+            } else if (kind === 'clog_hole') {
+                if (s.enemy) {
+                    s.enemy.block = Math.max(0, (s.enemy.block || 0) - 10);
+                    s.enemy.buffs = s.enemy.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                    s.enemy.buffs.vuln = (s.enemy.buffs.vuln || 0) + 2;
+                    s.enemy.buffs.poison = Math.min(18, (s.enemy.buffs.poison || 0) + 3);
+                }
+                if (s._enemyMinion && s._enemyMinion.hp > 0) {
+                    s._enemyMinion.hp = Math.max(1, Math.ceil(s._enemyMinion.hp * 0.5));
+                }
+                this.showBanner('🕳️ BOTTOMLESS DRAIN HOLE!!', '−10 Enemy Blk · +2 Vuln · +3 Poison · Minion Halved!', 'violet');
+                window.G?.addLog?.('🕳️ TRAP FLIPPED: BOTTOMLESS DRAIN HOLE! Stripped 10 Blk, +2 Vuln, +3 Poison & halved Minion HP!', 'sys');
+            }
+            try { window.G?.refreshVitals?.(); } catch (_) {}
+            this.syncBattleHUD();
+            return true;
+        },
+
+        castSealTutor() {
+            const s = this.ensureState();
+            if (!s) return false;
+            this.stats.sealSearches++;
+            const handIds = new Set((s.hand || []).map(c => c?.cid));
+            const needed = SEAL_IDS.filter((id, idx) => !s._duelSeals.includes(idx) && !handIds.has(id));
+            let found = null;
+            let fromPile = null;
+            for (const pile of [s.deck, s.discard]) {
+                if (!Array.isArray(pile)) continue;
+                const pos = pile.findIndex(c => c && needed.includes(c.cid));
+                if (pos !== -1) {
+                    found = pile.splice(pos, 1)[0];
+                    fromPile = pile;
+                    break;
+                }
+            }
+            if (found) {
+                s.hand.push(found);
+                const label = (typeof CARDS !== 'undefined' && CARDS[found.cid]?.name) || found.cid;
+                this.showBanner('🔺 MILLENNIUM SEARCH!', `Pulled ${label} straight to hand!`, 'gold');
+                window.G?.addLog?.(`🔺 Millennium Plunger Search pulled ${label} directly into your hand!`, 'sys');
+                this._playChord([329.63, 440, 587.33], 0.42, 0.08);
+                try { window.G?.updateFightUI?.(); } catch (_) {}
+                this.syncBattleHUD();
+                this.checkHandExodia();
+                return true;
+            }
+            s.energy = (s.energy || 0) + 1;
+            window.G?.drawCards?.(2);
+            this.showBanner('🔺 ALL SEALS FOUND!', 'Bonus: +1⚡ & Draw 2!', 'gold');
+            this.syncBattleHUD();
+            return false;
+        },
+
         castPolymerization() {
             const s = this.ensureState();
             if (!s) return false;
@@ -291,15 +404,31 @@
             const alive = typeof PartySurvival !== 'undefined' ? PartySurvival.livingAllies(s) : [];
             const sumHp = alive.reduce((acc, c) => acc + (PartySurvival.vital(c.id, s)?.hp || 12), 0);
             const names = alive.length >= 2 ? `${alive[0].name} × ${alive[1].name}` : (alive[0] ? `${alive[0].name} × Phantom` : 'Veteran Echo');
+            const isArcane = alive.length > 0 && ARCANE_ALLY_IDS.has(alive[0].id);
 
-            s._fusedBeast = {
-                name: 'Cyber-Plunger Chimera',
-                materials: names,
-                hp: Math.max(26, sumHp + 10),
-                maxHp: Math.max(26, sumHp + 10),
-                atk: 10,
-                blk: 4
-            };
+            s._fusedBeast = isArcane
+                ? {
+                    fusionKey: 'seraph',
+                    name: 'Astral Bidet Seraph-Wolf',
+                    sprite: 'assets/sprites/fusion_seraph_hydra_ally.png',
+                    materials: names,
+                    hp: Math.max(26, sumHp + 10),
+                    maxHp: Math.max(26, sumHp + 10),
+                    atk: 9,
+                    blk: 6,
+                    poison: 1
+                }
+                : {
+                    fusionKey: 'chimera',
+                    name: 'Cyber-Plunger Chimera',
+                    sprite: 'assets/sprites/fusion_chimera_ally.png',
+                    materials: names,
+                    hp: Math.max(26, sumHp + 10),
+                    maxHp: Math.max(26, sumHp + 10),
+                    atk: 10,
+                    blk: 4,
+                    poison: 0
+                };
             s.block = (s.block || 0) + 6;
             this._playChord([146.83, 220, 293.66, 369.99, 440], 0.78, 0.09);
 
@@ -311,12 +440,12 @@
                 cut.className = 'dl-fusion-cutin';
                 cut.innerHTML =
                     `<div class="dl-fusion-vortex" aria-hidden="true"></div>` +
-                    `<img class="dl-fusion-art" src="assets/sprites/fusion_chimera_ally.png" alt="Cyber-Plunger Chimera">` +
-                    `<div class="dl-fusion-copy"><small>✦ POLYMERIZATION FLUSH ✦</small><strong>CYBER-PLUNGER CHIMERA</strong><em>${names} FUSED! +10 DMG &amp; +4 BLK / TURN</em></div>`;
+                    `<img class="dl-fusion-art" src="${s._fusedBeast.sprite}" alt="${s._fusedBeast.name}">` +
+                    `<div class="dl-fusion-copy"><small>✦ POLYMERIZATION FLUSH ✦</small><strong>${s._fusedBeast.name.toUpperCase()}</strong><em>${names} FUSED! +${s._fusedBeast.atk} DMG &amp; +${s._fusedBeast.blk} BLK${s._fusedBeast.poison ? ' +1 PSN' : ''} / TURN</em></div>`;
                 arena.appendChild(cut);
                 setTimeout(() => cut.remove(), 2200);
             }
-            window.G?.addLog?.(`🌀 POLYMERIZATION FLUSH! ${names} fused into CYBER-PLUNGER CHIMERA (+10 DMG & +4 Block/turn)!`, 'sys');
+            window.G?.addLog?.(`🌀 POLYMERIZATION FLUSH! ${names} fused into ${s._fusedBeast.name.toUpperCase()} (+${s._fusedBeast.atk} DMG & +${s._fusedBeast.blk} Block/turn)!`, 'sys');
             this.syncBattleHUD();
             return true;
         },
@@ -330,6 +459,7 @@
             this.showBanner(`🐉 ${name.toUpperCase()} SUMMONED!`, `Enemy backup (${hp} HP) — Attacks cleave 50% onto it!`, 'crimson');
             window.G?.addLog?.(`🐉 ${s.enemy.name} summoned a companion minion: ${name} (${hp} HP)!`, 'dmg');
             this._playChord([130.81, 155.56, 196], 0.45, 0.08);
+            if (s._setTraps.includes('clog_hole')) this.triggerTrap('clog_hole');
             this.syncBattleHUD();
             return true;
         },
@@ -356,10 +486,10 @@
             const s = this.ensureState();
             if (!s || !foe || foe.hp <= 0 || foe._catacombBoss) return false;
             const ratio = foe.hp / Math.max(1, foe.maxHp || 1);
-            const isCustomThreePhase = !!(foe.threePhase || foe.name === HYDRADRAIN_NAME);
+            const isCustomThreePhase = !!(foe.threePhase || foe.name === HYDRADRAIN_NAME || foe.name === MORVEX_NAME);
 
             if (isCustomThreePhase || foe.isBoss) {
-                // Phase II at <= 66% HP: only for custom threePhase bosses (Hydradrain); let Mega Cat keep its native Regent Phase II!
+                // Phase II at <= 66% HP: only for custom threePhase bosses (Hydradrain / Morvex); let Mega Cat keep its native Regent Phase II!
                 if (isCustomThreePhase && !foe.phaseTwo && ratio <= 0.66) {
                     foe.phaseTwo = true;
                     foe.buffs = foe.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
@@ -371,18 +501,26 @@
                             { type: 'def', val: 14, lbl: 'Porcelain Hydra Scale — +14 block', cls: 'int-def' },
                             { type: 'weakHit', val: 12, weak: 2, lbl: 'Venom Bidet Fang — 12 + 2 Weak', cls: 'int-atk' }
                         ];
+                    } else if (foe.name === MORVEX_NAME && Array.isArray(foe.phases)) {
+                        foe.phases = [
+                            { type: 'multi', val: 7, hits: 2, lbl: 'Twin Drain Hex — 7 × 2', cls: 'int-atk' },
+                            { type: 'def', val: 14, lbl: 'Obsidian Cistern Barrier — +14 block', cls: 'int-def' },
+                            { type: 'weakHit', val: 11, weak: 2, lbl: 'Void Plunger Lash — 11 + 2 Weak', cls: 'int-atk' }
+                        ];
                     }
                     this.stats.enemyFusions++;
                     s._enemyDarkFused = true;
-                    this.showBanner(`🌀 PHASE II · ${foe.name.toUpperCase()}`, 'TRIPLE-HEADED POLYMERIZATION! +12 BLK · +2 STR!', 'violet', foe.sprite || null, 2400);
-                    window.G?.addLog?.(`🌀 ${foe.name} erupts into PHASE II: POLYMERIZATION! (+12 Block, +2 STR!)`, 'dmg');
+                    const p2Title = foe.name === MORVEX_NAME ? 'DARK CISTERN POLYMERIZATION!' : 'TRIPLE-HEADED POLYMERIZATION!';
+                    this.showBanner(`🌀 PHASE II · ${foe.name.toUpperCase()}`, `${p2Title} +12 BLK · +2 STR!`, 'violet', foe.sprite || null, 2400);
+                    window.G?.addLog?.(`🌀 ${foe.name} erupts into PHASE II: ${p2Title} (+12 Block, +2 STR!)`, 'dmg');
                     document.getElementById('s-fight')?.classList.add('boss-enraged');
                     this._playChord([110, 146.83, 196, 233.08], 0.72, 0.09);
+                    if (s._setTraps.includes('clog_hole')) this.triggerTrap('clog_hole');
                     try { window.G?.syncEnemyIntent?.(); window.G?.refreshVitals?.(); } catch (_) {}
                     this.syncBattleHUD();
                     return true;
                 }
-                // Phase III at <= 33% HP: immediate for Hydradrain (isCustomThreePhase); on enemy turn for Mega Cat so player lethal hits never get blocked mid-card!
+                // Phase III at <= 33% HP: immediate for custom 3-phase bosses; on enemy turn for Mega Cat so player lethal hits never get blocked mid-card!
                 if ((isCustomThreePhase || allowPissedMorph) && foe.phaseTwo && !s._enemyPhase3 && ratio <= 0.33) {
                     s._enemyPhase3 = true;
                     foe.phaseThree = true;
@@ -392,11 +530,13 @@
                     s._enemyHasClaws = true;
                     this.stats.phase3Awakenings++;
                     this.stats.enemyEquips++;
-                    this.summonEnemyMinion('Apex Drain Whelp', 28);
-                    this.showBanner('🔥 PHASE III · APEX ABYSSAL REBORN!', 'OBSIDIAN CLAWS +3 STR · +14 BLK · WHELP SUMMONED!', 'crimson', foe.sprite || null, 2600);
-                    window.G?.addLog?.(`🔥 ${foe.name} awakens PHASE III: APEX ABYSSAL REBORN! (+14 Block, +3 STR, Obsidian Claws & Drain Whelp!)`, 'dmg');
+                    this.summonEnemyMinion(foe.name === MORVEX_NAME ? 'Arcane Pipe Gargoyle' : 'Apex Drain Whelp', 28);
+                    const p3Title = foe.name === MORVEX_NAME ? 'PHASE III · FORBIDDEN DRAIN ECLIPSE!' : 'PHASE III · APEX ABYSSAL REBORN!';
+                    this.showBanner(`🔥 ${p3Title}`, 'OBSIDIAN CLAWS +3 STR · +14 BLK · MINION SUMMONED!', 'crimson', foe.sprite || null, 2600);
+                    window.G?.addLog?.(`🔥 ${foe.name} awakens ${p3Title} (+14 Block, +3 STR, Obsidian Claws & Minion!)`, 'dmg');
                     document.getElementById('s-fight')?.classList.add('dl-phase3-stage');
                     this._playChord([82.41, 123.47, 164.81, 207.65, 261.63], 0.95, 0.1);
+                    if (s._setTraps.includes('clog_hole')) this.triggerTrap('clog_hole');
                     try { window.G?.syncEnemyIntent?.(); window.G?.refreshVitals?.(); } catch (_) {}
                     this.syncBattleHUD();
                     return true;
@@ -437,8 +577,15 @@
             if (s._fusedBeast && en.hp > 0) {
                 en.hp = Math.max(0, en.hp - s._fusedBeast.atk);
                 s.block = (s.block || 0) + s._fusedBeast.blk;
-                window.G?.spawnFloatingText?.('enemy-box', `🌀 -${s._fusedBeast.atk} CHIMERA`, 'ft-damage');
-                window.G?.addLog?.(`🌀 ${s._fusedBeast.name} struck for ${s._fusedBeast.atk} DMG & granted +${s._fusedBeast.blk} Block!`, 'sys');
+                if (s._fusedBeast.poison) {
+                    en.buffs = en.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                    en.buffs.poison = Math.min(18, (en.buffs.poison || 0) + s._fusedBeast.poison);
+                }
+                window.G?.spawnFloatingText?.('enemy-box', `🌀 -${s._fusedBeast.atk} FUSION`, 'ft-damage');
+                window.G?.addLog?.(`🌀 ${s._fusedBeast.name} struck for ${s._fusedBeast.atk} DMG & granted +${s._fusedBeast.blk} Block${s._fusedBeast.poison ? ' +1 Poison' : ''}!`, 'sys');
+            }
+            if (s._setTraps.includes('mirror_flush') && en.hp > 0) {
+                this.triggerTrap('mirror_flush');
             }
             if (en.hp <= 0) {
                 window.G?.enemyDefeated?.();
@@ -521,10 +668,25 @@
                     arena.appendChild(chimEl);
                 }
                 chimEl.innerHTML =
-                    `<img src="assets/sprites/fusion_chimera_ally.png" alt="${s._fusedBeast.name}">` +
-                    `<span class="dl-unit-plate is-ally">🌀 ${s._fusedBeast.name}<br><small>+${s._fusedBeast.atk} DMG · +${s._fusedBeast.blk} BLK</small></span>`;
+                    `<img src="${s._fusedBeast.sprite || 'assets/sprites/fusion_chimera_ally.png'}" alt="${s._fusedBeast.name}">` +
+                    `<span class="dl-unit-plate is-ally">🌀 ${s._fusedBeast.name}<br><small>+${s._fusedBeast.atk} DMG · +${s._fusedBeast.blk} BLK${s._fusedBeast.poison ? ' · +1 PSN' : ''}</small></span>`;
             } else {
                 chimEl?.remove();
+            }
+
+            // B2. Face-Down Trap Card Slot
+            let trapEl = document.getElementById('dl-trap-slot');
+            if (s._setTraps.length > 0) {
+                if (!trapEl) {
+                    trapEl = document.createElement('div');
+                    trapEl.id = 'dl-trap-slot';
+                    trapEl.className = 'dl-trap-slot';
+                    trapEl.title = 'Face-down Trap Card armed — flips automatically on enemy trigger!';
+                    arena.appendChild(trapEl);
+                }
+                trapEl.innerHTML = `<span>🃏 TRAP SET ×${s._setTraps.length}</span><small>${s._setTraps.map(k => k === 'mirror_flush' ? 'Mirror Flush' : 'Drain Hole').join(' · ')}</small>`;
+            } else {
+                trapEl?.remove();
             }
 
             // C. Enemy Companion Minion Sprite (Drain Whelp!)
@@ -570,9 +732,12 @@
 
             const ew = document.getElementById('enemy-sprite-wrap');
             const eSpr = document.getElementById('enemy-fight-sprite');
-            if (eSpr && s.enemy?.name === HYDRADRAIN_NAME) {
+            const customBossArt = s.enemy?.name === HYDRADRAIN_NAME ? 'assets/sprites/boss_hydradrain_3head.png'
+                : s.enemy?.name === MORVEX_NAME ? 'assets/sprites/boss_dark_plumber_sorcerer.png'
+                : null;
+            if (eSpr && customBossArt) {
                 if (eSpr.innerHTML) eSpr.innerHTML = '';
-                eSpr.style.backgroundImage = `url('assets/sprites/boss_hydradrain_3head.png')`;
+                eSpr.style.backgroundImage = `url('${customBossArt}')`;
                 eSpr.style.backgroundSize = 'contain';
                 eSpr.style.backgroundPosition = 'center bottom';
                 eSpr.style.backgroundRepeat = 'no-repeat';
@@ -640,19 +805,42 @@
             return true;
         },
 
+        launchMorvexDuel() {
+            const s = window.S;
+            if (!s || typeof ENEMIES === 'undefined') return false;
+            const morvex = ENEMIES.find(e => e.name === MORVEX_NAME);
+            if (!morvex) return false;
+            this.grantStarterDuelDeck();
+            if (!Array.isArray(s.companions) || s.companions.length < 2) {
+                try { window.G?.quickAutoPrep?.(); } catch (_) {}
+            }
+            s.mapCurrent = 'n14';
+            s._corridorEnemy = morvex;
+            s._corridorIsBoss = false;
+            s.hand = [];
+            try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
+            window.G?.startFight?.(false, 'n14');
+            setTimeout(() => {
+                if (window.S?.enemy?.name === MORVEX_NAME) {
+                    this.summonEnemyMinion('Arcane Pipe Gargoyle', 24);
+                }
+            }, 350);
+            return true;
+        },
+
         openDuelHub() {
             if (typeof window.G?.popShow !== 'function') return false;
             const sum = this.summary();
             window.G.popShow(
                 '👑 Duel of the Sacred Sewer — Legendary Expansion',
                 `<div class="dl-hub-modal">` +
-                `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
-                `<p><strong>Companion Equips, Reborn &amp; Fusion:</strong> Arm allies with <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, resurrect fallen allies with <b>Sewer Reborn</b>, or fuse 2 living companions into the <b>Cyber-Plunger Chimera</b> with <b>Polymerization Flush</b>!</p>` +
-                `<p><strong>Smart Predator AI &amp; 3-Phase Bosses:</strong> Enemies hunt wounded allies to trigger <b>💔 Shattered Bond</b>, summon <b>Drain Whelps</b>, self-equip claws, fuse, reborn &amp; morph into Phase II/III!</p>` +
-                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Reborns: ${sum.stats.rebornsCast}</p>` +
+                `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b> Pull missing seals with <b>Millennium Plunger Search</b>.</p>` +
+                `<p><strong>Trap Cards, Equips, Reborn &amp; Dual Fusions:</strong> Set <b>Mirror Flush Force</b> &amp; <b>Bottomless Drain Hole</b> face-down, arm <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, resurrect with <b>Sewer Reborn</b>, or fuse into <b>Cyber-Plunger Chimera</b> / <b>Astral Bidet Seraph-Wolf</b>!</p>` +
+                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Traps Flipped: ${sum.stats.trapsTriggered} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Reborns: ${sum.stats.rebornsCast}</p>` +
                 `<div class="dl-hub-actions">` +
-                `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 9-Card Duel Pack</button>` +
-                `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Duel Hydradrain (3-Phase Boss!)</button>` +
+                `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 12-Card Duel Pack</button>` +
+                `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Duel Hydradrain (3-Phase!)</button>` +
+                `<button type="button" class="dl-hub-btn is-morvex" onclick="DuelLegends.launchMorvexDuel();">🔮 Duel Morvex (3-Phase!)</button>` +
                 `</div></div>`,
                 null,
                 'Close'

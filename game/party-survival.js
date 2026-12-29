@@ -414,7 +414,7 @@ const PartySurvival = {
                     actor.append(plate);
                 }
                 plate.dataset.low = pct <= 35 ? '1' : '0';
-                plate.innerHTML = (targeted ? `<span class="ps-tgt-tag">🎯 TARGET</span>` : '') +
+                plate.innerHTML = (targeted ? `<span class="ps-tgt-tag${S._predatorLock ? ' is-predator' : ''}">${S._predatorLock ? '🎯 HUNTING!' : '🎯 TARGET'}</span>` : '') +
                     `<div class="ps-hp-track"><i style="width:${pct}%"></i></div>` +
                     `<small>${ko ? '☠️ KO' : `${c.name} ${v.hp}/${v.maxHp}`}</small>`;
             }

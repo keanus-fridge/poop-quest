@@ -133,6 +133,14 @@ const TacticsHUD = {
             lowHp: ['DARK POLYMERIZATION—RISE, MY DRAIN WHELP!!', 'NONE SHALL FLUSH THE HYDRA OF THE DEEP!!'],
             phase2: ['TRIPLE-HEADED POLYMERIZATION!! BEHOLD THE ABYSS!!']
         },
+        'Arch-Plumber Morvex, Dark Cistern Sorcerer': {
+            ink: '#c68eff',
+            intro: ['You dare step into my Dark Cistern without a plunger warranty?', 'Two traps set, one forbidden drain, zero mercy.'],
+            parry: ['Hmph. Decent ward work for a surface dweller.', 'Your Porcelain Aegis delays the inevitable!'],
+            bigHit: ['GAH! Mind the gilded brush robes!', 'Who gave you permission to hit that hard?!'],
+            lowHp: ['DARK CISTERN POLYMERIZATION—RISE, ARCANE GARGOYLE!!', 'BEHOLD THE FORBIDDEN DRAIN ECLIPSE!!'],
+            phase2: ['FOOL! I HAVE ONLY BEGUN TO UNCLOG MY TRUE POWER!!']
+        },
         'Cistern Warden': {
             ink: '#ffbe55',
             intro: ['Pressure climbing. Brace when the faultline hums.', 'Stone shell sealed. Show me your best break.'],

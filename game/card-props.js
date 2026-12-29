@@ -538,6 +538,24 @@ const CardProps = {
             ink: '#c68eff', tag: 'POLYMERIZATION FLUSH', sub: 'Swirl two allies into the Cyber-Plunger Chimera!', word: 'FUSION!',
             motion: 'dragonHead', fx: 'dragonFlame', sfx: 'meteor', size: [156, 144],
             svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="76" r="56" fill="#2c1248" stroke="#c68eff" stroke-width="4"/><path d="M84 26 C126 26 138 92 84 114 C48 128 32 76 62 56 C84 40 112 66 94 90" fill="none" stroke="#7cf0ff" stroke-width="8" stroke-linecap="round"/><path d="M84 126 C42 126 30 60 84 38 C120 24 136 76 106 96" fill="none" stroke="#ff9ee0" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="76" r="10" fill="#fffdf0"/></svg>`
+        },
+        // 91. Mirror Flush Force (Face-Down Trap Card)
+        trap_mirror_flush: {
+            ink: '#ff6ec8', tag: 'TRAP · MIRROR FLUSH', sub: 'You activated my trap card — reflect 12 & wipe minions!', word: 'TRAP!',
+            motion: 'guard', fx: 'bubbles', sfx: 'metal', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><polygon points="84,14 138,44 138,108 84,138 30,108 30,44" fill="#2c1038" stroke="#ff90d8" stroke-width="4"/><polygon points="84,28 122,50 122,102 84,124 46,102 46,50" fill="#46e0ff" fill-opacity="0.45" stroke="#ffe484" stroke-width="3"/><line x1="58" y1="98" x2="112" y2="48" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><line x1="42" y1="76" x2="126" y2="76" stroke="#ff90d8" stroke-width="2.5"/></svg>`
+        },
+        // 92. Bottomless Drain Hole (Face-Down Trap Card)
+        trap_clog_hole: {
+            ink: '#b87cff', tag: 'TRAP · DRAIN HOLE', sub: 'Snare summons & morphs with −10 Blk, +2 Vuln & +3 Poison!', word: 'SNARED!',
+            motion: 'dropFoe', fx: 'armorCrack', sfx: 'bomb', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><ellipse cx="84" cy="84" rx="60" ry="38" fill="#0d0818" stroke="#c88aff" stroke-width="5"/><ellipse cx="84" cy="84" rx="40" ry="23" fill="#240a3a" stroke="#ff6884" stroke-width="3"/><ellipse cx="84" cy="84" rx="18" ry="10" fill="#000000" stroke="#7cff9c" stroke-width="2.5"/><path d="M84 18 L96 46 L72 46 Z" fill="#ffd86b" stroke="#fff8d8" stroke-width="2"/></svg>`
+        },
+        // 93. Millennium Plunger Search (Exodia-Style Seal Tutor)
+        spell_seal_tutor: {
+            ink: '#ffe078', tag: 'MILLENNIUM SEARCH', sub: 'Pull a missing Seal of Thronexis straight to hand!', word: 'SEARCH!',
+            motion: 'powerSelf', fx: 'cometTrail', sfx: 'cosmic', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><polygon points="84,18 144,126 24,126" fill="#46300e" stroke="#ffe078" stroke-width="5"/><polygon points="84,38 124,114 44,114" fill="none" stroke="#9fffe9" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="78" y="54" width="12" height="36" rx="4" fill="#ffd86b"/><path d="M62 96 C62 80 106 80 106 96 Z" fill="#d83848" stroke="#ffe694" stroke-width="2.5"/></svg>`
         }
     }
 };
