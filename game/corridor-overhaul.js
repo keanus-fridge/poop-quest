@@ -747,13 +747,21 @@
                     `<span>${e.tier === 'captain' ? '☠' : '⚔'} ${e.name}</span><small>${Math.round(e.x)}m →</small></button>`
                 ).join('')
                 : `<div class="co-report-clear">✓ All corridor foes defeated!</div>`;
+            const secretTypes = ['duel_shrine', 'peddler', 'chest', 'grate', 'mirror', 'boost', 'pedestal', 'shrine'];
+            const secrets = ents.filter(e => e.active && secretTypes.includes(e.type)).slice(0, 3);
+            const secretHtml = secrets.length
+                ? `<div class="co-report-foes" style="margin-top:6px">` + secrets.map(e =>
+                    `<button type="button" class="co-report-btn is-secret" onclick="CorridorOverhaul.walkToId('${e.id}');document.getElementById('game-popover')?.hidePopover?.();">` +
+                    `<span>${e.em || '✨'} ${e.name}</span><small>${Math.round(e.x)}m →</small></button>`
+                ).join('') + `</div>`
+                : '';
             window.G.popShow(
                 `🗺️ Corridor Field Report · RANK ${rank}`,
                 `<div class="co-report-modal">` +
                 `<p><strong>Branch:</strong> ${branch.icon} ${branch.label} <em>(${branch.desc})</em> · <strong>Rank Tiers:</strong> 35% A · 60% S · 85%/Sweep S+</p>` +
                 `<p><strong>Progress:</strong> Foes ${foesTotal - foesAlive.length}/${foesTotal} · Coins ${coinsGot}/${coins.length} · Loot ${lootGot}/${loot.length}</p>` +
                 `<p><strong>Sweep Bounty:</strong> ${s._coSweepClaimed ? '🏆 CLAIMED (+50 ATP · +1 Potion)' : 'Clear all foes for +50 ATP & +1 Potion!'}</p>` +
-                `<div class="co-report-foes">${foeHtml}</div>` +
+                `<div class="co-report-foes">${foeHtml}</div>${secretHtml}` +
                 `</div>`,
                 null,
                 'Back to Hall'

@@ -151,17 +151,17 @@
             document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-trap-cutin, #dl-event-banner, #dl-chain-badge, #dl-boss-cutin').forEach(n => n.remove());
         },
 
-        playBossPhase3CutIn(foe, p3Title) {
-            const arena = document.querySelector('#s-fight .f-arena');
-            if (!arena) return false;
-            arena.querySelectorAll('#dl-boss-cutin').forEach(n => n.remove());
+        playBossPhase3CutIn(foe, p3Title, phase = 3) {
+            const host = document.getElementById('s-fight') || document.querySelector('#s-fight .f-arena');
+            if (!host) return false;
+            document.querySelectorAll('#dl-boss-cutin').forEach(n => n.remove());
             const art = foe?.name === HYDRADRAIN_NAME ? 'assets/sprites/boss_hydradrain_3head.png'
                 : foe?.name === MORVEX_NAME ? 'assets/sprites/boss_dark_plumber_sorcerer.png'
                 : foe?.name === OBELUSK_NAME ? 'assets/sprites/boss_porcelain_titan.png'
                 : (foe?.sprite || '');
             const band = document.createElement('div');
             band.id = 'dl-boss-cutin';
-            band.className = 'dl-boss-cutin';
+            band.className = 'dl-boss-cutin' + (phase === 2 ? ' is-phase2' : '');
             band.setAttribute('role', 'status');
             band.innerHTML =
                 `<div class="dl-boss-cutin-copy">` +
@@ -169,9 +169,27 @@
                 `<strong>${p3Title}</strong>` +
                 `</div>` +
                 (art ? `<img class="dl-boss-cutin-art" src="${art}" alt="${foe?.name || 'Boss'}">` : '');
-            arena.appendChild(band);
+            host.appendChild(band);
             this.stats.bossCutinsPlayed++;
             setTimeout(() => band.remove(), 2000);
+            return true;
+        },
+
+        openDuelCombosGuide() {
+            if (typeof window.G?.popShow !== 'function') return false;
+            window.G.popShow(
+                '📖 Duelist Master Combo Cheat Sheet',
+                `<div class="dl-combos-modal">` +
+                `<div class="dl-combo-row"><strong>👑 5-Seal Obliteration (Thronexis)</strong><small>Millennium Plunger Search → Pot of Two-Ply → Shadow Drain Realm → Assemble or play all 5 Seals for 9999 UNBLOCKABLE DMG!</small></div>` +
+                `<div class="dl-combo-row"><strong>🛡️ Double-Thorn Fortress</strong><small>Metal Claws + Golden Plunger + Porcelain Plate → −35% incoming ally DMG, 2× (6!) Thorn retaliation &amp; +9 end-turn ally smash!</small></div>` +
+                `<div class="dl-combo-row"><strong>🌀 Dual Polymerization</strong><small>Vanguard allies fuse into Cyber-Plunger Chimera (+10 DMG/+4 Blk); Arcane allies fuse into Astral Bidet Seraph-Wolf (+9 DMG/+6 Blk/+1 PSN)!</small></div>` +
+                `<div class="dl-combo-row"><strong>🧠 Minion Uno-Reverse</strong><small>Hold Mind Drain Control when a boss summons a Minion → Hijack for 2× HP piercing boss DMG &amp; instant wipe!</small></div>` +
+                `<div class="dl-combo-row"><strong>⛓️ Overchain 3+ → Card #100</strong><small>Play 3 Duel actions in one turn (+6 Blk/+1⚡/Draw 1) → Drop Ultimate Centennial Flush for massive scaled finisher DMG!</small></div>` +
+                `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button></div>` +
+                `</div>`,
+                null,
+                'Close'
+            );
             return true;
         },
 
@@ -833,6 +851,7 @@
                         : foe.name === OBELUSK_NAME ? 'TORMENTOR STEAM OVERDRIVE!'
                         : 'TRIPLE-HEADED POLYMERIZATION!';
                     this.showBanner(`🌀 PHASE II · ${foe.name.toUpperCase()}`, `${p2Title} +12 BLK · +2 STR!`, 'violet', foe.sprite || null, 2400);
+                    this.playBossPhase3CutIn(foe, `PHASE II · ${p2Title}`, 2);
                     window.G?.addLog?.(`🌀 ${foe.name} erupts into PHASE II: ${p2Title} (+12 Block, +2 STR!)`, 'dmg');
                     document.getElementById('s-fight')?.classList.add('boss-enraged');
                     this._playChord([110, 146.83, 196, 233.08], 0.72, 0.09);
@@ -1380,6 +1399,7 @@
                 `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('exodia_turbo');">👑 Exodia Turbo</button>` +
                 `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('fusion_beatdown');">🌀 Fusion Beatdown</button>` +
                 `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('trap_control');">🪞 Trap Control</button>` +
+                `<button type="button" class="dl-preset-btn is-combos" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button>` +
                 `</div></div>`,
                 null,
                 'Close'

@@ -638,6 +638,24 @@
             return claimed;
         },
 
+        collectUpstairsBonuses() {
+            const s = window.S;
+            if (!s) return 0;
+            let claimed = 0;
+            const pairs = [
+                ['_hoRackUsed', () => this.useGymRack()],
+                ['_hoNapUsed', () => this.takePowerNap()],
+                ['_hoAtticOpened', () => this.openAtticChest()],
+                ['_hoChimeRung', () => this.ringBalconyChime()]
+            ];
+            pairs.forEach(([key, fn]) => {
+                if (!s[key]) { fn(); claimed++; }
+            });
+            this.refresh();
+            if (claimed > 0) this.floatText(`⚡ Upstairs Cleared (${claimed} claimed)!`, '#9fffe9');
+            return claimed;
+        },
+
         openBonusTracker() {
             if (typeof window.G?.popShow !== 'function') return false;
             const s = window.S || {};
@@ -671,6 +689,8 @@
                 : '';
             const upCta = (curFloor === 0 && upLeft > 0)
                 ? `<button type="button" class="ho-deck-btn" style="margin-top:8px" onclick="document.getElementById('game-popover')?.hidePopover?.();G.switchFloor();">⬆ Go Upstairs (${upLeft} left)</button>`
+                : (curFloor === 1 && upLeft > 0)
+                ? `<button type="button" class="ho-deck-btn" style="margin-top:8px;margin-right:6px" onclick="HouseOverhaul.collectUpstairsBonuses();HouseOverhaul.openBonusTracker();">⚡ Quick-Claim Upstairs (${upLeft})</button>`
                 : '';
             const duelCta = `<button type="button" class="ho-duel-btn is-max-prep" style="margin-top:8px;margin-left:6px" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button>`;
             window.G.popShow(
