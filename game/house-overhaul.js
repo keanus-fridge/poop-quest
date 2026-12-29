@@ -362,15 +362,18 @@
                 scene.insertBefore(stash, anchor);
             }
 
-            // 4. Clickable Floor-Bonus Beacon (shows remaining Upstairs bonuses!)
+            // 4. Symmetric Clickable Floor-Bonus Beacon (shows remaining Upstairs/Ground bonuses!)
             const upRem = ['_hoRackUsed', '_hoNapUsed', '_hoAtticOpened', '_hoChimeRung'].filter(k => !s[k]).length;
+            const gRem = ['_hoPetted', '_hoPracticed', '_hoRackTested', '_hoChefSampled', '_hoDiningToasted', '_hoStashClaimed'].filter(k => !s[k]).length;
             const beacon = document.createElement('button');
             beacon.type = 'button';
             beacon.id = 'ho-floor-beacon';
-            beacon.className = 'ho-prop ho-floor-beacon' + (floor === 0 && upRem === 0 ? ' is-used' : '');
+            beacon.className = 'ho-prop ho-floor-beacon' + (((floor === 0 && upRem === 0) || (floor === 1 && gRem === 0)) ? ' is-used' : '');
             beacon.style.left = '11%';
             beacon.style.top = '91%';
-            beacon.textContent = floor === 0 ? (upRem > 0 ? `⬆ Upstairs: ${upRem} ✨` : '⬆ Upstairs ✓') : '⬇ Ground Floor';
+            beacon.textContent = floor === 0
+                ? (upRem > 0 ? `⬆ Upstairs: ${upRem} ✨` : '⬆ Upstairs ✓')
+                : (gRem > 0 ? `⬇ Ground: ${gRem} ✨` : '⬇ Ground ✓');
             beacon.title = floor === 0 ? 'Switch to Upstairs Floor 1' : 'Return to Ground Floor';
             beacon.onclick = (e) => { e.stopPropagation(); window.G?.switchFloor?.(); };
             scene.insertBefore(beacon, anchor);

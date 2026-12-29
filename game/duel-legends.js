@@ -73,8 +73,10 @@
             equipsCast: 0,
             rebornsCast: 0,
             fusionsCast: 0,
+            fusionSynergyProcs: 0,
             minionSummons: 0,
             minionKills: 0,
+            rebornSlays: 0,
             enemyFusions: 0,
             enemyReborns: 0,
             enemyEquips: 0,
@@ -926,10 +928,18 @@
                 s._enemyMinion = null;
                 s._enemyMinionSlain = true;
                 s.energy = (s.energy || 0) + 1;
-                s.atp = (s.atp || 0) + 10;
                 this.stats.minionKills++;
-                this.showBanner(`💥 ${m.name.toUpperCase()} DEFEATED!`, '+1⚡ Energy & +10 ATP Bonus!', 'gold');
-                window.G?.addLog?.(`💥 Slain ${m.name}! +1 Energy & +10 ATP!`, 'sys');
+                if (/reborn/i.test(m.name || '')) {
+                    this.stats.rebornSlays++;
+                    s.atp = (s.atp || 0) + 20;
+                    window.G?.drawCards?.(1);
+                    this.showBanner(`💀 REBORN SHATTERED!!`, '+1⚡ · +20 ATP · Draw 1 Card!', 'violet');
+                    window.G?.addLog?.(`💀 Slain ${m.name} (Reborn Bounty)! +1⚡, +20 ATP & Draw 1!`, 'sys');
+                } else {
+                    s.atp = (s.atp || 0) + 10;
+                    this.showBanner(`💥 ${m.name.toUpperCase()} DEFEATED!`, '+1⚡ Energy & +10 ATP Bonus!', 'gold');
+                    window.G?.addLog?.(`💥 Slain ${m.name}! +1 Energy & +10 ATP!`, 'sys');
+                }
             }
             this.syncBattleHUD();
             return dmg;
@@ -1068,14 +1078,17 @@
                 }
             }
             if (s._fusedBeast && en.hp > 0) {
-                en.hp = Math.max(0, en.hp - s._fusedBeast.atk);
+                const gilded = !!s._allyEquips?.goldenPlunger;
+                const fDmg = s._fusedBeast.atk + (gilded ? 4 : 0);
+                if (gilded) this.stats.fusionSynergyProcs++;
+                en.hp = Math.max(0, en.hp - fDmg);
                 s.block = (s.block || 0) + s._fusedBeast.blk;
                 if (s._fusedBeast.poison) {
                     en.buffs = en.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
                     en.buffs.poison = Math.min(18, (en.buffs.poison || 0) + s._fusedBeast.poison);
                 }
-                window.G?.spawnFloatingText?.('enemy-box', `🌀 -${s._fusedBeast.atk} FUSION`, 'ft-damage');
-                window.G?.addLog?.(`🌀 ${s._fusedBeast.name} struck for ${s._fusedBeast.atk} DMG & granted +${s._fusedBeast.blk} Block${s._fusedBeast.poison ? ' +1 Poison' : ''}!`, 'sys');
+                window.G?.spawnFloatingText?.('enemy-box', `🌀 -${fDmg}${gilded ? ' 👑FUSION' : ' FUSION'}`, 'ft-damage');
+                window.G?.addLog?.(`🌀 ${s._fusedBeast.name} struck for ${fDmg} DMG${gilded ? ' (👑 +4 Plunger Synergy!)' : ''} & granted +${s._fusedBeast.blk} Block${s._fusedBeast.poison ? ' +1 Poison' : ''}!`, 'sys');
             }
             if (s._setTraps.includes('mirror_flush') && en.hp > 0) {
                 this.triggerTrap('mirror_flush');
@@ -1234,9 +1247,11 @@
                         fb.fusionKey === 'seraph' ? 'aqua' : 'violet'
                     );
                 };
+                const gilded = !!s._allyEquips?.goldenPlunger;
+                const effAtk = s._fusedBeast.atk + (gilded ? 4 : 0);
                 chimEl.innerHTML =
                     `<img src="${s._fusedBeast.sprite || 'assets/sprites/fusion_chimera_ally.png'}" alt="${s._fusedBeast.name}">` +
-                    `<span class="dl-unit-plate is-ally">🌀 ${s._fusedBeast.name}<br><small>+${s._fusedBeast.atk} DMG · +${s._fusedBeast.blk} BLK${s._fusedBeast.poison ? ' · +1 PSN' : ''}</small></span>`;
+                    `<span class="dl-unit-plate is-ally">🌀 ${s._fusedBeast.name}${gilded ? ' 👑' : ''}<br><small>+${effAtk} DMG · +${s._fusedBeast.blk} BLK${s._fusedBeast.poison ? ' · +1 PSN' : ''}</small></span>`;
             } else {
                 chimEl?.remove();
             }
@@ -1625,6 +1640,12 @@
                 `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
                 `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, <b>Pot of Two-Ply</b>, <b>Mind Drain Control</b> &amp; <b>Card #100 Ultimate Centennial Flush</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, and set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
                 `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Trap Cut-Ins: ${sum.stats.trapCutinsPlayed} · Max Chains: ${sum.stats.maxChainsFired} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Perfect Bonds: ${sum.stats.perfectBondWins} · Apex Wins: ${sum.stats.apexWins}</p>` +
+                `<div class="dl-trophy-row" aria-label="Duelist Mastery Trophies">` +
+                `<span class="dl-trophy-chip${sum.stats.obliterations > 0 ? ' is-earned' : ''}">👑 Exodia Sovereign</span>` +
+                `<span class="dl-trophy-chip${sum.stats.fusionsCast > 0 ? ' is-earned' : ''}">🌀 Fusion Alchemist</span>` +
+                `<span class="dl-trophy-chip${sum.stats.trapsTriggered >= 3 ? ' is-earned' : ''}">🪞 Trap Master</span>` +
+                `<span class="dl-trophy-chip${sum.stats.gauntletsCompleted > 0 ? ' is-earned' : ''}">🏆 Gauntlet Champion</span>` +
+                `</div>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +
                 `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Hydradrain (3-Phase)</button>` +

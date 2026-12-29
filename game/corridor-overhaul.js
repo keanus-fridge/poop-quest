@@ -294,6 +294,13 @@
             if (!s) return 0;
             s._coLootStreak = (s._coLootStreak || 0) + 1;
             this.stats.maxLootStreak = Math.max(this.stats.maxLootStreak, s._coLootStreak);
+            if (s._coLootStreak === 3) {
+                this.sayAllyQuip('“🔥 ×3 Loot Streak! Every pickup now pays +2 bonus ATP!”');
+            } else if (s._coLootStreak === 6) {
+                this.sayAllyQuip('“🔥 ×6 Hot Hands! We’re cleaning this sewer out!”');
+            } else if (s._coLootStreak === 9) {
+                this.sayAllyQuip('“🔥 ×9 UNSTOPPABLE LOOT GREMLIN MODE!”');
+            }
             if (s._coLootStreak >= 3) {
                 s.atp = (s.atp || 0) + 2;
                 this.stats.streakBonusAtp += 2;
@@ -864,6 +871,10 @@
             if (typeof window.G?.popShow !== 'function') return false;
             window.G.popShow(
                 '🃏 Forbidden Duel Shrine — Claim a Legendary Card',
+                `<div class="co-peddler-banner">` +
+                `<img class="co-shrine-portrait co-peddler-portrait" src="assets/sprites/corridor_duel_altar.png" alt="Forbidden Duel Shrine">` +
+                `<div><strong>“The Forbidden Cistern Altar hums with ancient Duelist power.”</strong><small>Claim one sacred relic card for your deck before pushing deeper.</small></div>` +
+                `</div>` +
                 `<div class="co-fork-grid">` +
                 `<button type="button" class="co-fork-card is-main" onclick="CorridorOverhaul.claimDuelShrine('seal')">` +
                 `<span class="co-fork-ico">👑</span><span class="co-fork-copy"><small>THRONEXIS RELIC</small><strong>Claim a Missing Seal</strong><em>Adds 1 missing Seal of Thronexis straight to your deck</em></span></button>` +
