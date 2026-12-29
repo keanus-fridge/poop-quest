@@ -982,9 +982,20 @@
                     this.showBanner('🟣 DARK POLYMERIZATION!', `${en.name} fused with ${m.name}! +10 BLK · +2 STR!`, 'violet');
                     window.G?.addLog?.(`🟣 ${en.name} executed DARK POLYMERIZATION with ${m.name}!`, 'dmg');
                 } else {
-                    s.hero.hp = Math.max(1, s.hero.hp - (s.block >= m.atk ? 0 : m.atk - s.block));
-                    en.block = (en.block || 0) + 3;
-                    window.G?.addLog?.(`🐉 ${m.name} nibbles for ${m.atk} DMG & bolsters +3 Block!`, 'dmg');
+                    if (/gargoyle/i.test(m.name || '')) {
+                        s.hero.hp = Math.max(1, s.hero.hp - (s.block >= m.atk ? 0 : m.atk - s.block));
+                        s.stress = Math.min(15, (s.stress || 0) + 1);
+                        window.G?.addLog?.(`🔮 ${m.name} hexes for ${m.atk} DMG & +1 Stress!`, 'dmg');
+                    } else if (/golem/i.test(m.name || '')) {
+                        const gAtk = Math.max(1, m.atk - 1);
+                        s.hero.hp = Math.max(1, s.hero.hp - (s.block >= gAtk ? 0 : gAtk - s.block));
+                        en.block = (en.block || 0) + 6;
+                        window.G?.addLog?.(`🗿 ${m.name} reinforces ${en.name} (+6 Block) & slams for ${gAtk} DMG!`, 'dmg');
+                    } else {
+                        s.hero.hp = Math.max(1, s.hero.hp - (s.block >= m.atk ? 0 : m.atk - s.block));
+                        en.block = (en.block || 0) + 3;
+                        window.G?.addLog?.(`🐉 ${m.name} nibbles for ${m.atk} DMG & bolsters +3 Block!`, 'dmg');
+                    }
                 }
             } else if (s._enemyMinionSlain && !s._enemyDarkRebornUsed && (en.isElite || en.isBoss || en.threePhase)) {
                 s._enemyDarkRebornUsed = true;
@@ -1004,6 +1015,12 @@
 
             this.checkThreePhase(en, true);
             this.syncBattleHUD();
+        },
+
+        minionSpriteFor(name = '') {
+            if (/gargoyle/i.test(name)) return 'assets/sprites/enemy_pipe_gargoyle.png';
+            if (/golem/i.test(name)) return 'assets/sprites/enemy_drain_golem.png';
+            return 'assets/sprites/enemy_sewer_whelp.png';
         },
 
         // ── 4. LIVE BATTLE HUD (5-Seal Tracker, Chimera Guardian, Minion Sprite, Bond/Equip Badges) ──
@@ -1136,8 +1153,9 @@
                     arena.appendChild(minEl);
                 }
                 const pct = Math.max(0, Math.min(100, Math.round((s._enemyMinion.hp / Math.max(1, s._enemyMinion.maxHp)) * 100)));
+                const mSprite = this.minionSpriteFor(s._enemyMinion.name);
                 minEl.innerHTML =
-                    `<img src="assets/sprites/enemy_sewer_whelp.png" alt="${s._enemyMinion.name}">` +
+                    `<img src="${mSprite}" alt="${s._enemyMinion.name}">` +
                     `<span class="dl-unit-plate is-foe">${s._enemyMinion.name} · ${s._enemyMinion.hp}/${s._enemyMinion.maxHp}<i style="width:${pct}%"></i></span>`;
             } else {
                 minEl?.remove();
