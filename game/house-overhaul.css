@@ -37,10 +37,20 @@
     transition: border-color 0.16s, background 0.16s;
 }
 
-.ho-step:hover {
+.ho-step:hover,
+.ho-step.is-guided {
     border-color: #ffd86b;
     background: rgba(46, 36, 22, 0.96);
+    box-shadow: 0 0 12px rgba(255, 216, 107, 0.44);
 }
+
+.ho-weapon-ico {
+    font-size: 24px;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 208, 92, 0.72));
+}
+
+.ho-prop.ho-whacked .ho-weapon-ico { animation: hoDummyShake 0.42s ease-out; }
 
 .ho-step.is-done {
     border-color: rgba(116, 240, 176, 0.68);

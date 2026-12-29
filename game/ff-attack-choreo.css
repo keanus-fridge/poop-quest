@@ -18,7 +18,7 @@
 .ffac-callout {
     position: absolute;
     left: 50%;
-    top: 12px;
+    top: 46px;
     transform: translateX(-50%);
     z-index: 16;
     pointer-events: none;
@@ -205,12 +205,91 @@
     100% { opacity: 0; translate: -18px 0; }
 }
 
+#enemy-fight-sprite.ffac-enemy-lunge {
+    animation: ffacEnemyLunge 0.22s ease-out;
+}
+
+@keyframes ffacEnemyLunge {
+    0% { translate: 0 0; }
+    35% { translate: -18px -4px; filter: drop-shadow(0 0 18px rgba(255, 64, 88, 0.85)); }
+    100% { translate: 0 0; }
+}
+
+#hero-fight-sprite.ffac-hero-hit {
+    animation: ffacHeroHit 0.18s ease-out;
+}
+
+@keyframes ffacHeroHit {
+    0% { translate: 0 0; filter: brightness(2.0) drop-shadow(0 0 14px #ff4058); }
+    40% { translate: -10px 2px; }
+    100% { translate: 0 0; filter: brightness(1); }
+}
+
+.ffac-enemy-slash {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 140%;
+    height: 140%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 15;
+}
+
+.ffac-enemy-slash::before,
+.ffac-enemy-slash::after {
+    content: "";
+    position: absolute;
+    left: -6%;
+    top: 48%;
+    width: 112%;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #fff0f4 32%, #ff3858 68%, transparent);
+    box-shadow: 0 0 18px rgba(255, 56, 88, 0.9);
+    animation: ffacEnemySlashArc 0.36s ease-out forwards;
+}
+
+.ffac-enemy-slash::before { transform: rotate(28deg); }
+.ffac-enemy-slash::after { transform: rotate(-28deg); top: 42%; }
+
+@keyframes ffacEnemySlashArc {
+    0% { opacity: 0; scale: 0.3 1.4; }
+    24% { opacity: 1; scale: 1.05 1.1; }
+    100% { opacity: 0; scale: 1.2 0.15; }
+}
+
+.ffac-parry-burst {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 3.5px solid #9fffe9;
+    box-shadow: 0 0 26px rgba(130, 248, 255, 0.95), inset 0 0 20px rgba(220, 255, 255, 0.72);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 15;
+    animation: ffacParryRing 0.4s ease-out forwards;
+}
+
+@keyframes ffacParryRing {
+    0% { opacity: 1; scale: 0.55; }
+    100% { opacity: 0; scale: 2.7; }
+}
+
 html.user-reduced-motion .ffac-afterimage,
 html.user-reduced-motion .ffac-callout,
 html.user-reduced-motion #s-fight .f-arena.ffac-shake,
 html.user-reduced-motion #enemy-fight-sprite.ffac-enemy-hit,
+html.user-reduced-motion #enemy-fight-sprite.ffac-enemy-lunge,
+html.user-reduced-motion #hero-fight-sprite.ffac-hero-hit,
 html.user-reduced-motion .ffac-slash-beam::before,
 html.user-reduced-motion .ffac-slash-beam::after,
+html.user-reduced-motion .ffac-enemy-slash::before,
+html.user-reduced-motion .ffac-enemy-slash::after,
+html.user-reduced-motion .ffac-parry-burst,
 html.user-reduced-motion .ffac-ward-ring,
 html.user-reduced-motion .ffac-ally-flash {
     animation: none !important;

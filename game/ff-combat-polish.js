@@ -50,6 +50,7 @@
                 enabled: this._enabled,
                 backdropLive: !!(this._canvas && this._canvas.isConnected),
                 shieldActive: !!document.querySelector('#s-fight .ffp-shield-dome.is-on'),
+                limitReady: !!document.querySelector('#s-fight .ffp-limit-ready'),
                 cutinActive: !!document.querySelector('#s-fight .ffp-cutin'),
                 stats: { ...this.stats }
             };
@@ -212,6 +213,17 @@
                 const blk = Number(window.S?.block || window.S?.hero?.block || 0);
                 dome.classList.toggle('is-on', blk > 0);
                 dome.style.opacity = blk > 0 ? String(Math.min(0.92, 0.34 + blk * 0.04)) : '0';
+
+                const limBtn = document.getElementById('btn-limit');
+                const limReady = (Number(window.S?.limit || 0) >= Number(window.S?.limitMax || 3)) || !!(limBtn && !limBtn.disabled && limBtn.offsetParent !== null);
+                hs.classList.toggle('ffp-limit-ready', limReady);
+            }
+            const hWrap = document.getElementById('hero-sprite-wrap');
+            if (hWrap) {
+                const bristol = Number(window.S?.bristol || 0);
+                hWrap.classList.toggle('ffp-stance-zen', bristol >= 3 && bristol <= 4.5);
+                hWrap.classList.toggle('ffp-stance-fury', bristol > 5.5);
+                hWrap.classList.toggle('ffp-stance-iron', bristol > 0 && bristol < 2.5);
             }
             const ew = document.getElementById('enemy-sprite-wrap');
             if (ew) {

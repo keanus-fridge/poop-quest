@@ -23,7 +23,7 @@
         _enabled: true,
         _calloutTimer: 0,
         _allyTimer: 0,
-        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0 },
+        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0, enemySlashes: 0, parryBursts: 0 },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -42,6 +42,8 @@
                 calloutLive: !!document.querySelector('#s-fight .ffac-callout'),
                 slashLive: !!document.querySelector('#enemy-sprite-wrap .ffac-slash-beam'),
                 allyFlashLive: !!document.querySelector('#s-fight .ffac-ally-flash'),
+                enemySlashLive: !!document.querySelector('#hero-sprite-wrap .ffac-enemy-slash'),
+                parryBurstLive: !!document.querySelector('#hero-sprite-wrap .ffac-parry-burst'),
                 afterimageCount: document.querySelectorAll('#s-fight .ffac-afterimage').length,
                 stats: { ...this.stats }
             };
@@ -50,7 +52,43 @@
         clear() {
             clearTimeout(this._calloutTimer);
             clearTimeout(this._allyTimer);
-            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-ally-flash').forEach(n => n.remove());
+            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst').forEach(n => n.remove());
+        },
+
+        triggerEnemyStrikeFx(blocked = false) {
+            if (!this._enabled) return false;
+            const wrap = document.getElementById('hero-sprite-wrap');
+            if (!wrap) return false;
+            if (!blocked) {
+                const es = document.getElementById('enemy-fight-sprite');
+                const hs = document.getElementById('hero-fight-sprite');
+                if (es && !this.reducedMotion()) {
+                    es.classList.remove('ffac-enemy-lunge');
+                    void es.offsetWidth;
+                    es.classList.add('ffac-enemy-lunge');
+                    setTimeout(() => es.classList.remove('ffac-enemy-lunge'), 230);
+                }
+                if (hs && !this.reducedMotion()) {
+                    hs.classList.remove('ffac-hero-hit');
+                    void hs.offsetWidth;
+                    hs.classList.add('ffac-hero-hit');
+                    setTimeout(() => hs.classList.remove('ffac-hero-hit'), 190);
+                }
+                const slash = document.createElement('span');
+                slash.className = 'ffac-enemy-slash';
+                slash.setAttribute('aria-hidden', 'true');
+                wrap.appendChild(slash);
+                this.stats.enemySlashes++;
+                setTimeout(() => slash.remove(), 420);
+            } else {
+                const burst = document.createElement('span');
+                burst.className = 'ffac-parry-burst';
+                burst.setAttribute('aria-hidden', 'true');
+                wrap.appendChild(burst);
+                this.stats.parryBursts++;
+                setTimeout(() => burst.remove(), 420);
+            }
+            return true;
         },
 
         spawnImpactFx(kind, color = '#ffd874') {
@@ -225,6 +263,23 @@
                     try {
                         const active = (window.S?.companions || []).find(c => c && c.id === args[0]) || (window.S?.companions || [])[0];
                         if (active) FFAttackChoreo.triggerAllyAssist(active, '“TAG-IN! MY TURN WITH THE PLUNGER!”');
+                    } catch (_) {}
+                    return res;
+                };
+            }
+            const origFloat = window.G.spawnFloatingText;
+            if (typeof origFloat === 'function') {
+                window.G.spawnFloatingText = function (boxId, text, cls, ...rest) {
+                    const res = origFloat.call(this, boxId, text, cls, ...rest);
+                    try {
+                        if (boxId === 'hero-box') {
+                            const sTxt = String(text || '');
+                            if (cls === 'ft-damage' && sTxt.startsWith('-')) {
+                                FFAttackChoreo.triggerEnemyStrikeFx(false);
+                            } else if (cls === 'ft-block' && /BLOCKED|ANCHOR/i.test(sTxt)) {
+                                FFAttackChoreo.triggerEnemyStrikeFx(true);
+                            }
+                        }
                     } catch (_) {}
                     return res;
                 };

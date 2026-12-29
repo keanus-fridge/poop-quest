@@ -150,9 +150,24 @@
 }
 
 html.user-reduced-motion .ffp-shield-dome.is-on,
+html.user-reduced-motion #hero-fight-sprite.ffp-limit-ready,
 html.user-reduced-motion .ffp-cutin {
     animation: none !important;
 }
+
+#hero-fight-sprite.ffp-limit-ready {
+    filter: drop-shadow(0 0 18px rgba(255, 208, 76, 0.85)) drop-shadow(0 0 8px rgba(255, 86, 108, 0.55));
+    animation: ffpLimitPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes ffpLimitPulse {
+    from { filter: drop-shadow(0 0 12px rgba(255, 208, 76, 0.65)) drop-shadow(0 0 6px rgba(255, 86, 108, 0.35)); }
+    to   { filter: drop-shadow(0 0 24px rgba(255, 224, 102, 0.98)) drop-shadow(0 0 14px rgba(255, 86, 108, 0.72)); }
+}
+
+#hero-sprite-wrap.ffp-stance-zen  { filter: drop-shadow(0 0 14px rgba(116, 240, 188, 0.42)); }
+#hero-sprite-wrap.ffp-stance-fury { filter: drop-shadow(0 0 14px rgba(255, 118, 72, 0.48)); }
+#hero-sprite-wrap.ffp-stance-iron { filter: drop-shadow(0 0 14px rgba(130, 224, 255, 0.46)); }
 
 #victory-overlay {
     background-image: radial-gradient(circle at 50% 42%, rgba(255, 224, 128, 0.22), rgba(14, 10, 22, 0.92) 66%);

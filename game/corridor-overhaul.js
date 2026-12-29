@@ -17,7 +17,7 @@
         _atmoRaf: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -109,6 +109,11 @@
             // Interactive Branching Path Junction Signpost
             if (!s.corrEnts.some(e => e.type === 'fork')) {
                 s.corrEnts.push({ id: 'fork1', type: 'fork', x: 118, em: '🔀', name: 'Branching Junction', active: true });
+            }
+
+            // Secret Golden Drain Grate (bonus lucky sewer cache!)
+            if (!s.corrEnts.some(e => e.id === 'co_grate_1')) {
+                s.corrEnts.push({ id: 'co_grate_1', type: 'grate', x: 222, em: '🕳️', name: 'Golden Drain Grate', active: true });
             }
 
             // Push Exit Door to far end of 300% corridor so the whole journey feels rich
@@ -305,6 +310,24 @@
                 return true;
             }
 
+            if (ent.type === 'grate') {
+                ent.active = false;
+                this.stats.gratesOpened++;
+                if (this.stats.gratesOpened % 2 === 1) {
+                    s.atp = (s.atp || 0) + 35;
+                    s.potions = (s.potions || 0) + 1;
+                    this.toast('🕳️ Golden Grate! +35 ATP · +1 Potion!', '#ffe27a');
+                } else {
+                    s._coOpeningBlock = (s._coOpeningBlock || 0) + 6;
+                    s._hoPracticeLimit = (s._hoPracticeLimit || 0) + 1;
+                    this.toast('🕳️ Golden Grate! +6 Opening Block · +1 Limit!', '#9fffe9');
+                }
+                if (el) el.classList.add('co-looted');
+                try { window.SFX?.play?.('win', 0.65); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+
             return false;
         },
 
@@ -355,7 +378,7 @@
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
                     if (ent.type === 'coin') {
@@ -380,8 +403,34 @@
             } else {
                 const status = document.getElementById('corr-status');
                 if (status) status.textContent = `Walking to ${ent.name}…`;
+                if (Math.abs(px - ent.x) >= 10) this.spawnDashTrail();
                 window.G?.setCorrPos?.(Math.max(4, ent.x - 2));
             }
+        },
+
+        spawnDashTrail() {
+            if (this.reducedMotion()) return false;
+            const hero = document.getElementById('hero-sprite');
+            const world = document.getElementById('corr-world');
+            if (!hero || !world) return false;
+            const cs = getComputedStyle(hero);
+            const baseLeft = parseFloat(hero.style.left) || 40;
+            for (let i = 0; i < 3; i++) {
+                const g = document.createElement('span');
+                g.className = 'co-dash-ghost';
+                g.setAttribute('aria-hidden', 'true');
+                g.style.left = `${Math.max(2, baseLeft - (i + 1) * 2.2)}%`;
+                g.style.width = `${hero.offsetWidth || 96}px`;
+                g.style.height = `${hero.offsetHeight || 120}px`;
+                g.style.backgroundImage = cs.backgroundImage;
+                g.style.backgroundSize = cs.backgroundSize;
+                g.style.backgroundPosition = cs.backgroundPosition;
+                g.style.animationDelay = `${i * 35}ms`;
+                world.insertBefore(g, hero);
+                this.stats.dashGhosts++;
+                setTimeout(() => g.remove(), 420);
+            }
+            return true;
         },
 
         renderHUD() {
@@ -390,6 +439,7 @@
             if (!vp || !s || this.isSpecialCorridor()) {
                 document.getElementById('co-branch-bar')?.remove();
                 document.getElementById('co-minimap')?.remove();
+                document.getElementById('co-progress-pill')?.remove();
                 return;
             }
 
@@ -407,6 +457,23 @@
                 `<span>${b.icon}</span><b>${b.label}</b></button>`
             ).join('') +
             `<button type="button" class="co-ambush-btn" title="Strike the nearest foe ahead for +5 Opening DMG & +4 Block!" onclick="CorridorOverhaul.ambushNextEnemy()">⚡ Ambush</button>`;
+
+            // 1b. Live Corridor Completion Counter Pill
+            const ents = Array.isArray(s.corrEnts) ? s.corrEnts : [];
+            const foes = ents.filter(e => e.type === 'enemy');
+            const foesLeft = foes.filter(e => e.active).length;
+            const coins = ents.filter(e => e.type === 'coin');
+            const coinsGot = coins.filter(e => !e.active).length;
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate'].includes(e.type));
+            const lootGot = loot.filter(e => !e.active).length;
+            let pill = document.getElementById('co-progress-pill');
+            if (!pill) {
+                pill = document.createElement('div');
+                pill.id = 'co-progress-pill';
+                pill.className = 'co-progress-pill';
+                vp.appendChild(pill);
+            }
+            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length}`;
 
             // 2. Live 0->300% Corridor Minimap Rail
             let mm = document.getElementById('co-minimap');
@@ -589,7 +656,7 @@
                             CorridorOverhaul.enrichEntities();
                             const sc = document.getElementById('s-corridor');
                             if (sc) {
-                                sc.classList.remove('co-branch-main', 'co-branch-vault', 'co-branch-alcove');
+                                sc.classList.remove('co-branch-main', 'co-branch-vault', 'co-branch-alcove', 'dc-unseen');
                                 sc.classList.add('co-branch-' + (window.S?._coBranch || 'main'));
                             }
                             G.buildCorridorWorld();
@@ -631,10 +698,18 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);
+                };
+            }
+
+            const origDash = G.corridorDash;
+            if (typeof origDash === 'function') {
+                G.corridorDash = function (...args) {
+                    try { CorridorOverhaul.spawnDashTrail(); } catch (_) {}
+                    return origDash.apply(this, args);
                 };
             }
 
