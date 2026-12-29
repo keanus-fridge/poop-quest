@@ -303,9 +303,51 @@ html.user-reduced-motion .ffac-slash-beam::before,
 html.user-reduced-motion .ffac-slash-beam::after,
 html.user-reduced-motion .ffac-enemy-slash::before,
 html.user-reduced-motion .ffac-enemy-slash::after,
+.ffac-finisher-stamp {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    z-index: 90;
+    pointer-events: none;
+    padding: 8px 26px;
+    border-radius: 12px;
+    border: 2.5px solid var(--ffac-ink, #ffd874);
+    background: linear-gradient(135deg, rgba(16, 10, 22, 0.94), rgba(52, 16, 30, 0.92));
+    box-shadow: 0 0 38px rgba(0, 0, 0, 0.78), 0 0 28px var(--ffac-ink, #ffd874);
+    text-align: center;
+    white-space: nowrap;
+    animation: ffacStampPop 1.05s cubic-bezier(0.16, 0.92, 0.24, 1) forwards;
+}
+
+.ffac-finisher-stamp strong {
+    display: block;
+    font: 900 clamp(24px, 3vw, 38px)/1 Georgia, serif;
+    letter-spacing: 0.12em;
+    color: #fffdf5;
+    text-shadow: 0 2px 10px var(--ffac-ink, #ffd874);
+}
+
+.ffac-finisher-stamp small {
+    display: block;
+    margin-top: 2px;
+    font: 700 10.5px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: 0.18em;
+    color: var(--ffac-ink, #ffd874);
+}
+
+@keyframes ffacStampPop {
+    0% { opacity: 0; scale: 1.45; }
+    14% { opacity: 1; scale: 0.96; }
+    24% { opacity: 1; scale: 1.02; }
+    80% { opacity: 1; scale: 1; }
+    100% { opacity: 0; scale: 0.94; }
+}
+
 html.user-reduced-motion .ffac-parry-burst,
 html.user-reduced-motion .ffac-ward-ring,
 html.user-reduced-motion .ffac-ally-flash,
+html.user-reduced-motion .ffac-finisher-stamp,
 html.user-reduced-motion #enemy-sprite-wrap.ffac-targeted {
     animation: none !important;
 }

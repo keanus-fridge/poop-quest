@@ -24,7 +24,8 @@
         _enabled: true,
         _calloutTimer: 0,
         _allyTimer: 0,
-        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0 },
+        _stampTimer: 0,
+        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0 },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -45,6 +46,7 @@
                 allyFlashLive: !!document.querySelector('#s-fight .ffac-ally-flash'),
                 enemySlashLive: !!document.querySelector('#hero-sprite-wrap .ffac-enemy-slash'),
                 parryBurstLive: !!document.querySelector('#hero-sprite-wrap .ffac-parry-burst'),
+                finisherLive: !!document.querySelector('#s-fight .ffac-finisher-stamp'),
                 afterimageCount: document.querySelectorAll('#s-fight .ffac-afterimage').length,
                 stats: { ...this.stats }
             };
@@ -53,8 +55,26 @@
         clear() {
             clearTimeout(this._calloutTimer);
             clearTimeout(this._allyTimer);
+            clearTimeout(this._stampTimer);
             this.setHoverPreview(null);
-            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst').forEach(n => n.remove());
+            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst, #s-fight .ffac-finisher-stamp').forEach(n => n.remove());
+        },
+
+        triggerFinisherStamp(label = 'FINISH!!', sub = 'THRONE CLAIMED!', color = '#ffd874') {
+            if (!this._enabled) return false;
+            const arena = document.querySelector('#s-fight .f-arena');
+            if (!arena) return false;
+            arena.querySelectorAll('.ffac-finisher-stamp').forEach(n => n.remove());
+            const el = document.createElement('div');
+            el.className = 'ffac-finisher-stamp';
+            el.setAttribute('aria-hidden', 'true');
+            el.style.setProperty('--ffac-ink', color);
+            el.innerHTML = `<strong>${label}</strong><small>${sub}</small>`;
+            arena.appendChild(el);
+            this.stats.finishers++;
+            clearTimeout(this._stampTimer);
+            this._stampTimer = setTimeout(() => el.remove(), 1050);
+            return true;
         },
 
         setHoverPreview(type) {
@@ -269,6 +289,12 @@
                             const sigMatch = comps.find(c => c && (c.sig === card.id || card.companion === c.id))
                                 || (/^(cat|croc|moth|fox|owl|frog|rabbit)_/.test(card.id || '') ? comps[0] : null);
                             if (sigMatch) FFAttackChoreo.triggerAllyAssist(sigMatch, `“${card.name || 'ASSIST'}!”`);
+                        }
+                        if (window.S?.enemy && window.S.enemy.hp <= 0) {
+                            FFAttackChoreo.triggerFinisherStamp('FINISH!!', 'PORCELAIN JUSTICE SERVED!', '#ffd874');
+                        } else if (window.S?.enemy?._staggered && !window.S.enemy._ffacBreakStamped) {
+                            window.S.enemy._ffacBreakStamped = true;
+                            FFAttackChoreo.triggerFinisherStamp('BREAK!!', 'DEFENSES SHATTERED!', '#80f7ff');
                         }
                         FFAttackChoreo.syncDangerReticle();
                     } catch (_) {}

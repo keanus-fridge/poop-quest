@@ -18,13 +18,21 @@
         '“Forged in the Royal Cistern. Guaranteed clog-proof since Year Zero.”'
     ];
 
+    const ALLY_QUIPS = [
+        '“Three sewer fiends ahead. Dibs on the shiny one.”',
+        '“Smells like boss music and questionable plumbing.”',
+        '“Check every grate—the Mega Cat hides his rent money down here.”',
+        '“Plunger up, tails high. Clear the whole hall for the Sweep Bounty!”'
+    ];
+
     const CorridorOverhaul = {
         _hooked: false,
         _patrolRaf: 0,
         _atmoRaf: 0,
+        _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, ripples: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -530,7 +538,7 @@
                 pill.className = 'co-progress-pill';
                 vp.appendChild(pill);
             }
-            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length}`;
+            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length}` + (s._coSweepClaimed ? ' · 🏆 SWEPT!' : '');
 
             // 2. Live 0->300% Corridor Minimap Rail
             let mm = document.getElementById('co-minimap');
@@ -547,6 +555,45 @@
                 return `<button type="button" class="co-mm-dot is-${e.type}" style="left:${pct}%" title="Walk to ${e.name} (${Math.round(e.x)}m)" onclick="CorridorOverhaul.walkToId('${e.id}')">${ico}</button>`;
             }).join('');
             mm.innerHTML = `<div class="co-mm-track">${markers}<span class="co-mm-hero" style="left:${px}%">🐱</span></div>`;
+        },
+
+        clearAllyQuip() {
+            clearTimeout(this._quipTimer);
+            document.querySelectorAll('#corr-viewport .co-ally-quip').forEach(n => n.remove());
+        },
+
+        sayAllyQuip() {
+            const vp = document.getElementById('corr-viewport');
+            if (!vp) return false;
+            this.clearAllyQuip();
+            const ally = (window.S?.companions || [])[0];
+            const name = ally?.name || 'Stray Cat';
+            const line = ALLY_QUIPS[this.stats.allyQuips % ALLY_QUIPS.length];
+            this.stats.allyQuips++;
+            const box = document.createElement('div');
+            box.className = 'co-ally-quip';
+            box.innerHTML = `<strong>🐾 ${name}:</strong> ${line}`;
+            vp.appendChild(box);
+            this._quipTimer = setTimeout(() => this.clearAllyQuip(), 3400);
+            return true;
+        },
+
+        checkSweepBonus() {
+            const s = window.S;
+            if (!s || s._coSweepClaimed || this.isSpecialCorridor()) return false;
+            const foes = (s.corrEnts || []).filter(e => e.type === 'enemy');
+            const alive = foes.filter(e => e.active);
+            if (foes.length >= 2 && alive.length === 0) {
+                s._coSweepClaimed = true;
+                this.stats.sweeps++;
+                s.atp = (s.atp || 0) + 50;
+                s.potions = (s.potions || 0) + 1;
+                this.toast('🏆 CORRIDOR SWEEP! +50 ATP · +1 POTION!', '#ffe27a');
+                try { window.SFX?.play?.('win', 0.72); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+            return false;
         },
 
         walkToId(id) {
@@ -749,6 +796,10 @@
                     try {
                         CorridorOverhaul.spawnDust();
                         CorridorOverhaul.collectNearbyCoins();
+                        if (!window.S?._coAllySpoke && typeof charX === 'number' && charX >= 110 && !CorridorOverhaul.isSpecialCorridor()) {
+                            window.S._coAllySpoke = true;
+                            CorridorOverhaul.sayAllyQuip();
+                        }
                         const heroDot = document.querySelector('#co-minimap .co-mm-hero');
                         if (heroDot && typeof charX === 'number') {
                             heroDot.style.left = Math.max(0, Math.min(100, (charX / 300) * 100)) + '%';
@@ -782,6 +833,7 @@
                 G.returnToCorridor = function (...args) {
                     const res = origReturn.apply(this, args);
                     try {
+                        CorridorOverhaul.checkSweepBonus();
                         CorridorOverhaul.renderHUD();
                         CorridorOverhaul.ensureAtmoCanvas();
                         CorridorOverhaul.startPatrol();

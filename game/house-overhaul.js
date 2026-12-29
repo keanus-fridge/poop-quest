@@ -29,7 +29,7 @@
         _lastDust: 0,
         _atkTimer: 0,
         _banterTimer: 0,
-        stats: { pets: 0, practices: 0, stashes: 0, racks: 0, naps: 0, weaponTests: 0, chefSamples: 0, diningToasts: 0, syncs: 0 },
+        stats: { pets: 0, practices: 0, stashes: 0, racks: 0, naps: 0, weaponTests: 0, chefSamples: 0, diningToasts: 0, atticChests: 0, balconyChimes: 0, syncs: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -47,6 +47,8 @@
                 rackTested: !!s._hoRackTested,
                 chefSampled: !!s._hoChefSampled,
                 diningToasted: !!s._hoDiningToasted,
+                atticOpened: !!s._hoAtticOpened,
+                chimeRung: !!s._hoChimeRung,
                 practiceLimit: s._hoPracticeLimit || 0,
                 stats: { ...this.stats }
             };
@@ -296,6 +298,32 @@
                 nap.innerHTML = `<span class="ho-stash-gem" aria-hidden="true">😴</span><span class="ho-prop-tag">${s._hoNapUsed ? '✓ Refreshed' : '😴 Nap −2 Stress'}</span>`;
                 nap.onclick = (e) => { e.stopPropagation(); this.takePowerNap(); };
                 scene.insertBefore(nap, anchor);
+
+                // Attic Heirloom Plunger Chest (Floor 1 Attic center-right)
+                const attic = document.createElement('button');
+                attic.type = 'button';
+                attic.id = 'ho-attic-chest';
+                attic.className = 'ho-prop ho-attic' + (s._hoAtticOpened ? ' is-used' : '');
+                attic.style.left = '36%';
+                attic.style.top = '75%';
+                attic.title = s._hoAtticOpened ? 'Opened! (+15 ATP & +2 Block active)' : 'Open the Attic Heirloom Chest (+15 ATP & +2 Opening Block)!';
+                attic.setAttribute('aria-label', attic.title);
+                attic.innerHTML = `<span class="ho-stash-gem" aria-hidden="true">🧰</span><span class="ho-prop-tag">${s._hoAtticOpened ? '✓ Opened' : '🧰 Relic +15 ATP'}</span>`;
+                attic.onclick = (e) => { e.stopPropagation(); this.openAtticChest(); };
+                scene.insertBefore(attic, anchor);
+
+                // Balcony Zen Wind Chime (Floor 1 Balcony)
+                const chime = document.createElement('button');
+                chime.type = 'button';
+                chime.id = 'ho-balcony-chime';
+                chime.className = 'ho-prop ho-chime' + (s._hoChimeRung ? ' is-used' : '');
+                chime.style.left = '87%';
+                chime.style.top = '34%';
+                chime.title = s._hoChimeRung ? 'Chimed! (−2 Stress & +10 ATP active)' : 'Ring the Balcony Wind Chime (−2 Stress & +10 ATP)!';
+                chime.setAttribute('aria-label', chime.title);
+                chime.innerHTML = `<span class="ho-chime-ico" aria-hidden="true">🎐</span><span class="ho-prop-tag">${s._hoChimeRung ? '✓ Calm' : '🎐 −2 Stress'}</span>`;
+                chime.onclick = (e) => { e.stopPropagation(); this.ringBalconyChime(); };
+                scene.insertBefore(chime, anchor);
             }
 
             // 3. Hidden Golden Throne Coin Sparkle (once per run, on active floor)
@@ -304,8 +332,8 @@
                 stash.type = 'button';
                 stash.id = 'ho-hidden-stash';
                 stash.className = 'ho-prop ho-stash';
-                stash.style.left = floor === 0 ? '16%' : '62%';
-                stash.style.top = floor === 0 ? '76%' : '34%';
+                stash.style.left = floor === 0 ? '16%' : '16%';
+                stash.style.top = floor === 0 ? '76%' : '75%';
                 stash.title = 'Grab Hidden Throne Coin (+15 ATP & +1 Potion)!';
                 stash.setAttribute('aria-label', stash.title);
                 stash.innerHTML = `<span class="ho-stash-gem" aria-hidden="true">✨</span><span class="ho-prop-tag">+15 ATP!</span>`;
@@ -510,6 +538,52 @@
             return true;
         },
 
+        openAtticChest() {
+            const s = window.S;
+            if (!s) return false;
+            this.stats.atticChests++;
+            const attic = document.getElementById('ho-attic-chest');
+            if (!s._hoAtticOpened) {
+                s._hoAtticOpened = true;
+                s.atp = (s.atp || 0) + 15;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 2;
+                this.floatText('🧰 HEIRLOOM! +15 ATP · +2 BLOCK!', '#ffe078', attic);
+                this.showBanter('“Grandpa’s spare golden plunger. Still smells like glory.”');
+                if (attic) {
+                    attic.classList.add('is-used');
+                    const tag = attic.querySelector('.ho-prop-tag');
+                    if (tag) tag.textContent = '✓ Opened';
+                }
+            } else {
+                this.showBanter('“Already looted the attic, hero.”');
+            }
+            try { window.SFX?.play?.('win', 0.55); } catch (_) {}
+            return true;
+        },
+
+        ringBalconyChime() {
+            const s = window.S;
+            if (!s) return false;
+            this.stats.balconyChimes++;
+            const chime = document.getElementById('ho-balcony-chime');
+            if (!s._hoChimeRung) {
+                s._hoChimeRung = true;
+                s.atp = (s.atp || 0) + 10;
+                s.stress = Math.max(0, (s.stress || 0) - 2);
+                this.floatText('🎐 ZEN CHIME! −2 STRESS · +10 ATP!', '#9fffe9', chime);
+                this.showBanter('“Deep breath before the sewer war.”');
+                if (chime) {
+                    chime.classList.add('is-used');
+                    const tag = chime.querySelector('.ho-prop-tag');
+                    if (tag) tag.textContent = '✓ Calm';
+                }
+            } else {
+                this.showBanter('“Breeze is nice, dungeon is waiting.”');
+            }
+            try { window.SFX?.play?.('win', 0.5); } catch (_) {}
+            return true;
+        },
+
         openDeckPreview() {
             if (typeof window.G?.popShow !== 'function') return false;
             const s = window.S || {};
@@ -525,6 +599,8 @@
             if (s._hoStashClaimed) bonuses.push('✨ Hidden Stash (+15 ATP · +1 Potion)');
             if (s._hoRackUsed) bonuses.push('🏋 Gym Rack (+3 Block)');
             if (s._hoNapUsed) bonuses.push('😴 Power-Nap (−2 Stress)');
+            if (s._hoAtticOpened) bonuses.push('🧰 Attic Chest (+15 ATP · +2 Block)');
+            if (s._hoChimeRung) bonuses.push('🎐 Balcony Chime (−2 Stress · +10 ATP)');
             window.G.popShow(
                 '🃏 Live Pre-Run Build & Deck Preview',
                 `<div class="ho-deck-modal">` +

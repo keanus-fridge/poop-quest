@@ -80,6 +80,13 @@
     animation: hoStashPulse 2.1s ease-in-out infinite;
 }
 
+.ho-chime-ico {
+    font-size: 24px;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(116, 240, 220, 0.82));
+    animation: hoStashPulse 2.2s ease-in-out infinite;
+}
+
 .ho-deck-modal {
     color: #f5f0e6;
     font-size: 13px;
@@ -441,6 +448,7 @@ html.user-reduced-motion #s-house #hs-player.ho-attacking,
 html.user-reduced-motion .ho-stash-gem,
 html.user-reduced-motion .ho-chef-ico,
 html.user-reduced-motion .ho-toast-ico,
+html.user-reduced-motion .ho-chime-ico,
 html.user-reduced-motion .ho-prop.ho-hop,
 html.user-reduced-motion .ho-prop.ho-whacked .ho-dummy-art,
 html.user-reduced-motion .ho-dust,

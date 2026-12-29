@@ -262,6 +262,10 @@
                 ew.classList.toggle('ffp-enemy-enraged', !!(en?.phaseTwo || en?.berserked));
                 this.syncEnemyEpithet(ew, en);
             }
+            const fightEl = document.getElementById('s-fight');
+            if (fightEl) {
+                fightEl.classList.toggle('ffp-boss-stage', !!(window.S?.enemy?.isBoss || window.S?._corridorIsBoss));
+            }
             const intentTxt = (document.getElementById('en-intent')?.textContent || '').trim();
             if (intentTxt && /1[4-9]|[2-9]\d|×\s*[234]|FURY|THRONEFALL|BURST|FAULTLINE/i.test(intentTxt)) {
                 const key = `${window.S?.turn || 0}:${intentTxt}`;
