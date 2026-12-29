@@ -1,0 +1,44 @@
+/* Wave DXXI (521!) — Result Winner, Unlocks & Run Chronicle Glow Cinema (zero-shift!) */
+
+html.rswc-enhanced #s-result #roll-winner {
+    color: #fff0b8;
+    text-shadow: 0 0 14px rgba(255, 135, 84, 0.48);
+}
+
+html.rswc-enhanced #s-result #res-unlocks {
+    border-color: rgba(255, 240, 184, 0.42);
+    box-shadow: 0 0 14px rgba(41, 22, 11, 0.48);
+}
+
+html.rswc-enhanced #s-result #run-chronicle {
+    border-color: rgba(255, 135, 84, 0.44);
+    box-shadow: 0 0 14px rgba(79, 42, 20, 0.44);
+}
+
+html.rswc-enhanced #s-result #chronicle-title {
+    color: #ff8754;
+    text-shadow: 0 0 10px rgba(255, 240, 184, 0.4);
+}
+
+html.rswc-enhanced.rswc-pulse #s-result #roll-winner,
+html.rswc-enhanced.rswc-pulse #s-result #run-chronicle {
+    animation: rswcCoralGlow 0.46s ease-out both;
+}
+
+@keyframes rswcCoralGlow {
+    0% {
+        border-color: rgba(255, 240, 184, 0.96);
+        box-shadow: 0 0 22px rgba(255, 135, 84, 0.58);
+        text-shadow: 0 0 22px rgba(255, 240, 184, 0.8);
+    }
+    100% {
+        border-color: rgba(255, 135, 84, 0.44);
+        box-shadow: 0 0 14px rgba(79, 42, 20, 0.44);
+        text-shadow: 0 0 14px rgba(255, 135, 84, 0.48);
+    }
+}
+
+html.user-reduced-motion.rswc-enhanced.rswc-pulse #s-result #roll-winner,
+html.user-reduced-motion.rswc-enhanced.rswc-pulse #s-result #run-chronicle {
+    animation: none !important;
+}

@@ -1,0 +1,42 @@
+/* Wave DXXIII (523!) — Combat Limit Table, Ultimate Dock & Riposte Rim Cinema (zero-shift!) */
+
+html.cltc-enhanced #s-fight #limit-table {
+    border-color: rgba(255, 240, 184, 0.46);
+    box-shadow: 0 0 12px rgba(79, 42, 20, 0.44);
+}
+
+html.cltc-enhanced #s-fight #party-ultimate-dock {
+    border-color: rgba(255, 135, 84, 0.48);
+    box-shadow: 0 0 14px rgba(41, 22, 11, 0.46);
+}
+
+html.cltc-enhanced #s-fight #open-battle-log {
+    border-color: rgba(255, 240, 184, 0.48);
+    text-shadow: 0 0 10px rgba(255, 135, 84, 0.38);
+}
+
+html.cltc-enhanced #s-fight #riposte-chip {
+    border-color: rgba(255, 135, 84, 0.56);
+    box-shadow: 0 0 12px rgba(255, 135, 84, 0.28);
+}
+
+html.cltc-enhanced.cltc-pulse #s-fight #limit-table,
+html.cltc-enhanced.cltc-pulse #s-fight #party-ultimate-dock {
+    animation: cltcSolarLimitFlare 0.46s ease-out both;
+}
+
+@keyframes cltcSolarLimitFlare {
+    0% {
+        border-color: rgba(255, 240, 184, 0.96);
+        box-shadow: 0 0 24px rgba(255, 135, 84, 0.62);
+    }
+    100% {
+        border-color: rgba(255, 135, 84, 0.48);
+        box-shadow: 0 0 14px rgba(41, 22, 11, 0.46);
+    }
+}
+
+html.user-reduced-motion.cltc-enhanced.cltc-pulse #s-fight #limit-table,
+html.user-reduced-motion.cltc-enhanced.cltc-pulse #s-fight #party-ultimate-dock {
+    animation: none !important;
+}
