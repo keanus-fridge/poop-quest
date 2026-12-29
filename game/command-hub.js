@@ -116,6 +116,7 @@
         { id: 'vanguard_500_hub', cat: 'progression', icon: '👑', name: '500/500 Quincentennial Crown (100%!!) · 519 Waves', desc: 'Act CXXIV (124!) · 500 LIVE SYSTEMS CROWNED!!, Only 1 Wave to 520 & 1 Act to 125-Act Silver Jubilee, Wave 548, 287 Modes, 335/335 QA & Obsidian-Gold PNG', run: () => Vanguard500Hub?.openModal?.() },
         { id: 'epoch25_finale_125', cat: 'progression', icon: '💎', name: '125-Act Silver Jubilee · 25/25 Epochs · 523 Waves', desc: 'Act CXXV (125 = 5³!!) · ALL 25 EPOCHS SEALED (I–XXV ✓) · 520th GIGA-WAVE (523 TOTAL!!) · 504 Systems (290 Modes!) · 340/340 QA & Silver-Gold PNG', run: () => Epoch25Finale125?.openModal?.() },
         { id: 'epoch26_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XXVI Launch · 130 Prog · 508/520 Systems', desc: 'Act CXXVI (126!) · 130 PROG CROWNED!, 508/520 Live Systems (12 left!), 527 Giga-Waves, Wave 556, 293 Modes (7 to 300!), 345/345 QA & Emerald-Amber PNG', run: () => Epoch26Vanguard?.openModal?.() },
+        { id: 'epoch26_wave560_hall', cat: 'progression', icon: '🏆', name: 'Wave 560 & 350/350 QA Monument · 512 (2⁹) Systems', desc: 'Act CXXVII (127 = 2⁷−1!) · 350/350 CONSECUTIVE QA MONUMENT!!, 530th Giga-Wave (531!), 512/520 Systems (8 left!), 296 Modes (4 to 300!) & Copper-Gold PNG', run: () => Epoch26Wave560Hall?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -521,7 +522,10 @@
         { id: 'corridor_scouter_silver_cinema', cat: 'modes', icon: '🔭', name: 'Corridor Scouter Telemetry & Dash Diamond Cinema', desc: 'Diamond-Gold Sheen Across #scouter-dist, #scouter-view, #scouter-em, #corr-hud-txt & #btn-corr-dash', run: () => { CorridorScouterSilverCinema?.pulseScouterSilver?.(); Epoch25Finale125?.openModal?.(); } },
         { id: 'title_royal_seal_cinema', cat: 'modes', icon: '👑', name: 'Title Continue, Start, Royal Seal & Bestiary Cinema', desc: 'Aurora-Mint & Amber Glow Across #continue-run, #btn-start, #royal-seal-count & #bestiary-count', run: () => { TitleRoyalSealCinema?.pulseTitleSeal?.(); Epoch26Vanguard?.openModal?.(); } },
         { id: 'breach_loadout_companions_cinema', cat: 'modes', icon: '⚔️', name: 'Breach Loadout Count, Companions & Party Cinema', desc: 'Emerald-Gold Sheen Across #b-loadout-count, #b-companions, #breach-party & #b-weapon-heading', run: () => { BreachLoadoutCompanionsCinema?.pulseBreachLoadout?.(); Epoch26Vanguard?.openModal?.(); } },
-        { id: 'combat_wave555_overdrive_cinema', cat: 'modes', icon: '⚡', name: 'Wave 555 Triple-Five Overdrive HUD Cinema', desc: 'Zero-Shift Sun-Amber Flare on #duel-btn, #duel-label, #ascension-fight-badge, #battle-biome & #open-battle-log', run: () => { CombatWave555OverdriveCinema?.pulseWave555Overdrive?.(); Epoch26Vanguard?.openModal?.(); } }
+        { id: 'combat_wave555_overdrive_cinema', cat: 'modes', icon: '⚡', name: 'Wave 555 Triple-Five Overdrive HUD Cinema', desc: 'Zero-Shift Sun-Amber Flare on #duel-btn, #duel-label, #ascension-fight-badge, #battle-biome & #open-battle-log', run: () => { CombatWave555OverdriveCinema?.pulseWave555Overdrive?.(); Epoch26Vanguard?.openModal?.(); } },
+        { id: 'house_floor_hud_cinema', cat: 'modes', icon: '🏠', name: 'House Floor Badge, HUD Frame & Actions Cinema', desc: 'Copper-Amber Sheen Across #hs-floor-badge, #hs-hud, #hs-hud-title & #hs-hud-acts', run: () => { HouseFloorHudCinema?.pulseHouseFloorHud?.(); Epoch26Wave560Hall?.openModal?.(); } },
+        { id: 'fame_museum_grid_cinema', cat: 'modes', icon: '🏛️', name: 'Fame Party, Weapon, List & Museum Grid Cinema', desc: 'Bronze-Champagne Sheen Across #fame-party, #fame-weapon, #fame-list, #museum-grid & #museum-bounty', run: () => { FameMuseumGridCinema?.pulseMuseumGrid?.(); Epoch26Wave560Hall?.openModal?.(); } },
+        { id: 'combat_giga530_monument_cinema', cat: 'modes', icon: '🏆', name: '530th-Wave Tactical Monument HUD Cinema', desc: 'Zero-Shift Amber-Gold Flare on #pr-status, #pr-val, #bristol-marker, #bristol-desc & #victory-continue', run: () => { CombatGiga530MonumentCinema?.pulseGiga530?.(); Epoch26Wave560Hall?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -596,7 +600,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🚀 Season III · Epoch XXVI Launch · 130 Prog · 508/520 Systems · 527 Waves · 293 Modes · 345/345 QA!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🏆 Season III · Wave 560 & 350/350 QA Monument · 531 Waves · 512/520 Systems [2⁹!] · 296 Modes!)`;
         },
 
         openModal(cat = 'all') {

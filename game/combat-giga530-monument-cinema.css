@@ -1,0 +1,45 @@
+/* Wave DLIX (559!) — 🏆 530th Giga-Wave! Combat Pressure, Bristol Marker & Victory Monument Cinema (zero-shift!) */
+
+html.c530-enhanced #s-fight #pr-status {
+    text-shadow: 0 0 10px rgba(255, 213, 122, 0.36);
+}
+
+html.c530-enhanced #s-fight #pr-val {
+    text-shadow: 0 0 10px rgba(255, 190, 152, 0.42);
+}
+
+html.c530-enhanced #s-fight #bristol-marker {
+    filter: drop-shadow(0 0 10px rgba(255, 213, 122, 0.48));
+}
+
+html.c530-enhanced #s-fight #bristol-desc {
+    text-shadow: 0 0 10px rgba(255, 246, 239, 0.24);
+}
+
+html.c530-enhanced #s-fight #victory-continue {
+    box-shadow: 0 0 16px rgba(255, 213, 122, 0.3);
+    border-color: rgba(255, 213, 122, 0.68);
+}
+
+html.c530-enhanced.c530-pulse #s-fight #pr-val,
+html.c530-enhanced.c530-pulse #s-fight #bristol-marker,
+html.c530-enhanced.c530-pulse #s-fight #victory-continue {
+    animation: c530MonumentFlare 0.46s ease-out both;
+}
+
+@keyframes c530MonumentFlare {
+    0% {
+        filter: drop-shadow(0 0 24px rgba(255, 213, 122, 0.78));
+        box-shadow: 0 0 28px rgba(255, 190, 152, 0.68);
+    }
+    100% {
+        filter: drop-shadow(0 0 10px rgba(255, 213, 122, 0.48));
+        box-shadow: 0 0 16px rgba(255, 213, 122, 0.3);
+    }
+}
+
+html.user-reduced-motion.c530-enhanced.c530-pulse #s-fight #pr-val,
+html.user-reduced-motion.c530-enhanced.c530-pulse #s-fight #bristol-marker,
+html.user-reduced-motion.c530-enhanced.c530-pulse #s-fight #victory-continue {
+    animation: none !important;
+}
