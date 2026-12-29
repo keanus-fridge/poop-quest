@@ -7,8 +7,8 @@
 
     const BRANCHES = {
         main:   { id: 'main',   icon: '🏛️', label: 'Main Causeway',       desc: 'Balanced · Gilded Chest (+30 ATP · +1 Potion)' },
-        vault:  { id: 'vault',  icon: '☠️', label: 'Flooded Drain Vault', desc: 'Risky · Sovereign Vault (+45 ATP · +1 STR · +1 Seal)' },
-        alcove: { id: 'alcove', icon: '⛲', label: 'Royal Bidet Alcove',  desc: 'Recovery · Fountain (+8 HP · −3 Stress) & Valve' }
+        vault:  { id: 'vault',  icon: '☠️', label: 'Flooded Drain Vault', desc: 'Risky · +20% Coin/Chest ATP · Vault (+45 ATP · +1 STR · +1 Seal)' },
+        alcove: { id: 'alcove', icon: '⛲', label: 'Royal Bidet Alcove',  desc: 'Recovery · +2 HP & −1 Stress bonus on Shrines/Towels' }
     };
 
     const LORE_ENTRIES = [
@@ -306,14 +306,16 @@
                 ent.active = false;
                 this.stats.chestsOpened++;
                 const isVault = ent.tier === 'vault';
-                s.atp = (s.atp || 0) + (isVault ? 45 : 30);
+                const vaultBonus = s._coBranch === 'vault' ? 6 : 0;
+                const gain = (isVault ? 45 : 30) + vaultBonus;
+                s.atp = (s.atp || 0) + gain;
                 if (isVault) {
                     s.hero.str = (s.hero.str || 0) + 1;
                     s._royalSealsEarned = (s._royalSealsEarned || 0) + 1;
-                    this.toast('👑 Sovereign Vault! +45 ATP · +1 STR · +1 Seal!', '#ffd859');
+                    this.toast(`👑 Sovereign Vault! +${gain} ATP · +1 STR · +1 Seal!`, '#ffd859');
                 } else {
                     s.potions = (s.potions || 0) + 1;
-                    this.toast('💎 Gilded Chest! +30 ATP · +1 Gut Potion!', '#8cffd8');
+                    this.toast(`💎 Gilded Chest! +${gain} ATP · +1 Gut Potion!`, '#8cffd8');
                 }
                 if (el) el.classList.add('co-looted');
                 try { window.SFX?.play?.('win', 0.7); } catch (_) {}
@@ -324,11 +326,14 @@
             if (ent.type === 'shrine') {
                 ent.active = false;
                 this.stats.shrinesUsed++;
-                const heal = Math.min(8, Math.max(0, (s.hero.maxHp || 15) - (s.hero.hp || 15)));
+                const isAlcove = s._coBranch === 'alcove';
+                const maxHeal = isAlcove ? 10 : 8;
+                const sDrop = isAlcove ? 4 : 3;
+                const heal = Math.min(maxHeal, Math.max(0, (s.hero.maxHp || 15) - (s.hero.hp || 15)));
                 s.hero.hp = (s.hero.hp || 15) + heal;
-                s.stress = Math.max(0, (s.stress || 0) - 3);
+                s.stress = Math.max(0, (s.stress || 0) - sDrop);
                 s._coOpeningBlock = (s._coOpeningBlock || 0) + 5;
-                this.toast(`⛲ Sacred Bidet! +${heal} HP · −3 Stress · +5 Block!`, '#80f7ff');
+                this.toast(`⛲ Sacred Bidet${isAlcove ? ' (Alcove Bonus!)' : ''}! +${heal} HP · −${sDrop} Stress · +5 Block!`, '#80f7ff');
                 if (el) el.classList.add('co-looted');
                 try { window.SFX?.play?.('win', 0.6); } catch (_) {}
                 this.renderHUD();
@@ -360,8 +365,9 @@
             if (ent.type === 'coin') {
                 ent.active = false;
                 this.stats.coinsCollected++;
-                s.atp = (s.atp || 0) + 3;
-                this.toast('🪙 +3 ATP Sewer Coin!', '#ffe27a');
+                const isVault = s._coBranch === 'vault';
+                s.atp = (s.atp || 0) + (isVault ? 4 : 3);
+                this.toast(isVault ? '🪙 +4 ATP Vault Coin (+20% Vault Bonus)!' : '🪙 +3 ATP Sewer Coin!', '#ffe27a');
                 if (el) el.remove();
                 try { window.SFX?.play?.('click', 0.55); } catch (_) {}
                 this.renderHUD();
@@ -400,9 +406,11 @@
             if (ent.type === 'towel') {
                 ent.active = false;
                 this.stats.towelsUsed++;
+                const isAlcove = s._coBranch === 'alcove';
                 s.hero.maxHp = (s.hero.maxHp || 15) + 2;
                 s.hero.hp = Math.min(s.hero.maxHp, (s.hero.hp || 15) + 4);
-                this.toast('♨️ Royal Towel Warmer! +2 Max HP & +4 HP!', '#8cffdf');
+                if (isAlcove) s.stress = Math.max(0, (s.stress || 0) - 1);
+                this.toast(isAlcove ? '♨️ Royal Towel Warmer (Alcove Bonus!) +2 Max HP · +4 HP · −1 Stress!' : '♨️ Royal Towel Warmer! +2 Max HP & +4 HP!', '#8cffdf');
                 if (el) el.classList.add('co-looted');
                 try { window.SFX?.play?.('win', 0.55); } catch (_) {}
                 this.renderHUD();
@@ -706,7 +714,7 @@
             window.G.popShow(
                 `🗺️ Corridor Field Report · RANK ${rank}`,
                 `<div class="co-report-modal">` +
-                `<p><strong>Branch:</strong> ${branch.icon} ${branch.label} · <strong>Rank Tiers:</strong> 35% A · 60% S · 85%/Sweep S+</p>` +
+                `<p><strong>Branch:</strong> ${branch.icon} ${branch.label} <em>(${branch.desc})</em> · <strong>Rank Tiers:</strong> 35% A · 60% S · 85%/Sweep S+</p>` +
                 `<p><strong>Progress:</strong> Foes ${foesTotal - foesAlive.length}/${foesTotal} · Coins ${coinsGot}/${coins.length} · Loot ${lootGot}/${loot.length}</p>` +
                 `<p><strong>Sweep Bounty:</strong> ${s._coSweepClaimed ? '🏆 CLAIMED (+50 ATP · +1 Potion)' : 'Clear all foes for +50 ATP & +1 Potion!'}</p>` +
                 `<div class="co-report-foes">${foeHtml}</div>` +

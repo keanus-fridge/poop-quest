@@ -70,7 +70,9 @@
             mindControls: 0,
             centennialCasts: 0,
             chainLinksTriggered: 0,
-            maxChainLink: 0
+            maxChainLink: 0,
+            bossReactions: 0,
+            grimoireOpens: 0
         },
 
         SEAL_IDS,
@@ -142,10 +144,80 @@
                     window.G?.drawCards?.(1);
                     this._playChord([329.63, 440, 587.33, 659.25], 0.45, 0.08);
                     window.G?.addLog?.(`⛓️ CHAIN LINK ${s._duelChain} OVERCHAIN (${label})! +6 Block, +1⚡ & Draw 1!`, 'sys');
+                    this.bossReact('overchain');
                 }
             }
             this.syncBattleHUD();
             return s._duelChain;
+        },
+
+        bossReact(eventKind) {
+            const s = this.ensureState();
+            const name = s?.enemy?.name || '';
+            const REACTIONS = {
+                [HYDRADRAIN_NAME]: {
+                    overchain: '🐉 Hydradrain (All 3 Heads): “STOP CHAINING! My triple pipes can’t vent that fast!”',
+                    fusion: '🐉 Hydradrain: “A Fused Beast?! Good—three heads eat twice as well!”',
+                    trap: '🐉 Hydradrain: “HISS!! You flipped that blasted porcelain mirror on US?!”'
+                },
+                [MORVEX_NAME]: {
+                    overchain: '🔮 Arch-Plumber Morvex: “Impossible! Your Chain Link shatters my cistern ward!”',
+                    fusion: '🔮 Arch-Plumber Morvex: “Polymerization?! Amateur alchemy—my dark drain answers!”',
+                    trap: '🔮 Arch-Plumber Morvex: “Curse that face-down card! My spell rebounds!”'
+                },
+                [OBELUSK_NAME]: {
+                    overchain: '🗿 Obelusk: “ALERT: OVERCHAIN DETECTED. BRACING IRON PORCELAIN PLATING.”',
+                    fusion: '🗿 Obelusk: “FUSION SIGNATURE LOGGED. ESCALATING STEAM OUTPUT.”',
+                    trap: '🗿 Obelusk: “COUNTER-TRAP IMPACT. INTEGRITY HOLD... RECALIBRATING.”'
+                }
+            };
+            const line = REACTIONS[name]?.[eventKind] || null;
+            if (!line) return null;
+            this.stats.bossReactions++;
+            window.G?.addLog?.(line, 'dmg');
+            return line;
+        },
+
+        openDuelStatusModal() {
+            if (typeof window.G?.popShow !== 'function') return false;
+            const s = this.ensureState() || {};
+            this.stats.grimoireOpens++;
+            const handIds = new Set((s.hand || []).map(c => c?.cid));
+            const deckIds = new Set((s.deck || []).map(c => c?.cid));
+            const discIds = new Set((s.discard || []).map(c => c?.cid));
+            const sealRows = SEAL_IDS.map((id, i) => {
+                const status = s._duelSeals?.includes(i) ? '✅ PLAYED'
+                    : handIds.has(id) ? '💠 IN HAND'
+                    : deckIds.has(id) ? '📚 IN DECK'
+                    : discIds.has(id) ? '♻️ DISCARD'
+                    : '— NOT IN DECK';
+                const cls = s._duelSeals?.includes(i) ? 'is-played'
+                    : handIds.has(id) ? 'is-hand' : '';
+                return `<div class="dl-grim-seal ${cls}"><span>${SEAL_ICONS[i]} ${SEAL_NAMES[i]}</span><b>${status}</b></div>`;
+            }).join('');
+            const eq = [];
+            if (s._allyEquips?.metalClaws) eq.push('🔩 Metal Claws');
+            if (s._allyEquips?.porcelainPlate) eq.push('🛡 Porcelain Plate');
+            if (s._allyEquips?.goldenPlunger) eq.push('👑 Golden Plunger');
+            const fieldLbl = s._activeField === 'bathhouse' ? '♨️ Royal Steam Bathhouse'
+                : s._activeField === 'shadow' ? '🌑 Shadow Drain Realm' : 'None';
+            const traps = (s._setTraps || []).length
+                ? s._setTraps.map(k => k === 'mirror_flush' ? 'Mirror Flush' : k === 'solemn_flush' ? 'Solemn Flush' : 'Drain Hole').join(' · ')
+                : 'None armed';
+            window.G.popShow(
+                '📜 Live Duel Field Grimoire',
+                `<div class="dl-grimoire-modal">` +
+                `<div class="dl-grim-seals">${sealRows}</div>` +
+                `<p><strong>Field Spell:</strong> ${fieldLbl}</p>` +
+                `<p><strong>Armed Traps:</strong> ${traps}</p>` +
+                `<p><strong>Fused Beast:</strong> ${s._fusedBeast ? `${s._fusedBeast.name} (+${s._fusedBeast.atk} DMG / +${s._fusedBeast.blk} Blk)` : 'None'}</p>` +
+                `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}</p>` +
+                `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1)</em></p>` +
+                `</div>`,
+                null,
+                'Close'
+            );
+            return true;
         },
 
         summary() {
@@ -458,6 +530,7 @@
                 window.G?.addLog?.(`⚖️ COUNTER-TRAP: SOLEMN FLUSH JUDGMENT! Negated buff, −12 Blk, −2 STR, ${dmg} DMG & +4 HP!`, 'sys');
             }
             try { window.G?.refreshVitals?.(); } catch (_) {}
+            this.bossReact('trap');
             this.advanceChain(`Trap ${kind}`);
             this.syncBattleHUD();
             return true;
@@ -631,6 +704,7 @@
                 setTimeout(() => cut.remove(), 2200);
             }
             window.G?.addLog?.(`🌀 POLYMERIZATION FLUSH! ${names} fused into ${s._fusedBeast.name.toUpperCase()} (+${s._fusedBeast.atk} DMG & +${s._fusedBeast.blk} Block/turn)!`, 'sys');
+            this.bossReact('fusion');
             this.advanceChain('Polymerization Flush');
             this.syncBattleHUD();
             return true;
@@ -871,7 +945,9 @@
                     sealHud = document.createElement('div');
                     sealHud.id = 'dl-seal-hud';
                     sealHud.className = 'dl-seal-hud';
-                    sealHud.setAttribute('aria-label', 'Thronexis Five-Seal Progress');
+                    sealHud.setAttribute('aria-label', 'Thronexis Five-Seal Progress — Click to inspect Grimoire');
+                    sealHud.title = 'Click to open Live Duel Field Grimoire';
+                    sealHud.onclick = () => this.openDuelStatusModal();
                     arena.appendChild(sealHud);
                 }
                 const handIds = new Set((s.hand || []).map(c => c?.cid));
@@ -893,6 +969,8 @@
                     chainEl = document.createElement('div');
                     chainEl.id = 'dl-chain-badge';
                     chainEl.className = 'dl-chain-badge';
+                    chainEl.title = 'Click to open Live Duel Field Grimoire';
+                    chainEl.onclick = () => this.openDuelStatusModal();
                     arena.appendChild(chainEl);
                 }
                 chainEl.classList.toggle('is-overchain', s._duelChain >= 3);
@@ -924,7 +1002,8 @@
                     trapEl = document.createElement('div');
                     trapEl.id = 'dl-trap-slot';
                     trapEl.className = 'dl-trap-slot';
-                    trapEl.title = 'Face-down Trap Card armed — flips automatically on enemy trigger!';
+                    trapEl.title = 'Face-down Trap Card armed — click to inspect Live Duel Field Grimoire!';
+                    trapEl.onclick = () => this.openDuelStatusModal();
                     arena.appendChild(trapEl);
                 }
                 trapEl.innerHTML = `<span>🃏 TRAP SET ×${s._setTraps.length}</span><small>${s._setTraps.map(k => k === 'mirror_flush' ? 'Mirror Flush' : k === 'solemn_flush' ? 'Solemn Flush' : 'Drain Hole').join(' · ')}</small>`;
@@ -969,7 +1048,7 @@
                 minEl?.remove();
             }
 
-            // D. Ally Equipment Badges & Low-HP Protect Warning
+            // D. Ally Equipment Badges (on sprites) & Low-HP Protect Warning (on Tag-In Chips — 100% unclipped!)
             document.querySelectorAll('#battle-party .battle-ally').forEach(el => {
                 el.querySelector('.dl-equip-tags')?.remove();
                 el.querySelector('.dl-protect-chip')?.remove();
@@ -977,12 +1056,6 @@
                 const v = (typeof PartySurvival !== 'undefined' && allyId) ? PartySurvival.vital(allyId, s) : null;
                 const danger = !!(v && !v.ko && v.hp > 0 && (v.hp / Math.max(1, v.maxHp)) <= 0.4);
                 el.classList.toggle('dl-ally-danger', danger);
-                if (danger) {
-                    const warn = document.createElement('span');
-                    warn.className = 'dl-protect-chip';
-                    warn.textContent = '⚠️ PROTECT!';
-                    el.appendChild(warn);
-                }
                 const tags = [];
                 if (s._allyEquips?.metalClaws) tags.push('🔩 Claws');
                 if (s._allyEquips?.porcelainPlate) tags.push('🛡 Plate');
@@ -992,6 +1065,19 @@
                     b.className = 'dl-equip-tags';
                     b.textContent = tags.join(' ');
                     el.appendChild(b);
+                }
+            });
+            document.querySelectorAll('#hero-companions .tag-button[data-companion]').forEach(chip => {
+                chip.querySelector('.dl-protect-chip')?.remove();
+                const allyId = chip.dataset.companion;
+                const v = (typeof PartySurvival !== 'undefined' && allyId) ? PartySurvival.vital(allyId, s) : null;
+                const danger = !!(v && !v.ko && v.hp > 0 && (v.hp / Math.max(1, v.maxHp)) <= 0.4);
+                chip.classList.toggle('dl-chip-danger', danger);
+                if (danger) {
+                    const warn = document.createElement('span');
+                    warn.className = 'dl-protect-chip';
+                    warn.textContent = '⚠️ PROTECT!';
+                    chip.appendChild(warn);
                 }
             });
 

@@ -15,8 +15,10 @@
     border: 1.5px solid rgba(255, 218, 112, 0.72);
     background: linear-gradient(120deg, rgba(16, 12, 26, 0.94), rgba(44, 30, 14, 0.92));
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 210, 88, 0.3);
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
 }
+.dl-seal-hud:hover, .dl-chain-badge:hover, .dl-trap-slot:hover { filter: brightness(1.12); }
 
 .dl-seal-lbl {
     font: 800 9.5px/1 Georgia, serif;
@@ -75,7 +77,8 @@
     font: 900 9.5px/1.15 Georgia, serif;
     letter-spacing: 0.08em;
     box-shadow: 0 5px 16px rgba(0, 0, 0, 0.65), 0 0 14px rgba(110, 242, 255, 0.45);
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
 }
 
 .dl-chain-badge.is-overchain {
@@ -89,11 +92,19 @@
     filter: drop-shadow(0 0 14px rgba(255, 76, 92, 0.85)) drop-shadow(0 5px 5px #000b) !important;
 }
 
+#s-fight .tag-button.dl-chip-danger {
+    position: relative;
+    overflow: visible;
+    border-color: #ff5668 !important;
+    box-shadow: 0 0 14px rgba(255, 76, 92, 0.58) !important;
+}
+
 .dl-protect-chip {
     position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
+    top: -11px;
+    right: 6px;
+    left: auto;
+    transform: none;
     z-index: 16;
     padding: 2px 6px;
     border-radius: 6px;
@@ -107,6 +118,18 @@
     animation: dlPredatorPulse 0.7s ease-in-out infinite alternate;
     pointer-events: none;
 }
+
+.dl-grimoire-modal { display: grid; gap: 6px; font-size: 13px; }
+.dl-grimoire-modal p { margin: 2px 0; }
+.dl-grim-seals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin-bottom: 6px; }
+.dl-grim-seal {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 8px;
+    border: 1px solid rgba(255, 218, 120, 0.25); background: rgba(16, 14, 24, 0.9);
+    font: 700 11.5px/1.2 "Segoe UI", sans-serif; color: #ddd6c4;
+}
+.dl-grim-seal.is-played { border-color: #ffd86b; color: #ffe89e; background: rgba(62, 42, 12, 0.88); }
+.dl-grim-seal.is-hand { border-color: #6ef2ff; color: #aef8ff; background: rgba(14, 42, 56, 0.88); }
 
 /* Fused Companion Beast (Cyber-Plunger Chimera) */
 .dl-fusion-beast {
@@ -540,7 +563,8 @@
     border: 1.5px solid #ff6ec8;
     background: linear-gradient(125deg, rgba(58, 14, 52, 0.95), rgba(22, 10, 32, 0.94));
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 110, 200, 0.42);
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
 }
 
 .dl-trap-slot span {

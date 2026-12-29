@@ -20,9 +20,11 @@
     to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 body:has(#s-fight.active) .mt-ribbon {
-    bottom: 262px;
-    left: 16px;
+    top: 204px;
+    left: 14px;
     right: auto;
-    padding: .38rem .82rem;
+    bottom: auto;
+    max-width: 245px;
+    padding: .36rem .74rem;
 }
 html.user-reduced-motion .mt-ribbon { animation: none; }
