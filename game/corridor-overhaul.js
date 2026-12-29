@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -93,6 +93,7 @@
             if (s._coEnriched) return;
             s._coEnriched = true;
             s._coBranch = s._coBranch || 'main';
+            s._coDashMomentumClaimed = false;
 
             // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
@@ -580,8 +581,18 @@
                     bang.textContent = '!';
                     el.appendChild(bang);
                     el.classList.add('co-enemy-patrol');
-                    el.title = `${ent.name} (${ent.enemy?.hp || '?'} HP) — Click ⚡ Ambush within 26m for +5 Opening DMG & +4 Block!`;
+                    el.title = `${ent.name} (${ent.enemy?.hp || '?'} HP) — Click within 26m or press [F] for ⚡ Ambush (+5 DMG & +4 Block)!`;
                     if (ent.tier === 'captain') el.classList.add('co-captain');
+                    if (!el.dataset.coAmbushClick) {
+                        el.dataset.coAmbushClick = '1';
+                        el.addEventListener('click', (ev) => {
+                            const px = typeof charX === 'number' ? charX : 40;
+                            if (ent.active && Math.abs(ent.x - px) <= 26) {
+                                ev.stopPropagation();
+                                this.ambushNextEnemy();
+                            }
+                        });
+                    }
                 }
 
                 if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror', 'duel_shrine'].includes(ent.type)) {
@@ -1288,7 +1299,15 @@
             const origDash = G.corridorDash;
             if (typeof origDash === 'function') {
                 G.corridorDash = function (...args) {
-                    try { CorridorOverhaul.spawnDashTrail(); } catch (_) {}
+                    try {
+                        CorridorOverhaul.spawnDashTrail();
+                        if (window.S && !window.S._coDashMomentumClaimed && !CorridorOverhaul.isSpecialCorridor()) {
+                            window.S._coDashMomentumClaimed = true;
+                            window.S._coOpeningBlock = (window.S._coOpeningBlock || 0) + 3;
+                            CorridorOverhaul.stats.dashMomentums++;
+                            CorridorOverhaul.toast('💨 DASH MOMENTUM! +3 Opening Block!', '#8cffdf');
+                        }
+                    } catch (_) {}
                     return origDash.apply(this, args);
                 };
             }

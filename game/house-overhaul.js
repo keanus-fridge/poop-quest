@@ -758,11 +758,19 @@
                 else nSkl++;
                 if (duelIds.has(c?.cid)) nDuel++;
             });
+            const buildTip = nDuel >= 5
+                ? '👑 Duel Synergy Ready — Thronexis / Fusion engine online!'
+                : nBlk < 3
+                ? '⚠️ Low Block (&lt;3) — grab Porcelain Plate or Gym Rack before flushing!'
+                : nAtk < 3
+                ? '⚠️ Light Offense (&lt;3) — eat a spicy Kitchen dish before descending!'
+                : '✓ Balanced Attack/Block ratio — ready for Floor I!';
             window.G.popShow(
                 '🃏 Live Pre-Run Build & Deck Preview',
                 `<div class="ho-deck-modal">` +
                 `<p><strong>Class:</strong> ${pv.cName} · <strong>HP:</strong> ${pv.maxHp} · STR ${pv.str} · VIT ${pv.vit} · INT ${pv.int} · AGI ${pv.agi}</p>` +
                 `<p><strong>Deck Mix:</strong> ${deck.length} cards (${nAtk} Attack · ${nBlk} Block · ${nSkl} Skill · ${nPow} Power · <b>${nDuel} Duel Legend</b>)</p>` +
+                `<p><strong>Build Advisor:</strong> ${buildTip}</p>` +
                 `<p><strong>Dishes (Card Sources):</strong> ${foods}</p>` +
                 `<p><strong>Squad Allies (Signature Cards):</strong> ${allies}</p>` +
                 `<p><strong>Duo Limit Break:</strong> ${duoLine}</p>` +

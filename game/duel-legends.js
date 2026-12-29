@@ -75,6 +75,8 @@
             rebornsCast: 0,
             fusionsCast: 0,
             fusionSynergyProcs: 0,
+            fusionSaves: 0,
+            counterChainProcs: 0,
             minionSummons: 0,
             minionKills: 0,
             rebornSlays: 0,
@@ -463,7 +465,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -489,6 +491,7 @@
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
                 + (st.sovereignChainsFired * 3) + st.domainResonances + st.unbrokenBonds
+                + (st.fusionSaves * 2) + st.counterChainProcs
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
             if (score >= 18) return { tier: 5, title: '👑 Apex Sovereign', score };
             if (score >= 12) return { tier: 4, title: '⚔️ Sacred Duelist', score };
@@ -880,6 +883,13 @@
             }
             try { window.G?.refreshVitals?.(); } catch (_) {}
             this.bossReact('trap');
+            if ((s._duelChain || 0) >= 2 || this.hasUnbrokenBond(s)) {
+                this.stats.counterChainProcs++;
+                s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                if (kind === 'solemn_flush') s.energy = (s.energy || 0) + 1;
+                else s.block = (s.block || 0) + 3;
+                window.G?.addLog?.(`⛓️ COUNTER-CHAIN (${kind})! +1 Limit & ${kind === 'solemn_flush' ? '+1⚡' : '+3 Block'}!`, 'sys');
+            }
             this.advanceChain(`Trap ${kind}`);
             this.syncBattleHUD();
             return true;
@@ -1880,6 +1890,7 @@
                 `<span class="dl-trophy-chip${sum.stats.royalArsenalAwakenings > 0 ? ' is-earned' : ''}">⚔️ Royal Arsenal</span>` +
                 `<span class="dl-trophy-chip${sum.stats.plateSaves > 0 ? ' is-earned' : ''}">🛡️ Plate Guardian</span>` +
                 `<span class="dl-trophy-chip${sum.stats.unbrokenBonds > 0 ? ' is-earned' : ''}">🤝 Unbroken Bond</span>` +
+                `<span class="dl-trophy-chip${sum.stats.fusionSaves > 0 ? ' is-earned' : ''}">🌀 Fusion Guardian</span>` +
                 `</div>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +
@@ -2030,12 +2041,18 @@
                     const prevHp = v ? v.hp : newHp;
                     let adjusted = newHp;
                     let plateSaved = false;
+                    let fusionSaved = false;
                     if (s && v && newHp < prevHp && !DuelLegends._rebornLock) {
                         const rawLoss = prevHp - newHp;
                         if (s._allyEquips?.porcelainPlate) {
                             const mitigated = Math.max(1, Math.round(rawLoss * 0.65));
                             adjusted = Math.max(0, prevHp - mitigated);
                             if (newHp <= 0 && adjusted > 0) plateSaved = true;
+                        }
+                        if (s._fusedBeast && (adjusted <= 0 || (v.maxHp > 0 && (adjusted / v.maxHp) < 0.25))) {
+                            const fMit = Math.max(1, Math.round((prevHp - adjusted) * 0.3));
+                            adjusted = Math.min(prevHp - 1, Math.max(1, adjusted + fMit));
+                            fusionSaved = true;
                         }
                     }
                     const res = origSet.call(this, allyId, adjusted, s);
@@ -2049,6 +2066,14 @@
                                 try { window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('hero-sprite-wrap'), '#9fffe9', 8); } catch (_) {}
                                 DuelLegends.showBanner('🛡️ PORCELAIN PLATE SAVE!!', `${aName} survived lethal blow (${adjusted} HP) · +2 Hero Blk!`, 'aqua');
                                 window.G?.addLog?.(`🛡️ PORCELAIN PLATE SAVE! ${aName} survived a fatal strike at ${adjusted} HP (+2 Block)!`, 'blk');
+                            }
+                            if (fusionSaved) {
+                                DuelLegends.stats.fusionSaves++;
+                                const allyObj = (s.companions || []).find(c => c && c.id === allyId);
+                                const aName = allyObj?.name || 'Companion';
+                                try { window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('hero-sprite-wrap'), '#7cf8ff', 8); } catch (_) {}
+                                DuelLegends.showBanner('🌀 FUSION GUARD!!', `${s._fusedBeast.name} shielded ${aName} (${adjusted} HP)!`, 'violet');
+                                window.G?.addLog?.(`🌀 FUSION GUARD! ${s._fusedBeast.name} intercepted damage for ${aName} (${adjusted} HP)!`, 'blk');
                             }
                             if (adjusted > 0 && v.maxHp > 0 && (adjusted / v.maxHp) <= 0.4 && (prevHp / v.maxHp) > 0.4) {
                                 DuelLegends.bossReact('predator');
