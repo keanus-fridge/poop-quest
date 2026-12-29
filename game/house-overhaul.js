@@ -762,7 +762,7 @@
                 `<p><strong>Squad Allies (Signature Cards):</strong> ${allies}</p>` +
                 `<p><strong>Active House Bonuses:</strong> ${bonuses.length ? bonuses.join(' · ') : 'Explore rooms to stack free pre-run buffs!'}</p>` +
                 `<p><strong>Opening Buffs Summary:</strong> Block +${s._coOpeningBlock || 0} · Limit +${s._hoPracticeLimit || 0} · Pierce +${s._hoOpeningPierce || 0} · House Mastery: ${this.countHouseBonuses()}/10</p>` +
-                `<div style="margin-top:8px"><button type="button" class="ho-duel-btn is-max-prep" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button></div>` +
+                `<div style="margin-top:8px"><button type="button" class="ho-deck-btn" style="margin-right:6px" onclick="HouseOverhaul.openBonusTracker();">✨ Bonus Tracker (${this.countHouseBonuses()}/10)</button><button type="button" class="ho-duel-btn is-max-prep" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button></div>` +
                 `</div>`,
                 null,
                 'Back to House'

@@ -103,6 +103,7 @@
             bossReactions: 0,
             grimoireOpens: 0,
             bestiaryOpens: 0,
+            codexOpens: 0,
             gauntletsStarted: 0,
             gauntletBoutsCleared: 0,
             gauntletsCompleted: 0,
@@ -266,10 +267,40 @@
                 `<div class="dl-bestiary-secret">` +
                 `<img class="dl-bestiary-art" src="assets/sprites/boss_emperor_clog.png" alt="Emperor Clog">` +
                 `<div class="dl-bestiary-info"><strong>☠️ Secret Floor IV · Emperor Clog, Eternal Sovereign</strong><em>Unlock Floor IV via 3+ Throne Keys or S/S+ Rank vs The Mega Cat</em><small>3-Phase Post-Throne Superboss: Imperial Decree → Molten Iron Usurper → Eternal Abyssal Sovereign</small></div>` +
+                `<button type="button" class="dl-hub-btn is-morvex dl-bestiary-btn" onclick="DuelLegends.launchEmperorClogDuel();">⚔️ Duel</button>` +
                 `</div>` +
                 `<div style="margin-top:8px;display:flex;gap:8px;justify-content:center">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button>` +
                 `<button type="button" class="dl-hub-btn" onclick="DuelLegends.openDuelCombosGuide();">📖 Combos</button>` +
+                `</div></div>`,
+                null,
+                'Close'
+            );
+            return true;
+        },
+
+        openDuelCodex() {
+            if (typeof window.G?.popShow !== 'function') return false;
+            this.stats.codexOpens++;
+            const owned = new Set((window.S?.deck || []).map(c => c?.cid));
+            const rows = DUEL_PACK_IDS.map(cid => {
+                const def = (typeof CARDS !== 'undefined' && CARDS[cid]) ? CARDS[cid] : {};
+                const has = owned.has(cid);
+                const tLbl = (def.type || 'skill').toUpperCase();
+                const costLbl = Number.isFinite(def.cost) ? `${def.cost}⚡` : '0⚡';
+                return `<div class="dl-codex-row${has ? ' is-owned' : ''}">` +
+                    `<strong>${def.name || cid} <small>${costLbl} · ${tLbl}</small></strong>` +
+                    `<span>${def.desc || 'Legendary Sacred Sewer card.'}</span>` +
+                    `<em>${has ? '✓ In Deck' : '○ Not Loaded'}</em>` +
+                    `</div>`;
+            }).join('');
+            window.G.popShow(
+                '🃏 19-Card Centennial Duel Codex',
+                `<div class="dl-codex-modal">` +
+                `<div class="dl-codex-grid">${rows}</div>` +
+                `<div style="margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">` +
+                `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();DuelLegends.openDuelCodex();">👑 Load All 19</button>` +
+                `<button type="button" class="dl-hub-btn" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button>` +
                 `</div></div>`,
                 null,
                 'Close'
@@ -1599,6 +1630,19 @@
             return true;
         },
 
+        launchEmperorClogDuel() {
+            const s = window.S;
+            if (!s || typeof Catacombs === 'undefined' || typeof Catacombs.launchStage !== 'function') return false;
+            this.grantStarterDuelDeck();
+            if (!Array.isArray(s.companions) || s.companions.length < 2) {
+                try { window.G?.quickAutoPrep?.(); } catch (_) {}
+            }
+            try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
+            const ok = !!Catacombs.launchStage(3);
+            if (ok) this.syncBattleHUD();
+            return ok;
+        },
+
         awardPerfectBondIfEarned() {
             const s = window.S;
             if (!s || s._dlPerfectAwarded || s._shatteredBond) return false;
@@ -1726,7 +1770,7 @@
             window.G.popShow(
                 '👑 Duel of the Sacred Sewer — Legendary Expansion',
                 `<div class="dl-hub-modal">` +
-                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge">👑 30/30 OVERHAUL CROWN</span><span class="dl-rank-badge" title="Live Duelist Mastery Rank (${rank.score} pts)">${rank.title}</span></div>` +
+                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge is-ruby">♦️ 40/40 RUBY CROWN</span><span class="dl-rank-badge" title="Live Duelist Mastery Rank (${rank.score} pts)">${rank.title}</span></div>` +
                 `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
                 `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, <b>Pot of Two-Ply</b>, <b>Mind Drain Control</b> &amp; <b>Card #100 Ultimate Centennial Flush</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, and set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
                 `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Trap Cut-Ins: ${sum.stats.trapCutinsPlayed} · Max Chains: ${sum.stats.maxChainsFired} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Perfect Bonds: ${sum.stats.perfectBondWins} · Apex Wins: ${sum.stats.apexWins}</p>` +
@@ -1736,6 +1780,7 @@
                 `<span class="dl-trophy-chip${sum.stats.trapsTriggered >= 3 ? ' is-earned' : ''}">🪞 Trap Master</span>` +
                 `<span class="dl-trophy-chip${sum.stats.gauntletsCompleted > 0 ? ' is-earned' : ''}">🏆 Gauntlet Champion</span>` +
                 `<span class="dl-trophy-chip${sum.stats.royalArsenalAwakenings > 0 ? ' is-earned' : ''}">⚔️ Royal Arsenal</span>` +
+                `<span class="dl-trophy-chip${sum.stats.plateSaves > 0 ? ' is-earned' : ''}">🛡️ Plate Guardian</span>` +
                 `</div>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +
@@ -1751,6 +1796,7 @@
                 `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('trap_control');">🪞 Trap Control</button>` +
                 `<button type="button" class="dl-preset-btn is-combos" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button>` +
                 `<button type="button" class="dl-preset-btn is-combos is-bestiary" onclick="DuelLegends.openDuelBestiary();">🐉 3-Boss Bestiary</button>` +
+                `<button type="button" class="dl-preset-btn is-combos is-codex" onclick="DuelLegends.openDuelCodex();">🃏 19-Card Codex</button>` +
                 `<button type="button" class="dl-preset-btn is-apex-toggle${window.S?._duelApexMode ? ' is-apex-on' : ''}" onclick="DuelLegends.toggleApexMode();DuelLegends.openDuelHub();">${window.S?._duelApexMode ? '🔥 Apex: ON (+25% HP · 2× Loot)' : '🔥 Apex Mode: OFF'}</button>` +
                 `</div></div>`,
                 null,

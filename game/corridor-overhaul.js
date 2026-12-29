@@ -1267,7 +1267,7 @@
                 `<p><strong>3 Distinct Sewer Entities Per Corridor:</strong> Vanguard Skirmisher, Mid-Hall Patrol, and Corridor Captain guarding the exit gate!</p>` +
                 `<p><strong>3 Branching Paths Inside Every Corridor:</strong> Switch at the Fork or Top Bar between <b>🏛️ Main Causeway</b> (Gilded Chest), <b>☠️ Flooded Drain Vault</b> (Sovereign Vault: +45 ATP, +1 STR, +1 Seal), and <b>⛲ Royal Bidet Alcove</b> (Bidet Fountain + Steam Valve).</p>` +
                 `<p><strong>Active Tactics:</strong> Click <b>⚡ Ambush</b> near an enemy for <b>+5 Opening DMG &amp; +4 Block</b>. Click any marker on the live minimap to travel straight there.</p>` +
-                `<p style="opacity:.8">Current Branch: <b>${sum.branch}</b> · Enemies: ${sum.activeEnemies}/${sum.totalEnemies} · Active Loot: ${sum.activeLoot} · Coins: ${sum.stats.coinsCollected} · Lantern Lit: ${sum.stats.lanternsLit ? '✓' : '—'} · Pedestal: ${sum.stats.pedestalsUsed ? '✓' : '—'} · Sweeps: ${sum.stats.sweeps}</p>` +
+                `<p style="opacity:.8">Current Branch: <b>${sum.branch}</b> · Enemies: ${sum.activeEnemies}/${sum.totalEnemies} · Active Loot: ${sum.activeLoot} · Coins: ${sum.stats.coinsCollected} · Lantern Lit: ${sum.stats.lanternsLit ? '✓' : '—'} · Pedestal: ${sum.stats.pedestalsUsed ? '✓' : '—'} · Sweeps: ${sum.stats.sweeps} · Loot Streak: ×${sum.lootStreak}${sum.lootStreak >= 3 ? ' (🧲 Magnet)' : ''} · Duel Shrines: ${sum.stats.duelShrinesUsed}</p>` +
                 `</div>`,
                 null,
                 'Close'
