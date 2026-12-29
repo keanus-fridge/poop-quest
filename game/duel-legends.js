@@ -89,6 +89,7 @@
             trapCutinsPlayed: 0,
             sealSearches: 0,
             fieldSpellsCast: 0,
+            fieldProcs: 0,
             potsDrawn: 0,
             mindControls: 0,
             centennialCasts: 0,
@@ -195,6 +196,7 @@
                 `<div class="dl-combo-row"><strong>🌀 Dual Polymerization</strong><small>Vanguard allies fuse into Cyber-Plunger Chimera (+10 DMG/+4 Blk); Arcane allies fuse into Astral Bidet Seraph-Wolf (+9 DMG/+6 Blk/+1 PSN)!</small></div>` +
                 `<div class="dl-combo-row"><strong>🧠 Minion Uno-Reverse</strong><small>Hold Mind Drain Control when a boss summons a Minion → Hijack for 2× HP piercing boss DMG &amp; instant wipe!</small></div>` +
                 `<div class="dl-combo-row"><strong>⛓️ Overchain 3+ → Card #100</strong><small>Play 3 Duel actions in one turn (+6 Blk/+1⚡/Draw 1) → Drop Ultimate Centennial Flush for massive scaled finisher DMG!</small></div>` +
+                `<div class="dl-combo-row"><strong>👑 Golden Fusion + Max Chain 4+</strong><small>Equip Golden Plunger alongside any Fused Beast for +4 DMG/turn, and push to Chain Link 4+ for 8 free piercing lightning DMG!</small></div>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button></div>` +
                 `</div>`,
                 null,
@@ -375,6 +377,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -1046,6 +1049,7 @@
 
             // Player side: Field Spells, Metal Claws, Golden Plunger & Fused Chimera auto-assault before enemy acts!
             if (s._activeField === 'bathhouse') {
+                this.stats.fieldProcs++;
                 s.hero.hp = Math.min(s.hero.maxHp || 20, (s.hero.hp || 15) + 2);
                 s.block = (s.block || 0) + 3;
                 if (typeof PartySurvival !== 'undefined') {
@@ -1055,6 +1059,7 @@
                     });
                 }
             } else if (s._activeField === 'shadow' && en.hp > 0) {
+                this.stats.fieldProcs++;
                 en.hp = Math.max(0, en.hp - 4);
                 en.buffs = en.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
                 en.buffs.poison = Math.min(18, (en.buffs.poison || 0) + 2);
@@ -1196,6 +1201,11 @@
                 }
                 const handIds = new Set((s.hand || []).map(c => c?.cid));
                 const inHandCount = SEAL_IDS.filter((id, i) => !s._duelSeals.includes(i) && handIds.has(id)).length;
+                const imminent = (s._duelSeals.length >= 4) || (s._duelSeals.length + inHandCount >= 4);
+                sealHud.classList.toggle('is-imminent', imminent);
+                sealHud.title = imminent
+                    ? 'ONE SEAL AWAY FROM 9999 THRONEXIS OBLITERATION!! Click to inspect Grimoire'
+                    : 'Click to open Live Duel Field Grimoire';
                 sealHud.innerHTML = `<span class="dl-seal-lbl">👑 SEALS ${s._duelSeals.length}/5${inHandCount ? ` (+${inHandCount} HAND)` : ''}</span>` +
                     SEAL_ICONS.map((ic, i) => {
                         const played = s._duelSeals.includes(i);

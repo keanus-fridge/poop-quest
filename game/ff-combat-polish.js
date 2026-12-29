@@ -331,7 +331,17 @@
             const el = document.createElement('div');
             el.className = 'ffp-turn-ribbon';
             el.setAttribute('aria-hidden', 'true');
-            el.textContent = `✦ TURN ${turnNum} · HERO PHASE ✦`;
+            const s = window.S || {};
+            const phaseLbl = s._duelGauntlet?.active
+                ? (s._duelApexMode
+                    ? `🔥 APEX GAUNTLET BOUT ${s._duelGauntlet.bout}/${s._duelGauntlet.total}`
+                    : `🏆 DUEL GAUNTLET BOUT ${s._duelGauntlet.bout}/${s._duelGauntlet.total}`)
+                : s.enemy?.threePhase
+                    ? '👑 DUEL DRAW PHASE'
+                    : 'HERO PHASE';
+            const fieldTag = s._activeField === 'bathhouse' ? ' · ♨️ BATHHOUSE'
+                : s._activeField === 'shadow' ? ' · 🌑 SHADOW DRAIN' : '';
+            el.textContent = `✦ TURN ${turnNum} · ${phaseLbl}${fieldTag} ✦`;
             arena.appendChild(el);
             this._turnTimer = setTimeout(() => this.clearTurnBanner(), 950);
             return true;
@@ -376,6 +386,9 @@
                 else if (tLow.includes('shadow') || tLow.includes('nyx')) { badge = '🗡️'; }
                 else if (tLow.includes('miasma') || tLow.includes('vex')) { badge = '☣️'; }
                 else if (tLow.includes('wrecking') || tLow.includes('grit')) { badge = '🥊'; }
+                else if (tLow.includes('thronexis') || tLow.includes('obliterat')) { badge = '👑'; }
+                else if (tLow.includes('polymeriz') || tLow.includes('chimera') || tLow.includes('seraph')) { badge = '🌀'; }
+                else if (tLow.includes('centennial')) { badge = '💯'; }
             }
 
             const el = document.createElement('div');

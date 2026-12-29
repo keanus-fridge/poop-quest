@@ -865,6 +865,10 @@
                 `<p><strong>Interactive Mini-Activities:</strong> Pet your Living Room companion (<b>+10 ATP &amp; +2 Block</b>), swing at the Gym Plunger Dummy (<b>+1 Limit Charge</b>), and spot the hidden Throne Coin (<b>+15 ATP &amp; +1 Potion</b>)!</p>` +
                 `<p><strong>Projected Build:</strong> <b>${pv.cName}</b> · HP ${pv.maxHp} · STR ${pv.str} · VIT ${pv.vit} · INT ${pv.int} · AGI ${pv.agi}</p>` +
                 `<p style="opacity:.8">Dishes: ${sum.foods}/3 · Routines: ${sum.lifestyles}/3 · Allies: ${sum.companions}/2 · Bonuses: <b>${this.countHouseBonuses()}/10</b> · Max Prep: ${sum.maxPrep ? '★ UNLOCKED' : '—'}</p>` +
+                `<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">` +
+                `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openBonusTracker();">✨ Bonus Tracker (${this.countHouseBonuses()}/10)</button>` +
+                `<button type="button" class="ho-duel-btn is-max-prep" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button>` +
+                `</div>` +
                 `</div>`,
                 null,
                 'Got It'

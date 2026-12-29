@@ -20,6 +20,17 @@
 }
 .dl-seal-hud:hover, .dl-chain-badge:hover, .dl-trap-slot:hover { filter: brightness(1.12); }
 
+.dl-seal-hud.is-imminent {
+    border-color: #fff2a8;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.72), 0 0 24px rgba(255, 224, 92, 0.88);
+    animation: dlImminentSeal 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes dlImminentSeal {
+    from { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.68), 0 0 14px rgba(255, 214, 72, 0.55); }
+    to { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.76), 0 0 28px rgba(255, 238, 132, 0.96); }
+}
+
 .dl-seal-lbl {
     font: 800 9.5px/1 Georgia, serif;
     letter-spacing: 0.08em;
@@ -934,6 +945,7 @@ html.user-reduced-motion .ps-tgt-tag.is-predator,
 html.user-reduced-motion .dl-fusion-cutin,
 html.user-reduced-motion .dl-fusion-vortex,
 html.user-reduced-motion .dl-seal-gem.is-in-hand,
+html.user-reduced-motion .dl-seal-hud.is-imminent,
 html.user-reduced-motion .dl-protect-chip,
 html.user-reduced-motion .dl-boss-cutin {
     animation: none !important;

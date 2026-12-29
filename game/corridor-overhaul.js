@@ -790,6 +790,7 @@
                 `<p><strong>Branch:</strong> ${branch.icon} ${branch.label} <em>(${branch.desc})</em> · <strong>Rank Tiers:</strong> 35% A · 60% S · 85%/Sweep S+</p>` +
                 `<p><strong>Progress:</strong> Foes ${foesTotal - foesAlive.length}/${foesTotal} · Coins ${coinsGot}/${coins.length} · Loot ${lootGot}/${loot.length}</p>` +
                 `<p><strong>Sweep Bounty:</strong> ${s._coSweepClaimed ? '🏆 CLAIMED (+50 ATP · +1 Potion)' : 'Clear all foes for +50 ATP & +1 Potion!'}</p>` +
+                `<p><strong>Stacked Corridor Buffs:</strong> Opening Block +${s._coOpeningBlock || 0} · Ambush +${s._coAmbushBonus?.dmg || 0} DMG · Valve Weaken: ${s._coValveWeaken ? 'ACTIVE (−15% HP · 2 Vuln)' : 'None'} · Loot Streak: ×${s._coLootStreak || 0}</p>` +
                 `<div class="co-report-foes">${foeHtml}</div>${secretHtml}` +
                 `</div>`,
                 null,
