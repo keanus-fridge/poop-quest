@@ -1,0 +1,55 @@
+/* Wave DLXXXII (582!) — Result Chronicle Stops & Unlocks Solar-Amber Cinema (zero-shift!) */
+
+html.r555-enhanced #s-result #run-chronicle {
+    border-color: rgba(255, 210, 76, 0.48);
+    box-shadow: 0 0 16px rgba(13, 59, 43, 0.46), 0 0 10px rgba(255, 210, 76, 0.22);
+}
+
+html.r555-enhanced #s-result #chronicle-title {
+    color: #ffd24c;
+    text-shadow: 0 0 10px rgba(255, 210, 76, 0.36);
+}
+
+html.r555-enhanced #s-result #chronicle-count {
+    color: #8cffb8;
+    text-shadow: 0 0 8px rgba(140, 255, 184, 0.34);
+}
+
+html.r555-enhanced #s-result #chronicle-stops {
+    border-color: rgba(140, 255, 184, 0.38);
+    box-shadow: 0 0 12px rgba(140, 255, 184, 0.16);
+}
+
+html.r555-enhanced #s-result #res-unlocks {
+    border-color: rgba(255, 210, 76, 0.52);
+    text-shadow: 0 0 8px rgba(255, 210, 76, 0.28);
+}
+
+html.r555-enhanced.r555-pulse #s-result #run-chronicle,
+html.r555-enhanced.r555-pulse #s-result #chronicle-title,
+html.r555-enhanced.r555-pulse #s-result #chronicle-count,
+html.r555-enhanced.r555-pulse #s-result #chronicle-stops,
+html.r555-enhanced.r555-pulse #s-result #res-unlocks {
+    animation: r555AmberFlare 0.46s ease-out both;
+}
+
+@keyframes r555AmberFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(255, 210, 76, 0.68);
+        border-color: rgba(140, 255, 184, 0.92);
+        text-shadow: 0 0 14px rgba(140, 255, 184, 0.64);
+    }
+    100% {
+        box-shadow: 0 0 12px rgba(255, 210, 76, 0.2);
+        border-color: rgba(255, 210, 76, 0.48);
+        text-shadow: 0 0 8px rgba(255, 210, 76, 0.3);
+    }
+}
+
+html.user-reduced-motion.r555-enhanced.r555-pulse #s-result #run-chronicle,
+html.user-reduced-motion.r555-enhanced.r555-pulse #s-result #chronicle-title,
+html.user-reduced-motion.r555-enhanced.r555-pulse #s-result #chronicle-count,
+html.user-reduced-motion.r555-enhanced.r555-pulse #s-result #chronicle-stops,
+html.user-reduced-motion.r555-enhanced.r555-pulse #s-result #res-unlocks {
+    animation: none !important;
+}

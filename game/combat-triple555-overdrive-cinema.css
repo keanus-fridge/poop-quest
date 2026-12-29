@@ -1,0 +1,55 @@
+/* Wave DLXXXIII (583!) — 555 Triple-Five Combo, Bristol & Pounce Overdrive Cinema (zero-shift!) */
+
+html.c555-enhanced #s-fight #combo-text {
+    color: #ffd24c;
+    text-shadow: 0 0 12px rgba(255, 210, 76, 0.44);
+}
+
+html.c555-enhanced #s-fight #bristol-gauge {
+    border-color: rgba(140, 255, 184, 0.48);
+    box-shadow: 0 0 14px rgba(13, 59, 43, 0.46), 0 0 10px rgba(140, 255, 184, 0.22);
+}
+
+html.c555-enhanced #s-fight #bristol-name {
+    text-shadow: 0 0 10px rgba(140, 255, 184, 0.36);
+}
+
+html.c555-enhanced #s-fight #pr-bar {
+    box-shadow: 0 0 12px rgba(255, 210, 76, 0.28);
+}
+
+html.c555-enhanced #s-fight #btn-pounce {
+    border-color: rgba(255, 210, 76, 0.6);
+    box-shadow: 0 0 12px rgba(140, 255, 184, 0.26);
+}
+
+html.c555-enhanced.c555-pulse #s-fight #combo-text,
+html.c555-enhanced.c555-pulse #s-fight #bristol-gauge,
+html.c555-enhanced.c555-pulse #s-fight #bristol-name,
+html.c555-enhanced.c555-pulse #s-fight #pr-bar,
+html.c555-enhanced.c555-pulse #s-fight #btn-pounce {
+    animation: c555OverdriveFlare 0.46s ease-out both;
+}
+
+@keyframes c555OverdriveFlare {
+    0% {
+        box-shadow: 0 0 28px rgba(255, 210, 76, 0.72);
+        border-color: rgba(140, 255, 184, 0.94);
+        filter: drop-shadow(0 0 12px rgba(140, 255, 184, 0.64));
+        text-shadow: 0 0 14px rgba(255, 210, 76, 0.68);
+    }
+    100% {
+        box-shadow: 0 0 12px rgba(140, 255, 184, 0.24);
+        border-color: rgba(140, 255, 184, 0.48);
+        filter: drop-shadow(0 0 0 rgba(140, 255, 184, 0));
+        text-shadow: 0 0 10px rgba(140, 255, 184, 0.32);
+    }
+}
+
+html.user-reduced-motion.c555-enhanced.c555-pulse #s-fight #combo-text,
+html.user-reduced-motion.c555-enhanced.c555-pulse #s-fight #bristol-gauge,
+html.user-reduced-motion.c555-enhanced.c555-pulse #s-fight #bristol-name,
+html.user-reduced-motion.c555-enhanced.c555-pulse #s-fight #pr-bar,
+html.user-reduced-motion.c555-enhanced.c555-pulse #s-fight #btn-pounce {
+    animation: none !important;
+}

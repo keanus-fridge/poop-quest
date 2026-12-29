@@ -122,6 +122,7 @@
         { id: 'epoch26_finale_130', cat: 'progression', icon: '💎', name: '130-Act Jubilee · 26/26 Epochs · 365/365 Full-Year QA', desc: 'Act CXXX (130!) · ALL 26 EPOCHS SEALED (I–XXVI ✓) · 540th GIGA-WAVE (543!) · 365/365 FULL-YEAR QA!! · 524 Systems (305 Modes!) & Crimson-Gold PNG', run: () => Epoch26Finale130?.openModal?.() },
         { id: 'epoch27_vanguard', cat: 'progression', icon: '🚀', name: 'Epoch XXVII Launch · 135 Prog · Wave 576 (24²!)', desc: 'Act CXXXI (131!) · 135 PROG CROWNED!, 528/540 Systems (12 left!), 547 Giga-Waves (3 to 550!), 308 Modes, 370/370 QA & Arctic-Gold PNG', run: () => Epoch27Vanguard?.openModal?.() },
         { id: 'epoch27_wave580_hall', cat: 'progression', icon: '🏆', name: 'Wave 580 Hall · 550th Wave (551!) · 532/540 Systems', desc: 'Act CXXXII (132!) · 550th GIGA-WAVE MONUMENT (551!), 532/540 Systems (8 left!), 311 Modes (310+!), 375/375 QA & Burgundy-Gold PNG', run: () => Epoch27Wave580Hall?.openModal?.() },
+        { id: 'epoch27_countdown_536', cat: 'progression', icon: '🔥', name: '536/540 Countdown (4 Left!) · 555 Triple-Five Waves', desc: 'Act CXXXIII (133!) · ONLY 4 TO 540 SYSTEMS!!, 555 TRIPLE-FIVE GIGA-WAVES, Wave 584, 314 Modes, 380/380 QA & Emerald-Amber PNG', run: () => Epoch27Countdown536?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -545,7 +546,10 @@
         { id: 'combat_wave576_vitals_cinema', cat: 'modes', icon: '⚡', name: 'Wave 576 (24²!) Combat HP Bars & Energy Vitals Cinema', desc: 'Zero-Shift Aqua-Gold Flare on #hero-hp-bar, #hero-stats, #hp-bar, #en-stats & #chip-nrg', run: () => { CombatWave576VitalsCinema?.pulseWave576Vitals?.(); Epoch27Vanguard?.openModal?.(); } },
         { id: 'map_run_status_wine_cinema', cat: 'modes', icon: '🗺️', name: 'Map Run Status, Kit & Save-Return Wine Cinema', desc: 'Burgundy-Gold Sheen Across #map-status, #save-return, #map-run-kit & #map-footer-hint', run: () => { MapRunStatusWineCinema?.pulseMapWine?.(); Epoch27Wave580Hall?.openModal?.(); } },
         { id: 'corridor_vault_hero_cinema', cat: 'modes', icon: '🏃', name: 'Corridor Vault Flow, Hero Sprite & HUD Cinema', desc: 'Blush-Opal Sheen Across #corr-viewport, #vault-flow, #hero-sprite & #corr-hud', run: () => { CorridorVaultHeroCinema?.pulseVaultHero?.(); Epoch27Wave580Hall?.openModal?.(); } },
-        { id: 'combat_giga550_monument_cinema', cat: 'modes', icon: '🏆', name: '550th Giga-Wave Hand, Ultimate Dock & Flush Cinema', desc: 'Zero-Shift Champagne-Gold Flare on #hand-area, #party-ultimate-dock, #btn-end-turn, #btn-flush & #limit-table', run: () => { CombatGiga550MonumentCinema?.pulseGiga550?.(); Epoch27Wave580Hall?.openModal?.(); } }
+        { id: 'combat_giga550_monument_cinema', cat: 'modes', icon: '🏆', name: '550th Giga-Wave Hand, Ultimate Dock & Flush Cinema', desc: 'Zero-Shift Champagne-Gold Flare on #hand-area, #party-ultimate-dock, #btn-end-turn, #btn-flush & #limit-table', run: () => { CombatGiga550MonumentCinema?.pulseGiga550?.(); Epoch27Wave580Hall?.openModal?.(); } },
+        { id: 'house_ritual_deck_emerald_cinema', cat: 'modes', icon: '🏠', name: 'House Ritual, Deck & Readyline Emerald Cinema', desc: 'Emerald-Mint Sheen Across #sb-deck, #sb-choices, #ritual-btn-main, #ritual-btn-sub & #house-readyline', run: () => { HouseRitualDeckEmeraldCinema?.pulseHouseEmerald?.(); Epoch27Countdown536?.openModal?.(); } },
+        { id: 'result_chronicle_amber_cinema', cat: 'modes', icon: '📜', name: 'Result Chronicle Stops & Unlocks Solar-Amber Cinema', desc: 'Solar-Amber Sheen Across #run-chronicle, #chronicle-title, #chronicle-count, #chronicle-stops & #res-unlocks', run: () => { ResultChronicleAmberCinema?.pulseResultAmber?.(); Epoch27Countdown536?.openModal?.(); } },
+        { id: 'combat_triple555_overdrive_cinema', cat: 'modes', icon: '🔥', name: '555 Triple-Five Combo, Bristol & Pounce Overdrive Cinema', desc: 'Zero-Shift Amber-Mint Flare on #combo-text, #bristol-gauge, #bristol-name, #pr-bar & #btn-pounce', run: () => { CombatTriple555OverdriveCinema?.pulseTriple555?.(); Epoch27Countdown536?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -620,7 +624,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🏆 Season III · Wave 580 Hall & 550th Wave [551!] · 532/540 Systems · 311 Modes · 375/375 QA!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 Season III · 536/540 Countdown [4 Left!] · 555 Triple-Five Waves · Wave 584 · 314 Modes · 380/380 QA!)`;
         },
 
         openModal(cat = 'all') {
