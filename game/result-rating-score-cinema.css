@@ -1,0 +1,43 @@
+/* Wave CDLXXXI (481!) — Result Rating, Score & Flavor Glow Cinema (zero-shift!) */
+
+html.rbrc-enhanced #s-result .res-rating {
+    color: #ffd685;
+    text-shadow: 0 0 14px rgba(255, 122, 92, 0.44);
+}
+
+html.rbrc-enhanced #s-result .res-score {
+    color: #fff4f0;
+    text-shadow: 0 0 12px rgba(255, 214, 133, 0.36);
+}
+
+html.rbrc-enhanced #s-result .res-flavor {
+    color: #ffd3c7;
+    opacity: 0.96;
+}
+
+html.rbrc-enhanced #s-result .res-stats {
+    border-color: rgba(255, 122, 92, 0.44);
+    box-shadow: 0 0 16px rgba(82, 18, 34, 0.4);
+}
+
+html.rbrc-enhanced.rbrc-pulse #s-result .res-rating,
+html.rbrc-enhanced.rbrc-pulse #s-result .res-score {
+    animation: rbrcCoralGleam 0.46s ease-out both;
+}
+
+@keyframes rbrcCoralGleam {
+    0% {
+        color: #fff4f0;
+        text-shadow: 0 0 24px rgba(255, 122, 92, 0.8);
+        filter: drop-shadow(0 0 18px rgba(255, 214, 133, 0.56));
+    }
+    100% {
+        text-shadow: 0 0 12px rgba(255, 214, 133, 0.36);
+        filter: none;
+    }
+}
+
+html.user-reduced-motion.rbrc-enhanced.rbrc-pulse #s-result .res-rating,
+html.user-reduced-motion.rbrc-enhanced.rbrc-pulse #s-result .res-score {
+    animation: none !important;
+}

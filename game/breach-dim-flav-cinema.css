@@ -1,0 +1,44 @@
+/* Wave CDLXXXII (482!) — Breach Dimension, Flavor & Roster Sheen Cinema (zero-shift!) */
+
+html.mbdc-enhanced #s-breach .b-dim {
+    color: #ff7a5c;
+    text-shadow: 0 0 12px rgba(255, 122, 92, 0.36);
+}
+
+html.mbdc-enhanced #s-breach .b-flav {
+    color: #fff4f0;
+    opacity: 0.94;
+}
+
+html.mbdc-enhanced #s-breach #b-weapons {
+    border-color: rgba(255, 214, 133, 0.38);
+    box-shadow: 0 0 16px rgba(43, 10, 18, 0.42);
+}
+
+html.mbdc-enhanced #s-breach #b-companions {
+    border-color: rgba(255, 122, 92, 0.36);
+    box-shadow: 0 0 16px rgba(82, 18, 34, 0.38);
+}
+
+html.mbdc-enhanced.mbdc-pulse #s-breach .b-dim,
+html.mbdc-enhanced.mbdc-pulse #s-breach #b-weapons {
+    animation: mbdcEmberSurge 0.46s ease-out both;
+}
+
+@keyframes mbdcEmberSurge {
+    0% {
+        border-color: rgba(255, 214, 133, 0.92);
+        box-shadow: 0 0 24px rgba(255, 122, 92, 0.56);
+        filter: drop-shadow(0 0 16px rgba(255, 214, 133, 0.46));
+    }
+    100% {
+        border-color: rgba(255, 214, 133, 0.38);
+        box-shadow: 0 0 16px rgba(43, 10, 18, 0.42);
+        filter: none;
+    }
+}
+
+html.user-reduced-motion.mbdc-enhanced.mbdc-pulse #s-breach .b-dim,
+html.user-reduced-motion.mbdc-enhanced.mbdc-pulse #s-breach #b-weapons {
+    animation: none !important;
+}
