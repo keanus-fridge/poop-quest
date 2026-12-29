@@ -18498,6 +18498,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             : ent.type === 'pedestal' ? 'CISTERN PEDESTAL'
                             : ent.type === 'lantern' ? 'BRASS LANTERN'
                             : ent.type === 'peddler' ? 'SEWER PEDDLER'
+                            : ent.type === 'boost' ? 'TURBO GRATE'
                             : 'Exit Gate';
                         const detail = ent.type === 'enemy'
                             ? `${S._corridorIsBoss ? 'Throne approach' : (ent.tier === 'captain' ? 'Corridor guardian' : 'Threat')} · ${dist}m`
@@ -18527,7 +18528,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                                                             ? `Light hall · +10 ATP · +2 Block · ${dist}m`
                                                                             : ent.type === 'peddler'
                                                                                 ? `Field deals · Tonic / Limit / Lint · ${dist}m`
-                                                                                : `Threshold in ${dist}m`;
+                                                                                : ent.type === 'boost'
+                                                                                    ? `Launch +32m · +5 ATP · +2 Block · ${dist}m`
+                                                                                    : `Threshold in ${dist}m`;
                         return `<button type="button" class="corr-omen ${ent.type} show" data-walk="${ent.id}" aria-label="Walk to ${ent.name}"><span class="corr-omen-icon">${Journey.omen(ent)}</span><span class="corr-omen-copy"><span class="corr-omen-title">${ent.name}</span><span class="corr-omen-meta">${label} • ${detail}</span></span></button>`;
                     }).join('');
                     }

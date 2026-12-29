@@ -32,7 +32,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -149,6 +149,11 @@
             // Phantom Sewer Peddler (mid-corridor 3-option field deals to spend ATP coins!)
             if (!s.corrEnts.some(e => e.id === 'co_peddler_1')) {
                 s.corrEnts.push({ id: 'co_peddler_1', type: 'peddler', x: 196, em: '🧙', name: 'Phantom Sewer Peddler', active: true });
+            }
+
+            // Turbo Drain Boost Pad (launches hero +32m down the corridor with +5 ATP & +2 Block!)
+            if (!s.corrEnts.some(e => e.id === 'co_boost_1')) {
+                s.corrEnts.push({ id: 'co_boost_1', type: 'boost', x: 132, em: '🚀', name: 'Turbo Drain Grate', active: true });
             }
 
             // Push Exit Door to far end of 300% corridor so the whole journey feels rich
@@ -434,6 +439,21 @@
                 return this.buyPeddlerDeal('lint');
             }
 
+            if (ent.type === 'boost') {
+                ent.active = false;
+                this.stats.boostsUsed++;
+                s.atp = (s.atp || 0) + 5;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 2;
+                this.spawnDashTrail();
+                const px = typeof charX === 'number' ? charX : 40;
+                window.G?.setCorrPos?.(Math.min(276, px + 32));
+                this.toast('🚀 TURBO DRAIN LAUNCH! +32m · +5 ATP · +2 Block!', '#7cf0ff');
+                if (el) el.classList.add('co-looted');
+                try { window.SFX?.play?.('win', 0.6); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+
             return false;
         },
 
@@ -485,7 +505,7 @@
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
                     if (ent.type === 'coin') {
@@ -571,7 +591,7 @@
             const foesLeft = foes.filter(e => e.active).length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsGot = coins.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             let pill = document.getElementById('co-progress-pill');
             if (!pill) {
@@ -580,7 +600,7 @@
                 pill.className = 'co-progress-pill';
                 vp.appendChild(pill);
             }
-            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length}` + (s._coSweepClaimed ? ' · 🏆 SWEPT!' : '');
+            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length} · RANK ${this.computeRank()}` + (s._coSweepClaimed ? ' · 🏆 SWEPT!' : '');
 
             // 2. Live 0->300% Corridor Minimap Rail
             let mm = document.getElementById('co-minimap');
@@ -597,6 +617,23 @@
                 return `<button type="button" class="co-mm-dot is-${e.type}" style="left:${pct}%" title="Walk to ${e.name} (${Math.round(e.x)}m)" onclick="CorridorOverhaul.walkToId('${e.id}')">${ico}</button>`;
             }).join('');
             mm.innerHTML = `<div class="co-mm-track"><span class="co-mm-fill" style="width:${px}%"></span>${markers}<span class="co-mm-hero" style="left:${px}%">🐱</span></div>`;
+        },
+
+        computeRank() {
+            const ents = Array.isArray(window.S?.corrEnts) ? window.S.corrEnts : [];
+            const foes = ents.filter(e => e.type === 'enemy');
+            const foesDone = foes.filter(e => !e.active).length;
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost'].includes(e.type));
+            const lootDone = loot.filter(e => !e.active).length;
+            const coins = ents.filter(e => e.type === 'coin');
+            const coinsDone = coins.filter(e => !e.active).length;
+            const total = foes.length + loot.length + coins.length;
+            const done = foesDone + lootDone + coinsDone;
+            const pct = total > 0 ? done / total : 0;
+            if (window.S?._coSweepClaimed || pct >= 0.85) return 'S+';
+            if (pct >= 0.6) return 'S';
+            if (pct >= 0.35) return 'A';
+            return 'B';
         },
 
         clearAllyQuip() {
@@ -956,7 +993,7 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);

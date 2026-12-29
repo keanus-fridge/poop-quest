@@ -114,6 +114,7 @@
             const rank = n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
             el.classList.toggle('is-overdrive', n >= 3);
             el.innerHTML = `<strong>${n} HIT${n >= 4 ? '!!!' : n === 3 ? '!!' : '!'}</strong><small>${rank}</small>`;
+            if (n >= 4) this.spawnHeavyFlash('#ffd874');
             if (!this.reducedMotion()) {
                 el.classList.remove('ffac-chain-pop');
                 void el.offsetWidth;

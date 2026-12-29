@@ -721,6 +721,7 @@
             };
 
             wrap('buildHouseScene', () => this.refresh());
+            wrap('switchFloor', () => this.refresh());
             wrap('updateHouseSidebar', () => { this.syncQuestBar(); this.syncWaypoint(); });
             wrap('updateHousePlayerPos', () => this.spawnDust());
             wrap('pickFood', (food) => {

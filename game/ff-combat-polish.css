@@ -53,6 +53,14 @@
     filter: drop-shadow(0 0 22px rgba(255, 72, 92, 0.72)) drop-shadow(0 0 8px rgba(255, 210, 96, 0.45));
 }
 
+#enemy-sprite-wrap.ffp-enemy-vuln {
+    filter: drop-shadow(0 0 18px rgba(255, 168, 72, 0.68)) drop-shadow(0 0 6px rgba(255, 232, 138, 0.48));
+}
+
+#enemy-sprite-wrap.ffp-enemy-staggered {
+    filter: drop-shadow(0 0 22px rgba(118, 244, 255, 0.76)) brightness(1.08);
+}
+
 /* Card Craftsmanship Upgrade — Collector-Grade Metallic Bevel & Ornate SVG Card Framing */
 #s-fight #hand-area .card {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(255, 230, 165, 0.28);

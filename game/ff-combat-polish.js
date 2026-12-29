@@ -264,6 +264,12 @@
                 const en = window.S?.enemy;
                 ew.classList.toggle('ffp-enemy-poison', !!(en?.buffs?.poison > 0));
                 ew.classList.toggle('ffp-enemy-enraged', !!(en?.phaseTwo || en?.berserked));
+                ew.classList.toggle('ffp-enemy-vuln', !!(en?.buffs?.vuln > 0));
+                ew.classList.toggle('ffp-enemy-staggered', !!en?._staggered);
+                if (en?.isBoss && en?.phaseTwo && !en._ffpPhase2Announced) {
+                    en._ffpPhase2Announced = true;
+                    this.announceEnemyIntent('PHASE II · ' + (en.name || 'BOSS'), 'THE PIPES ARE SCREAMING!');
+                }
                 this.syncEnemyEpithet(ew, en);
             }
             const fightEl = document.getElementById('s-fight');
