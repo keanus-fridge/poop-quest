@@ -116,7 +116,7 @@
                 `<button type="button" class="pg-gpu-btn${pt.mode === 'ultra' ? ' is-on' : ''}" onclick="PerfTurbo.applyMode('ultra');PerfGuard.openModal();">⚡ Turbo 60+</button>` +
                 `<button type="button" class="pg-gpu-btn${pt.mode === 'cinema' ? ' is-on' : ''}" onclick="PerfTurbo.applyMode('cinema');PerfGuard.openModal();">🎬 Max Cinema</button>` +
                 `</div></div>` +
-                `<p class="pg-perf-note">All canvas FX engines (ImpactPhysics, Ambiance, CardCinema) auto-pause at 0% CPU when idle and skip gracefully under Reduced Motion.</p>` +
+                `<p class="pg-perf-note">Press <b>[P]</b> anytime to open this live FPS &amp; GPU panel. All canvas FX engines auto-pause at 0% CPU when idle and skip gracefully under Reduced Motion.</p>` +
                 `</section>`, null, 'Close Audit');
             SFX.play?.('click');
             return true;

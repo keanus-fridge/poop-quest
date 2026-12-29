@@ -83,14 +83,25 @@
     filter: drop-shadow(0 0 22px rgba(116, 238, 255, 0.85));
 }
 
+#hero-sprite-wrap.ffac-hero-lunge {
+    animation: ffacHeroLunge 0.24s cubic-bezier(0.2, 0.9, 0.28, 1);
+}
+
+@keyframes ffacHeroLunge {
+    0% { translate: 0 0; scale: 1 1; }
+    20% { translate: -8px 2px; scale: 0.95 1.04; }
+    52% { translate: 28px -6px; scale: 1.07 0.94; }
+    100% { translate: 0 0; scale: 1 1; }
+}
+
 #enemy-sprite-wrap.ffac-enemy-hit {
     animation: ffacEnemyHit 0.19s ease-out;
 }
 
 @keyframes ffacEnemyHit {
-    0% { filter: brightness(2.6) drop-shadow(0 0 18px #fff5c0); translate: 0 0; }
-    35% { filter: brightness(2.0) drop-shadow(0 0 14px #ffd874); translate: 12px -4px; }
-    100% { filter: brightness(1); translate: 0 0; }
+    0% { filter: brightness(2.6) drop-shadow(0 0 18px #fff5c0); translate: 0 0; rotate: 0deg; }
+    35% { filter: brightness(2.0) drop-shadow(0 0 14px #ffd874); translate: 14px -5px; rotate: 3deg; }
+    100% { filter: brightness(1); translate: 0 0; rotate: 0deg; }
 }
 
 .ffac-slash-beam {
@@ -129,6 +140,17 @@
     border: 3px solid var(--ffac-ink, #ff9c54);
     transform: translate(-50%, -50%);
     animation: ffacShockRing 0.38s ease-out forwards;
+}
+
+.ffac-slash-beam.is-heavy::before {
+    height: 11px;
+}
+
+.ffac-slash-beam.is-heavy::after {
+    width: 48px;
+    height: 48px;
+    border-width: 4px;
+    box-shadow: 0 0 24px var(--ffac-ink, #ffd874);
 }
 
 @keyframes ffacSlashArc {
@@ -436,6 +458,7 @@
 html.user-reduced-motion .ffac-afterimage,
 html.user-reduced-motion .ffac-callout,
 html.user-reduced-motion #s-fight .f-arena.ffac-shake,
+html.user-reduced-motion #hero-sprite-wrap.ffac-hero-lunge,
 html.user-reduced-motion #enemy-sprite-wrap.ffac-enemy-hit,
 html.user-reduced-motion #enemy-sprite-wrap.ffac-enemy-lunge,
 html.user-reduced-motion #hero-sprite-wrap.ffac-hero-hit,

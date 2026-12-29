@@ -208,8 +208,8 @@
 }
 
 @keyframes hoReadyPulse {
-    0%, 100% { box-shadow: 0 0 10px rgba(255, 216, 107, 0.28); }
-    50% { box-shadow: 0 0 22px rgba(255, 216, 107, 0.68); }
+    0%, 100% { transform: scale(1); opacity: 0.95; }
+    50% { transform: scale(1.025); opacity: 1; }
 }
 
 .ho-step-ico {
@@ -322,8 +322,8 @@
 }
 
 @keyframes hoStrideBob {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -4px; }
+    0%, 100% { translate: 0 0; scale: 1.025 0.975; }
+    50% { translate: 0 -4px; scale: 0.985 1.025; }
 }
 
 /* Interactive House Mini-Activity Props */

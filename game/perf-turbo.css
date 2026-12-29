@@ -13,6 +13,7 @@
 #fight-intro,
 #victory-overlay,
 #s-corridor .co-branch-bar,
+#s-corridor .co-minimap,
 #s-corridor .co-progress-pill {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;

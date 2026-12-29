@@ -788,6 +788,29 @@
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72), 0 0 20px rgba(255, 214, 102, 0.65);
 }
 
+.dl-bond-badge {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    z-index: 21;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1.5px solid #74f0b0;
+    background: linear-gradient(125deg, rgba(12, 46, 36, 0.94), rgba(22, 30, 18, 0.94));
+    color: #c8ffe4;
+    font: 800 9px/1.15 "Segoe UI", sans-serif;
+    letter-spacing: 0.06em;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 12px rgba(116, 240, 176, 0.28);
+    pointer-events: auto;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#s-fight:has(#dl-trap-slot) .dl-bond-badge {
+    left: 176px;
+    bottom: 12px;
+}
+.dl-bond-badge:hover { filter: brightness(1.14); }
+
 .dl-trap-slot small {
     display: block;
     font: 600 8.5px/1.15 "Segoe UI", sans-serif;

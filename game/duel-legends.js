@@ -84,6 +84,7 @@
             phase3Awakenings: 0,
             pissedMorphs: 0,
             shatteredBonds: 0,
+            unbrokenBonds: 0,
             thornProcs: 0,
             plateSaves: 0,
             predatorTaunts: 0,
@@ -462,7 +463,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -472,11 +473,22 @@
             return true;
         },
 
+        hasUnbrokenBond(s = window.S) {
+            if (!s || s._shatteredBond || typeof PartySurvival === 'undefined') return false;
+            const comps = Array.isArray(s.companions) ? s.companions.filter(Boolean) : [];
+            if (comps.length < 2) return false;
+            return comps.every(c => {
+                if (PartySurvival.isKo(c.id, s)) return false;
+                const v = PartySurvival.vital(c.id, s);
+                return !!(v && v.hp > 0 && (v.hp / Math.max(1, v.maxHp)) >= 0.5);
+            });
+        },
+
         duelistRank() {
             const st = this.stats;
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
-                + (st.sovereignChainsFired * 3) + st.domainResonances
+                + (st.sovereignChainsFired * 3) + st.domainResonances + st.unbrokenBonds
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
             if (score >= 18) return { tier: 5, title: '👑 Apex Sovereign', score };
             if (score >= 12) return { tier: 4, title: '⚔️ Sacred Duelist', score };
@@ -1259,6 +1271,12 @@
             if (s._setTraps.includes('mirror_flush') && en.hp > 0) {
                 this.triggerTrap('mirror_flush');
             }
+            if (this.hasUnbrokenBond(s)) {
+                this.stats.unbrokenBonds++;
+                s.block = (s.block || 0) + 2;
+                s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                window.G?.addLog?.('🤝 UNBROKEN BOND AURA! All allies healthy (≥50% HP) → +2 Block & +1 Limit!', 'blk');
+            }
             s._duelChain = 0;
             s._duelChain3Paid = false;
             s._duelChain4Paid = false;
@@ -1446,6 +1464,22 @@
                 trapEl?.remove();
             }
 
+            // B2b. Unbroken Bond Aura Badge (all allies >= 50% HP!)
+            let bondEl = document.getElementById('dl-bond-badge');
+            if (this.hasUnbrokenBond(s)) {
+                if (!bondEl) {
+                    bondEl = document.createElement('div');
+                    bondEl.id = 'dl-bond-badge';
+                    bondEl.className = 'dl-bond-badge';
+                    bondEl.title = 'Keep all companions ≥50% HP for +2 Block & +1 Limit every turn! Click or press [V] for Grimoire';
+                    bondEl.onclick = () => this.openDuelStatusModal();
+                    arena.appendChild(bondEl);
+                }
+                bondEl.textContent = '🤝 UNBROKEN BOND · +2 BLK / +1 LIM';
+            } else {
+                bondEl?.remove();
+            }
+
             // B3. Active Field Spell Pill (clickable -> Grimoire)
             let fieldEl = document.getElementById('dl-field-badge');
             if (s._activeField) {
@@ -1492,9 +1526,9 @@
                     minEl.type = 'button';
                     minEl.id = 'dl-enemy-minion';
                     minEl.className = 'dl-enemy-minion';
-                    minEl.title = 'Enemy Minion — Your attacks cleave 50% onto it! Click for info.';
                     arena.appendChild(minEl);
                 }
+                minEl.title = `${s._enemyMinion.name} (${s._enemyMinion.hp}/${s._enemyMinion.maxHp} HP) — Attacks cleave 50% onto it · Mind Drain Control = ${Math.max(2, Math.round(s._enemyMinion.hp * 2))} piercing DMG!`;
                 minEl.onclick = () => {
                     const mn = window.S?._enemyMinion;
                     if (!mn) return;
@@ -1845,6 +1879,7 @@
                 `<span class="dl-trophy-chip${sum.stats.gauntletsCompleted > 0 ? ' is-earned' : ''}">🏆 Gauntlet Champion</span>` +
                 `<span class="dl-trophy-chip${sum.stats.royalArsenalAwakenings > 0 ? ' is-earned' : ''}">⚔️ Royal Arsenal</span>` +
                 `<span class="dl-trophy-chip${sum.stats.plateSaves > 0 ? ' is-earned' : ''}">🛡️ Plate Guardian</span>` +
+                `<span class="dl-trophy-chip${sum.stats.unbrokenBonds > 0 ? ' is-earned' : ''}">🤝 Unbroken Bond</span>` +
                 `</div>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +

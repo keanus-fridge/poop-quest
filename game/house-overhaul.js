@@ -162,10 +162,10 @@
             const maxPrepHtml = isMaxPrep ? `<span class="ho-maxprep-badge" title="Completed rituals + 3+ house bonuses (+5 ATP earned!)">★ MAX PREP</span>` : '';
             bar.innerHTML =
                 `<div class="ho-steps">` +
-                    stepHtml(nextStep === 1 ? ' is-next' : '', foods >= 1, '🍳', `1. Eat Dishes (${foods}/3)`, 'Adds deck cards · 1st = Turn-1 draw', "G.teleportRoom('kitchen')") +
-                    stepHtml(nextStep === 2 ? ' is-next' : '', life >= 1, '🏋', `2. Routine (${life}/3)`, '+STR/VIT/INT/AGI & Hero Class', "G.teleportRoom('gym')") +
-                    stepHtml(nextStep === 3 ? ' is-next' : '', comps >= 1, '🐾', `3. Draft Allies (${comps}/2)`, '+Signature card · Tag-In · Duo', 'G.openPartyDraft()') +
-                    stepHtml(ready ? ' is-ready' : (nextStep === 4 ? ' is-next' : ''), false, '🚽', '4. Flush Breach', ready ? 'READY! Click to descend →' : `Need ${Math.max(0, 2 - total)} more rituals`, ready ? 'G.goToilet()' : "G.teleportRoom('kitchen')", flushTip) +
+                    stepHtml(nextStep === 1 ? ' is-next' : '', foods >= 1, '🍳', `1. Eat Dishes (${foods}/3)`, 'Adds deck cards · 1st = Turn-1 draw', "G.teleportRoom('kitchen')", '[1] Teleport to Kitchen') +
+                    stepHtml(nextStep === 2 ? ' is-next' : '', life >= 1, '🏋', `2. Routine (${life}/3)`, '+STR/VIT/INT/AGI & Hero Class', "G.teleportRoom('gym')", '[2] Teleport to Gym') +
+                    stepHtml(nextStep === 3 ? ' is-next' : '', comps >= 1, '🐾', `3. Draft Allies (${comps}/2)`, '+Signature card · Tag-In · Duo', 'G.openPartyDraft()', '[3] Open Companion Draft') +
+                    stepHtml(ready ? ' is-ready' : (nextStep === 4 ? ' is-next' : ''), false, '🚽', '4. Flush Breach', ready ? 'READY! Click to descend →' : `Need ${Math.max(0, 2 - total)} more rituals`, ready ? 'G.goToilet()' : "G.teleportRoom('kitchen')", `[4] ${flushTip}`) +
                 `</div>` +
                 `<div class="ho-preview" title="Live projected stats when you flush into the Gut Dimension">` +
                     `<span class="ho-pv-class">${pv.cName}</span>` +
@@ -731,6 +731,10 @@
             const pv = this.computePreview();
             const foods = (s.foods || []).join(', ') || 'None yet — visit Kitchen!';
             const allies = (s.companions || []).map(c => c.name || c.id).join(', ') || 'None yet — draft in Living Room!';
+            const duoUlt = typeof window.G?.getDuoUltimate === 'function' ? window.G.getDuoUltimate() : null;
+            const duoLine = duoUlt
+                ? `✨ <b>${duoUlt.ultimateName || duoUlt.name}</b> — ${duoUlt.subtitle || 'Unlocked!'}`
+                : 'Draft 2 companions to unlock a Duo Limit Break!';
             const bonuses = [];
             if (s._hoPetted) bonuses.push('🐾 Pet Ally (+10 ATP · +2 Block)');
             if (s._hoPracticed) bonuses.push('💥 Plunger Spar (+1 Limit)');
@@ -761,6 +765,7 @@
                 `<p><strong>Deck Mix:</strong> ${deck.length} cards (${nAtk} Attack · ${nBlk} Block · ${nSkl} Skill · ${nPow} Power · <b>${nDuel} Duel Legend</b>)</p>` +
                 `<p><strong>Dishes (Card Sources):</strong> ${foods}</p>` +
                 `<p><strong>Squad Allies (Signature Cards):</strong> ${allies}</p>` +
+                `<p><strong>Duo Limit Break:</strong> ${duoLine}</p>` +
                 `<p><strong>Active House Bonuses:</strong> ${bonuses.length ? bonuses.join(' · ') : 'Explore rooms to stack free pre-run buffs!'}</p>` +
                 `<p><strong>Opening Buffs Summary:</strong> Block +${s._coOpeningBlock || 0} · Limit +${s._hoPracticeLimit || 0} · Pierce +${s._hoOpeningPierce || 0} · House Mastery: ${this.countHouseBonuses()}/10</p>` +
                 `<div style="margin-top:8px"><button type="button" class="ho-deck-btn" style="margin-right:6px" onclick="HouseOverhaul.openBonusTracker();">✨ Bonus Tracker (${this.countHouseBonuses()}/10)</button><button type="button" class="ho-duel-btn is-max-prep" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button></div>` +
@@ -848,6 +853,16 @@
                         this.openBonusTracker();
                     } else if (e.key === 'v' || e.key === 'V') {
                         window.DuelLegends?.openDuelHub?.();
+                    } else if (e.key === '1') {
+                        window.G?.teleportRoom?.('kitchen');
+                    } else if (e.key === '2') {
+                        window.G?.teleportRoom?.('gym');
+                    } else if (e.key === '3') {
+                        window.G?.openPartyDraft?.();
+                    } else if (e.key === '4') {
+                        const ready = ((window.S?.foods?.length || 0) + (window.S?.lifestyles?.length || 0)) >= 2;
+                        if (ready) window.G?.goToilet?.();
+                        else window.G?.teleportRoom?.('kitchen');
                     }
                 });
             }

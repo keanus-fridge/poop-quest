@@ -7,6 +7,7 @@
     const PerfTurbo = {
         _mode: 'auto',
         _gpu: null,
+        _keyBound: false,
         stats: { detections: 0, switches: 0 },
 
         detectGpu() {
@@ -65,6 +66,19 @@
             return this.summary();
         },
 
+        bindHotkey() {
+            if (this._keyBound) return;
+            this._keyBound = true;
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'p' && e.key !== 'P') return;
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                const tag = (e.target?.tagName || '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                if (document.getElementById('game-popover')?.matches?.(':popover-open')) return;
+                window.PerfGuard?.openModal?.();
+            });
+        },
+
         summary() {
             const gpu = this.detectGpu();
             return {
@@ -79,8 +93,9 @@
 
     window.PerfTurbo = PerfTurbo;
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => PerfTurbo.applyMode('auto'), { once: true });
+        document.addEventListener('DOMContentLoaded', () => { PerfTurbo.applyMode('auto'); PerfTurbo.bindHotkey(); }, { once: true });
     } else {
         PerfTurbo.applyMode('auto');
+        PerfTurbo.bindHotkey();
     }
 })();

@@ -35,7 +35,14 @@
         'Bleach Veil Strike':        '“Nyx slips through bleached shadow!”',
         'Porcelain Ram':             '“Grit charges full ceramic speed!”',
         'Plague Vial Toss':          '“Vex brewed extra-spicy sewer runoff!”',
-        'Static Plunge':             '“Volt supercharges the bidet coil!”'
+        'Static Plunge':             '“Volt supercharges the bidet coil!”',
+        'Moonblade Crescent':        '“Stray Cat carves the porcelain moon!”',
+        'Astral Starfall':           '“Solara calls down the astral bidet comet!”',
+        'Three-Ply Rootwall':        '“Bramble raises the three-ply tower shield!”',
+        'Bidet Arc Cannon':          '“Volt fires five thousand volts of bidet lightning!”',
+        'Sanctified Spin Cycle':     '“Pip scrubs every curse down the drain!”',
+        'Gutter Knuckle':            '“Grit swings spiked brass straight from the gutter!”',
+        'Plague Flask':              '“Vex uncorks vintage toxic cistern runoff!”'
     };
 
     const FFAttackChoreo = {
@@ -47,7 +54,7 @@
         _stampTimer: 0,
         _chainTimer: 0,
         _turnChain: 0,
-        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, sparks: 0, heavyFlashes: 0, speedlines: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0, maxChain: 0 },
+        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, sparks: 0, heavyFlashes: 0, speedlines: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0, maxChain: 0, heroLunges: 0, heavySlashes: 0 },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -267,7 +274,7 @@
             return true;
         },
 
-        spawnImpactFx(kind, color = '#ffd874') {
+        spawnImpactFx(kind, color = '#ffd874', isHeavy = false) {
             if (kind === 'attack') {
                 const wrap = document.getElementById('enemy-sprite-wrap');
                 if (wrap && !this.reducedMotion()) {
@@ -278,12 +285,13 @@
                 }
                 if (!wrap) return false;
                 const beam = document.createElement('span');
-                beam.className = 'ffac-slash-beam';
+                beam.className = 'ffac-slash-beam' + (isHeavy ? ' is-heavy' : '');
                 beam.setAttribute('aria-hidden', 'true');
                 beam.style.setProperty('--ffac-ink', color);
                 wrap.appendChild(beam);
-                this.spawnImpactSparks(wrap, color, 6);
+                this.spawnImpactSparks(wrap, color, isHeavy ? 8 : 6);
                 this.stats.slashes++;
+                if (isHeavy) this.stats.heavySlashes++;
                 setTimeout(() => beam.remove(), 420);
                 return true;
             }
@@ -368,8 +376,17 @@
             const color = this.elementColorFor(card);
             if (isAtk) {
                 this.stats.attacks++;
+                const isHeavy = (card.val || 0) >= 12 || this._turnChain >= 3;
+                const hw = document.getElementById('hero-sprite-wrap');
+                if (hw && !this.reducedMotion()) {
+                    hw.classList.remove('ffac-hero-lunge');
+                    void hw.offsetWidth;
+                    hw.classList.add('ffac-hero-lunge');
+                    this.stats.heroLunges++;
+                    setTimeout(() => hw.classList.remove('ffac-hero-lunge'), 250);
+                }
                 this.spawnAfterimages(color);
-                this.spawnImpactFx('attack', color);
+                this.spawnImpactFx('attack', color, isHeavy);
                 if ((card.val || 0) >= 8 && !this.reducedMotion()) {
                     arena.classList.remove('ffac-shake');
                     void arena.offsetWidth;
@@ -492,7 +509,7 @@
                 `<p><strong>Dark-Anime Afterimage Trails:</strong> Attacks spawn glowing translucent hero dash silhouettes rushing toward the enemy!</p>` +
                 `<p><strong>Skill Callout Banners &amp; Quips:</strong> Every card triggers an epic FF skill banner with a silly bathroom caption.</p>` +
                 `<p><strong>Heavy Micro-Shake &amp; Danger Reticle:</strong> Big strikes shake the arena briefly, while lethal enemy intents glow crimson.</p>` +
-                `<p style="opacity:.8">Attacks: ${s.stats.attacks} · Guards: ${s.stats.guards} · Callouts: ${s.stats.callouts} · Afterimages: ${s.stats.afterimages} · Parries: ${s.stats.parryBursts} · Assists: ${s.stats.assists} · Finishers: ${s.stats.finishers} · Max Chain: ${s.stats.maxChain}</p>` +
+                `<p style="opacity:.8">Attacks: ${s.stats.attacks} · Guards: ${s.stats.guards} · Callouts: ${s.stats.callouts} · Afterimages: ${s.stats.afterimages} · Parries: ${s.stats.parryBursts} · Assists: ${s.stats.assists} · Finishers: ${s.stats.finishers} · Max Chain: ${s.stats.maxChain} · Lunges: ${s.stats.heroLunges}</p>` +
                 `</div>`,
                 null,
                 'Sweet'
