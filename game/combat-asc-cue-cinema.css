@@ -1,0 +1,43 @@
+/* Wave CDLXIII (463!) — Combat Ascension Badge, Cue & Nameplate Rim Cinema (zero-shift!) */
+
+html.cacc-enhanced #s-fight #ascension-fight-badge {
+    border-color: rgba(255, 174, 82, 0.52);
+    text-shadow: 0 0 8px rgba(255, 174, 82, 0.34);
+}
+
+html.cacc-enhanced #s-fight #dc-cue {
+    color: #ffe59c;
+    text-shadow: 0 0 8px rgba(255, 174, 82, 0.28);
+}
+
+html.cacc-enhanced #s-fight #dc-life {
+    border-color: rgba(255, 229, 156, 0.54);
+    box-shadow: 0 0 10px rgba(255, 174, 82, 0.22);
+}
+
+html.cacc-enhanced #s-fight .fbox-name {
+    text-shadow: 0 0 8px rgba(255, 229, 156, 0.26);
+}
+
+html.cacc-enhanced.cacc-pulse #s-fight #ascension-fight-badge,
+html.cacc-enhanced.cacc-pulse #s-fight .fbox-name {
+    animation: caccCueGleam 0.46s ease-out both;
+}
+
+@keyframes caccCueGleam {
+    0% {
+        border-color: rgba(255, 248, 236, 0.94);
+        box-shadow: 0 0 20px rgba(255, 174, 82, 0.62);
+        text-shadow: 0 0 16px rgba(255, 229, 156, 0.72);
+    }
+    100% {
+        border-color: rgba(255, 174, 82, 0.52);
+        box-shadow: none;
+        text-shadow: 0 0 8px rgba(255, 229, 156, 0.26);
+    }
+}
+
+html.user-reduced-motion.cacc-enhanced.cacc-pulse #s-fight #ascension-fight-badge,
+html.user-reduced-motion.cacc-enhanced.cacc-pulse #s-fight .fbox-name {
+    animation: none !important;
+}

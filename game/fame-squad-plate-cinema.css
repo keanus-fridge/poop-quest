@@ -1,0 +1,42 @@
+/* Wave CDLXI (461!) — Fame Squad Plate, Toggle & Statue Glow Cinema (zero-shift!) */
+
+html.fspc-enhanced #s-fame #fame-squad {
+    color: #ffe59c;
+    text-shadow: 0 0 10px rgba(255, 174, 82, 0.36);
+}
+
+html.fspc-enhanced #s-fame #fame-weapon {
+    color: #ffae52;
+}
+
+html.fspc-enhanced #s-fame #museum-toggle {
+    border-color: rgba(255, 174, 82, 0.52);
+    box-shadow: inset 0 1px 0 rgba(255, 229, 156, 0.16);
+}
+
+html.fspc-enhanced #s-fame #fame-statue {
+    filter: drop-shadow(0 0 14px rgba(255, 174, 82, 0.28));
+}
+
+html.fspc-enhanced.fspc-pulse #s-fame #fame-squad,
+html.fspc-enhanced.fspc-pulse #s-fame #museum-toggle {
+    animation: fspcSquadGleam 0.46s ease-out both;
+}
+
+@keyframes fspcSquadGleam {
+    0% {
+        border-color: rgba(255, 229, 156, 0.94);
+        box-shadow: 0 0 20px rgba(255, 174, 82, 0.56);
+        text-shadow: 0 0 16px rgba(255, 229, 156, 0.72);
+    }
+    100% {
+        border-color: rgba(255, 174, 82, 0.52);
+        box-shadow: inset 0 1px 0 rgba(255, 229, 156, 0.16);
+        text-shadow: 0 0 10px rgba(255, 174, 82, 0.36);
+    }
+}
+
+html.user-reduced-motion.fspc-enhanced.fspc-pulse #s-fame #fame-squad,
+html.user-reduced-motion.fspc-enhanced.fspc-pulse #s-fame #museum-toggle {
+    animation: none !important;
+}

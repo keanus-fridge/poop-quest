@@ -1,0 +1,43 @@
+/* Wave CDLXII (462!) — Result Stats, Eye & Chronicle Count Cinema (zero-shift!) */
+
+html.rsec-enhanced #s-result .res-eye {
+    color: #ffae52;
+    text-shadow: 0 0 12px rgba(255, 174, 82, 0.36);
+}
+
+html.rsec-enhanced #s-result #res-stats {
+    border-color: rgba(255, 174, 82, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255, 229, 156, 0.14);
+}
+
+html.rsec-enhanced #s-result #chronicle-count {
+    color: #ffe59c;
+    text-shadow: 0 0 8px rgba(255, 229, 156, 0.3);
+}
+
+html.rsec-enhanced #s-result #res-unlocks {
+    border-color: rgba(255, 229, 156, 0.44);
+}
+
+html.rsec-enhanced.rsec-pulse #s-result .res-eye,
+html.rsec-enhanced.rsec-pulse #s-result #res-stats {
+    animation: rsecStatsGleam 0.46s ease-out both;
+}
+
+@keyframes rsecStatsGleam {
+    0% {
+        border-color: rgba(255, 229, 156, 0.94);
+        box-shadow: 0 0 20px rgba(255, 174, 82, 0.56);
+        text-shadow: 0 0 16px rgba(255, 229, 156, 0.72);
+    }
+    100% {
+        border-color: rgba(255, 174, 82, 0.36);
+        box-shadow: inset 0 1px 0 rgba(255, 229, 156, 0.14);
+        text-shadow: 0 0 12px rgba(255, 174, 82, 0.36);
+    }
+}
+
+html.user-reduced-motion.rsec-enhanced.rsec-pulse #s-result .res-eye,
+html.user-reduced-motion.rsec-enhanced.rsec-pulse #s-result #res-stats {
+    animation: none !important;
+}
