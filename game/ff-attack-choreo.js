@@ -30,7 +30,12 @@
         'Porcelain Plate Mail':      '“Glazed Ceramic Vanguard Armor!”',
         'Royal Steam Bathhouse':     '“Field Spell! Steam Sanctuary Active!”',
         'Shadow Drain Realm':        '“Welcome to the Shadow Drain!”',
-        'Crown of Thronexis':        '“Seal Awakened! Feel the Flush!”'
+        'Crown of Thronexis':        '“Seal Awakened! Feel the Flush!”',
+        'Iron Jaw Clamp':            '“Tank locks the brass pipe — crunch!”',
+        'Bleach Veil Strike':        '“Nyx slips through bleached shadow!”',
+        'Porcelain Ram':             '“Grit charges full ceramic speed!”',
+        'Plague Vial Toss':          '“Vex brewed extra-spicy sewer runoff!”',
+        'Static Plunge':             '“Volt supercharges the bidet coil!”'
     };
 
     const FFAttackChoreo = {

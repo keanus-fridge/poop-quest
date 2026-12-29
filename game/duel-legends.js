@@ -102,6 +102,7 @@
             chainLinksTriggered: 0,
             maxChainLink: 0,
             maxChainsFired: 0,
+            sovereignChainsFired: 0,
             bossReactions: 0,
             grimoireOpens: 0,
             bestiaryOpens: 0,
@@ -133,6 +134,7 @@
             if (typeof s._duelChain !== 'number') s._duelChain = 0;
             if (typeof s._duelChain3Paid !== 'boolean') s._duelChain3Paid = false;
             if (typeof s._duelChain4Paid !== 'boolean') s._duelChain4Paid = false;
+            if (typeof s._duelChain5Paid !== 'boolean') s._duelChain5Paid = false;
             return s;
         },
 
@@ -159,6 +161,7 @@
             s._duelChain = 0;
             s._duelChain3Paid = false;
             s._duelChain4Paid = false;
+            s._duelChain5Paid = false;
             if (!this._launchingGauntletBout) s._duelGauntlet = null;
             this.clearOverlays();
             this.syncBattleHUD();
@@ -205,6 +208,7 @@
                 `<div class="dl-combo-row"><strong>🧠 Minion Uno-Reverse</strong><small>Hold Mind Drain Control when a boss summons a Minion → Hijack for 2× HP piercing boss DMG &amp; instant wipe!</small></div>` +
                 `<div class="dl-combo-row"><strong>⛓️ Overchain 3+ → Card #100</strong><small>Play 3 Duel actions in one turn (+6 Blk/+1⚡/Draw 1) → Drop Ultimate Centennial Flush for massive scaled finisher DMG!</small></div>` +
                 `<div class="dl-combo-row"><strong>👑 Golden Fusion + Max Chain 4+</strong><small>Equip Golden Plunger alongside any Fused Beast for +4 DMG/turn, and push to Chain Link 4+ for 8 free piercing lightning DMG!</small></div>` +
+                `<div class="dl-combo-row"><strong>♾️ Domain Resonance + Sovereign Chain 5+</strong><small>Pair any Field Spell with a Fused Beast for end-turn Resonance, and push to Chain Link 5+ for 12 radiant pierce DMG, +1⚡ &amp; +3 HP!</small></div>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button></div>` +
                 `</div>`,
                 null,
@@ -346,6 +350,24 @@
                     this._playChord([392, 523.25, 659.25, 783.99], 0.52, 0.09);
                     window.G?.addLog?.(`⛓️⚡ CHAIN LINK ${s._duelChain} MAX CHAIN (${label})! 8 piercing lightning DMG!`, 'dmg');
                 }
+                if (s._duelChain >= 5 && !s._duelChain5Paid) {
+                    s._duelChain5Paid = true;
+                    this.stats.sovereignChainsFired++;
+                    if (s.enemy && s.enemy.hp > 0) {
+                        s.enemy.hp = Math.max(0, s.enemy.hp - 12);
+                        window.G?.spawnFloatingText?.('enemy-box', '👑 -12 SOVEREIGN!', 'ft-damage');
+                    }
+                    s.energy = (s.energy || 0) + 1;
+                    if (s.hero) s.hero.hp = Math.min(s.hero.maxHp || 20, (s.hero.hp || 15) + 3);
+                    try {
+                        window.FFAttackChoreo?.spawnHeavyFlash?.('#ffe46b');
+                        window.FFAttackChoreo?.spawnSpeedlines?.('#7cf8ff');
+                        window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('enemy-sprite-wrap'), '#ffe46b', 12);
+                    } catch (_) {}
+                    try { window.G?.refreshVitals?.(); } catch (_) {}
+                    this._playChord([392, 523.25, 659.25, 783.99, 1046.5], 0.65, 0.09);
+                    window.G?.addLog?.(`👑⚡ CHAIN LINK ${s._duelChain} SOVEREIGN!! (${label}) 12 radiant pierce DMG, +1⚡ & +3 HP!`, 'dmg');
+                }
             }
             this.syncBattleHUD();
             return s._duelChain;
@@ -438,9 +460,9 @@
                 `<p><strong>Enemy Minion:</strong> ${minionLine}</p>` +
                 `<p><strong>Fused Beast:</strong> ${s._fusedBeast ? `${s._fusedBeast.name} (+${s._fusedBeast.atk} DMG / +${s._fusedBeast.blk} Blk)` : 'None'}</p>` +
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
-                `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG!)</em></p>` +
+                `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -454,6 +476,7 @@
             const st = this.stats;
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
+                + (st.sovereignChainsFired * 3) + st.domainResonances
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
             if (score >= 18) return { tier: 5, title: '👑 Apex Sovereign', score };
             if (score >= 12) return { tier: 4, title: '⚔️ Sacred Duelist', score };
@@ -1239,6 +1262,7 @@
             s._duelChain = 0;
             s._duelChain3Paid = false;
             s._duelChain4Paid = false;
+            s._duelChain5Paid = false;
             if (en.hp <= 0) {
                 window.G?.enemyDefeated?.();
                 return;
@@ -1333,7 +1357,7 @@
                     sealHud.id = 'dl-seal-hud';
                     sealHud.className = 'dl-seal-hud';
                     sealHud.setAttribute('aria-label', 'Thronexis Five-Seal Progress — Click to inspect Grimoire');
-                    sealHud.title = 'Click to open Live Duel Field Grimoire';
+                    sealHud.title = 'Click or press [V] to open Live Duel Field Grimoire';
                     sealHud.onclick = () => this.openDuelStatusModal();
                     arena.appendChild(sealHud);
                 }
@@ -1342,8 +1366,8 @@
                 const imminent = (s._duelSeals.length >= 4) || (s._duelSeals.length + inHandCount >= 4);
                 sealHud.classList.toggle('is-imminent', imminent);
                 sealHud.title = imminent
-                    ? 'ONE SEAL AWAY FROM 9999 THRONEXIS OBLITERATION!! Click to inspect Grimoire'
-                    : 'Click to open Live Duel Field Grimoire';
+                    ? 'ONE SEAL AWAY FROM 9999 THRONEXIS OBLITERATION!! Click or press [V] to inspect Grimoire'
+                    : 'Click or press [V] to open Live Duel Field Grimoire';
                 sealHud.innerHTML = `<span class="dl-seal-lbl">👑 SEALS ${s._duelSeals.length}/5${inHandCount ? ` (+${inHandCount} HAND)` : ''}</span>` +
                     SEAL_ICONS.map((ic, i) => {
                         const played = s._duelSeals.includes(i);
@@ -1361,13 +1385,14 @@
                     chainEl = document.createElement('div');
                     chainEl.id = 'dl-chain-badge';
                     chainEl.className = 'dl-chain-badge';
-                    chainEl.title = 'Click to open Live Duel Field Grimoire';
+                    chainEl.title = 'Click or press [V] to open Live Duel Field Grimoire';
                     chainEl.onclick = () => this.openDuelStatusModal();
                     arena.appendChild(chainEl);
                 }
                 chainEl.classList.toggle('is-overchain', s._duelChain >= 3);
                 chainEl.classList.toggle('is-maxchain', s._duelChain >= 4);
-                chainEl.textContent = `⛓️ CHAIN LINK ${s._duelChain}${s._duelChain >= 4 ? ' · MAX CHAIN!!' : s._duelChain >= 3 ? ' · OVERCHAIN!' : ' · +4 BLK'}`;
+                chainEl.classList.toggle('is-sovereign', s._duelChain >= 5);
+                chainEl.textContent = `⛓️ CHAIN LINK ${s._duelChain}${s._duelChain >= 5 ? ' · SOVEREIGN!!' : s._duelChain >= 4 ? ' · MAX CHAIN!!' : s._duelChain >= 3 ? ' · OVERCHAIN!' : ' · +4 BLK'}`;
             } else {
                 chainEl?.remove();
             }
@@ -1847,6 +1872,18 @@
         installHooks() {
             if (this._hooked) return;
             this._hooked = true;
+            if (!this._keyBound) {
+                this._keyBound = true;
+                document.addEventListener('keydown', (e) => {
+                    if (e.key !== 'v' && e.key !== 'V') return;
+                    if (e.ctrlKey || e.metaKey || e.altKey) return;
+                    const tag = (e.target?.tagName || '').toLowerCase();
+                    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                    if (!document.getElementById('s-fight')?.classList.contains('active')) return;
+                    if (document.getElementById('game-popover')?.matches?.(':popover-open')) return;
+                    this.openDuelStatusModal();
+                });
+            }
 
             if (window.G && typeof window.G === 'object') {
                 const origStart = window.G.startFight;

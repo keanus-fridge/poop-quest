@@ -175,9 +175,9 @@
                     `<span class="ho-pv-stat">INT <b>${pv.int >= 0 ? '+' + pv.int : pv.int}</b></span>` +
                     `<span class="ho-pv-stat">AGI <b>${pv.agi >= 0 ? '+' + pv.agi : pv.agi}</b></span>` +
                     maxPrepHtml +
-                    `<button type="button" class="ho-bonus-pill${isMaster ? ' is-master' : ''}" onclick="HouseOverhaul.openBonusTracker()" title="${isMaster ? '10/10 HOUSE MASTER! Every starting bonus unlocked!' : 'Interactive house bonuses claimed'}">${isMaster ? '👑 10/10 ✨' : `${bonusCnt}/10 ✨`}</button>` +
+                    `<button type="button" class="ho-bonus-pill${isMaster ? ' is-master' : ''}" onclick="HouseOverhaul.openBonusTracker()" title="${isMaster ? '[T] 10/10 HOUSE MASTER! Every starting bonus unlocked!' : '[T] Interactive house bonuses claimed'}">${isMaster ? '👑 10/10 ✨' : `${bonusCnt}/10 ✨`}</button>` +
                     `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
-                    `<button type="button" class="ho-duel-btn${isMaxPrep ? ' is-max-prep' : ''}" onclick="DuelLegends?.openDuelHub?.()" title="Load 19-Card Centennial Pack (100/100) or Enter the 3-Boss Duel Gauntlet!">👑 Duel</button>` +
+                    `<button type="button" class="ho-duel-btn${isMaxPrep ? ' is-max-prep' : ''}" onclick="DuelLegends?.openDuelHub?.()" title="[V] Load 19-Card Centennial Pack (100/100) or Enter the 3-Boss Duel Gauntlet!">👑 Duel</button>` +
                 `</div>`;
             return true;
         },
@@ -836,6 +836,21 @@
         installHooks() {
             if (this._hooked || typeof window.G !== 'object' || !window.G) return;
             this._hooked = true;
+            if (!this._keyBound) {
+                this._keyBound = true;
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey || e.metaKey || e.altKey) return;
+                    const tag = (e.target?.tagName || '').toLowerCase();
+                    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                    if (!document.getElementById('s-house')?.classList.contains('active')) return;
+                    if (document.getElementById('game-popover')?.matches?.(':popover-open')) return;
+                    if (e.key === 't' || e.key === 'T') {
+                        this.openBonusTracker();
+                    } else if (e.key === 'v' || e.key === 'V') {
+                        window.DuelLegends?.openDuelHub?.();
+                    }
+                });
+            }
             const G = window.G;
 
             const wrap = (name, afterFn) => {

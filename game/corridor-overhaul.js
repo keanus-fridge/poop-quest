@@ -664,8 +664,9 @@
                 .sort((a, b) => Math.abs(a.x - rawX) - Math.abs(b.x - rawX))[0] || null;
             const ambushInRange = !!ambushTarget;
             const ambushDist = ambushTarget ? Math.round(Math.abs(ambushTarget.x - rawX)) : 0;
+            const branchKey = { main: '1', vault: '2', alcove: '3' };
             bbar.innerHTML = Object.values(BRANCHES).map(b =>
-                `<button type="button" class="co-branch-btn${cur === b.id ? ' is-active' : ''}" data-branch="${b.id}" title="${b.desc}" onclick="CorridorOverhaul.chooseBranch('${b.id}')">` +
+                `<button type="button" class="co-branch-btn${cur === b.id ? ' is-active' : ''}" data-branch="${b.id}" title="[${branchKey[b.id]}] ${b.desc}" onclick="CorridorOverhaul.chooseBranch('${b.id}')">` +
                 `<span>${b.icon}</span><b>${b.label}</b></button>`
             ).join('') +
             `<button type="button" class="co-ambush-btn${ambushInRange ? ' is-ready' : ''}" title="${ambushInRange ? `AMBUSH READY (${ambushDist}m) [F]! Strike ${ambushTarget.name} for +5 Opening DMG & +4 Block!` : 'Strike the nearest foe ahead for +5 Opening DMG & +4 Block!'}" onclick="CorridorOverhaul.ambushNextEnemy()">${ambushInRange ? '⚡ Ambush!' : '⚡ Ambush'}</button>`;
@@ -685,7 +686,7 @@
                 pill.type = 'button';
                 pill.id = 'co-progress-pill';
                 pill.className = 'co-progress-pill';
-                pill.title = 'Click for Corridor Tactical Field Report';
+                pill.title = 'Click or press [R] for Corridor Tactical Field Report';
                 pill.onclick = () => this.openCorridorReport();
                 vp.appendChild(pill);
             }
@@ -1165,13 +1166,20 @@
             if (!this._keyBound) {
                 this._keyBound = true;
                 document.addEventListener('keydown', (e) => {
-                    if (e.key !== 'f' && e.key !== 'F') return;
                     if (e.ctrlKey || e.metaKey || e.altKey) return;
                     const tag = (e.target?.tagName || '').toLowerCase();
                     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
                     if (!document.getElementById('s-corridor')?.classList.contains('active')) return;
                     if (document.getElementById('game-popover')?.matches?.(':popover-open')) return;
-                    this.ambushNextEnemy();
+                    if (e.key === 'f' || e.key === 'F') {
+                        this.ambushNextEnemy();
+                    } else if (e.key === 'r' || e.key === 'R') {
+                        this.openCorridorReport();
+                    } else if (!this.isSpecialCorridor()) {
+                        if (e.key === '1') this.chooseBranch('main');
+                        else if (e.key === '2') this.chooseBranch('vault');
+                        else if (e.key === '3') this.chooseBranch('alcove');
+                    }
                 });
             }
             const G = window.G;
