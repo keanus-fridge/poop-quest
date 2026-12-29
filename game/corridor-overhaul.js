@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -94,6 +94,7 @@
             s._coEnriched = true;
             s._coBranch = s._coBranch || 'main';
             s._coDashMomentumClaimed = false;
+            s._coCaptainCalled = false;
 
             // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
@@ -866,6 +867,14 @@
                 this.sayAllyQuip('“Hall swept clean! That +50 ATP Sweep Bounty is ours!”');
                 this.renderHUD();
                 return true;
+            } else if (foes.length >= 2 && alive.length === 1 && !s._coCaptainCalled) {
+                s._coCaptainCalled = true;
+                this.stats.captainCallouts++;
+                const lastFoe = alive[0];
+                this.toast(`⚡ 1 FOE LEFT: ${lastFoe.name}! Defeat for +50 ATP Sweep!`, '#ffe27a');
+                this.sayAllyQuip(`“One fiend left (${lastFoe.name})! Take it down for the +50 ATP Sweep Bounty!”`);
+                this.renderHUD();
+                return false;
             }
             return false;
         },
@@ -1336,7 +1345,7 @@
                 `<p><strong>3 Distinct Sewer Entities Per Corridor:</strong> Vanguard Skirmisher, Mid-Hall Patrol, and Corridor Captain guarding the exit gate!</p>` +
                 `<p><strong>3 Branching Paths Inside Every Corridor:</strong> Switch at the Fork or Top Bar between <b>🏛️ Main Causeway</b> (Gilded Chest), <b>☠️ Flooded Drain Vault</b> (Sovereign Vault: +45 ATP, +1 STR, +1 Seal), and <b>⛲ Royal Bidet Alcove</b> (Bidet Fountain + Steam Valve).</p>` +
                 `<p><strong>Active Tactics:</strong> Click <b>⚡ Ambush</b> near an enemy for <b>+5 Opening DMG &amp; +4 Block</b>. Click any marker on the live minimap to travel straight there.</p>` +
-                `<p style="opacity:.8">Current Branch: <b>${sum.branch}</b> · Enemies: ${sum.activeEnemies}/${sum.totalEnemies} · Active Loot: ${sum.activeLoot} · Coins: ${sum.stats.coinsCollected} · Lantern Lit: ${sum.stats.lanternsLit ? '✓' : '—'} · Pedestal: ${sum.stats.pedestalsUsed ? '✓' : '—'} · Sweeps: ${sum.stats.sweeps} · Loot Streak: ×${sum.lootStreak}${sum.lootStreak >= 3 ? ' (🧲 Magnet)' : ''} · Duel Shrines: ${sum.stats.duelShrinesUsed}</p>` +
+                `<p style="opacity:.8">Current Branch: <b>${sum.branch}</b> · Enemies: ${sum.activeEnemies}/${sum.totalEnemies} · Active Loot: ${sum.activeLoot} · Coins: ${sum.stats.coinsCollected} · Lantern Lit: ${sum.stats.lanternsLit ? '✓' : '—'} · Pedestal: ${sum.stats.pedestalsUsed ? '✓' : '—'} · Sweeps: ${sum.stats.sweeps} · Dash Momentums: ${sum.stats.dashMomentums} · Loot Streak: ×${sum.lootStreak}${sum.lootStreak >= 3 ? ' (🧲 Magnet)' : ''} · Duel Shrines: ${sum.stats.duelShrinesUsed}</p>` +
                 `</div>`,
                 null,
                 'Close'

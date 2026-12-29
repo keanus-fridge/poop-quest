@@ -675,6 +675,23 @@
             return total;
         },
 
+        calcBonusTotals(s = window.S) {
+            const st = s || {};
+            const t = { atp: 0, block: 0, limit: 0, pierce: 0, stress: 0, potions: 0 };
+            if (st._hoPetted)        { t.atp += 10; t.block += 2; }
+            if (st._hoPracticed)     { t.limit += 1; }
+            if (st._hoRackTested)    { t.pierce += 1; t.block += 2; }
+            if (st._hoChefSampled)   { t.atp += 10; t.block += 2; }
+            if (st._hoDiningToasted) { t.atp += 10; t.stress += 1; }
+            if (st._hoStashClaimed)  { t.atp += 15; t.potions += 1; }
+            if (st._hoRackUsed)      { t.block += 3; }
+            if (st._hoNapUsed)       { t.stress += 2; }
+            if (st._hoAtticOpened)   { t.atp += 15; t.block += 2; }
+            if (st._hoChimeRung)     { t.stress += 2; t.atp += 10; }
+            if (st._hoMasterClaimed) { t.atp += 25; t.block += 4; t.potions += 1; }
+            return t;
+        },
+
         openBonusTracker() {
             if (typeof window.G?.popShow !== 'function') return false;
             const s = window.S || {};
@@ -716,9 +733,11 @@
             const allCta = allLeft > 0
                 ? `<button type="button" class="ho-deck-btn" style="margin-top:8px;margin-left:6px;border-color:#ffd86b" onclick="HouseOverhaul.collectAllBonuses();HouseOverhaul.openBonusTracker();">✨ Claim All (${allLeft})</button>`
                 : '';
+            const totals = this.calcBonusTotals(s);
+            const totalsLine = `<div style="margin-bottom:6px;padding:4px 9px;border-radius:7px;border:1px solid rgba(140,255,216,0.34);background:rgba(12,26,32,0.88);color:#c8fff0;font-size:11px;text-align:center"><strong>Stacked House Buffs:</strong> +${totals.atp} ATP · +${totals.block} Block · +${totals.limit} Limit · +${totals.pierce} Pierce · −${totals.stress} Stress · +${totals.potions} Potion${totals.potions === 1 ? '' : 's'}</div>`;
             window.G.popShow(
                 `✨ Starting House Bonus Tracker (${bonusCnt}/10)`,
-                `${masterBanner}<div class="ho-bonus-bar" aria-label="House bonuses progress"><i style="width:${Math.min(100, bonusCnt * 10)}%"></i></div><div class="ho-bonus-grid">${rows}</div><div>${groundCta}${upCta}${allCta}${duelCta}</div>`,
+                `${masterBanner}${totalsLine}<div class="ho-bonus-bar" aria-label="House bonuses progress"><i style="width:${Math.min(100, bonusCnt * 10)}%"></i></div><div class="ho-bonus-grid">${rows}</div><div>${groundCta}${upCta}${allCta}${duelCta}</div>`,
                 null,
                 'Back to House'
             );
