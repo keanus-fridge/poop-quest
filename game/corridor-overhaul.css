@@ -52,11 +52,11 @@
 }
 
 #s-corridor #hero-sprite.moving {
-    animation: coHeroStrideBob 0.28s ease-in-out infinite;
+    animation: hero-sheet-walk 0.48s steps(6, jump-none) infinite, coHeroStrideBob 0.24s ease-in-out infinite !important;
 }
 
 #s-corridor #corr-world.sprinting #hero-sprite.moving {
-    animation: coHeroStrideBob 0.18s ease-in-out infinite;
+    animation: hero-sheet-walk 0.30s steps(6, jump-none) infinite, coHeroStrideBob 0.16s ease-in-out infinite !important;
 }
 
 @keyframes coHeroStrideBob {

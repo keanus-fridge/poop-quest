@@ -29,7 +29,7 @@
         _lastDust: 0,
         _atkTimer: 0,
         _banterTimer: 0,
-        stats: { pets: 0, practices: 0, stashes: 0, racks: 0, naps: 0, weaponTests: 0, chefSamples: 0, syncs: 0 },
+        stats: { pets: 0, practices: 0, stashes: 0, racks: 0, naps: 0, weaponTests: 0, chefSamples: 0, diningToasts: 0, syncs: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -46,6 +46,7 @@
                 stashed: !!s._hoStashClaimed,
                 rackTested: !!s._hoRackTested,
                 chefSampled: !!s._hoChefSampled,
+                diningToasted: !!s._hoDiningToasted,
                 practiceLimit: s._hoPracticeLimit || 0,
                 stats: { ...this.stats }
             };
@@ -257,6 +258,19 @@
                 chef.innerHTML = `<span class="ho-chef-ico" aria-hidden="true">🌶️</span><span class="ho-prop-tag">${s._hoChefSampled ? '✓ Spiced Up' : '🌶️ Taste +10 ATP'}</span>`;
                 chef.onclick = (e) => { e.stopPropagation(); this.tasteChefSample(); };
                 scene.insertBefore(chef, anchor);
+
+                // 2d. Dining Room Royal Sommelier Toast (clean center-right of Dining Room rug)
+                const goblet = document.createElement('button');
+                goblet.type = 'button';
+                goblet.id = 'ho-dining-toast';
+                goblet.className = 'ho-prop ho-toast' + (s._hoDiningToasted ? ' is-used' : '');
+                goblet.style.left = '69%';
+                goblet.style.top = '76%';
+                goblet.title = s._hoDiningToasted ? 'Toasted! (+10 ATP & −1 Stress active)' : 'Raise the Royal Goblet for +10 ATP & −1 Stress!';
+                goblet.setAttribute('aria-label', goblet.title);
+                goblet.innerHTML = `<span class="ho-toast-ico" aria-hidden="true">🥂</span><span class="ho-prop-tag">${s._hoDiningToasted ? '✓ Toasted' : '🥂 Toast +10 ATP'}</span>`;
+                goblet.onclick = (e) => { e.stopPropagation(); this.toastDining(); };
+                scene.insertBefore(goblet, anchor);
             } else if (floor === 1) {
                 // Upstairs Floor 1 Interactive Props: Gym Heavy Plunger Rack & Bedroom Power-Nap Cushion
                 const rack = document.createElement('button');
@@ -473,6 +487,29 @@
             return true;
         },
 
+        toastDining() {
+            const s = window.S;
+            if (!s) return false;
+            this.stats.diningToasts++;
+            const goblet = document.getElementById('ho-dining-toast');
+            if (!s._hoDiningToasted) {
+                s._hoDiningToasted = true;
+                s.atp = (s.atp || 0) + 10;
+                s.stress = Math.max(0, (s.stress || 0) - 1);
+                this.floatText('🥂 ROYAL TOAST! +10 ATP · −1 STRESS!', '#ffe694', goblet);
+                this.showBanter('“To questionable tacos and unquestionable courage!”');
+                if (goblet) {
+                    goblet.classList.add('is-used');
+                    const tag = goblet.querySelector('.ho-prop-tag');
+                    if (tag) tag.textContent = '✓ Toasted';
+                }
+            } else {
+                this.showBanter('“One toast per dungeon descent, hero.”');
+            }
+            try { window.SFX?.play?.('win', 0.5); } catch (_) {}
+            return true;
+        },
+
         openDeckPreview() {
             if (typeof window.G?.popShow !== 'function') return false;
             const s = window.S || {};
@@ -484,6 +521,7 @@
             if (s._hoPracticed) bonuses.push('💥 Plunger Spar (+1 Limit)');
             if (s._hoRackTested) bonuses.push('⚔ Weapon Rack (+1 Pierce · +2 Block)');
             if (s._hoChefSampled) bonuses.push('🌶️ Chef Sample (+10 ATP · +2 Block)');
+            if (s._hoDiningToasted) bonuses.push('🥂 Royal Toast (+10 ATP · −1 Stress)');
             if (s._hoStashClaimed) bonuses.push('✨ Hidden Stash (+15 ATP · +1 Potion)');
             if (s._hoRackUsed) bonuses.push('🏋 Gym Rack (+3 Block)');
             if (s._hoNapUsed) bonuses.push('😴 Power-Nap (−2 Stress)');

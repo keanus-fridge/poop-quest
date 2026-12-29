@@ -11,6 +11,21 @@
         boss:           { top: '#2c0e22', bot: '#0d040c', ray: 'rgba(255, 92, 124, 0.1)',   orb: 'rgba(255, 206, 92, 0.46)',  style: 'vortex' }
     };
 
+    const EPITHETS = {
+        'Cat Ninja':             'Shadow of the Litterbox',
+        'Cistern Warden':        'Ancient Turtle of the Brass Tank',
+        'The Mega Cat':          'Sovereign Tyrant of the Downstairs Throne',
+        'Gut Goblin':            'Scavenger of Spicy Regrets',
+        'Tummy Troll':           'Pipe-Swinging Colic Colossus',
+        'Cramp Demon':           'Oni of the Midnight Rumblings',
+        'Bloat Spirit':          'Phantom of the Gas Main',
+        'Pip the Piper':         'Rival Bard of the Spin Cycle',
+        'Mireglass Oracle':      'Seer of the Sunken Drain',
+        'Sump Leviathan':        'Tidal Beast of the Deep Cistern',
+        'Goldie the Unflushable':'Immortal Monarch of the Bowl',
+        'Emperor Clog':          'Eternal Sovereign of the Abyss'
+    };
+
     const FFCombatPolish = {
         _hooked: false,
         _enabled: true,
@@ -53,6 +68,7 @@
                 backdropLive: !!(this._canvas && this._canvas.isConnected),
                 shieldActive: !!document.querySelector('#s-fight .ffp-shield-dome.is-on'),
                 limitReady: !!document.querySelector('#s-fight .ffp-limit-ready'),
+                epithet: document.getElementById('ffp-foe-epithet')?.textContent || '',
                 cutinActive: !!document.querySelector('#s-fight .ffp-cutin'),
                 threatLive: !!document.querySelector('#s-fight .ffp-threat-strip'),
                 stats: { ...this.stats }
@@ -217,12 +233,23 @@
                 dome.classList.toggle('is-on', blk > 0);
                 dome.style.opacity = blk > 0 ? String(Math.min(0.92, 0.34 + blk * 0.04)) : '0';
 
+                let aura = hs.querySelector('.ffp-limit-aura');
+                if (!aura) {
+                    aura = document.createElement('i');
+                    aura.className = 'ffp-limit-aura';
+                    aura.setAttribute('aria-hidden', 'true');
+                    hs.appendChild(aura);
+                }
                 const limBtn = document.getElementById('btn-limit');
                 const limReady = (Number(window.S?.limit || 0) >= Number(window.S?.limitMax || 3)) || !!(limBtn && !limBtn.disabled && limBtn.offsetParent !== null);
-                hs.classList.toggle('ffp-limit-ready', limReady);
+                aura.classList.toggle('is-on', limReady);
+                hs.classList.remove('ffp-limit-ready');
             }
             const hWrap = document.getElementById('hero-sprite-wrap');
             if (hWrap) {
+                const limBtn2 = document.getElementById('btn-limit');
+                const limReady2 = (Number(window.S?.limit || 0) >= Number(window.S?.limitMax || 3)) || !!(limBtn2 && !limBtn2.disabled && limBtn2.offsetParent !== null);
+                hWrap.classList.toggle('ffp-limit-ready', limReady2);
                 const bristol = Number(window.S?.bristol || 0);
                 hWrap.classList.toggle('ffp-stance-zen', bristol >= 3 && bristol <= 4.5);
                 hWrap.classList.toggle('ffp-stance-fury', bristol > 5.5);
@@ -233,6 +260,7 @@
                 const en = window.S?.enemy;
                 ew.classList.toggle('ffp-enemy-poison', !!(en?.buffs?.poison > 0));
                 ew.classList.toggle('ffp-enemy-enraged', !!(en?.phaseTwo || en?.berserked));
+                this.syncEnemyEpithet(ew, en);
             }
             const intentTxt = (document.getElementById('en-intent')?.textContent || '').trim();
             if (intentTxt && /1[4-9]|[2-9]\d|×\s*[234]|FURY|THRONEFALL|BURST|FAULTLINE/i.test(intentTxt)) {
@@ -263,6 +291,21 @@
         clearThreat() {
             clearTimeout(this._threatTimer);
             document.querySelectorAll('#s-fight .ffp-threat-strip').forEach(n => n.remove());
+        },
+
+        syncEnemyEpithet(ew, en) {
+            if (!ew || !en) return '';
+            const name = en.name || '';
+            const txt = EPITHETS[name] || 'Champion of the Sacred Plumbing';
+            let el = document.getElementById('ffp-foe-epithet');
+            if (!el) {
+                el = document.createElement('span');
+                el.id = 'ffp-foe-epithet';
+                el.className = 'ffp-foe-epithet';
+                ew.appendChild(el);
+            }
+            if (el.textContent !== txt) el.textContent = txt;
+            return txt;
         },
 
         playCutIn({ title = 'PAW-SLAM OVERDRIVE', sub = 'THE ROYAL PLUNGER DECREES YOUR END!', color = '#ffd874', portrait = null, relic = '🪠' } = {}) {

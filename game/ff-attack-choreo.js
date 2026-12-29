@@ -88,19 +88,19 @@
             const wrap = document.getElementById('hero-sprite-wrap');
             if (!wrap) return false;
             if (!blocked) {
-                const es = document.getElementById('enemy-fight-sprite');
-                const hs = document.getElementById('hero-fight-sprite');
-                if (es && !this.reducedMotion()) {
-                    es.classList.remove('ffac-enemy-lunge');
-                    void es.offsetWidth;
-                    es.classList.add('ffac-enemy-lunge');
-                    setTimeout(() => es.classList.remove('ffac-enemy-lunge'), 230);
+                const ew = document.getElementById('enemy-sprite-wrap');
+                const hw = document.getElementById('hero-sprite-wrap');
+                if (ew && !this.reducedMotion()) {
+                    ew.classList.remove('ffac-enemy-lunge');
+                    void ew.offsetWidth;
+                    ew.classList.add('ffac-enemy-lunge');
+                    setTimeout(() => ew.classList.remove('ffac-enemy-lunge'), 230);
                 }
-                if (hs && !this.reducedMotion()) {
-                    hs.classList.remove('ffac-hero-hit');
-                    void hs.offsetWidth;
-                    hs.classList.add('ffac-hero-hit');
-                    setTimeout(() => hs.classList.remove('ffac-hero-hit'), 190);
+                if (hw && !this.reducedMotion()) {
+                    hw.classList.remove('ffac-hero-hit');
+                    void hw.offsetWidth;
+                    hw.classList.add('ffac-hero-hit');
+                    setTimeout(() => hw.classList.remove('ffac-hero-hit'), 190);
                 }
                 const slash = document.createElement('span');
                 slash.className = 'ffac-enemy-slash';
@@ -121,14 +121,13 @@
 
         spawnImpactFx(kind, color = '#ffd874') {
             if (kind === 'attack') {
-                const sprite = document.getElementById('enemy-fight-sprite');
-                if (sprite && !this.reducedMotion()) {
-                    sprite.classList.remove('ffac-enemy-hit');
-                    void sprite.offsetWidth;
-                    sprite.classList.add('ffac-enemy-hit');
-                    setTimeout(() => sprite.classList.remove('ffac-enemy-hit'), 210);
-                }
                 const wrap = document.getElementById('enemy-sprite-wrap');
+                if (wrap && !this.reducedMotion()) {
+                    wrap.classList.remove('ffac-enemy-hit');
+                    void wrap.offsetWidth;
+                    wrap.classList.add('ffac-enemy-hit');
+                    setTimeout(() => wrap.classList.remove('ffac-enemy-hit'), 210);
+                }
                 if (!wrap) return false;
                 const beam = document.createElement('span');
                 beam.className = 'ffac-slash-beam';

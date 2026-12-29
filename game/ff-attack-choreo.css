@@ -83,7 +83,7 @@
     filter: drop-shadow(0 0 22px rgba(116, 238, 255, 0.85));
 }
 
-#enemy-fight-sprite.ffac-enemy-hit {
+#enemy-sprite-wrap.ffac-enemy-hit {
     animation: ffacEnemyHit 0.19s ease-out;
 }
 
@@ -219,7 +219,7 @@
     100% { opacity: 0; translate: -18px 0; }
 }
 
-#enemy-fight-sprite.ffac-enemy-lunge {
+#enemy-sprite-wrap.ffac-enemy-lunge {
     animation: ffacEnemyLunge 0.22s ease-out;
 }
 
@@ -229,7 +229,7 @@
     100% { translate: 0 0; }
 }
 
-#hero-fight-sprite.ffac-hero-hit {
+#hero-sprite-wrap.ffac-hero-hit {
     animation: ffacHeroHit 0.18s ease-out;
 }
 
@@ -296,9 +296,9 @@
 html.user-reduced-motion .ffac-afterimage,
 html.user-reduced-motion .ffac-callout,
 html.user-reduced-motion #s-fight .f-arena.ffac-shake,
-html.user-reduced-motion #enemy-fight-sprite.ffac-enemy-hit,
-html.user-reduced-motion #enemy-fight-sprite.ffac-enemy-lunge,
-html.user-reduced-motion #hero-fight-sprite.ffac-hero-hit,
+html.user-reduced-motion #enemy-sprite-wrap.ffac-enemy-hit,
+html.user-reduced-motion #enemy-sprite-wrap.ffac-enemy-lunge,
+html.user-reduced-motion #hero-sprite-wrap.ffac-hero-hit,
 html.user-reduced-motion .ffac-slash-beam::before,
 html.user-reduced-motion .ffac-slash-beam::after,
 html.user-reduced-motion .ffac-enemy-slash::before,

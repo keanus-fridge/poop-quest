@@ -11,13 +11,20 @@
         alcove: { id: 'alcove', icon: '⛲', label: 'Royal Bidet Alcove',  desc: 'Recovery · Fountain (+8 HP · −3 Stress) & Valve' }
     };
 
+    const LORE_ENTRIES = [
+        '“Here fell Sir Flushalot. His two-ply broke before his will did.”',
+        '“The Mega Cat didn’t conquer the house—he just locked the downstairs bathroom.”',
+        '“Swear the Brass Plunger Oath: push down, pull hard, never look back.”',
+        '“Forged in the Royal Cistern. Guaranteed clog-proof since Year Zero.”'
+    ];
+
     const CorridorOverhaul = {
         _hooked: false,
         _patrolRaf: 0,
         _atmoRaf: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, ripples: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, ripples: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -114,6 +121,11 @@
             // Secret Golden Drain Grate (bonus lucky sewer cache!)
             if (!s.corrEnts.some(e => e.id === 'co_grate_1')) {
                 s.corrEnts.push({ id: 'co_grate_1', type: 'grate', x: 222, em: '🕳️', name: 'Golden Drain Grate', active: true });
+            }
+
+            // Sewer Chronicle Lore Plaque (+15 ATP & -1 Stress!)
+            if (!s.corrEnts.some(e => e.id === 'co_lore_1')) {
+                s.corrEnts.push({ id: 'co_lore_1', type: 'lore', x: 94, em: '📜', name: 'Sewer Chronicle Plaque', active: true });
             }
 
             // Push Exit Door to far end of 300% corridor so the whole journey feels rich
@@ -359,6 +371,19 @@
                 return true;
             }
 
+            if (ent.type === 'lore') {
+                ent.active = false;
+                const quote = LORE_ENTRIES[this.stats.loreRead % LORE_ENTRIES.length];
+                this.stats.loreRead++;
+                s.atp = (s.atp || 0) + 15;
+                s.stress = Math.max(0, (s.stress || 0) - 1);
+                this.toast(`📜 ${quote} (+15 ATP · −1 Stress)`, '#ffe8a4');
+                if (el) el.classList.add('co-looted');
+                try { window.SFX?.play?.('win', 0.5); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+
             return false;
         },
 
@@ -406,10 +431,11 @@
                     bang.textContent = '!';
                     el.appendChild(bang);
                     el.classList.add('co-enemy-patrol');
+                    el.title = `${ent.name} (${ent.enemy?.hp || '?'} HP) — Click ⚡ Ambush within 26m for +5 Opening DMG & +4 Block!`;
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
                     if (ent.type === 'coin') {
@@ -495,7 +521,7 @@
             const foesLeft = foes.filter(e => e.active).length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsGot = coins.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             let pill = document.getElementById('co-progress-pill');
             if (!pill) {
@@ -736,7 +762,7 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);
