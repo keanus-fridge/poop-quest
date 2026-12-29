@@ -1,0 +1,41 @@
+/* Wave CDLXXXIX (489! · 460th Giga-Wave!) — 460th-Wave Ultimate Cinema, Warp & Ascension Badge FX (zero-shift!) */
+
+html.cucc-enhanced #s-fight .warp-bg {
+    filter: drop-shadow(0 0 14px rgba(212, 231, 255, 0.24));
+}
+
+html.cucc-enhanced #s-fight .ultimate-cinematic {
+    box-shadow: inset 0 0 42px rgba(22, 43, 87, 0.4);
+}
+
+html.cucc-enhanced #s-fight .ascension-fight-badge {
+    border-color: rgba(255, 224, 130, 0.64);
+    text-shadow: 0 0 10px rgba(212, 231, 255, 0.36);
+}
+
+html.cucc-enhanced #s-fight #hero-fight-sprite {
+    opacity: 1;
+}
+
+html.cucc-enhanced.cucc-pulse #s-fight .ascension-fight-badge,
+html.cucc-enhanced.cucc-pulse #s-fight .ultimate-cinematic {
+    animation: cuccPlatinumFlare 0.46s ease-out both;
+}
+
+@keyframes cuccPlatinumFlare {
+    0% {
+        border-color: rgba(247, 251, 255, 0.96);
+        box-shadow: inset 0 0 58px rgba(212, 231, 255, 0.34), 0 0 22px rgba(255, 224, 130, 0.64);
+        text-shadow: 0 0 20px rgba(255, 224, 130, 0.78);
+    }
+    100% {
+        border-color: rgba(255, 224, 130, 0.64);
+        box-shadow: inset 0 0 42px rgba(22, 43, 87, 0.4);
+        text-shadow: 0 0 10px rgba(212, 231, 255, 0.36);
+    }
+}
+
+html.user-reduced-motion.cucc-enhanced.cucc-pulse #s-fight .ascension-fight-badge,
+html.user-reduced-motion.cucc-enhanced.cucc-pulse #s-fight .ultimate-cinematic {
+    animation: none !important;
+}

@@ -1,0 +1,30 @@
+/* Wave CDXCI (491!) — House Touch D-Pad Directional Gleam Cinema (zero-shift!) */
+
+html.htdc-enhanced #s-house .touch-up,
+html.htdc-enhanced #s-house .touch-down,
+html.htdc-enhanced #s-house .touch-left,
+html.htdc-enhanced #s-house .touch-right {
+    border-color: rgba(212, 231, 255, 0.44);
+    box-shadow: 0 0 12px rgba(22, 43, 87, 0.36);
+}
+
+html.htdc-enhanced.htdc-pulse #s-house .touch-up,
+html.htdc-enhanced.htdc-pulse #s-house .touch-right {
+    animation: htdcSunGleam 0.46s ease-out both;
+}
+
+@keyframes htdcSunGleam {
+    0% {
+        border-color: rgba(255, 224, 130, 0.94);
+        box-shadow: 0 0 22px rgba(255, 224, 130, 0.56);
+    }
+    100% {
+        border-color: rgba(212, 231, 255, 0.44);
+        box-shadow: 0 0 12px rgba(22, 43, 87, 0.36);
+    }
+}
+
+html.user-reduced-motion.htdc-enhanced.htdc-pulse #s-house .touch-up,
+html.user-reduced-motion.htdc-enhanced.htdc-pulse #s-house .touch-right {
+    animation: none !important;
+}

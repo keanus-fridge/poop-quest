@@ -1,0 +1,40 @@
+/* Wave CDXC (490!) — Map SVG, Nodes & Status Glow Cinema (zero-shift!) */
+
+html.mnsc-enhanced #s-map #map-svg {
+    filter: drop-shadow(0 0 12px rgba(212, 231, 255, 0.24));
+}
+
+html.mnsc-enhanced #s-map #map-nodes {
+    filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.2));
+}
+
+html.mnsc-enhanced #s-map .map-footer-hint {
+    color: #d4e7ff;
+    opacity: 0.94;
+}
+
+html.mnsc-enhanced #s-map #map-status {
+    color: #ffe082;
+    text-shadow: 0 0 10px rgba(212, 231, 255, 0.32);
+}
+
+html.mnsc-enhanced.mnsc-pulse #s-map #map-nodes,
+html.mnsc-enhanced.mnsc-pulse #s-map #map-status {
+    animation: mnscSapphireGlow 0.46s ease-out both;
+}
+
+@keyframes mnscSapphireGlow {
+    0% {
+        filter: drop-shadow(0 0 22px rgba(212, 231, 255, 0.56));
+        text-shadow: 0 0 20px rgba(255, 224, 130, 0.72);
+    }
+    100% {
+        filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.2));
+        text-shadow: 0 0 10px rgba(212, 231, 255, 0.32);
+    }
+}
+
+html.user-reduced-motion.mnsc-enhanced.mnsc-pulse #s-map #map-nodes,
+html.user-reduced-motion.mnsc-enhanced.mnsc-pulse #s-map #map-status {
+    animation: none !important;
+}
