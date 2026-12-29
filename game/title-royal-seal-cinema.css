@@ -1,0 +1,40 @@
+/* Wave DLIII (553!) — Title Continue, Start, Royal Seal & Bestiary Glow Cinema (zero-shift!) */
+
+html.t26v-enhanced #s-title #continue-run {
+    box-shadow: 0 0 14px rgba(142, 245, 208, 0.24);
+    border-color: rgba(142, 245, 208, 0.56);
+}
+
+html.t26v-enhanced #s-title #btn-start {
+    box-shadow: 0 0 18px rgba(255, 211, 105, 0.3);
+    border-color: rgba(255, 211, 105, 0.72);
+}
+
+html.t26v-enhanced #s-title #royal-seal-count {
+    text-shadow: 0 0 10px rgba(255, 211, 105, 0.44);
+}
+
+html.t26v-enhanced #s-title #bestiary-count {
+    text-shadow: 0 0 10px rgba(142, 245, 208, 0.38);
+}
+
+html.t26v-enhanced.t26v-pulse #s-title #btn-start,
+html.t26v-enhanced.t26v-pulse #s-title #continue-run {
+    animation: t26vJadeSealFlare 0.46s ease-out both;
+}
+
+@keyframes t26vJadeSealFlare {
+    0% {
+        box-shadow: 0 0 28px rgba(142, 245, 208, 0.72);
+        filter: drop-shadow(0 0 14px rgba(255, 211, 105, 0.58));
+    }
+    100% {
+        box-shadow: 0 0 18px rgba(255, 211, 105, 0.3);
+        filter: drop-shadow(0 0 0 rgba(255, 211, 105, 0));
+    }
+}
+
+html.user-reduced-motion.t26v-enhanced.t26v-pulse #s-title #btn-start,
+html.user-reduced-motion.t26v-enhanced.t26v-pulse #s-title #continue-run {
+    animation: none !important;
+}

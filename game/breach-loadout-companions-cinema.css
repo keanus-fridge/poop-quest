@@ -1,0 +1,40 @@
+/* Wave DLIV (554!) — Breach Loadout Count, Companions, Party & Weapon Heading Sheen Cinema (zero-shift!) */
+
+html.b26v-enhanced #s-breach #b-loadout-count {
+    text-shadow: 0 0 10px rgba(142, 245, 208, 0.38);
+}
+
+html.b26v-enhanced #s-breach #b-companions {
+    box-shadow: 0 0 14px rgba(142, 245, 208, 0.22);
+    border-color: rgba(142, 245, 208, 0.48);
+}
+
+html.b26v-enhanced #s-breach #breach-party {
+    box-shadow: 0 0 14px rgba(255, 211, 105, 0.2);
+    border-color: rgba(255, 211, 105, 0.46);
+}
+
+html.b26v-enhanced #s-breach #b-weapon-heading {
+    text-shadow: 0 0 12px rgba(255, 211, 105, 0.36);
+}
+
+html.b26v-enhanced.b26v-pulse #s-breach #b-companions,
+html.b26v-enhanced.b26v-pulse #s-breach #breach-party {
+    animation: b26vBreachJadeFlare 0.46s ease-out both;
+}
+
+@keyframes b26vBreachJadeFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(142, 245, 208, 0.7);
+        filter: drop-shadow(0 0 14px rgba(255, 211, 105, 0.56));
+    }
+    100% {
+        box-shadow: 0 0 14px rgba(142, 245, 208, 0.22);
+        filter: drop-shadow(0 0 0 rgba(255, 211, 105, 0));
+    }
+}
+
+html.user-reduced-motion.b26v-enhanced.b26v-pulse #s-breach #b-companions,
+html.user-reduced-motion.b26v-enhanced.b26v-pulse #s-breach #breach-party {
+    animation: none !important;
+}
