@@ -304,11 +304,11 @@ html.user-reduced-motion .ffac-slash-beam::after,
 html.user-reduced-motion .ffac-enemy-slash::before,
 html.user-reduced-motion .ffac-enemy-slash::after,
 .ffac-finisher-stamp {
-    position: absolute;
+    position: fixed;
     left: 50%;
-    top: 38%;
+    top: 24%;
     transform: translate(-50%, -50%) rotate(-5deg);
-    z-index: 90;
+    z-index: 99985;
     pointer-events: none;
     padding: 8px 26px;
     border-radius: 12px;

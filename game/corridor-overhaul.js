@@ -32,7 +32,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -139,6 +139,11 @@
             // Royal Cistern Pedestal (2-option blessing choice before the Exit Gate!)
             if (!s.corrEnts.some(e => e.id === 'co_pedestal_1')) {
                 s.corrEnts.push({ id: 'co_pedestal_1', type: 'pedestal', x: 262, em: '🏛️', name: 'Royal Cistern Pedestal', active: true });
+            }
+
+            // Cathedral Brass Lantern (illuminates the hall + grants +10 ATP & +2 Block!)
+            if (!s.corrEnts.some(e => e.id === 'co_lantern_1')) {
+                s.corrEnts.push({ id: 'co_lantern_1', type: 'lantern', x: 78, em: '🏮', name: 'Cathedral Brass Lantern', active: true });
             }
 
             // Push Exit Door to far end of 300% corridor so the whole journey feels rich
@@ -404,6 +409,19 @@
                 return this.applyPedestalBlessing('blk');
             }
 
+            if (ent.type === 'lantern') {
+                ent.active = false;
+                this.stats.lanternsLit++;
+                s.atp = (s.atp || 0) + 10;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 2;
+                document.getElementById('s-corridor')?.classList.add('co-lit');
+                this.toast('🏮 Brass Lantern Lit! Hall Illuminated · +10 ATP · +2 Block!', '#ffe694');
+                if (el) el.classList.add('co-looted');
+                try { window.SFX?.play?.('win', 0.55); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+
             return false;
         },
 
@@ -455,7 +473,7 @@
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
                     if (ent.type === 'coin') {
@@ -541,7 +559,7 @@
             const foesLeft = foes.filter(e => e.active).length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsGot = coins.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             let pill = document.getElementById('co-progress-pill');
             if (!pill) {
@@ -820,8 +838,12 @@
                             CorridorOverhaul.enrichEntities();
                             const sc = document.getElementById('s-corridor');
                             if (sc) {
-                                sc.classList.remove('co-branch-main', 'co-branch-vault', 'co-branch-alcove', 'dc-unseen');
+                                sc.classList.remove('co-branch-main', 'co-branch-vault', 'co-branch-alcove', 'dc-unseen', 'co-lit');
                                 sc.classList.add('co-branch-' + (window.S?._coBranch || 'main'));
+                            }
+                            const statusEl = document.getElementById('corr-status');
+                            if (statusEl) {
+                                statusEl.textContent = '🏛️ 3 sewer fiends patrol ahead — clear all 3 for the 🏆 +50 ATP Sweep Bounty, or switch branches!';
                             }
                             G.buildCorridorWorld();
                             CorridorOverhaul.renderHUD();
@@ -868,7 +890,7 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);

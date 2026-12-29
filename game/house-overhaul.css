@@ -77,6 +77,21 @@
     white-space: nowrap;
 }
 
+.ho-bonus-pill {
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 218, 120, 0.48);
+    background: rgba(34, 28, 16, 0.92);
+    color: #ffe8a4;
+    font: 700 9.2px/1.1 "JetBrains Mono", Consolas, monospace;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ho-bonus-pill:hover {
+    border-color: #ffd86b;
+}
+
 .ho-chef-ico {
     font-size: 24px;
     line-height: 1;

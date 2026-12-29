@@ -92,17 +92,27 @@
             return n;
         },
 
+        elementColorFor(card) {
+            const nm = String(card?.name || '').toLowerCase();
+            if (/venom|poison|toxic|miasma|plague/.test(nm)) return '#78ff92';
+            if (/hot|sauce|pyro|ember|chili|flame|inferno/.test(nm)) return '#ff6e3a';
+            if (/spark|volt|thunder|static|zap|storm/.test(nm)) return '#7cf0ff';
+            if (card?.type === 'block' || /porcelain|bastion|guard|aegis|shield/.test(nm)) return '#9fffe9';
+            if (card?.type === 'skill' || card?.type === 'power') return '#c6a2ff';
+            return '#ffd874';
+        },
+
         triggerFinisherStamp(label = 'FINISH!!', sub = 'THRONE CLAIMED!', color = '#ffd874') {
             if (!this._enabled) return false;
-            const arena = document.querySelector('#s-fight .f-arena');
-            if (!arena) return false;
-            arena.querySelectorAll('.ffac-finisher-stamp').forEach(n => n.remove());
+            const fight = document.getElementById('s-fight');
+            if (!fight) return false;
+            fight.querySelectorAll('.ffac-finisher-stamp').forEach(n => n.remove());
             const el = document.createElement('div');
             el.className = 'ffac-finisher-stamp';
             el.setAttribute('aria-hidden', 'true');
             el.style.setProperty('--ffac-ink', color);
             el.innerHTML = `<strong>${label}</strong><small>${sub}</small>`;
-            arena.appendChild(el);
+            fight.appendChild(el);
             this.stats.finishers++;
             clearTimeout(this._stampTimer);
             this._stampTimer = setTimeout(() => el.remove(), 1050);
@@ -267,7 +277,7 @@
             if (!fight || !arena) return false;
 
             const isAtk = card.type === 'attack';
-            const color = isAtk ? '#ff9c54' : card.type === 'block' ? '#7ce8ff' : '#c6a2ff';
+            const color = this.elementColorFor(card);
             if (isAtk) {
                 this.stats.attacks++;
                 this.spawnAfterimages(color);

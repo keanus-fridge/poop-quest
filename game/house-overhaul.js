@@ -161,6 +161,7 @@
                     `<span class="ho-pv-stat">INT <b>${pv.int >= 0 ? '+' + pv.int : pv.int}</b></span>` +
                     `<span class="ho-pv-stat">AGI <b>${pv.agi >= 0 ? '+' + pv.agi : pv.agi}</b></span>` +
                     maxPrepHtml +
+                    `<button type="button" class="ho-bonus-pill" onclick="HouseOverhaul.openDeckPreview()" title="Interactive house bonuses claimed">${bonusCnt}/10 ✨</button>` +
                     `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
                 `</div>`;
             return true;
