@@ -793,6 +793,29 @@
     box-shadow: 0 0 14px rgba(255, 228, 107, 0.35);
 }
 
+.dl-jubilee-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #dce8ff;
+    background: linear-gradient(120deg, rgba(38, 52, 74, 0.96), rgba(22, 28, 42, 0.96));
+    color: #f4f8ff;
+    font: 900 10.5px/1.2 Georgia, serif;
+    letter-spacing: 0.1em;
+    box-shadow: 0 0 14px rgba(190, 220, 255, 0.35);
+}
+
+#dl-enemy-equip-tag[data-phase="2"] {
+    border-color: #c68eff !important;
+    color: #efd8ff !important;
+}
+
+#dl-enemy-equip-tag[data-phase="3"] {
+    border-color: #ff6e42 !important;
+    color: #ffe8d2 !important;
+    box-shadow: 0 0 12px rgba(255, 96, 56, 0.55);
+}
+
 .ho-duel-btn {
     margin-left: 2px;
     padding: 3px 6px;

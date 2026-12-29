@@ -714,6 +714,18 @@
             return true;
         },
 
+        dashToNearestSecret() {
+            const s = window.S;
+            if (!s || !Array.isArray(s.corrEnts)) return null;
+            const px = typeof charX === 'number' ? charX : 40;
+            const types = ['duel_shrine', 'peddler', 'chest', 'grate', 'mirror', 'boost', 'pedestal', 'shrine', 'towel', 'lore', 'lantern'];
+            const cands = s.corrEnts.filter(e => e.active && types.includes(e.type));
+            if (!cands.length) return null;
+            cands.sort((a, b) => Math.abs(a.x - px) - Math.abs(b.x - px));
+            this.walkOrInteract(cands[0]);
+            return cands[0].id;
+        },
+
         computeRank() {
             const ents = Array.isArray(window.S?.corrEnts) ? window.S.corrEnts : [];
             const foes = ents.filter(e => e.type === 'enemy');
@@ -755,7 +767,8 @@
                 ? `<div class="co-report-foes" style="margin-top:6px">` + secrets.map(e =>
                     `<button type="button" class="co-report-btn is-secret" onclick="CorridorOverhaul.walkToId('${e.id}');document.getElementById('game-popover')?.hidePopover?.();">` +
                     `<span>${e.em || '✨'} ${e.name}</span><small>${Math.round(e.x)}m →</small></button>`
-                ).join('') + `</div>`
+                ).join('') +
+                `<button type="button" class="co-report-btn is-secret" style="margin-top:4px;border-color:#ffd86b" onclick="document.getElementById('game-popover')?.hidePopover?.();CorridorOverhaul.dashToNearestSecret();"><span>✨ Dash to Nearest Secret</span><small>Auto-Guide →</small></button></div>`
                 : '';
             window.G.popShow(
                 `🗺️ Corridor Field Report · RANK ${rank}`,

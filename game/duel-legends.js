@@ -98,7 +98,8 @@
             gauntletsCompleted: 0,
             presetsLoaded: 0,
             bossCutinsPlayed: 0,
-            apexWins: 0
+            apexWins: 0,
+            perfectBondWins: 0
         },
 
         SEAL_IDS,
@@ -138,6 +139,7 @@
             s._shatteredBond = false;
             s._predatorLock = false;
             s._thronexisFired = false;
+            s._dlPerfectAwarded = false;
             s._setTraps = [];
             s._duelChain = 0;
             s._duelChain3Paid = false;
@@ -283,7 +285,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships</p>` +
+                `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `</div>`,
                 null,
                 'Close'
@@ -1202,6 +1204,12 @@
             if (ew) {
                 let eTag = document.getElementById('dl-enemy-equip-tag');
                 const badges = [];
+                let curPhase = 0;
+                if (customBossArt) {
+                    curPhase = s._enemyPhase3 ? 3 : (s.enemy?.phaseTwo ? 2 : 1);
+                    const pips = [1, 2, 3].map(n => n <= curPhase ? '●' : '○').join('');
+                    badges.push(`👑 P${curPhase}/3 ${pips}`);
+                }
                 if (s._enemyHasClaws) badges.push('🔩 CLAWS');
                 if (s._enemyDarkFused) badges.push('🌀 FUSED');
                 if (s._enemyPhase3) badges.push('🔥 PHASE III');
@@ -1212,6 +1220,8 @@
                         eTag.className = 'dl-enemy-equip-tag';
                         ew.appendChild(eTag);
                     }
+                    if (curPhase) eTag.dataset.phase = String(curPhase);
+                    else delete eTag.dataset.phase;
                     eTag.textContent = badges.join(' · ');
                 } else {
                     eTag?.remove();
@@ -1305,6 +1315,22 @@
                     this.summonEnemyMinion('Cast-Iron Drain Golem', 26);
                 }
             }, 350);
+            return true;
+        },
+
+        awardPerfectBondIfEarned() {
+            const s = window.S;
+            if (!s || s._dlPerfectAwarded || s._shatteredBond) return false;
+            const enName = s.enemy?.name || '';
+            if (![HYDRADRAIN_NAME, MORVEX_NAME, OBELUSK_NAME].includes(enName)) return false;
+            const living = typeof PartySurvival !== 'undefined' ? PartySurvival.livingAllies(s).length : 0;
+            if (living < 1) return false;
+            s._dlPerfectAwarded = true;
+            this.stats.perfectBondWins++;
+            s.atp = (s.atp || 0) + 40;
+            s._royalSealsEarned = (s._royalSealsEarned || 0) + 1;
+            window.G?.addLog?.(`🤝 PERFECT BOND VICTORY! Kept every ally alive vs ${enName}! (+40 ATP · +1 Seal)`, 'sys');
+            this.showBanner('🤝 PERFECT BOND VICTORY!', '+40 ATP · +1 Royal Seal (Zero Ally KOs)!', 'gold', null, 2400);
             return true;
         },
 
@@ -1418,10 +1444,10 @@
             window.G.popShow(
                 '👑 Duel of the Sacred Sewer — Legendary Expansion',
                 `<div class="dl-hub-modal">` +
-                `<div style="margin-bottom:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span></div>` +
+                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge">🥈 25/25 OVERHAUL</span></div>` +
                 `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
                 `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, <b>Pot of Two-Ply</b>, <b>Mind Drain Control</b> &amp; <b>Card #100 Ultimate Centennial Flush</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, and set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
-                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · #100 Casts: ${sum.stats.centennialCasts}</p>` +
+                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Perfect Bonds: ${sum.stats.perfectBondWins} · Apex Wins: ${sum.stats.apexWins}</p>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +
                 `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Hydradrain (3-Phase)</button>` +
@@ -1521,6 +1547,7 @@
                     window.G.enemyDefeated = function (...args) {
                         const res = origDefeated.apply(this, args);
                         try {
+                            DuelLegends.awardPerfectBondIfEarned();
                             const g = window.S?._duelGauntlet;
                             if (g?.active) {
                                 if (g.bout >= g.total) {
