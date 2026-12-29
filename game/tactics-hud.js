@@ -141,6 +141,14 @@ const TacticsHUD = {
             lowHp: ['DARK CISTERN POLYMERIZATION—RISE, ARCANE GARGOYLE!!', 'BEHOLD THE FORBIDDEN DRAIN ECLIPSE!!'],
             phase2: ['FOOL! I HAVE ONLY BEGUN TO UNCLOG MY TRUE POWER!!']
         },
+        'Obelusk, Iron Porcelain Titan': {
+            ink: '#7cf0ff',
+            intro: ['GROUND TREMBLING. PRESSURE MAXIMUM. OBELUSK ONLINE.', 'CAST-IRON FISTS AND SACRED PORCELAIN AWAIT!'],
+            parry: ['A SURFACE DWELLER STOPPED A 12-TON PISTON?!', 'IMPRESSIVE GUARD. INCREASING PSI.'],
+            bigHit: ['CRACK DETECTED IN PORCELAIN CHASSIS!!', 'OVERPRESSURE WARNING—ENGAGING STEAM CORE!'],
+            lowHp: ['FIST OF SACRED PLUMBING—MAXIMUM OUTPUT!!', 'CAST-IRON GOLEM, DEPLOY TO MY FLANK!!'],
+            phase2: ['TORMENTOR STEAM OVERDRIVE ENGAGED!!']
+        },
         'Cistern Warden': {
             ink: '#ffbe55',
             intro: ['Pressure climbing. Brace when the faultline hums.', 'Stone shell sealed. Show me your best break.'],

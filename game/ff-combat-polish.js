@@ -25,7 +25,8 @@
         'Goldie the Unflushable':'Immortal Monarch of the Bowl',
         'Emperor Clog':          'Eternal Sovereign of the Abyss',
         'Hydradrain, Triple-Headed Sewer Dragon': 'Three-Headed Sovereign of the Abyssal Pipe',
-        'Arch-Plumber Morvex, Dark Cistern Sorcerer': 'Grand Warlock of the Forbidden Drain'
+        'Arch-Plumber Morvex, Dark Cistern Sorcerer': 'Grand Warlock of the Forbidden Drain',
+        'Obelusk, Iron Porcelain Titan': 'Tormentor of the Cast-Iron Main'
     };
 
     const FFCombatPolish = {

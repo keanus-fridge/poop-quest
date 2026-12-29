@@ -23,15 +23,20 @@
         ...SEAL_IDS,
         'equip_metal_claws',
         'equip_porcelain_plate',
+        'equip_golden_plunger',
         'spell_sewer_reborn',
         'spell_poly_flush',
         'trap_mirror_flush',
         'trap_clog_hole',
-        'spell_seal_tutor'
+        'trap_royal_flush_negate',
+        'spell_seal_tutor',
+        'field_royal_bathhouse',
+        'field_abyssal_sewer'
     ];
 
     const HYDRADRAIN_NAME = 'Hydradrain, Triple-Headed Sewer Dragon';
     const MORVEX_NAME = 'Arch-Plumber Morvex, Dark Cistern Sorcerer';
+    const OBELUSK_NAME = 'Obelusk, Iron Porcelain Titan';
     const ARCANE_ALLY_IDS = new Set(['star_fox', 'paper_mouse', 'plague_crow', 'phantom_moth', 'storm_owl']);
 
     const DuelLegends = {
@@ -56,7 +61,8 @@
             thornProcs: 0,
             trapsSet: 0,
             trapsTriggered: 0,
-            sealSearches: 0
+            sealSearches: 0,
+            fieldSpellsCast: 0
         },
 
         SEAL_IDS,
@@ -70,9 +76,10 @@
             if (!s) return null;
             if (!Array.isArray(s._duelSeals)) s._duelSeals = [];
             if (!s._allyEquips || typeof s._allyEquips !== 'object') {
-                s._allyEquips = { metalClaws: false, porcelainPlate: false };
+                s._allyEquips = { metalClaws: false, porcelainPlate: false, goldenPlunger: false };
             }
             if (!Array.isArray(s._setTraps)) s._setTraps = [];
+            if (typeof s._activeField === 'undefined') s._activeField = null;
             return s;
         },
 
@@ -80,8 +87,9 @@
             const s = window.S;
             if (!s) return;
             s._duelSeals = [];
-            s._allyEquips = { metalClaws: false, porcelainPlate: false };
+            s._allyEquips = { metalClaws: false, porcelainPlate: false, goldenPlunger: false };
             s._fusedBeast = null;
+            s._activeField = null;
             s._enemyMinion = null;
             s._enemyHasClaws = false;
             s._enemyDarkFused = false;
@@ -118,6 +126,7 @@
                 enemyPhase3: !!s?._enemyPhase3,
                 shatteredBond: !!s?._shatteredBond,
                 setTraps: [...(s?._setTraps || [])],
+                activeField: s?._activeField || null,
                 stats: { ...this.stats }
             };
         },
@@ -175,6 +184,10 @@
             window.G?.addLog?.(`👑 Thronexis Seal ${count}/5 Awakened (${SEAL_NAMES[idx]})!`, 'sys');
             this.showBanner(`👑 SEAL ${count}/5 · ${SEAL_NAMES[idx].toUpperCase()}`, count < 5 ? `${5 - count} more seal${5 - count === 1 ? '' : 's'} to OBLITERATE!` : 'THRONEXIS UNCHAINED!!', 'gold');
             this.syncBattleHUD();
+            if (s._activeField === 'shadow' && typeof window.G?.drawCards === 'function') {
+                window.G.drawCards(1);
+                window.G?.addLog?.('🌑 Shadow Drain Realm: Seal bonus Draw 1!', 'sys');
+            }
             if (count >= 5) {
                 return this.triggerThronexisObliteration('FIVE-SEAL RITUAL COMPLETE');
             }
@@ -247,6 +260,11 @@
                 s._allyEquips.porcelainPlate = true;
                 this.showBanner('🛡️ PORCELAIN PLATE EQUIPPED!', 'Allies −35% Incoming DMG · +6 Hero Block!', 'aqua');
                 window.G?.addLog?.('🛡️ Porcelain Plate Mail equipped! Companions take −35% incoming damage!', 'blk');
+            } else if (kind === 'golden_plunger') {
+                s._allyEquips.goldenPlunger = true;
+                s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                this.showBanner('👑 GOLDEN PLUNGER EQUIPPED!', '+5 End-Turn Smash · +1 Limit/turn · 2× Thorn w/ Claws!', 'gold');
+                window.G?.addLog?.('👑 Golden Plunger of Legend equipped! +5 end-turn smash, +1 Limit/turn & 2× Thorn!', 'sys');
             }
             try { PartySurvival?.syncUI?.(); } catch (_) {}
             this.syncBattleHUD();
@@ -295,13 +313,38 @@
             return true;
         },
 
+        // ── 2c. FIELD SPELLS (ROYAL STEAM BATHHOUSE / SHADOW DRAIN REALM) ──
+        activateFieldSpell(kind) {
+            const s = this.ensureState();
+            if (!s || !['bathhouse', 'shadow'].includes(kind)) return false;
+            s._activeField = kind;
+            this.stats.fieldSpellsCast++;
+            if (kind === 'bathhouse') {
+                s.block = (s.block || 0) + 3;
+                this.showBanner('♨️ FIELD: ROYAL STEAM BATHHOUSE!', 'Hero & Allies +2 HP / +3 Blk turn · Traps +4 DMG!', 'aqua');
+                window.G?.addLog?.('♨️ Field Spell active: Royal Steam Bathhouse!', 'blk');
+            } else {
+                if (s.enemy) {
+                    s.enemy.buffs = s.enemy.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                    s.enemy.buffs.poison = Math.min(18, (s.enemy.buffs.poison || 0) + 2);
+                }
+                this.showBanner('🌑 FIELD: SHADOW DRAIN REALM!', '+4 DMG & +2 Poison/turn · Seals Draw +1!', 'violet');
+                window.G?.addLog?.('🌑 Field Spell active: Shadow Drain Realm!', 'dmg');
+            }
+            this._playChord(kind === 'bathhouse' ? [261.63, 392, 523.25] : [146.83, 220, 311.13], 0.55, 0.08);
+            this.syncBattleHUD();
+            return true;
+        },
+
         // ── 2b. FACE-DOWN TRAP CARDS & MILLENNIUM PLUNGER SEARCH ──
         setTrap(kind) {
             const s = this.ensureState();
-            if (!s || !['mirror_flush', 'clog_hole'].includes(kind)) return false;
+            if (!s || !['mirror_flush', 'clog_hole', 'solemn_flush'].includes(kind)) return false;
             if (!s._setTraps.includes(kind)) s._setTraps.push(kind);
             this.stats.trapsSet++;
-            const lbl = kind === 'mirror_flush' ? 'Mirror Flush Force' : 'Bottomless Drain Hole';
+            const lbl = kind === 'mirror_flush' ? 'Mirror Flush Force'
+                : kind === 'solemn_flush' ? 'Solemn Flush Judgment'
+                : 'Bottomless Drain Hole';
             this.showBanner('🃏 FACE-DOWN TRAP SET!', `${lbl} awaits enemy triggers!`, 'violet');
             window.G?.addLog?.(`🃏 Set face-down Trap Card: ${lbl}!`, 'sys');
             this._playChord([220, 293.66, 392], 0.28, 0.07);
@@ -318,11 +361,13 @@
             this.stats.trapsTriggered++;
             this._playChord([196, 293.66, 440, 587.33], 0.65, 0.09);
 
+            const bathBonus = s._activeField === 'bathhouse' ? 4 : 0;
             if (kind === 'mirror_flush') {
+                const dmg = 12 + bathBonus;
                 s.block = (s.block || 0) + 12;
                 if (s.enemy && s.enemy.hp > 0) {
-                    s.enemy.hp = Math.max(0, s.enemy.hp - 12);
-                    window.G?.spawnFloatingText?.('enemy-box', '🪞 -12 MIRROR FLUSH!', 'ft-damage');
+                    s.enemy.hp = Math.max(0, s.enemy.hp - dmg);
+                    window.G?.spawnFloatingText?.('enemy-box', `🪞 -${dmg} MIRROR FLUSH!`, 'ft-damage');
                 }
                 const wiped = s._enemyMinion ? s._enemyMinion.name : null;
                 if (s._enemyMinion) {
@@ -339,11 +384,11 @@
                     `<div class="dl-trap-copy">` +
                     `<small>✦ YOU ACTIVATED MY TRAP CARD!! ✦</small>` +
                     `<strong>MIRROR FLUSH FORCE</strong>` +
-                    `<em>+12 BLOCK · 12 REFLECT DMG${wiped ? ` · ${wiped.toUpperCase()} WIPED!` : '!'}</em>` +
+                    `<em>+12 BLOCK · ${dmg} REFLECT DMG${wiped ? ` · ${wiped.toUpperCase()} WIPED!` : '!'}</em>` +
                     `</div>`;
                 fight.appendChild(cut);
                 setTimeout(() => cut.remove(), 2200);
-                window.G?.addLog?.(`🪞 TRAP FLIPPED: MIRROR FLUSH FORCE! +12 Block, 12 DMG reflected${wiped ? ` & wiped ${wiped}` : ''}!`, 'sys');
+                window.G?.addLog?.(`🪞 TRAP FLIPPED: MIRROR FLUSH FORCE! +12 Block, ${dmg} DMG reflected${wiped ? ` & wiped ${wiped}` : ''}!`, 'sys');
             } else if (kind === 'clog_hole') {
                 if (s.enemy) {
                     s.enemy.block = Math.max(0, (s.enemy.block || 0) - 10);
@@ -356,6 +401,18 @@
                 }
                 this.showBanner('🕳️ BOTTOMLESS DRAIN HOLE!!', '−10 Enemy Blk · +2 Vuln · +3 Poison · Minion Halved!', 'violet');
                 window.G?.addLog?.('🕳️ TRAP FLIPPED: BOTTOMLESS DRAIN HOLE! Stripped 10 Blk, +2 Vuln, +3 Poison & halved Minion HP!', 'sys');
+            } else if (kind === 'solemn_flush') {
+                const dmg = 10 + bathBonus;
+                if (s.enemy) {
+                    s.enemy.block = Math.max(0, (s.enemy.block || 0) - 12);
+                    s.enemy.buffs = s.enemy.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                    s.enemy.buffs.strength = Math.max(0, (s.enemy.buffs.strength || 0) - 2);
+                    s.enemy.hp = Math.max(0, s.enemy.hp - dmg);
+                    window.G?.spawnFloatingText?.('enemy-box', `⚖️ -${dmg} JUDGMENT!`, 'ft-damage');
+                }
+                s.hero.hp = Math.min(s.hero.maxHp || 20, (s.hero.hp || 15) + 4);
+                this.showBanner('⚖️ SOLEMN FLUSH JUDGMENT!!', `BUFF NEGATED · −12 Blk · −2 STR · ${dmg} DMG · +4 HP!`, 'gold');
+                window.G?.addLog?.(`⚖️ COUNTER-TRAP: SOLEMN FLUSH JUDGMENT! Negated buff, −12 Blk, −2 STR, ${dmg} DMG & +4 HP!`, 'sys');
             }
             try { window.G?.refreshVitals?.(); } catch (_) {}
             this.syncBattleHUD();
@@ -486,10 +543,10 @@
             const s = this.ensureState();
             if (!s || !foe || foe.hp <= 0 || foe._catacombBoss) return false;
             const ratio = foe.hp / Math.max(1, foe.maxHp || 1);
-            const isCustomThreePhase = !!(foe.threePhase || foe.name === HYDRADRAIN_NAME || foe.name === MORVEX_NAME);
+            const isCustomThreePhase = !!(foe.threePhase || foe.name === HYDRADRAIN_NAME || foe.name === MORVEX_NAME || foe.name === OBELUSK_NAME);
 
             if (isCustomThreePhase || foe.isBoss) {
-                // Phase II at <= 66% HP: only for custom threePhase bosses (Hydradrain / Morvex); let Mega Cat keep its native Regent Phase II!
+                // Phase II at <= 66% HP: only for custom threePhase bosses (Hydradrain / Morvex / Obelusk); let Mega Cat keep its native Regent Phase II!
                 if (isCustomThreePhase && !foe.phaseTwo && ratio <= 0.66) {
                     foe.phaseTwo = true;
                     foe.buffs = foe.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
@@ -507,15 +564,24 @@
                             { type: 'def', val: 14, lbl: 'Obsidian Cistern Barrier — +14 block', cls: 'int-def' },
                             { type: 'weakHit', val: 11, weak: 2, lbl: 'Void Plunger Lash — 11 + 2 Weak', cls: 'int-atk' }
                         ];
+                    } else if (foe.name === OBELUSK_NAME && Array.isArray(foe.phases)) {
+                        foe.phases = [
+                            { type: 'multi', val: 8, hits: 2, lbl: 'Double Piston Hammer — 8 × 2', cls: 'int-atk' },
+                            { type: 'def', val: 18, lbl: 'Cast-Iron Overplate — +18 block', cls: 'int-def' },
+                            { type: 'atk', val: 19, lbl: 'Steam-Core Impact — 19 dmg', cls: 'int-atk' }
+                        ];
                     }
                     this.stats.enemyFusions++;
                     s._enemyDarkFused = true;
-                    const p2Title = foe.name === MORVEX_NAME ? 'DARK CISTERN POLYMERIZATION!' : 'TRIPLE-HEADED POLYMERIZATION!';
+                    const p2Title = foe.name === MORVEX_NAME ? 'DARK CISTERN POLYMERIZATION!'
+                        : foe.name === OBELUSK_NAME ? 'TORMENTOR STEAM OVERDRIVE!'
+                        : 'TRIPLE-HEADED POLYMERIZATION!';
                     this.showBanner(`🌀 PHASE II · ${foe.name.toUpperCase()}`, `${p2Title} +12 BLK · +2 STR!`, 'violet', foe.sprite || null, 2400);
                     window.G?.addLog?.(`🌀 ${foe.name} erupts into PHASE II: ${p2Title} (+12 Block, +2 STR!)`, 'dmg');
                     document.getElementById('s-fight')?.classList.add('boss-enraged');
                     this._playChord([110, 146.83, 196, 233.08], 0.72, 0.09);
-                    if (s._setTraps.includes('clog_hole')) this.triggerTrap('clog_hole');
+                    if (s._setTraps.includes('solemn_flush')) this.triggerTrap('solemn_flush');
+                    else if (s._setTraps.includes('clog_hole')) this.triggerTrap('clog_hole');
                     try { window.G?.syncEnemyIntent?.(); window.G?.refreshVitals?.(); } catch (_) {}
                     this.syncBattleHUD();
                     return true;
@@ -530,13 +596,19 @@
                     s._enemyHasClaws = true;
                     this.stats.phase3Awakenings++;
                     this.stats.enemyEquips++;
-                    this.summonEnemyMinion(foe.name === MORVEX_NAME ? 'Arcane Pipe Gargoyle' : 'Apex Drain Whelp', 28);
-                    const p3Title = foe.name === MORVEX_NAME ? 'PHASE III · FORBIDDEN DRAIN ECLIPSE!' : 'PHASE III · APEX ABYSSAL REBORN!';
+                    const minName = foe.name === MORVEX_NAME ? 'Arcane Pipe Gargoyle'
+                        : foe.name === OBELUSK_NAME ? 'Cast-Iron Drain Golem'
+                        : 'Apex Drain Whelp';
+                    this.summonEnemyMinion(minName, 28);
+                    const p3Title = foe.name === MORVEX_NAME ? 'PHASE III · FORBIDDEN DRAIN ECLIPSE!'
+                        : foe.name === OBELUSK_NAME ? 'PHASE III · FIST OF SACRED PLUMBING!'
+                        : 'PHASE III · APEX ABYSSAL REBORN!';
                     this.showBanner(`🔥 ${p3Title}`, 'OBSIDIAN CLAWS +3 STR · +14 BLK · MINION SUMMONED!', 'crimson', foe.sprite || null, 2600);
                     window.G?.addLog?.(`🔥 ${foe.name} awakens ${p3Title} (+14 Block, +3 STR, Obsidian Claws & Minion!)`, 'dmg');
                     document.getElementById('s-fight')?.classList.add('dl-phase3-stage');
                     this._playChord([82.41, 123.47, 164.81, 207.65, 261.63], 0.95, 0.1);
-                    if (s._setTraps.includes('clog_hole')) this.triggerTrap('clog_hole');
+                    if (s._setTraps.includes('solemn_flush')) this.triggerTrap('solemn_flush');
+                    else if (s._setTraps.includes('clog_hole')) this.triggerTrap('clog_hole');
                     try { window.G?.syncEnemyIntent?.(); window.G?.refreshVitals?.(); } catch (_) {}
                     this.syncBattleHUD();
                     return true;
@@ -564,7 +636,30 @@
             const en = s?.enemy;
             if (!s || !en || en.hp <= 0) return;
 
-            // Player side: Metal Claws & Fused Chimera auto-assault before enemy acts!
+            // Player side: Field Spells, Metal Claws, Golden Plunger & Fused Chimera auto-assault before enemy acts!
+            if (s._activeField === 'bathhouse') {
+                s.hero.hp = Math.min(s.hero.maxHp || 20, (s.hero.hp || 15) + 2);
+                s.block = (s.block || 0) + 3;
+                if (typeof PartySurvival !== 'undefined') {
+                    PartySurvival.livingAllies(s).forEach(c => {
+                        const v = PartySurvival.vital(c.id, s);
+                        if (v && v.hp < v.maxHp) { v.hp = Math.min(v.maxHp, v.hp + 2); c.hp = v.hp; }
+                    });
+                }
+            } else if (s._activeField === 'shadow' && en.hp > 0) {
+                en.hp = Math.max(0, en.hp - 4);
+                en.buffs = en.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                en.buffs.poison = Math.min(18, (en.buffs.poison || 0) + 2);
+            }
+            if (s._allyEquips?.goldenPlunger && typeof PartySurvival !== 'undefined' && en.hp > 0) {
+                const cnt = PartySurvival.livingAllies(s).length;
+                if (cnt) {
+                    const pDmg = cnt * 5;
+                    en.hp = Math.max(0, en.hp - pDmg);
+                    s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                    window.G?.spawnFloatingText?.('enemy-box', `👑 -${pDmg} PLUNGER`, 'ft-damage');
+                }
+            }
             if (s._allyEquips?.metalClaws && typeof PartySurvival !== 'undefined') {
                 const clawAllies = PartySurvival.livingAllies(s);
                 if (clawAllies.length) {
@@ -684,9 +779,26 @@
                     trapEl.title = 'Face-down Trap Card armed — flips automatically on enemy trigger!';
                     arena.appendChild(trapEl);
                 }
-                trapEl.innerHTML = `<span>🃏 TRAP SET ×${s._setTraps.length}</span><small>${s._setTraps.map(k => k === 'mirror_flush' ? 'Mirror Flush' : 'Drain Hole').join(' · ')}</small>`;
+                trapEl.innerHTML = `<span>🃏 TRAP SET ×${s._setTraps.length}</span><small>${s._setTraps.map(k => k === 'mirror_flush' ? 'Mirror Flush' : k === 'solemn_flush' ? 'Solemn Flush' : 'Drain Hole').join(' · ')}</small>`;
             } else {
                 trapEl?.remove();
+            }
+
+            // B3. Active Field Spell Pill
+            let fieldEl = document.getElementById('dl-field-badge');
+            if (s._activeField) {
+                if (!fieldEl) {
+                    fieldEl = document.createElement('div');
+                    fieldEl.id = 'dl-field-badge';
+                    fieldEl.className = 'dl-field-badge';
+                    arena.appendChild(fieldEl);
+                }
+                fieldEl.dataset.field = s._activeField;
+                fieldEl.textContent = s._activeField === 'bathhouse'
+                    ? '♨️ FIELD: ROYAL BATHHOUSE (+2 HP / +3 Blk / Traps +4)'
+                    : '🌑 FIELD: SHADOW DRAIN (+4 DMG / +2 PSN / Seals Draw +1)';
+            } else {
+                fieldEl?.remove();
             }
 
             // C. Enemy Companion Minion Sprite (Drain Whelp!)
@@ -715,6 +827,7 @@
                 const tags = [];
                 if (s._allyEquips?.metalClaws) tags.push('🔩 Claws');
                 if (s._allyEquips?.porcelainPlate) tags.push('🛡 Plate');
+                if (s._allyEquips?.goldenPlunger) tags.push('👑 Plunger');
                 if (tags.length) {
                     const b = document.createElement('span');
                     b.className = 'dl-equip-tags';
@@ -728,12 +841,15 @@
                 fightEl.classList.toggle('dl-shattered-bond', !!s._shatteredBond);
                 fightEl.classList.toggle('dl-enemy-claws', !!s._enemyHasClaws);
                 fightEl.classList.toggle('dl-phase3-stage', !!s._enemyPhase3);
+                fightEl.classList.toggle('dl-field-bathhouse', s._activeField === 'bathhouse');
+                fightEl.classList.toggle('dl-field-shadow', s._activeField === 'shadow');
             }
 
             const ew = document.getElementById('enemy-sprite-wrap');
             const eSpr = document.getElementById('enemy-fight-sprite');
             const customBossArt = s.enemy?.name === HYDRADRAIN_NAME ? 'assets/sprites/boss_hydradrain_3head.png'
                 : s.enemy?.name === MORVEX_NAME ? 'assets/sprites/boss_dark_plumber_sorcerer.png'
+                : s.enemy?.name === OBELUSK_NAME ? 'assets/sprites/boss_porcelain_titan.png'
                 : null;
             if (eSpr && customBossArt) {
                 if (eSpr.innerHTML) eSpr.innerHTML = '';
@@ -828,19 +944,43 @@
             return true;
         },
 
+        launchObeluskDuel() {
+            const s = window.S;
+            if (!s || typeof ENEMIES === 'undefined') return false;
+            const ob = ENEMIES.find(e => e.name === OBELUSK_NAME);
+            if (!ob) return false;
+            this.grantStarterDuelDeck();
+            if (!Array.isArray(s.companions) || s.companions.length < 2) {
+                try { window.G?.quickAutoPrep?.(); } catch (_) {}
+            }
+            s.mapCurrent = 'n14';
+            s._corridorEnemy = ob;
+            s._corridorIsBoss = false;
+            s.hand = [];
+            try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
+            window.G?.startFight?.(false, 'n14');
+            setTimeout(() => {
+                if (window.S?.enemy?.name === OBELUSK_NAME) {
+                    this.summonEnemyMinion('Cast-Iron Drain Golem', 26);
+                }
+            }, 350);
+            return true;
+        },
+
         openDuelHub() {
             if (typeof window.G?.popShow !== 'function') return false;
             const sum = this.summary();
             window.G.popShow(
                 '👑 Duel of the Sacred Sewer — Legendary Expansion',
                 `<div class="dl-hub-modal">` +
-                `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b> Pull missing seals with <b>Millennium Plunger Search</b>.</p>` +
-                `<p><strong>Trap Cards, Equips, Reborn &amp; Dual Fusions:</strong> Set <b>Mirror Flush Force</b> &amp; <b>Bottomless Drain Hole</b> face-down, arm <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, resurrect with <b>Sewer Reborn</b>, or fuse into <b>Cyber-Plunger Chimera</b> / <b>Astral Bidet Seraph-Wolf</b>!</p>` +
-                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Traps Flipped: ${sum.stats.trapsTriggered} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Reborns: ${sum.stats.rebornsCast}</p>` +
+                `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
+                `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
+                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast}</p>` +
                 `<div class="dl-hub-actions">` +
-                `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 12-Card Duel Pack</button>` +
-                `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Duel Hydradrain (3-Phase!)</button>` +
-                `<button type="button" class="dl-hub-btn is-morvex" onclick="DuelLegends.launchMorvexDuel();">🔮 Duel Morvex (3-Phase!)</button>` +
+                `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 16-Card Duel Pack</button>` +
+                `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Hydradrain (3-Phase)</button>` +
+                `<button type="button" class="dl-hub-btn is-morvex" onclick="DuelLegends.launchMorvexDuel();">🔮 Morvex (3-Phase)</button>` +
+                `<button type="button" class="dl-hub-btn is-obelusk" onclick="DuelLegends.launchObeluskDuel();">🗿 Obelusk (3-Phase)</button>` +
                 `</div></div>`,
                 null,
                 'Close'
@@ -942,9 +1082,10 @@
                     try {
                         if (s && v && adjusted < prevHp) {
                             if (s._allyEquips?.metalClaws && s.enemy && s.enemy.hp > 0) {
+                                const tDmg = s._allyEquips?.goldenPlunger ? 6 : 3;
                                 DuelLegends.stats.thornProcs++;
-                                s.enemy.hp = Math.max(0, s.enemy.hp - 3);
-                                window.G?.spawnFloatingText?.('enemy-box', '🔩 -3 THORN', 'ft-damage');
+                                s.enemy.hp = Math.max(0, s.enemy.hp - tDmg);
+                                window.G?.spawnFloatingText?.('enemy-box', `🔩 -${tDmg} THORN`, 'ft-damage');
                             }
                             if (adjusted <= 0 && prevHp > 0 && !s._shatteredBond) {
                                 s._shatteredBond = true;

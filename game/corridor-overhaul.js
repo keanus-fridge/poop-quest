@@ -32,7 +32,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -159,6 +159,11 @@
             // Golden Bidet Mirror (check your dark-anime hero pose for +1 Opening Energy & -1 Stress!)
             if (!s.corrEnts.some(e => e.id === 'co_mirror_1')) {
                 s.corrEnts.push({ id: 'co_mirror_1', type: 'mirror', x: 154, em: '🪞', name: 'Golden Bidet Mirror', active: true });
+            }
+
+            // Forbidden Duel Shrine (draft a Seal, Trap+Equip, or Polymerization Fusion card!)
+            if (!s.corrEnts.some(e => e.id === 'co_duel_shrine_1')) {
+                s.corrEnts.push({ id: 'co_duel_shrine_1', type: 'duel_shrine', x: 214, em: '🃏', name: 'Forbidden Duel Shrine', active: true });
             }
 
             // Push Exit Door to far end of 300% corridor so the whole journey feels rich
@@ -472,6 +477,13 @@
                 return true;
             }
 
+            if (ent.type === 'duel_shrine') {
+                if (typeof window.G?.popShow === 'function') {
+                    return this.openDuelShrineChoice(ent);
+                }
+                return this.claimDuelShrine('seal');
+            }
+
             return false;
         },
 
@@ -523,13 +535,15 @@
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror', 'duel_shrine'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
                     if (ent.type === 'coin') {
                         el.innerHTML = `<span class="co-coin-orb">${ent.em}</span>`;
                     } else if (ent.type === 'geyser') {
                         el.innerHTML = `<span class="co-geyser-puff" aria-hidden="true"></span><span class="co-prop-ico">${ent.em}</span><span class="co-prop-lbl">Steam +2 Blk</span>`;
+                    } else if (ent.type === 'duel_shrine') {
+                        el.innerHTML = `<img class="co-shrine-img" src="assets/sprites/corridor_duel_altar.png" alt="Forbidden Duel Shrine"><span class="co-prop-lbl">${ent.name}</span>`;
                     } else {
                         el.innerHTML = `<span class="co-prop-ico">${ent.em}</span><span class="co-prop-lbl">${ent.name}</span>`;
                     }
@@ -609,7 +623,7 @@
             const foesLeft = foes.filter(e => e.active).length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsGot = coins.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror', 'duel_shrine'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             const rank = this.computeRank();
             let pill = document.getElementById('co-progress-pill');
@@ -646,7 +660,7 @@
             const ents = Array.isArray(window.S?.corrEnts) ? window.S.corrEnts : [];
             const foes = ents.filter(e => e.type === 'enemy');
             const foesDone = foes.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror', 'duel_shrine'].includes(e.type));
             const lootDone = loot.filter(e => !e.active).length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsDone = coins.filter(e => !e.active).length;
@@ -667,7 +681,7 @@
             const foesTotal = ents.filter(e => e.type === 'enemy').length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsGot = coins.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror', 'duel_shrine'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             const branch = BRANCHES[s._coBranch || 'main'] || BRANCHES.main;
             const rank = this.computeRank();
@@ -758,6 +772,52 @@
             world.appendChild(rip);
             this.stats.ripples++;
             setTimeout(() => rip.remove(), 520);
+        },
+
+        openDuelShrineChoice(ent) {
+            if (typeof window.G?.popShow !== 'function') return false;
+            window.G.popShow(
+                '🃏 Forbidden Duel Shrine — Claim a Legendary Card',
+                `<div class="co-fork-grid">` +
+                `<button type="button" class="co-fork-card is-main" onclick="CorridorOverhaul.claimDuelShrine('seal')">` +
+                `<span class="co-fork-ico">👑</span><span class="co-fork-copy"><small>THRONEXIS RELIC</small><strong>Claim a Missing Seal</strong><em>Adds 1 missing Seal of Thronexis straight to your deck</em></span></button>` +
+                `<button type="button" class="co-fork-card is-vault" onclick="CorridorOverhaul.claimDuelShrine('trap')">` +
+                `<span class="co-fork-ico">🪞</span><span class="co-fork-copy"><small>TRAP &amp; EQUIP PACK</small><strong>Mirror Flush + Metal Claws</strong><em>Adds Mirror Flush Force &amp; Metal Claws of the Drain to your deck</em></span></button>` +
+                `<button type="button" class="co-fork-card is-alcove" onclick="CorridorOverhaul.claimDuelShrine('fusion')">` +
+                `<span class="co-fork-ico">🌀</span><span class="co-fork-copy"><small>FUSION ART</small><strong>Polymerization Flush + 15 ATP</strong><em>Adds Polymerization Flush &amp; +15 ATP coins immediately</em></span></button>` +
+                `</div>`,
+                null,
+                'Pass'
+            );
+            return true;
+        },
+
+        claimDuelShrine(choice) {
+            const s = window.S;
+            if (!s) return false;
+            const ent = (s.corrEnts || []).find(e => e.id === 'co_duel_shrine_1' && e.active);
+            if (ent) ent.active = false;
+            this.stats.duelShrinesUsed++;
+            s.deck = Array.isArray(s.deck) ? s.deck : [];
+            if (choice === 'seal' && typeof mkInst === 'function') {
+                const seals = ['seal_crown', 'seal_left_plunger', 'seal_right_brush', 'seal_left_bidet', 'seal_right_pipe'];
+                const pick = seals.find(id => !s.deck.some(c => c.cid === id)) || 'seal_crown';
+                s.deck.push(mkInst(pick));
+                this.toast('👑 Shrine Seal Claimed! Added to deck!', '#ffe8a4');
+            } else if (choice === 'trap' && typeof mkInst === 'function') {
+                s.deck.push(mkInst('trap_mirror_flush'), mkInst('equip_metal_claws'));
+                this.toast('🪞 Added Mirror Flush Force & Metal Claws!', '#ff9ee0');
+            } else {
+                if (typeof mkInst === 'function') s.deck.push(mkInst('spell_poly_flush'));
+                s.atp = (s.atp || 0) + 15;
+                this.toast('🌀 Added Polymerization Flush & +15 ATP!', '#9fffe9');
+            }
+            const el = document.getElementById('cent-co_duel_shrine_1');
+            if (el) el.classList.add('co-looted');
+            try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
+            try { window.SFX?.play?.('win', 0.65); } catch (_) {}
+            this.renderHUD();
+            return true;
         },
 
         openPeddlerChoice(ent) {
@@ -1048,7 +1108,7 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror', 'duel_shrine'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);

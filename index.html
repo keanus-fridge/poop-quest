@@ -14946,6 +14946,10 @@
             trap_mirror_flush: { name: 'Mirror Flush Force', cost: 1, type: 'skill', val: 12, sp: 'trap_mirror_flush', desc: 'SET TRAP: On enemy attack, FLIP to gain +12 Block, reflect 12 Holy Flush dmg & wipe Minions!', em: 'TRAP' },
             trap_clog_hole: { name: 'Bottomless Drain Hole', cost: 1, type: 'skill', val: 10, sp: 'trap_clog_hole', desc: 'SET TRAP: When foe summons/morphs/buffs, FLIP to strip 10 Blk, +2 Vuln, +3 Poison & halve Minion HP!', em: 'TRAP' },
             spell_seal_tutor: { name: 'Millennium Plunger Search', cost: 1, type: 'skill', val: 1, sp: 'spell_seal_tutor', desc: 'Pull 1 missing Seal of Thronexis straight to hand (or Draw 2 & +1⚡ if all collected)!', em: 'FIND' },
+            field_royal_bathhouse: { name: 'Royal Steam Bathhouse', cost: 1, type: 'power', val: 3, sp: 'field_royal_bathhouse', desc: 'FIELD SPELL: Each turn Hero & living Allies heal +2 HP & +3 Block; Traps deal +4 DMG!', em: 'FLD' },
+            field_abyssal_sewer: { name: 'Shadow Drain Realm', cost: 1, type: 'power', val: 4, sp: 'field_abyssal_sewer', desc: 'FIELD SPELL: +4 DMG on Hero/Fusion strikes, +2 Poison/turn & Seal cards Draw +1!', em: 'FLD' },
+            equip_golden_plunger: { name: 'Golden Plunger of Legend', cost: 1, type: 'power', val: 5, sp: 'equip_golden_plunger', desc: 'Equip Allies: +5 End-of-Turn Smash DMG, +1 Limit/turn & 2× Thorn with Metal Claws!', em: 'PLNG' },
+            trap_royal_flush_negate: { name: 'Solemn Flush Judgment', cost: 1, type: 'skill', val: 10, sp: 'trap_royal_flush_negate', desc: 'COUNTER-TRAP: Negate enemy Phase/Equip/Fusion buff, deal 10 DMG & heal Hero +4 HP!', em: 'TRAP' },
 
         };
         // Explicit atlas coordinates keep art stable when new cards join the deck.
@@ -15203,6 +15207,11 @@
             { type: 'def', val: 12, lbl: 'Cistern Ward Circle — +12 block', cls: 'int-def' },
             { type: 'weakHit', val: 9, weak: 2, lbl: 'Curse of Two-Ply — 9 + 2 Weak', cls: 'int-atk' },
         ];
+        const OBELUSK_PHASES = [
+            { type: 'atk', val: 15, lbl: 'Piston Crush — 15 dmg', cls: 'int-atk' },
+            { type: 'def', val: 15, lbl: 'Cast-Iron Fortress — +15 block', cls: 'int-def' },
+            { type: 'multi', val: 6, hits: 3, lbl: 'Sapphire Steam Barrage — 6 × 3', cls: 'int-atk' },
+        ];
         const ENEMIES = [
             { name: 'Cat Ninja', em: '🐱', hp: 40, atkBonus: 0, sprite: 'assets/sprites/enemy_cat_ninja_painted.png', sheet: 'assets/sprites/dc-enemy_cat_ninja_painted_sheet.webp', phases: CAT_PHASES, intro: 'Watch for its three-plunger fan and twin suction slash.' },
             { name: 'Gut Goblin', em: '👹', hp: 35, atkBonus: 2, ...Dojo.guestArt('goblin'), phases: GOBLIN_PHASES, intro: 'Its pastel toot cloud can make your next attack dizzy; watch for a paper pickpocket too.' },
@@ -15224,6 +15233,7 @@
             { name: 'The Mega Cat', em: '💀', hp: Regent.hp, atkBonus: 0, sprite: 'assets/sprites/dc-royal.webp' },
             { name: 'Hydradrain, Triple-Headed Sewer Dragon', em: '🐉', hp: 155, atkBonus: 1, isElite: true, threePhase: true, sprite: 'assets/sprites/boss_hydradrain_3head.png', phases: HYDRADRAIN_PHASES, intro: 'Three porcelain dragon heads hiss from the abyssal main. Watch for Drain Whelp summons, Polymerization Phase II & Reborn Phase III!' },
             { name: 'Arch-Plumber Morvex, Dark Cistern Sorcerer', em: '🔮', hp: 165, atkBonus: 1, isElite: true, threePhase: true, sprite: 'assets/sprites/boss_dark_plumber_sorcerer.png', phases: MORVEX_PHASES, intro: 'The Dark Cistern Sorcerer sets arcane drain traps, summons Pipe Gargoyles, and ascends through 3 shadowy phases!' },
+            { name: 'Obelusk, Iron Porcelain Titan', em: '🗿', hp: 180, atkBonus: 1, isElite: true, threePhase: true, sprite: 'assets/sprites/boss_porcelain_titan.png', phases: OBELUSK_PHASES, intro: 'The cobalt-porcelain Titan shakes the cast-iron floor. Brace for Piston Slams, Steam Overdrive Phase II & Fist of Sacred Plumbing Phase III!' },
         ];
         const FIGHT_BOX_ART = {
             hero: { art: 'assets/fight_portrait_hero_fight.png', pos: 'left -16px bottom -18px', size: '56% auto', opacity: '.24', accent: 'rgba(94, 205, 148, 0.18)' },
@@ -18526,6 +18536,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             : ent.type === 'peddler' ? 'SEWER PEDDLER'
                             : ent.type === 'boost' ? 'TURBO GRATE'
                             : ent.type === 'mirror' ? 'BIDET MIRROR'
+                            : ent.type === 'duel_shrine' ? 'DUEL SHRINE'
                             : 'Exit Gate';
                         const detail = ent.type === 'enemy'
                             ? `${S._corridorIsBoss ? 'Throne approach' : (ent.tier === 'captain' ? 'Corridor guardian' : 'Threat')} · ${dist}m`
@@ -18559,7 +18570,9 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                                                                     ? `Launch +32m · +5 ATP · +2 Block · ${dist}m`
                                                                                     : ent.type === 'mirror'
                                                                                         ? `Hero pose · +1 Opening ⚡ · −1 Stress · ${dist}m`
-                                                                                        : `Threshold in ${dist}m`;
+                                                                                        : ent.type === 'duel_shrine'
+                                                                                            ? `Draft Seal / Trap / Fusion · ${dist}m`
+                                                                                            : `Threshold in ${dist}m`;
                         return `<button type="button" class="corr-omen ${ent.type} show" data-walk="${ent.id}" aria-label="Walk to ${ent.name}"><span class="corr-omen-icon">${Journey.omen(ent)}</span><span class="corr-omen-copy"><span class="corr-omen-title">${ent.name}</span><span class="corr-omen-meta">${label} • ${detail}</span></span></button>`;
                     }).join('');
                     }
@@ -20128,6 +20141,30 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.playSpriteAnim('hero', 'block');
                         if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.castSealTutor();
                         else G.drawCards(1);
+                        break;
+                    }
+                    case 'field_royal_bathhouse': {
+                        G.playSpriteAnim('hero', 'block');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.activateFieldSpell('bathhouse');
+                        else S.block += cardBlock(3);
+                        break;
+                    }
+                    case 'field_abyssal_sewer': {
+                        G.playSpriteAnim('hero', 'block');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.activateFieldSpell('shadow');
+                        else S.block += cardBlock(3);
+                        break;
+                    }
+                    case 'equip_golden_plunger': {
+                        G.playSpriteAnim('hero', 'block');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.equipAllies('golden_plunger');
+                        else S.block += cardBlock(4);
+                        break;
+                    }
+                    case 'trap_royal_flush_negate': {
+                        G.playSpriteAnim('hero', 'block');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.setTrap('solemn_flush');
+                        else S.block += cardBlock(4);
                         break;
                     }
                     case 'croc_chomper': {

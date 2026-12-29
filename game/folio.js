@@ -212,7 +212,11 @@ Object.assign(Folio,{
             spell_poly_flush:'🌀 Fuse Allies → Chimera / Seraph-Wolf',
             trap_mirror_flush:'🃏 Trap: +12 Blk · 12 DMG · Wipe Minions',
             trap_clog_hole:'🕳️ Trap: −10 Blk · +2 Vuln · +3 Poison',
-            spell_seal_tutor:'🔺 Pull 1 missing Thronexis Seal to hand'
+            spell_seal_tutor:'🔺 Pull 1 missing Thronexis Seal to hand',
+            field_royal_bathhouse:'♨️ Field: +2 HP/+3 Blk turn · Traps +4 DMG',
+            field_abyssal_sewer:'🌑 Field: +4 DMG/+2 PSN turn · Seals Draw +1',
+            equip_golden_plunger:'👑 Allies +5 Smash, +1 Limit & 2× Thorn',
+            trap_royal_flush_negate:'⚖️ Counter-Trap: Negate buff, 10 DMG & +4 HP'
         };
         let text=facts[cid]||Director.cardBrief(inst,c);
         if(pull&&!text.includes('Draw '+(1+pull)))text+=' · Draw '+pull;

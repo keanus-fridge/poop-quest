@@ -556,6 +556,30 @@ const CardProps = {
             ink: '#ffe078', tag: 'MILLENNIUM SEARCH', sub: 'Pull a missing Seal of Thronexis straight to hand!', word: 'SEARCH!',
             motion: 'powerSelf', fx: 'cometTrail', sfx: 'cosmic', size: [156, 144],
             svg: `<svg viewBox="0 0 168 152"><polygon points="84,18 144,126 24,126" fill="#46300e" stroke="#ffe078" stroke-width="5"/><polygon points="84,38 124,114 44,114" fill="none" stroke="#9fffe9" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="78" y="54" width="12" height="36" rx="4" fill="#ffd86b"/><path d="M62 96 C62 80 106 80 106 96 Z" fill="#d83848" stroke="#ffe694" stroke-width="2.5"/></svg>`
+        },
+        // 94. Royal Steam Bathhouse (Field Spell)
+        field_royal_bathhouse: {
+            ink: '#80f7ff', tag: 'FIELD · STEAM BATHHOUSE', sub: 'Hero & Allies heal +2 HP & +3 Blk; Traps +4 DMG!', word: 'FIELD!',
+            motion: 'powerSelf', fx: 'bubbles', sfx: 'bubbles', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><rect x="18" y="64" width="132" height="62" rx="14" fill="#186078" stroke="#9fffe9" stroke-width="4"/><ellipse cx="84" cy="64" rx="64" ry="14" fill="#5ce8ff" fill-opacity="0.7" stroke="#fff8d6" stroke-width="3"/><path d="M54 48 Q46 30 58 18" fill="none" stroke="#e4ffff" stroke-width="4" stroke-linecap="round"/><path d="M84 44 Q76 26 88 14" fill="none" stroke="#ffe694" stroke-width="4" stroke-linecap="round"/><path d="M114 48 Q106 30 118 18" fill="none" stroke="#e4ffff" stroke-width="4" stroke-linecap="round"/></svg>`
+        },
+        // 95. Shadow Drain Realm (Field Spell)
+        field_abyssal_sewer: {
+            ink: '#c68eff', tag: 'FIELD · SHADOW DRAIN', sub: '+4 DMG, +2 Poison/turn & Seals Draw +1!', word: 'SHADOW!',
+            motion: 'dropFoe', fx: 'dragonFlame', sfx: 'cosmic', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><rect x="18" y="18" width="132" height="116" rx="16" fill="#160a2a" stroke="#c68eff" stroke-width="4"/><circle cx="84" cy="76" r="40" fill="#2e1252" stroke="#ffd86b" stroke-width="3" stroke-dasharray="10 5"/><circle cx="84" cy="76" r="20" fill="#08030f" stroke="#7cff9c" stroke-width="3"/><path d="M52 76 L116 76 M84 44 L84 108" stroke="#c68eff" stroke-width="2.5"/></svg>`
+        },
+        // 96. Golden Plunger of Legend (Companion Equip)
+        equip_golden_plunger: {
+            ink: '#ffd86b', tag: 'GOLDEN PLUNGER EQUIP', sub: '+5 End-Turn Smash, +1 Limit & 2× Thorn!', word: 'LEGEND!',
+            motion: 'punch', fx: 'armorCrack', sfx: 'metal', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><rect x="26" y="70" width="90" height="14" rx="6" fill="#f0c444" stroke="#fffce0" stroke-width="3"/><path d="M106 38 C148 40 154 112 106 114 Z" fill="#ffd859" stroke="#fff8d6" stroke-width="4"/><polygon points="56,30 62,48 80,50 66,62 70,80 56,70 42,80 46,62 32,50 50,48" fill="#9fffe9" opacity="0.9"/></svg>`
+        },
+        // 97. Solemn Flush Judgment (Counter-Trap)
+        trap_royal_flush_negate: {
+            ink: '#ffe878', tag: 'COUNTER-TRAP · JUDGMENT', sub: 'Negate foe buff, 10 DMG & heal Hero +4 HP!', word: 'NEGATE!',
+            motion: 'chop', fx: 'blade', sfx: 'lightning', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><path d="M84 18 L84 128" stroke="#ffe878" stroke-width="8" stroke-linecap="round"/><path d="M36 44 L132 44" stroke="#ffe878" stroke-width="7" stroke-linecap="round"/><path d="M36 44 L22 86 L50 86 Z" fill="#ff6888" stroke="#fff8d8" stroke-width="3"/><path d="M132 44 L118 86 L146 86 Z" fill="#7cf0ff" stroke="#fff8d8" stroke-width="3"/><rect x="58" y="122" width="52" height="14" rx="5" fill="#9e6d12" stroke="#ffe878" stroke-width="3"/></svg>`
         }
     }
 };
