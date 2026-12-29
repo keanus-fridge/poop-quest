@@ -15,7 +15,22 @@
         'Zero-Cost Spark':     '“Static from the Bidet Coil!”',
         'Tag-Team Barrage':    '“Synchronized Bathroom Assault!”',
         'Basic Punch':         '“Raw Veteran Plunger Jab!”',
-        'Hot Sauce':           '“Scoville Overdrive Engaged!”'
+        'Hot Sauce':           '“Scoville Overdrive Engaged!”',
+        'Ultimate Centennial Flush': '“Card #100! Full Sewer Convergence!”',
+        'Mind Drain Control':        '“Your Minion Works for Me Now!”',
+        'Pot of Two-Ply':            '“Draw Two! Never Run Out of Ply!”',
+        'Polymerization Flush':      '“Swirl Together! Fusion Summon!”',
+        'Sewer Reborn':              '“Rise From the Cistern, Partner!”',
+        'Mirror Flush Force':        '“Face-Down Set! Try Swinging Now.”',
+        'Bottomless Drain Hole':     '“One Step Closer to the Vortex!”',
+        'Solemn Flush Judgment':     '“Counter-Trap Armed! Overruled!”',
+        'Millennium Plunger Search': '“Heart of the Porcelain Cards!”',
+        'Golden Plunger of Legend':  '“Gilded Suction! Bow to the Crown!”',
+        'Metal Claws':               '“Chrome-Plated Ally Fangs Online!”',
+        'Porcelain Plate Mail':      '“Glazed Ceramic Vanguard Armor!”',
+        'Royal Steam Bathhouse':     '“Field Spell! Steam Sanctuary Active!”',
+        'Shadow Drain Realm':        '“Welcome to the Shadow Drain!”',
+        'Crown of Thronexis':        '“Seal Awakened! Feel the Flush!”'
     };
 
     const FFAttackChoreo = {
@@ -147,6 +162,9 @@
             if (/venom|poison|toxic|miasma|plague/.test(nm)) return '#78ff92';
             if (/hot|sauce|pyro|ember|chili|flame|inferno/.test(nm)) return '#ff6e3a';
             if (/spark|volt|thunder|static|zap|storm/.test(nm)) return '#7cf0ff';
+            if (/seal|thronexis|centennial|golden plunger|solemn/.test(nm)) return '#ffe46b';
+            if (/mirror|drain hole|mind drain|shadow|polymerization/.test(nm)) return '#d48eff';
+            if (/bathhouse|reborn|pot of two-ply/.test(nm)) return '#7cf8ff';
             if (card?.type === 'block' || /porcelain|bastion|guard|aegis|shield/.test(nm)) return '#9fffe9';
             if (card?.type === 'skill' || card?.type === 'power') return '#c6a2ff';
             return '#ffd874';

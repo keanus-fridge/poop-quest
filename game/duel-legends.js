@@ -227,7 +227,10 @@
                     if (s.enemy && s.enemy.hp > 0) {
                         s.enemy.hp = Math.max(0, s.enemy.hp - 8);
                         window.G?.spawnFloatingText?.('enemy-box', '⛓️ -8 MAX CHAIN!', 'ft-damage');
-                        try { window.FFAttackChoreo?.triggerSpeedlines?.('#ff7cf0'); } catch (_) {}
+                        try {
+                            window.FFAttackChoreo?.spawnSpeedlines?.('#ff7cf0');
+                            window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('enemy-sprite-wrap'), '#ff7cf0', 8);
+                        } catch (_) {}
                         try { window.G?.refreshVitals?.(); } catch (_) {}
                     }
                     this._playChord([392, 523.25, 659.25, 783.99], 0.52, 0.09);
@@ -542,6 +545,7 @@
             }
             this._playChord(kind === 'bathhouse' ? [261.63, 392, 523.25] : [146.83, 220, 311.13], 0.55, 0.08);
             this.advanceChain(`Field ${kind}`);
+            try { window.FFCombatPolish?.ensureBackdrop?.(); } catch (_) {}
             this.syncBattleHUD();
             return true;
         },
@@ -768,8 +772,11 @@
         onCentennialFlushCast(totalDmg, bonus) {
             this.stats.centennialCasts++;
             this._playChord([130.81, 196, 261.63, 329.63, 392, 523.25], 0.85, 0.1);
-            try { window.FFAttackChoreo?.triggerSpeedlines?.('#ffe46b'); } catch (_) {}
-            try { window.FFAttackChoreo?.triggerHeavyFlash?.('#ffe46b'); } catch (_) {}
+            try {
+                window.FFAttackChoreo?.spawnSpeedlines?.('#ffe46b');
+                window.FFAttackChoreo?.spawnHeavyFlash?.('#ffe46b');
+                window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('enemy-sprite-wrap'), '#ffe46b', 10);
+            } catch (_) {}
             this.showBanner('💯 CARD #100 · CENTENNIAL FLUSH!!', `TOTAL ${totalDmg} DMG (+${bonus} DUEL SYNERGY)!`, 'gold', null, 2400);
             window.G?.addLog?.(`💯 ULTIMATE CENTENNIAL FLUSH (Card #100) deals ${totalDmg} DMG (+${bonus} Duel synergy)!`, 'dmg');
             this.advanceChain('Card #100 Centennial Flush');

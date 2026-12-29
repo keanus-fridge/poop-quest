@@ -8,7 +8,10 @@
         smallIntestine: { top: '#241828', bot: '#0d0910', ray: 'rgba(255, 168, 128, 0.09)', orb: 'rgba(255, 146, 108, 0.38)', style: 'pipes' },
         largeIntestine: { top: '#10242c', bot: '#071116', ray: 'rgba(104, 232, 218, 0.09)', orb: 'rgba(148, 244, 255, 0.4)',  style: 'bubbles' },
         gurgleworks:    { top: '#261f12', bot: '#0f0c07', ray: 'rgba(255, 206, 98, 0.1)',   orb: 'rgba(255, 198, 92, 0.42)',  style: 'gears' },
-        boss:           { top: '#2c0e22', bot: '#0d040c', ray: 'rgba(255, 92, 124, 0.1)',   orb: 'rgba(255, 206, 92, 0.46)',  style: 'vortex' }
+        boss:           { top: '#2c0e22', bot: '#0d040c', ray: 'rgba(255, 92, 124, 0.1)',   orb: 'rgba(255, 206, 92, 0.46)',  style: 'vortex' },
+        bathhouse:      { top: '#0c2c38', bot: '#06141b', ray: 'rgba(116, 248, 255, 0.13)', orb: 'rgba(148, 252, 255, 0.48)', style: 'bubbles' },
+        shadow:         { top: '#1d0b30', bot: '#090312', ray: 'rgba(186, 110, 255, 0.13)', orb: 'rgba(206, 134, 255, 0.48)', style: 'vortex' },
+        duelBoss:       { top: '#25102c', bot: '#0b0512', ray: 'rgba(255, 204, 96, 0.12)',  orb: 'rgba(255, 118, 168, 0.46)', style: 'vortex' }
     };
 
     const EPITHETS = {
@@ -84,6 +87,9 @@
 
         resolveBiome() {
             const s = window.S || {};
+            if (s._activeField === 'bathhouse') return 'bathhouse';
+            if (s._activeField === 'shadow') return 'shadow';
+            if (s.enemy?.threePhase) return 'duelBoss';
             if (s.enemy?.isBoss || s._corridorIsBoss) return 'boss';
             const r = s._corridorRegion;
             if (r && BIOME_THEMES[r]) return r;
