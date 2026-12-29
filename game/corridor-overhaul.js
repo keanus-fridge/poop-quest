@@ -841,7 +841,8 @@
                 `<span class="co-fork-ico">🪞</span><span class="co-fork-copy"><small>TRAP &amp; EQUIP PACK</small><strong>Mirror Flush + Metal Claws</strong><em>Adds Mirror Flush Force &amp; Metal Claws of the Drain to your deck</em></span></button>` +
                 `<button type="button" class="co-fork-card is-alcove" onclick="CorridorOverhaul.claimDuelShrine('fusion')">` +
                 `<span class="co-fork-ico">🌀</span><span class="co-fork-copy"><small>FUSION ART</small><strong>Polymerization + Pot of Two-Ply + 15 ATP</strong><em>Adds Polymerization Flush, Pot of Two-Ply &amp; +15 ATP coins immediately</em></span></button>` +
-                `</div>`,
+                `</div>` +
+                `<div style="margin-top:8px;text-align:center"><button type="button" class="co-shrine-duel-cta ho-duel-btn is-max-prep" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub / 3-Boss Gauntlet</button></div>`,
                 null,
                 'Pass'
             );

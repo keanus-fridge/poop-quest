@@ -483,7 +483,7 @@
 .dl-gauntlet-badge {
     position: absolute;
     left: 14px;
-    top: 158px;
+    top: 98px;
     z-index: 21;
     padding: 3px 10px;
     border-radius: 999px;
@@ -497,6 +497,71 @@
     cursor: pointer;
 }
 .dl-gauntlet-badge:hover { filter: brightness(1.14); }
+
+/* Dramatic Phase III Anime Widescreen Cut-In Band */
+.dl-boss-cutin {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 18%;
+    height: 108px;
+    z-index: 36;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    overflow: hidden;
+    pointer-events: none;
+    border-top: 2px solid #ffd86b;
+    border-bottom: 2px solid #ff5468;
+    background: linear-gradient(105deg, rgba(16, 4, 12, 0.96) 0%, rgba(128, 16, 36, 0.92) 55%, rgba(28, 10, 44, 0.95) 100%);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 72, 92, 0.45);
+    animation: dlBossCutin 2.0s ease-out forwards;
+}
+
+.dl-boss-cutin::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(-24deg, rgba(255, 218, 112, 0.09) 0 12px, transparent 12px 28px);
+    pointer-events: none;
+}
+
+.dl-boss-cutin-copy {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+}
+
+.dl-boss-cutin-copy small {
+    display: block;
+    font: 900 10.5px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: 0.24em;
+    color: #ffd86b;
+}
+
+.dl-boss-cutin-copy strong {
+    display: block;
+    font: 900 clamp(20px, 2.5vw, 30px)/1.08 Georgia, serif;
+    color: #fffaf0;
+    margin-top: 3px;
+}
+
+.dl-boss-cutin-art {
+    position: relative;
+    z-index: 2;
+    height: 124px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 22px rgba(255, 200, 72, 0.72)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9));
+}
+
+@keyframes dlBossCutin {
+    0% { opacity: 0; transform: translateX(-24px) scaleY(0.75); }
+    10% { opacity: 1; transform: translateX(0) scaleY(1); }
+    82% { opacity: 1; transform: translateX(0) scaleY(1); }
+    100% { opacity: 0; transform: translateX(24px) scaleY(0.92); }
+}
 
 /* Duel Hub Modal & Compact House Trigger Button */
 .dl-hub-modal {
@@ -729,6 +794,7 @@ html.user-reduced-motion .ps-tgt-tag.is-predator,
 html.user-reduced-motion .dl-fusion-cutin,
 html.user-reduced-motion .dl-fusion-vortex,
 html.user-reduced-motion .dl-seal-gem.is-in-hand,
-html.user-reduced-motion .dl-protect-chip {
+html.user-reduced-motion .dl-protect-chip,
+html.user-reduced-motion .dl-boss-cutin {
     animation: none !important;
 }

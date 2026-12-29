@@ -618,6 +618,26 @@
             return true;
         },
 
+        collectGroundBonuses() {
+            const s = window.S;
+            if (!s) return 0;
+            let claimed = 0;
+            const pairs = [
+                ['_hoPetted', () => this.petCompanion()],
+                ['_hoPracticed', () => this.practiceSwing()],
+                ['_hoRackTested', () => this.testWeaponRack()],
+                ['_hoChefSampled', () => this.tasteChefSample()],
+                ['_hoDiningToasted', () => this.toastDining()],
+                ['_hoStashClaimed', () => this.claimStash()]
+            ];
+            pairs.forEach(([key, fn]) => {
+                if (!s[key]) { fn(); claimed++; }
+            });
+            this.refresh();
+            if (claimed > 0) this.floatText(`⚡ Ground Floor Cleared (${claimed} claimed)!`, '#ffe478');
+            return claimed;
+        },
+
         openBonusTracker() {
             if (typeof window.G?.popShow !== 'function') return false;
             const s = window.S || {};
@@ -639,11 +659,15 @@
                     `<strong>${done ? '✓' : '○'} ${it.label}</strong>` +
                     `<small>F${it.floor} · ${it.reward}</small></div>`;
             }).join('');
+            const groundLeft = items.filter(it => it.floor === 0 && !s[it.key]).length;
             const upLeft = items.filter(it => it.floor === 1 && !s[it.key]).length;
             const curFloor = typeof charFloor === 'number' ? charFloor : 0;
             const bonusCnt = this.countHouseBonuses();
             const masterBanner = bonusCnt >= 10
                 ? `<div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;border:1px solid #ffd86b;background:rgba(76,52,12,0.92);color:#fff6d2;font-weight:800;text-align:center">👑 10/10 HOUSE MASTER! Every starting bonus unlocked!</div>`
+                : '';
+            const groundCta = groundLeft > 0
+                ? `<button type="button" class="ho-deck-btn" style="margin-top:8px;margin-right:6px" onclick="HouseOverhaul.collectGroundBonuses();HouseOverhaul.openBonusTracker();">⚡ Quick-Claim Ground (${groundLeft})</button>`
                 : '';
             const upCta = (curFloor === 0 && upLeft > 0)
                 ? `<button type="button" class="ho-deck-btn" style="margin-top:8px" onclick="document.getElementById('game-popover')?.hidePopover?.();G.switchFloor();">⬆ Go Upstairs (${upLeft} left)</button>`
@@ -651,7 +675,7 @@
             const duelCta = `<button type="button" class="ho-duel-btn is-max-prep" style="margin-top:8px;margin-left:6px" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button>`;
             window.G.popShow(
                 `✨ Starting House Bonus Tracker (${bonusCnt}/10)`,
-                `${masterBanner}<div class="ho-bonus-grid">${rows}</div><div>${upCta}${duelCta}</div>`,
+                `${masterBanner}<div class="ho-bonus-grid">${rows}</div><div>${groundCta}${upCta}${duelCta}</div>`,
                 null,
                 'Back to House'
             );

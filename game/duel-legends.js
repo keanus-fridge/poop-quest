@@ -96,7 +96,8 @@
             gauntletsStarted: 0,
             gauntletBoutsCleared: 0,
             gauntletsCompleted: 0,
-            presetsLoaded: 0
+            presetsLoaded: 0,
+            bossCutinsPlayed: 0
         },
 
         SEAL_IDS,
@@ -147,7 +148,31 @@
         clearOverlays() {
             clearTimeout(this._bannerTimer);
             clearTimeout(this._oblitTimer);
-            document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-trap-cutin, #dl-event-banner, #dl-chain-badge').forEach(n => n.remove());
+            document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-trap-cutin, #dl-event-banner, #dl-chain-badge, #dl-boss-cutin').forEach(n => n.remove());
+        },
+
+        playBossPhase3CutIn(foe, p3Title) {
+            const arena = document.querySelector('#s-fight .f-arena');
+            if (!arena) return false;
+            arena.querySelectorAll('#dl-boss-cutin').forEach(n => n.remove());
+            const art = foe?.name === HYDRADRAIN_NAME ? 'assets/sprites/boss_hydradrain_3head.png'
+                : foe?.name === MORVEX_NAME ? 'assets/sprites/boss_dark_plumber_sorcerer.png'
+                : foe?.name === OBELUSK_NAME ? 'assets/sprites/boss_porcelain_titan.png'
+                : (foe?.sprite || '');
+            const band = document.createElement('div');
+            band.id = 'dl-boss-cutin';
+            band.className = 'dl-boss-cutin';
+            band.setAttribute('role', 'status');
+            band.innerHTML =
+                `<div class="dl-boss-cutin-copy">` +
+                `<small>✦ ${foe?.name || 'APEX BOSS'} AWAKENS ✦</small>` +
+                `<strong>${p3Title}</strong>` +
+                `</div>` +
+                (art ? `<img class="dl-boss-cutin-art" src="${art}" alt="${foe?.name || 'Boss'}">` : '');
+            arena.appendChild(band);
+            this.stats.bossCutinsPlayed++;
+            setTimeout(() => band.remove(), 2000);
+            return true;
         },
 
         advanceChain(label = 'DUEL ACTION') {
@@ -238,6 +263,8 @@
                 `<p><strong>Fused Beast:</strong> ${s._fusedBeast ? `${s._fusedBeast.name} (+${s._fusedBeast.atk} DMG / +${s._fusedBeast.blk} Blk)` : 'None'}</p>` +
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1)</em></p>` +
+                `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
+                `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships</p>` +
                 `</div>`,
                 null,
                 'Close'
@@ -833,6 +860,7 @@
                         : foe.name === OBELUSK_NAME ? 'PHASE III · FIST OF SACRED PLUMBING!'
                         : 'PHASE III · APEX ABYSSAL REBORN!';
                     this.showBanner(`🔥 ${p3Title}`, 'OBSIDIAN CLAWS +3 STR · +14 BLK · MINION SUMMONED!', 'crimson', foe.sprite || null, 2600);
+                    this.playBossPhase3CutIn(foe, p3Title);
                     window.G?.addLog?.(`🔥 ${foe.name} awakens ${p3Title} (+14 Block, +3 STR, Obsidian Claws & Minion!)`, 'dmg');
                     document.getElementById('s-fight')?.classList.add('dl-phase3-stage');
                     this._playChord([82.41, 123.47, 164.81, 207.65, 261.63], 0.95, 0.1);
