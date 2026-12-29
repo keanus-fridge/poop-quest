@@ -1,0 +1,42 @@
+/* Wave DXXXIV (534!) — Map Constellation Header, Nodes & Status Rail Cinema (zero-shift!) */
+
+html.mrbc-enhanced #s-map .map-hdr {
+    border-color: rgba(216, 184, 255, 0.46);
+    box-shadow: 0 0 14px rgba(28, 12, 46, 0.48);
+}
+
+html.mrbc-enhanced #s-map #map-nodes {
+    filter: drop-shadow(0 0 12px rgba(255, 225, 125, 0.2));
+}
+
+html.mrbc-enhanced #s-map #map-svg {
+    filter: drop-shadow(0 0 10px rgba(216, 184, 255, 0.26));
+}
+
+html.mrbc-enhanced #s-map #map-status {
+    color: #ffe17d;
+    text-shadow: 0 0 10px rgba(255, 225, 125, 0.44);
+}
+
+html.mrbc-enhanced.mrbc-pulse #s-map .map-hdr,
+html.mrbc-enhanced.mrbc-pulse #s-map #map-status {
+    animation: mrbcVioletRailPulse 0.46s ease-out both;
+}
+
+@keyframes mrbcVioletRailPulse {
+    0% {
+        border-color: rgba(255, 225, 125, 0.96);
+        box-shadow: 0 0 22px rgba(216, 184, 255, 0.58);
+        text-shadow: 0 0 22px rgba(255, 225, 125, 0.8);
+    }
+    100% {
+        border-color: rgba(216, 184, 255, 0.46);
+        box-shadow: 0 0 14px rgba(28, 12, 46, 0.48);
+        text-shadow: 0 0 10px rgba(255, 225, 125, 0.44);
+    }
+}
+
+html.user-reduced-motion.mrbc-enhanced.mrbc-pulse #s-map .map-hdr,
+html.user-reduced-motion.mrbc-enhanced.mrbc-pulse #s-map #map-status {
+    animation: none !important;
+}

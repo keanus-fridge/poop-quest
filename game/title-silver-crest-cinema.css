@@ -1,0 +1,42 @@
+/* Wave DXXXIII (533!) — Title Silver Crest, Eyebrow & Tide Aura Cinema (zero-shift!) */
+
+html.tspc-enhanced #s-title .title-content {
+    filter: drop-shadow(0 0 14px rgba(216, 184, 255, 0.18));
+}
+
+html.tspc-enhanced #s-title .t-eye {
+    color: #d8b8ff;
+    text-shadow: 0 0 12px rgba(216, 184, 255, 0.44);
+}
+
+html.tspc-enhanced #s-title .t-sub {
+    text-shadow: 0 0 10px rgba(255, 225, 125, 0.32);
+}
+
+html.tspc-enhanced #s-title #tide-modes {
+    border-color: rgba(216, 184, 255, 0.48);
+    box-shadow: 0 0 14px rgba(28, 12, 46, 0.5);
+}
+
+html.tspc-enhanced.tspc-pulse #s-title .t-eye,
+html.tspc-enhanced.tspc-pulse #s-title #tide-modes {
+    animation: tspcLavenderCrest 0.46s ease-out both;
+}
+
+@keyframes tspcLavenderCrest {
+    0% {
+        border-color: rgba(255, 225, 125, 0.96);
+        box-shadow: 0 0 24px rgba(216, 184, 255, 0.62);
+        text-shadow: 0 0 22px rgba(216, 184, 255, 0.84);
+    }
+    100% {
+        border-color: rgba(216, 184, 255, 0.48);
+        box-shadow: 0 0 14px rgba(28, 12, 46, 0.5);
+        text-shadow: 0 0 12px rgba(216, 184, 255, 0.44);
+    }
+}
+
+html.user-reduced-motion.tspc-enhanced.tspc-pulse #s-title .t-eye,
+html.user-reduced-motion.tspc-enhanced.tspc-pulse #s-title #tide-modes {
+    animation: none !important;
+}
