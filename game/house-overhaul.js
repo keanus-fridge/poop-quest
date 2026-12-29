@@ -29,7 +29,7 @@
         _lastDust: 0,
         _atkTimer: 0,
         _banterTimer: 0,
-        stats: { pets: 0, practices: 0, stashes: 0, syncs: 0 },
+        stats: { pets: 0, practices: 0, stashes: 0, racks: 0, naps: 0, syncs: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -177,11 +177,11 @@
                 pet.type = 'button';
                 pet.id = 'ho-house-pet';
                 pet.className = 'ho-prop ho-pet-npc' + (s._hoPetted ? ' is-used' : '');
-                pet.style.left = '9%';
-                pet.style.top = '36%';
+                pet.style.left = '11%';
+                pet.style.top = '34%';
                 pet.title = s._hoPetted ? `${ally.name} (already petted!)` : `Pet ${ally.name} for +10 ATP & +2 Opening Block!`;
                 pet.setAttribute('aria-label', pet.title);
-                pet.innerHTML = `<span class="ho-pet-sprite companion-frame-layer companion-frame-${ally.id || 'cat_basic'}"></span><span class="ho-prop-tag">${s._hoPetted ? '✓ Ally Ready' : '🐾 Pet +10 ATP'}</span>`;
+                pet.innerHTML = `<span class="ho-pet-box"><span class="ho-pet-sprite companion-frame-layer companion-frame-${ally.id || 'cat_basic'}"></span></span><span class="ho-prop-tag">${s._hoPetted ? '✓ Ally Ready' : '🐾 Pet +10 ATP'}</span>`;
                 pet.onclick = (e) => { e.stopPropagation(); this.petCompanion(); };
                 scene.insertBefore(pet, anchor);
 
@@ -197,6 +197,31 @@
                 dummy.innerHTML = `<span class="ho-dummy-art" aria-hidden="true"></span><span class="ho-prop-tag">${s._hoPracticed ? '✓ Form Sharp' : '💥 Spar +1 Limit'}</span>`;
                 dummy.onclick = (e) => { e.stopPropagation(); this.practiceSwing(); };
                 scene.insertBefore(dummy, anchor);
+            } else if (floor === 1) {
+                // Upstairs Floor 1 Interactive Props: Gym Heavy Plunger Rack & Bedroom Power-Nap Cushion
+                const rack = document.createElement('button');
+                rack.type = 'button';
+                rack.id = 'ho-upstairs-rack';
+                rack.className = 'ho-prop ho-dummy' + (s._hoRackUsed ? ' is-used' : '');
+                rack.style.left = '62%';
+                rack.style.top = '34%';
+                rack.title = s._hoRackUsed ? 'Warmed up! (+3 Block active)' : 'Warm up on the Heavy Plunger Rack for +3 Opening Block!';
+                rack.setAttribute('aria-label', rack.title);
+                rack.innerHTML = `<span class="ho-dummy-art" aria-hidden="true"></span><span class="ho-prop-tag">${s._hoRackUsed ? '✓ Warmed Up' : '🏋 Rack +3 Block'}</span>`;
+                rack.onclick = (e) => { e.stopPropagation(); this.useGymRack(); };
+                scene.insertBefore(rack, anchor);
+
+                const nap = document.createElement('button');
+                nap.type = 'button';
+                nap.id = 'ho-upstairs-nap';
+                nap.className = 'ho-prop ho-nap' + (s._hoNapUsed ? ' is-used' : '');
+                nap.style.left = '24%';
+                nap.style.top = '34%';
+                nap.title = s._hoNapUsed ? 'Rested! (−2 Stress applied)' : 'Take a quick Power-Nap for −2 Starting Stress!';
+                nap.setAttribute('aria-label', nap.title);
+                nap.innerHTML = `<span class="ho-stash-gem" aria-hidden="true">😴</span><span class="ho-prop-tag">${s._hoNapUsed ? '✓ Refreshed' : '😴 Nap −2 Stress'}</span>`;
+                nap.onclick = (e) => { e.stopPropagation(); this.takePowerNap(); };
+                scene.insertBefore(nap, anchor);
             }
 
             // 3. Hidden Golden Throne Coin Sparkle (once per run, on active floor)
@@ -278,6 +303,56 @@
             return true;
         },
 
+        useGymRack() {
+            const s = window.S;
+            if (!s) return false;
+            this.stats.racks++;
+            const rack = document.getElementById('ho-upstairs-rack');
+            const player = document.getElementById('hs-player');
+            if (player && !this.reducedMotion()) {
+                player.classList.remove('ho-attacking');
+                void player.offsetWidth;
+                player.classList.add('ho-attacking');
+                clearTimeout(this._atkTimer);
+                this._atkTimer = setTimeout(() => player.classList.remove('ho-attacking'), 560);
+            }
+            if (!s._hoRackUsed) {
+                s._hoRackUsed = true;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 3;
+                this.floatText('🛡 +3 OPENING BLOCK!', '#8ceeff', rack || player);
+                if (rack) {
+                    rack.classList.add('is-used');
+                    const tag = rack.querySelector('.ho-prop-tag');
+                    if (tag) tag.textContent = '✓ Warmed Up';
+                }
+            } else {
+                this.floatText('Pumped & ready! 🏋', '#ffd859', rack || player);
+            }
+            try { window.SFX?.play?.('hit', 0.5); } catch (_) {}
+            return true;
+        },
+
+        takePowerNap() {
+            const s = window.S;
+            if (!s) return false;
+            this.stats.naps++;
+            const nap = document.getElementById('ho-upstairs-nap');
+            if (!s._hoNapUsed) {
+                s._hoNapUsed = true;
+                s.stress = Math.max(0, (s.stress || 0) - 2);
+                this.floatText('😴 −2 STRESS! REFRESHED!', '#c8a8ff', nap);
+                if (nap) {
+                    nap.classList.add('is-used');
+                    const tag = nap.querySelector('.ho-prop-tag');
+                    if (tag) tag.textContent = '✓ Refreshed';
+                }
+            } else {
+                this.floatText('No more naps, hero! 😴', '#e8d8ff', nap);
+            }
+            try { window.SFX?.play?.('win', 0.45); } catch (_) {}
+            return true;
+        },
+
         claimStash() {
             const s = window.S;
             if (!s || s._hoStashClaimed) return false;
@@ -312,6 +387,29 @@
             this.syncQuestBar();
             this.injectRoomBadges();
             this.injectInteractiveProps();
+            this.syncWaypoint();
+        },
+
+        syncWaypoint() {
+            const scene = document.getElementById('house-scene');
+            if (!scene) return;
+            scene.querySelectorAll('.ho-waypoint').forEach(n => n.remove());
+            const s = window.S || {};
+            const foods = (s.foods || []).length;
+            const life = (s.lifestyles || []).length;
+            const total = foods + life;
+            let zoneId = 'zone-kitchen', txt = '⬇ START HERE · EAT DISH';
+            if (total >= 2) { zoneId = 'zone-bathroom'; txt = '⬇ READY! FLUSH NOW'; }
+            else if (foods >= 1 && life === 0) {
+                zoneId = (typeof charFloor === 'number' && charFloor === 1) ? 'zone-gym' : 'zone-study';
+                txt = '⬇ NEXT · PICK ROUTINE';
+            }
+            const zone = document.getElementById(zoneId);
+            if (!zone) return;
+            const wp = document.createElement('span');
+            wp.className = 'ho-waypoint' + (total >= 2 ? ' is-ready' : '');
+            wp.textContent = txt;
+            zone.appendChild(wp);
         },
 
         installHooks() {
@@ -330,7 +428,7 @@
             };
 
             wrap('buildHouseScene', () => this.refresh());
-            wrap('updateHouseSidebar', () => this.syncQuestBar());
+            wrap('updateHouseSidebar', () => { this.syncQuestBar(); this.syncWaypoint(); });
             wrap('updateHousePlayerPos', () => this.spawnDust());
             wrap('pickFood', (food) => {
                 this.floatText(`+${food} added to deck!`, '#8cffc8');

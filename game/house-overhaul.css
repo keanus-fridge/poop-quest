@@ -209,12 +209,53 @@
     color: #8cffc8;
 }
 
+.ho-pet-box {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    display: block;
+    overflow: visible;
+    flex-shrink: 0;
+}
+
 .ho-pet-sprite {
     width: 62px;
     height: 62px;
     display: block;
     background-size: 600% 400%;
     filter: drop-shadow(0 0 8px rgba(140, 255, 200, 0.35));
+}
+
+.ho-waypoint {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    z-index: 19;
+    pointer-events: none;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 114, 0.88);
+    background: rgba(24, 18, 8, 0.94);
+    color: #ffe284;
+    font: 800 9px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    box-shadow: 0 0 14px rgba(255, 214, 96, 0.52);
+    animation: hoWaypointBob 1.3s ease-in-out infinite;
+}
+
+.ho-waypoint.is-ready {
+    top: 66px;
+    border-color: #74f0dc;
+    color: #a8fff0;
+    background: rgba(8, 36, 36, 0.95);
+    box-shadow: 0 0 16px rgba(116, 240, 220, 0.58);
+}
+
+@keyframes hoWaypointBob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
 }
 
 .ho-prop.ho-hop { animation: hoPetHop 0.48s cubic-bezier(0.2, 0.85, 0.3, 1); }
@@ -308,6 +349,7 @@ html.user-reduced-motion #s-house #hs-player.ho-attacking,
 html.user-reduced-motion .ho-stash-gem,
 html.user-reduced-motion .ho-prop.ho-hop,
 html.user-reduced-motion .ho-prop.ho-whacked .ho-dummy-art,
-html.user-reduced-motion .ho-dust {
+html.user-reduced-motion .ho-dust,
+html.user-reduced-motion .ho-waypoint {
     animation: none !important;
 }

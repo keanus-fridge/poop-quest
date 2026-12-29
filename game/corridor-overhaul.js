@@ -15,7 +15,7 @@
         _hooked: false,
         _patrolRaf: 0,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -37,6 +37,8 @@
                 activeEnemies: ents.filter(e => e.type === 'enemy' && e.active).length,
                 totalEnemies: ents.filter(e => e.type === 'enemy').length,
                 activeLoot: ents.filter(e => ['treasure', 'chest', 'shrine', 'valve'].includes(e.type) && e.active).length,
+                activeCoins: ents.filter(e => e.type === 'coin' && e.active).length,
+                activeGeysers: ents.filter(e => e.type === 'geyser' && e.active).length,
                 hasFork: ents.some(e => e.type === 'fork'),
                 ambushReady: !!(s._coAmbushBonus),
                 stats: { ...this.stats }
@@ -70,20 +72,37 @@
             s._coEnriched = true;
             s._coBranch = s._coBranch || 'main';
 
-            // Ensure lead enemy carries its explicit enemy reference
+            // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
             const exclude = [];
             if (lead) {
                 lead.enemy = lead.enemy || s._corridorEnemy;
                 lead.tier = 'skirmisher';
+                if (lead.x > 80) lead.x = 68;
                 lead.homeX = lead.x;
                 if (lead.enemy?.name) exclude.push(lead.enemy.name);
             }
 
-            // Guarantee a meaningful starting cache if none exists
+            // Guarantee a meaningful starting cache inside early sightlines
             if (!s.corrEnts.some(e => e.type === 'treasure')) {
-                s.corrEnts.push({ id: 't1', type: 'treasure', x: 76, em: '🧻', name: 'Sacred Supply Cache', active: true });
+                s.corrEnts.push({ id: 't1', type: 'treasure', x: 56, em: '🧻', name: 'Sacred Supply Cache', active: true });
             }
+
+            // 6 Magnetic Golden Sewer Coins along the passage (+3 ATP each!)
+            [52, 86, 128, 162, 198, 232].forEach((cx, i) => {
+                const cid = `co_coin_${i + 1}`;
+                if (!s.corrEnts.some(e => e.id === cid)) {
+                    s.corrEnts.push({ id: cid, type: 'coin', x: cx, em: '🪙', name: 'Sewer Coin', active: true });
+                }
+            });
+
+            // 2 Interactive Brass Floor Steam Geysers (+2 Opening Block each!)
+            [102, 190].forEach((gx, i) => {
+                const gid = `co_geyser_${i + 1}`;
+                if (!s.corrEnts.some(e => e.id === gid)) {
+                    s.corrEnts.push({ id: gid, type: 'geyser', x: gx, em: '💨', name: 'Steam Vent', active: true });
+                }
+            });
 
             // Interactive Branching Path Junction Signpost
             if (!s.corrEnts.some(e => e.type === 'fork')) {
@@ -258,7 +277,52 @@
                 return true;
             }
 
+            if (ent.type === 'geyser') {
+                ent.active = false;
+                this.stats.geysersTriggered++;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 2;
+                this.toast('💨 Steam Vent Boost! +2 Opening Block next fight!', '#9fffe9');
+                if (el) el.classList.add('co-looted');
+                try { window.SFX?.play?.('win', 0.45); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+
+            if (ent.type === 'coin') {
+                ent.active = false;
+                this.stats.coinsCollected++;
+                s.atp = (s.atp || 0) + 3;
+                this.toast('🪙 +3 ATP Sewer Coin!', '#ffe27a');
+                if (el) el.remove();
+                try { window.SFX?.play?.('click', 0.55); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+
             return false;
+        },
+
+        collectNearbyCoins() {
+            const s = window.S;
+            if (!s || s.screen !== 'corridor' || !Array.isArray(s.corrEnts)) return 0;
+            const px = typeof charX === 'number' ? charX : 40;
+            let gained = 0;
+            s.corrEnts.forEach(ent => {
+                if (ent.type !== 'coin' || !ent.active) return;
+                if (Math.abs(ent.x - px) <= 6.5) {
+                    ent.active = false;
+                    this.stats.coinsCollected++;
+                    s.atp = (s.atp || 0) + 3;
+                    gained += 3;
+                    const el = document.getElementById('cent-' + ent.id);
+                    if (el) el.remove();
+                }
+            });
+            if (gained > 0) {
+                this.toast(`🪙 +${gained} ATP!`, '#ffe27a');
+                try { window.SFX?.play?.('click', 0.5); } catch (_) {}
+            }
+            return gained;
         },
 
         dressExtraEntities() {
@@ -280,10 +344,16 @@
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
-                    el.innerHTML = `<span class="co-prop-ico">${ent.em}</span><span class="co-prop-lbl">${ent.name}</span>`;
+                    if (ent.type === 'coin') {
+                        el.innerHTML = `<span class="co-coin-orb">${ent.em}</span>`;
+                    } else if (ent.type === 'geyser') {
+                        el.innerHTML = `<span class="co-geyser-puff" aria-hidden="true"></span><span class="co-prop-ico">${ent.em}</span><span class="co-prop-lbl">Steam +2 Blk</span>`;
+                    } else {
+                        el.innerHTML = `<span class="co-prop-ico">${ent.em}</span><span class="co-prop-lbl">${ent.name}</span>`;
+                    }
                     el.onclick = (ev) => {
                         ev.stopPropagation();
                         this.walkOrInteract(ent);
@@ -299,10 +369,7 @@
             } else {
                 const status = document.getElementById('corr-status');
                 if (status) status.textContent = `Walking to ${ent.name}…`;
-                window.charX = Math.max(4, ent.x - 2);
-                window.dispX = window.charX;
-                window.G?.updateCorrPlayerPos?.(0.3);
-                window.G?.checkCorrCollisions?.();
+                window.G?.setCorrPos?.(Math.max(4, ent.x - 2));
             }
         },
 
@@ -339,12 +406,19 @@
                 vp.appendChild(mm);
             }
             const px = Math.max(0, Math.min(100, ((typeof charX === 'number' ? charX : 40) / 300) * 100));
-            const markers = (s.corrEnts || []).filter(e => e.active).map(e => {
+            const markers = (s.corrEnts || []).filter(e => e.active && e.type !== 'coin').map(e => {
                 const pct = Math.max(2, Math.min(98, (e.x / 300) * 100));
                 const ico = e.type === 'enemy' ? (e.tier === 'captain' ? '☠' : '⚔') : e.type === 'door' ? '🚪' : e.em;
-                return `<span class="co-mm-dot is-${e.type}" style="left:${pct}%" title="${e.name} (${Math.round(e.x)}m)">${ico}</span>`;
+                return `<button type="button" class="co-mm-dot is-${e.type}" style="left:${pct}%" title="Walk to ${e.name} (${Math.round(e.x)}m)" onclick="CorridorOverhaul.walkToId('${e.id}')">${ico}</button>`;
             }).join('');
             mm.innerHTML = `<div class="co-mm-track">${markers}<span class="co-mm-hero" style="left:${px}%">🐱</span></div>`;
+        },
+
+        walkToId(id) {
+            const s = window.S;
+            const ent = (s?.corrEnts || []).find(e => e.id === id && e.active);
+            if (!ent) return false;
+            return this.walkOrInteract(ent);
         },
 
         spawnDust() {
@@ -426,6 +500,7 @@
                     const res = origPos.apply(this, args);
                     try {
                         CorridorOverhaul.spawnDust();
+                        CorridorOverhaul.collectNearbyCoins();
                         const heroDot = document.querySelector('#co-minimap .co-mm-hero');
                         if (heroDot && typeof charX === 'number') {
                             heroDot.style.left = Math.max(0, Math.min(100, (charX / 300) * 100)) + '%';
@@ -439,7 +514,7 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);

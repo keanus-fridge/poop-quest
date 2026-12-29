@@ -560,7 +560,8 @@
         { id: 'map_nodes_platinum_cinema', cat: 'modes', icon: '🗺️', name: 'Map SVG, Nodes & Route Brief Platinum Cinema', desc: 'Amethyst-Platinum Sheen Across #map-svg, #map-nodes, #map-route-brief, #map-status & #map-footer-hint', run: () => { MapNodesPlatinumCinema?.pulseMapPlatinum?.(); Epoch27Finale135?.openModal?.(); } },
         { id: 'house_overhaul', cat: 'modes', icon: '🏠', name: 'Starting House Interactive Quest & Stance Overhaul', desc: '4-Step Clear Mission Guide, Live Stats Preview, Room Badges, Pet Companion (+10 ATP), Plunger Practice (+1 Limit) & Hidden Stash (+15 ATP)', run: () => HouseOverhaul?.openOverview?.() },
         { id: 'corridor_overhaul', cat: 'modes', icon: '🗺️', name: 'Corridor Multi-Enemy, Branching Paths & Loot Overhaul', desc: '3 Distinct Sewer Entities, 3 Branches Inside Every Corridor, Gilded Chest / Sovereign Vault / Bidet Fountain / Brass Valve, Ambush & Minimap', run: () => CorridorOverhaul?.openOverview?.() },
-        { id: 'ff_combat_polish', cat: 'modes', icon: '⚔️', name: 'Final Fantasy × Bathroom Cinema Arena & Cut-In Polish', desc: 'Layered Cathedral God-Rays Backdrop Canvas, Porcelain Aegis Shield Dome, Enemy Status Auras & Dark-Anime Diagonal Limit Cut-Ins', run: () => FFCombatPolish?.openOverview?.() }
+        { id: 'ff_combat_polish', cat: 'modes', icon: '⚔️', name: 'Final Fantasy × Bathroom Cinema Arena & Cut-In Polish', desc: 'Layered Cathedral God-Rays Backdrop Canvas, Porcelain Aegis Shield Dome, Enemy Status Auras & Dark-Anime Diagonal Limit Cut-Ins', run: () => FFCombatPolish?.openOverview?.() },
+        { id: 'ff_attack_choreo', cat: 'modes', icon: '💥', name: 'FF × Bathroom Attack Afterimages & Callout Choreography', desc: 'Dark-Anime Hero Dash Afterimage Trails, Floating Skill Callout Banners, Heavy Micro-Shake & Enemy Danger Reticle', run: () => FFAttackChoreo?.openOverview?.() }
     ];
 
     const CommandHub = {

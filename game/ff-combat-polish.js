@@ -221,20 +221,34 @@
             }
         },
 
-        playCutIn({ title = 'PAW-SLAM OVERDRIVE', sub = 'THE ROYAL PLUNGER DECREES YOUR END!', color = '#ffd874', portrait = 'assets/fight_portrait_hero_fight.png' } = {}) {
+        playCutIn({ title = 'PAW-SLAM OVERDRIVE', sub = 'THE ROYAL PLUNGER DECREES YOUR END!', color = '#ffd874', portrait = null, relic = '🪠' } = {}) {
             if (!this._enabled) return false;
             const fight = document.getElementById('s-fight');
             if (!fight) return false;
             this.clearCutIn();
             this.stats.cutins++;
 
+            const tLow = String(title || '').toLowerCase();
+            let art = portrait || 'assets/fight_portrait_hero_fight.png';
+            let badge = relic;
+            if (!portrait) {
+                if (tLow.includes('starfall') || tLow.includes('solara')) { badge = '🌟'; }
+                else if (tLow.includes('genesis') || tLow.includes('bramble')) { badge = '🛡️'; }
+                else if (tLow.includes('thunder') || tLow.includes('volt')) { badge = '⚡'; }
+                else if (tLow.includes('spin') || tLow.includes('pip')) { badge = '🧼'; }
+                else if (tLow.includes('demolition') || tLow.includes('tank')) { badge = '🔧'; }
+                else if (tLow.includes('shadow') || tLow.includes('nyx')) { badge = '🗡️'; }
+                else if (tLow.includes('miasma') || tLow.includes('vex')) { badge = '☣️'; }
+                else if (tLow.includes('wrecking') || tLow.includes('grit')) { badge = '🥊'; }
+            }
+
             const el = document.createElement('div');
             el.className = 'ffp-cutin';
             el.style.setProperty('--ffp-ink', color);
             el.innerHTML =
                 `<div class="ffp-cutin-bg"></div>` +
-                `<div class="ffp-cutin-portrait" style="background-image:url('${portrait}')"></div>` +
-                `<div class="ffp-cutin-copy"><small>✦ SACRED OVERDRIVE ✦</small><strong>${title}</strong><em>${sub}</em></div>`;
+                `<div class="ffp-cutin-portrait" style="background-image:url('${art}')"></div>` +
+                `<div class="ffp-cutin-copy"><small>✦ SACRED OVERDRIVE · ${badge} RELIC ✦</small><strong>${title}</strong><em>${sub}</em></div>`;
             fight.appendChild(el);
             clearTimeout(this._cutinTimer);
             this._cutinTimer = setTimeout(() => this.clearCutIn(), 1650);

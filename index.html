@@ -14326,6 +14326,8 @@
     <script src="game/corridor-overhaul.js"></script>
     <link rel="stylesheet" href="game/ff-combat-polish.css">
     <script src="game/ff-combat-polish.js"></script>
+    <link rel="stylesheet" href="game/ff-attack-choreo.css">
+    <script src="game/ff-attack-choreo.js"></script>
 </head>
 
 <body>
@@ -18403,6 +18405,17 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     G.corridorInteract();
                 }
                 SFX.play?.('click');
+                return true;
+            },
+            setCorrPos(x) {
+                if (S.screen !== 'corridor' || S._leavingRoom) return false;
+                const nx = Math.max(2, Math.min(295, Number(x) || 42));
+                charFacing = nx >= charX ? 1 : -1;
+                charX = nx;
+                dispX = nx;
+                isMoving = false;
+                G.updateCorrPlayerPos(0.3);
+                G.checkCorrCollisions();
                 return true;
             },
             checkCorrCollisions() {

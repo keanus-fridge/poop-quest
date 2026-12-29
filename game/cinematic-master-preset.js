@@ -152,6 +152,7 @@
             this._toggle(window.CombatCrown540DuelCinema, true);
             this._toggle(window.CombatGiga560JubileeCinema, true);
             this._toggle(window.FFCombatPolish, !isCrisp);
+            this._toggle(window.FFAttackChoreo, !isCrisp);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
