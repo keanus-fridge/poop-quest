@@ -85,6 +85,8 @@
             pissedMorphs: 0,
             shatteredBonds: 0,
             thornProcs: 0,
+            plateSaves: 0,
+            predatorTaunts: 0,
             trapsSet: 0,
             trapsTriggered: 0,
             trapFortressProcs: 0,
@@ -319,24 +321,41 @@
                 [HYDRADRAIN_NAME]: {
                     overchain: '🐉 Hydradrain (All 3 Heads): “STOP CHAINING! My triple pipes can’t vent that fast!”',
                     fusion: '🐉 Hydradrain: “A Fused Beast?! Good—three heads eat twice as well!”',
-                    trap: '🐉 Hydradrain: “HISS!! You flipped that blasted porcelain mirror on US?!”'
+                    trap: '🐉 Hydradrain: “HISS!! You flipped that blasted porcelain mirror on US?!”',
+                    predator: '🐉 Hydradrain (All 3 Heads): “Fresh blood! Focus that weakened companion and shatter their bond!”'
                 },
                 [MORVEX_NAME]: {
                     overchain: '🔮 Arch-Plumber Morvex: “Impossible! Your Chain Link shatters my cistern ward!”',
                     fusion: '🔮 Arch-Plumber Morvex: “Polymerization?! Amateur alchemy—my dark drain answers!”',
-                    trap: '🔮 Arch-Plumber Morvex: “Curse that face-down card! My spell rebounds!”'
+                    trap: '🔮 Arch-Plumber Morvex: “Curse that face-down card! My spell rebounds!”',
+                    predator: '🔮 Arch-Plumber Morvex: “Your ally falters! One dark hex and your party collapses!”'
                 },
                 [OBELUSK_NAME]: {
                     overchain: '🗿 Obelusk: “ALERT: OVERCHAIN DETECTED. BRACING IRON PORCELAIN PLATING.”',
                     fusion: '🗿 Obelusk: “FUSION SIGNATURE LOGGED. ESCALATING STEAM OUTPUT.”',
-                    trap: '🗿 Obelusk: “COUNTER-TRAP IMPACT. INTEGRITY HOLD... RECALIBRATING.”'
+                    trap: '🗿 Obelusk: “COUNTER-TRAP IMPACT. INTEGRITY HOLD... RECALIBRATING.”',
+                    predator: '🗿 Obelusk: “WEAK LINK DETECTED. LOCKING PISTON TARGET ON DAMAGED ALLY.”'
                 }
             };
             const line = REACTIONS[name]?.[eventKind] || null;
             if (!line) return null;
             this.stats.bossReactions++;
+            if (eventKind === 'predator') this.stats.predatorTaunts++;
             window.G?.addLog?.(line, 'dmg');
             return line;
+        },
+
+        recommendedPlay(s = window.S) {
+            if (!s) return 'Enter a duel to inspect live tactical advice.';
+            const seals = s._duelSeals?.length || 0;
+            const eq = s._allyEquips || {};
+            const eqCount = (eq.metalClaws ? 1 : 0) + (eq.porcelainPlate ? 1 : 0) + (eq.goldenPlunger ? 1 : 0);
+            if (seals >= 4) return '👑 4/5 SEALS LIT! Cast Millennium Plunger Search or drop your 5th Seal for 9999 OBLITERATION!';
+            if (s._shatteredBond) return '✨ SHATTERED BOND ACTIVE! Cast Sewer Reborn immediately to revive your ally & gain +2 STR!';
+            if (s._enemyMinion && s._enemyMinion.hp > 0) return `🧠 ${s._enemyMinion.name} IS LIVE! Hold Mind Drain Control for ${Math.round(s._enemyMinion.hp * 2)} piercing boss DMG & instant wipe!`;
+            if (eqCount === 2) return '⚔️ 2/3 SACRED EQUIPS ACTIVE! Equip your 3rd gear card to awaken ROYAL ARSENAL RESONANCE (+8 Blk · +1⚡ · +1 STR)!';
+            if (!s._fusedBeast) return '🌀 Cast Polymerization Flush to fuse companions into a relentless end-turn guardian!';
+            return '⛓️ Chain 3–4 Duel actions for Overchain/Max Chain, then drop Card #100 Ultimate Centennial Flush!';
         },
 
         openDuelStatusModal() {
@@ -376,6 +395,7 @@
                 `<div class="dl-grimoire-modal">` +
                 `<div class="dl-grim-seals">${sealRows}</div>` +
                 `<p><strong>Duelist Rank:</strong> ${rank.title} (${rank.score} pts)</p>` +
+                `<p><strong>🎯 Tactical Next Move:</strong> ${this.recommendedPlay(s)}</p>` +
                 `<p><strong>Field Spell:</strong> ${fieldLbl}</p>` +
                 `<p><strong>Armed Traps:</strong> ${traps}</p>` +
                 `<p><strong>Enemy Minion:</strong> ${minionLine}</p>` +
@@ -383,7 +403,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -1704,6 +1724,7 @@
                 `<span class="dl-trophy-chip${sum.stats.fusionsCast > 0 ? ' is-earned' : ''}">🌀 Fusion Alchemist</span>` +
                 `<span class="dl-trophy-chip${sum.stats.trapsTriggered >= 3 ? ' is-earned' : ''}">🪞 Trap Master</span>` +
                 `<span class="dl-trophy-chip${sum.stats.gauntletsCompleted > 0 ? ' is-earned' : ''}">🏆 Gauntlet Champion</span>` +
+                `<span class="dl-trophy-chip${sum.stats.royalArsenalAwakenings > 0 ? ' is-earned' : ''}">⚔️ Royal Arsenal</span>` +
                 `</div>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +
@@ -1840,16 +1861,30 @@
                     const v = this.vital(allyId, s);
                     const prevHp = v ? v.hp : newHp;
                     let adjusted = newHp;
+                    let plateSaved = false;
                     if (s && v && newHp < prevHp && !DuelLegends._rebornLock) {
                         const rawLoss = prevHp - newHp;
                         if (s._allyEquips?.porcelainPlate) {
                             const mitigated = Math.max(1, Math.round(rawLoss * 0.65));
                             adjusted = Math.max(0, prevHp - mitigated);
+                            if (newHp <= 0 && adjusted > 0) plateSaved = true;
                         }
                     }
                     const res = origSet.call(this, allyId, adjusted, s);
                     try {
                         if (s && v && adjusted < prevHp) {
+                            if (plateSaved) {
+                                DuelLegends.stats.plateSaves++;
+                                s.block = (s.block || 0) + 2;
+                                const allyObj = (s.companions || []).find(c => c && c.id === allyId);
+                                const aName = allyObj?.name || 'Companion';
+                                try { window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('hero-sprite-wrap'), '#9fffe9', 8); } catch (_) {}
+                                DuelLegends.showBanner('🛡️ PORCELAIN PLATE SAVE!!', `${aName} survived lethal blow (${adjusted} HP) · +2 Hero Blk!`, 'aqua');
+                                window.G?.addLog?.(`🛡️ PORCELAIN PLATE SAVE! ${aName} survived a fatal strike at ${adjusted} HP (+2 Block)!`, 'blk');
+                            }
+                            if (adjusted > 0 && v.maxHp > 0 && (adjusted / v.maxHp) <= 0.4 && (prevHp / v.maxHp) > 0.4) {
+                                DuelLegends.bossReact('predator');
+                            }
                             if (s._allyEquips?.metalClaws && s.enemy && s.enemy.hp > 0) {
                                 const tDmg = s._allyEquips?.goldenPlunger ? 6 : 3;
                                 DuelLegends.stats.thornProcs++;

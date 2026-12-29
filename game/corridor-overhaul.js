@@ -533,10 +533,11 @@
             const px = typeof charX === 'number' ? charX : 40;
             const isVault = s._coBranch === 'vault';
             const perCoin = isVault ? 4 : 3;
+            const magnetRadius = (s._coLootStreak || 0) >= 3 ? 11 : 6.5;
             let gained = 0;
             s.corrEnts.forEach(ent => {
                 if (ent.type !== 'coin' || !ent.active) return;
-                if (Math.abs(ent.x - px) <= 6.5) {
+                if (Math.abs(ent.x - px) <= magnetRadius) {
                     ent.active = false;
                     this.stats.coinsCollected++;
                     s.atp = (s.atp || 0) + perCoin;
@@ -547,7 +548,7 @@
                 }
             });
             if (gained > 0) {
-                this.toast(`🪙 +${gained} ATP${isVault ? ' (Vault!)' : ''}!`, '#ffe27a');
+                this.toast(`🪙 +${gained} ATP${isVault ? ' (Vault!)' : ''}${magnetRadius > 6.5 ? ' 🧲' : ''}!`, '#ffe27a');
                 try { window.SFX?.play?.('click', 0.5); } catch (_) {}
                 this.renderHUD();
             }
@@ -796,7 +797,7 @@
                 `<p><strong>Branch:</strong> ${branch.icon} ${branch.label} <em>(${branch.desc})</em> · <strong>Rank Tiers:</strong> 35% A · 60% S · 85%/Sweep S+</p>` +
                 `<p><strong>Progress:</strong> Foes ${foesTotal - foesAlive.length}/${foesTotal} · Coins ${coinsGot}/${coins.length} · Loot ${lootGot}/${loot.length}</p>` +
                 `<p><strong>Sweep Bounty:</strong> ${s._coSweepClaimed ? '🏆 CLAIMED (+50 ATP · +1 Potion)' : 'Clear all foes for +50 ATP & +1 Potion!'}</p>` +
-                `<p><strong>Stacked Corridor Buffs:</strong> Opening Block +${s._coOpeningBlock || 0} · Ambush +${s._coAmbushBonus?.dmg || 0} DMG · Valve Weaken: ${s._coValveWeaken ? 'ACTIVE (−15% HP · 2 Vuln)' : 'None'} · Loot Streak: ×${s._coLootStreak || 0}</p>` +
+                `<p><strong>Stacked Corridor Buffs:</strong> Opening Block +${s._coOpeningBlock || 0} · Ambush +${s._coAmbushBonus?.dmg || 0} DMG · Valve Weaken: ${s._coValveWeaken ? 'ACTIVE (−15% HP · 2 Vuln)' : 'None'} · Loot Streak: ×${s._coLootStreak || 0}${(s._coLootStreak || 0) >= 3 ? ' (🧲 Magnet 11m)' : ''}</p>` +
                 `<p style="opacity:.82"><em>Tip: Walk within 26m &amp; click ⚡ Ambush! for +5 DMG/+4 Blk, or click anywhere on the minimap rail to dash!</em></p>` +
                 `<div class="co-report-foes">${foeHtml}</div>${secretHtml}${exitDashHtml}` +
                 `</div>`,

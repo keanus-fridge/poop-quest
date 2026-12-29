@@ -151,6 +151,13 @@
                 s.atp = (s.atp || 0) + 5;
                 this.floatText('★ MAX PREP UNLOCKED! +5 ATP!', '#9fffe0');
             }
+            if (isMaster && !s._hoMasterClaimed) {
+                s._hoMasterClaimed = true;
+                s.atp = (s.atp || 0) + 25;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 4;
+                s.potions = (s.potions || 0) + 1;
+                this.floatText('👑 10/10 HOUSE MASTER! +25 ATP · +4 BLK · +1 POTION!', '#ffe46b');
+            }
             const maxPrepHtml = isMaxPrep ? `<span class="ho-maxprep-badge" title="Completed rituals + 3+ house bonuses (+5 ATP earned!)">★ MAX PREP</span>` : '';
             bar.innerHTML =
                 `<div class="ho-steps">` +
