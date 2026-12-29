@@ -344,10 +344,56 @@ html.user-reduced-motion .ffac-enemy-slash::after,
     100% { opacity: 0; scale: 0.94; }
 }
 
+.ffac-chain-meter {
+    position: absolute;
+    left: 16px;
+    top: 120px;
+    z-index: 17;
+    pointer-events: none;
+    padding: 4px 14px;
+    border-radius: 9px;
+    border: 1.5px solid rgba(255, 218, 120, 0.72);
+    background: linear-gradient(120deg, rgba(16, 12, 26, 0.94), rgba(44, 18, 36, 0.92));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 216, 107, 0.34);
+    transform: skewX(-6deg);
+}
+
+.ffac-chain-meter.is-overdrive {
+    border-color: #ff9c54;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 22px rgba(255, 118, 72, 0.68);
+}
+
+.ffac-chain-meter strong {
+    display: block;
+    font: 900 16px/1 Georgia, serif;
+    letter-spacing: 0.08em;
+    color: #fff6d6;
+    transform: skewX(6deg);
+}
+
+.ffac-chain-meter small {
+    display: block;
+    font: 700 9px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: 0.14em;
+    color: #ffd874;
+    transform: skewX(6deg);
+}
+
+.ffac-chain-meter.ffac-chain-pop {
+    animation: ffacChainPop 0.28s cubic-bezier(0.18, 0.88, 0.32, 1.35);
+}
+
+@keyframes ffacChainPop {
+    0% { scale: 0.84; }
+    60% { scale: 1.12; }
+    100% { scale: 1; }
+}
+
 html.user-reduced-motion .ffac-parry-burst,
 html.user-reduced-motion .ffac-ward-ring,
 html.user-reduced-motion .ffac-ally-flash,
 html.user-reduced-motion .ffac-finisher-stamp,
+html.user-reduced-motion .ffac-chain-meter.ffac-chain-pop,
 html.user-reduced-motion #enemy-sprite-wrap.ffac-targeted {
     animation: none !important;
 }

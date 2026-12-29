@@ -32,7 +32,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -134,6 +134,11 @@
             // Sewer Chronicle Lore Plaque (+15 ATP & -1 Stress!)
             if (!s.corrEnts.some(e => e.id === 'co_lore_1')) {
                 s.corrEnts.push({ id: 'co_lore_1', type: 'lore', x: 94, em: '📜', name: 'Sewer Chronicle Plaque', active: true });
+            }
+
+            // Royal Cistern Pedestal (2-option blessing choice before the Exit Gate!)
+            if (!s.corrEnts.some(e => e.id === 'co_pedestal_1')) {
+                s.corrEnts.push({ id: 'co_pedestal_1', type: 'pedestal', x: 262, em: '🏛️', name: 'Royal Cistern Pedestal', active: true });
             }
 
             // Push Exit Door to far end of 300% corridor so the whole journey feels rich
@@ -392,6 +397,13 @@
                 return true;
             }
 
+            if (ent.type === 'pedestal') {
+                if (typeof window.G?.popShow === 'function') {
+                    return this.openPedestalChoice(ent);
+                }
+                return this.applyPedestalBlessing('blk');
+            }
+
             return false;
         },
 
@@ -443,7 +455,7 @@
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
                     if (ent.type === 'coin') {
@@ -529,7 +541,7 @@
             const foesLeft = foes.filter(e => e.active).length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsGot = coins.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             let pill = document.getElementById('co-progress-pill');
             if (!pill) {
@@ -625,6 +637,45 @@
             setTimeout(() => rip.remove(), 520);
         },
 
+        openPedestalChoice(ent) {
+            if (typeof window.G?.popShow !== 'function') return false;
+            window.G.popShow(
+                '🏛️ Royal Cistern Pedestal — Claim a Blessing',
+                `<div class="co-fork-grid">` +
+                `<button type="button" class="co-fork-card is-vault" onclick="CorridorOverhaul.applyPedestalBlessing('str')">` +
+                `<span class="co-fork-ico">⚔️</span><span class="co-fork-copy"><small>OFFENSIVE OATH</small><strong>Sharpen the Plunger</strong><em>+1 STR for the run &amp; +3 Opening DMG next fight</em></span></button>` +
+                `<button type="button" class="co-fork-card is-alcove" onclick="CorridorOverhaul.applyPedestalBlessing('blk')">` +
+                `<span class="co-fork-ico">🛡️</span><span class="co-fork-copy"><small>DEFENSIVE OATH</small><strong>Porcelain Polish</strong><em>+8 Opening Block &amp; −2 Stress immediately</em></span></button>` +
+                `</div>`,
+                null,
+                'Decide Later'
+            );
+            return true;
+        },
+
+        applyPedestalBlessing(choice) {
+            const s = window.S;
+            if (!s) return false;
+            const ent = (s.corrEnts || []).find(e => e.id === 'co_pedestal_1' && e.active);
+            if (ent) ent.active = false;
+            this.stats.pedestalsUsed++;
+            if (choice === 'str') {
+                s.hero.str = (s.hero.str || 0) + 1;
+                s._coAmbushBonus = { dmg: ((s._coAmbushBonus?.dmg) || 0) + 3, block: (s._coAmbushBonus?.block) || 0 };
+                this.toast('⚔️ Pedestal Oath: +1 STR & +3 Opening DMG!', '#ffbd72');
+            } else {
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 8;
+                s.stress = Math.max(0, (s.stress || 0) - 2);
+                this.toast('🛡️ Pedestal Oath: +8 Opening Block & −2 Stress!', '#9fffe9');
+            }
+            const el = document.getElementById('cent-co_pedestal_1');
+            if (el) el.classList.add('co-looted');
+            try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
+            try { window.SFX?.play?.('win', 0.65); } catch (_) {}
+            this.renderHUD();
+            return true;
+        },
+
         openBranchChoice() {
             if (typeof window.G?.popShow !== 'function') return false;
             const cur = window.S?._coBranch || 'main';
@@ -684,11 +735,13 @@
                 const branch = window.S?._coBranch || 'main';
                 const cw = cv.width, ch = cv.height;
                 ctx.clearRect(0, 0, cw, ch);
-                const palette = branch === 'vault'
-                    ? ['rgba(120,255,152,', 'rgba(255,96,112,']
-                    : branch === 'alcove'
-                        ? ['rgba(130,248,255,', 'rgba(255,228,148,']
-                        : ['rgba(255,214,120,', 'rgba(255,168,84,'];
+                const palette = window.S?._corridorIsBoss
+                    ? ['rgba(255,96,112,', 'rgba(255,216,108,']
+                    : branch === 'vault'
+                        ? ['rgba(120,255,152,', 'rgba(255,96,112,']
+                        : branch === 'alcove'
+                            ? ['rgba(130,248,255,', 'rgba(255,228,148,']
+                            : ['rgba(255,214,120,', 'rgba(255,168,84,'];
                 this._atmoParticles.forEach((p, idx) => {
                     if (!this.reducedMotion()) {
                         p.x = (p.x + p.vx * 0.016 + 1) % 1;
@@ -774,6 +827,8 @@
                             CorridorOverhaul.renderHUD();
                             CorridorOverhaul.ensureAtmoCanvas();
                             CorridorOverhaul.startPatrol();
+                        } else {
+                            CorridorOverhaul.ensureAtmoCanvas();
                         }
                     } catch (_) {}
                     return res;
@@ -813,7 +868,7 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);

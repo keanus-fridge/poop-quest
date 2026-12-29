@@ -49,6 +49,7 @@
                 diningToasted: !!s._hoDiningToasted,
                 atticOpened: !!s._hoAtticOpened,
                 chimeRung: !!s._hoChimeRung,
+                maxPrep: !!s._hoMaxPrepClaimed,
                 practiceLimit: s._hoPracticeLimit || 0,
                 stats: { ...this.stats }
             };
@@ -138,6 +139,13 @@
                 `<span class="ho-step-copy"><strong>${title}</strong><small>${sub}</small></span></button>`;
 
             const nextStep = foods < 1 ? 1 : life < 1 ? 2 : comps < 1 ? 3 : 4;
+            const bonusCnt = this.countHouseBonuses();
+            const isMaxPrep = ready && bonusCnt >= 3;
+            if (isMaxPrep && !s._hoMaxPrepClaimed) {
+                s._hoMaxPrepClaimed = true;
+                s.atp = (s.atp || 0) + 5;
+            }
+            const maxPrepHtml = isMaxPrep ? `<span class="ho-maxprep-badge" title="Completed rituals + 3+ house bonuses (+5 ATP earned!)">★ MAX PREP</span>` : '';
             bar.innerHTML =
                 `<div class="ho-steps">` +
                     stepHtml(nextStep === 1 ? ' is-next' : '', foods >= 1, '🍳', `1. Eat Dishes (${foods}/3)`, 'Adds deck cards · 1st = Turn-1 draw', "G.teleportRoom('kitchen')") +
@@ -152,9 +160,16 @@
                     `<span class="ho-pv-stat">VIT <b>${pv.vit >= 0 ? '+' + pv.vit : pv.vit}</b></span>` +
                     `<span class="ho-pv-stat">INT <b>${pv.int >= 0 ? '+' + pv.int : pv.int}</b></span>` +
                     `<span class="ho-pv-stat">AGI <b>${pv.agi >= 0 ? '+' + pv.agi : pv.agi}</b></span>` +
+                    maxPrepHtml +
                     `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
                 `</div>`;
             return true;
+        },
+
+        countHouseBonuses() {
+            const s = window.S || {};
+            return ['_hoPetted', '_hoPracticed', '_hoRackTested', '_hoChefSampled', '_hoDiningToasted', '_hoStashClaimed', '_hoRackUsed', '_hoNapUsed', '_hoAtticOpened', '_hoChimeRung']
+                .filter(k => !!s[k]).length;
         },
 
         injectRoomBadges() {

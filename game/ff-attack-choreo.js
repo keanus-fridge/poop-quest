@@ -25,7 +25,9 @@
         _calloutTimer: 0,
         _allyTimer: 0,
         _stampTimer: 0,
-        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0 },
+        _chainTimer: 0,
+        _turnChain: 0,
+        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0, maxChain: 0 },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -47,6 +49,8 @@
                 enemySlashLive: !!document.querySelector('#hero-sprite-wrap .ffac-enemy-slash'),
                 parryBurstLive: !!document.querySelector('#hero-sprite-wrap .ffac-parry-burst'),
                 finisherLive: !!document.querySelector('#s-fight .ffac-finisher-stamp'),
+                chainLive: !!document.querySelector('#s-fight .ffac-chain-meter'),
+                turnChain: this._turnChain,
                 afterimageCount: document.querySelectorAll('#s-fight .ffac-afterimage').length,
                 stats: { ...this.stats }
             };
@@ -56,8 +60,36 @@
             clearTimeout(this._calloutTimer);
             clearTimeout(this._allyTimer);
             clearTimeout(this._stampTimer);
+            clearTimeout(this._chainTimer);
             this.setHoverPreview(null);
-            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst, #s-fight .ffac-finisher-stamp').forEach(n => n.remove());
+            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst, #s-fight .ffac-finisher-stamp, #s-fight .ffac-chain-meter').forEach(n => n.remove());
+        },
+
+        bumpChain() {
+            this._turnChain++;
+            if (this._turnChain > this.stats.maxChain) this.stats.maxChain = this._turnChain;
+            if (this._turnChain < 2) return this._turnChain;
+            const arena = document.querySelector('#s-fight .f-arena');
+            if (!arena) return this._turnChain;
+            let el = arena.querySelector('.ffac-chain-meter');
+            if (!el) {
+                el = document.createElement('div');
+                el.className = 'ffac-chain-meter';
+                el.setAttribute('aria-live', 'polite');
+                arena.appendChild(el);
+            }
+            const n = this._turnChain;
+            const rank = n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
+            el.classList.toggle('is-overdrive', n >= 3);
+            el.innerHTML = `<strong>${n} HIT${n >= 4 ? '!!!' : n === 3 ? '!!' : '!'}</strong><small>${rank}</small>`;
+            if (!this.reducedMotion()) {
+                el.classList.remove('ffac-chain-pop');
+                void el.offsetWidth;
+                el.classList.add('ffac-chain-pop');
+            }
+            clearTimeout(this._chainTimer);
+            this._chainTimer = setTimeout(() => el.remove(), 2200);
+            return n;
         },
 
         triggerFinisherStamp(label = 'FINISH!!', sub = 'THRONE CLAIMED!', color = '#ffd874') {
@@ -250,6 +282,7 @@
                 this.stats.guards++;
                 if (card.type === 'block') this.spawnImpactFx('block', color);
             }
+            this.bumpChain();
 
             // Floating FF × Bathroom Skill Callout Banner
             arena.querySelectorAll('.ffac-callout').forEach(n => n.remove());
@@ -306,7 +339,11 @@
                 if (typeof orig !== 'function') return;
                 window.G[fn] = function (...args) {
                     const res = orig.apply(this, args);
-                    try { FFAttackChoreo.syncDangerReticle(); } catch (_) {}
+                    try {
+                        FFAttackChoreo._turnChain = 0;
+                        document.querySelectorAll('#s-fight .ffac-chain-meter').forEach(n => n.remove());
+                        FFAttackChoreo.syncDangerReticle();
+                    } catch (_) {}
                     return res;
                 };
             });
