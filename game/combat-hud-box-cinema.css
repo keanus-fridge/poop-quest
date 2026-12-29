@@ -1,0 +1,41 @@
+/* Wave DIII (503!) — Combat HUD Labels, Settings & Hero Box Cinema (zero-shift!) */
+
+html.chbc-enhanced #s-fight .hud-lbl {
+    color: #a6ebff;
+    text-shadow: 0 0 8px rgba(166, 235, 255, 0.3);
+}
+
+html.chbc-enhanced #s-fight .combat-settings-btn {
+    border-color: rgba(255, 158, 74, 0.56);
+    box-shadow: 0 0 12px rgba(23, 64, 84, 0.4);
+}
+
+html.chbc-enhanced #s-fight #victory-loot {
+    border-color: rgba(255, 158, 74, 0.42);
+}
+
+html.chbc-enhanced #s-fight #hero-box {
+    border-color: rgba(166, 235, 255, 0.36);
+    box-shadow: 0 0 14px rgba(12, 36, 48, 0.36);
+}
+
+html.chbc-enhanced.chbc-pulse #s-fight .combat-settings-btn,
+html.chbc-enhanced.chbc-pulse #s-fight #hero-box {
+    animation: chbcAmberFlare 0.46s ease-out both;
+}
+
+@keyframes chbcAmberFlare {
+    0% {
+        border-color: rgba(255, 158, 74, 0.94);
+        box-shadow: 0 0 22px rgba(255, 158, 74, 0.56);
+    }
+    100% {
+        border-color: rgba(166, 235, 255, 0.36);
+        box-shadow: 0 0 14px rgba(12, 36, 48, 0.36);
+    }
+}
+
+html.user-reduced-motion.chbc-enhanced.chbc-pulse #s-fight .combat-settings-btn,
+html.user-reduced-motion.chbc-enhanced.chbc-pulse #s-fight #hero-box {
+    animation: none !important;
+}

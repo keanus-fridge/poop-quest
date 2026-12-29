@@ -1,0 +1,39 @@
+/* Wave DII (502!) — Fame Wrap, Statue & Museum Count Glow Cinema (zero-shift!) */
+
+html.frwc-enhanced #s-fame #fame-wrap {
+    box-shadow: 0 0 22px rgba(12, 36, 48, 0.42);
+}
+
+html.frwc-enhanced #s-fame #fame-statue {
+    filter: drop-shadow(0 0 12px rgba(255, 158, 74, 0.28));
+}
+
+html.frwc-enhanced #s-fame #fame-museum {
+    border-color: rgba(166, 235, 255, 0.42);
+}
+
+html.frwc-enhanced #s-fame #fame-count {
+    color: #ff9e4a;
+    text-shadow: 0 0 10px rgba(255, 158, 74, 0.36);
+}
+
+html.frwc-enhanced.frwc-pulse #s-fame #fame-statue,
+html.frwc-enhanced.frwc-pulse #s-fame #fame-count {
+    animation: frwcTangerineGlow 0.46s ease-out both;
+}
+
+@keyframes frwcTangerineGlow {
+    0% {
+        filter: drop-shadow(0 0 22px rgba(255, 158, 74, 0.68));
+        text-shadow: 0 0 20px rgba(166, 235, 255, 0.72);
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(255, 158, 74, 0.28));
+        text-shadow: 0 0 10px rgba(255, 158, 74, 0.36);
+    }
+}
+
+html.user-reduced-motion.frwc-enhanced.frwc-pulse #s-fame #fame-statue,
+html.user-reduced-motion.frwc-enhanced.frwc-pulse #s-fame #fame-count {
+    animation: none !important;
+}
