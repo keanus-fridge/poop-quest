@@ -358,6 +358,19 @@
                 stash.onclick = (e) => { e.stopPropagation(); this.claimStash(); };
                 scene.insertBefore(stash, anchor);
             }
+
+            // 4. Clickable Floor-Bonus Beacon (shows remaining Upstairs bonuses!)
+            const upRem = ['_hoRackUsed', '_hoNapUsed', '_hoAtticOpened', '_hoChimeRung'].filter(k => !s[k]).length;
+            const beacon = document.createElement('button');
+            beacon.type = 'button';
+            beacon.id = 'ho-floor-beacon';
+            beacon.className = 'ho-prop ho-floor-beacon' + (floor === 0 && upRem === 0 ? ' is-used' : '');
+            beacon.style.left = '11%';
+            beacon.style.top = '91%';
+            beacon.textContent = floor === 0 ? (upRem > 0 ? `⬆ Upstairs: ${upRem} ✨` : '⬆ Upstairs ✓') : '⬇ Ground Floor';
+            beacon.title = floor === 0 ? 'Switch to Upstairs Floor 1' : 'Return to Ground Floor';
+            beacon.onclick = (e) => { e.stopPropagation(); window.G?.switchFloor?.(); };
+            scene.insertBefore(beacon, anchor);
         },
 
         petCompanion() {

@@ -32,7 +32,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -144,6 +144,11 @@
             // Cathedral Brass Lantern (illuminates the hall + grants +10 ATP & +2 Block!)
             if (!s.corrEnts.some(e => e.id === 'co_lantern_1')) {
                 s.corrEnts.push({ id: 'co_lantern_1', type: 'lantern', x: 78, em: '🏮', name: 'Cathedral Brass Lantern', active: true });
+            }
+
+            // Phantom Sewer Peddler (mid-corridor 3-option field deals to spend ATP coins!)
+            if (!s.corrEnts.some(e => e.id === 'co_peddler_1')) {
+                s.corrEnts.push({ id: 'co_peddler_1', type: 'peddler', x: 196, em: '🧙', name: 'Phantom Sewer Peddler', active: true });
             }
 
             // Push Exit Door to far end of 300% corridor so the whole journey feels rich
@@ -422,6 +427,13 @@
                 return true;
             }
 
+            if (ent.type === 'peddler') {
+                if (typeof window.G?.popShow === 'function') {
+                    return this.openPeddlerChoice(ent);
+                }
+                return this.buyPeddlerDeal('lint');
+            }
+
             return false;
         },
 
@@ -473,7 +485,7 @@
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
                     if (ent.type === 'coin') {
@@ -559,7 +571,7 @@
             const foesLeft = foes.filter(e => e.active).length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsGot = coins.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             let pill = document.getElementById('co-progress-pill');
             if (!pill) {
@@ -654,6 +666,55 @@
             world.appendChild(rip);
             this.stats.ripples++;
             setTimeout(() => rip.remove(), 520);
+        },
+
+        openPeddlerChoice(ent) {
+            if (typeof window.G?.popShow !== 'function') return false;
+            const atp = Number(window.S?.atp || 0);
+            window.G.popShow(
+                `🧙 Phantom Sewer Peddler (${atp} ATP)`,
+                `<div class="co-fork-grid">` +
+                `<button type="button" class="co-fork-card is-main" onclick="CorridorOverhaul.buyPeddlerDeal('tonic')">` +
+                `<span class="co-fork-ico">🧪</span><span class="co-fork-copy"><small>FIELD DEAL · 20 ATP</small><strong>Gut Tonic</strong><em>+1 Gut Potion &amp; heal +5 HP immediately</em></span></button>` +
+                `<button type="button" class="co-fork-card is-vault" onclick="CorridorOverhaul.buyPeddlerDeal('overclock')">` +
+                `<span class="co-fork-ico">⚡</span><span class="co-fork-copy"><small>FIELD DEAL · 25 ATP</small><strong>Overclock Plunger</strong><em>+1 Opening Limit Charge &amp; +6 Opening Block</em></span></button>` +
+                `<button type="button" class="co-fork-card is-alcove" onclick="CorridorOverhaul.buyPeddlerDeal('lint')">` +
+                `<span class="co-fork-ico">🎲</span><span class="co-fork-copy"><small>HOUSE SPECIAL · FREE</small><strong>Mystery Pocket Lint</strong><em>+12 ATP &amp; −1 Stress (zero risk!)</em></span></button>` +
+                `</div>`,
+                null,
+                'Pass'
+            );
+            return true;
+        },
+
+        buyPeddlerDeal(dealId) {
+            const s = window.S;
+            if (!s) return false;
+            if (dealId === 'tonic' && (s.atp || 0) >= 20) {
+                s.atp -= 20;
+                s.potions = (s.potions || 0) + 1;
+                s.hero.hp = Math.min(s.hero.maxHp || 15, (s.hero.hp || 15) + 5);
+                this.toast('🧪 Gut Tonic! +1 Potion & +5 HP!', '#8cffd8');
+            } else if (dealId === 'overclock' && (s.atp || 0) >= 25) {
+                s.atp -= 25;
+                s._hoPracticeLimit = (s._hoPracticeLimit || 0) + 1;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 6;
+                this.toast('⚡ Overclock Plunger! +1 Limit & +6 Block!', '#ffd874');
+            } else {
+                s.atp = (s.atp || 0) + 12;
+                s.stress = Math.max(0, (s.stress || 0) - 1);
+                this.toast('🎲 Mystery Lint! +12 ATP & −1 Stress!', '#9fffe9');
+            }
+            const ent = (s.corrEnts || []).find(e => e.id === 'co_peddler_1' && e.active);
+            if (ent) ent.active = false;
+            this.stats.peddlerDeals++;
+            const el = document.getElementById('cent-co_peddler_1');
+            if (el) el.classList.add('co-looted');
+            try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
+            try { window.SFX?.play?.('win', 0.6); } catch (_) {}
+            this.sayAllyQuip('“Pleasure doing shady plumbing business with you.”');
+            this.renderHUD();
+            return true;
         },
 
         openPedestalChoice(ent) {
@@ -895,7 +956,7 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);

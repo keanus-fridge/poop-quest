@@ -409,9 +409,24 @@ html.user-reduced-motion .ffac-enemy-slash::after,
     100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 40px)), calc(-50% + var(--sy, -40px))) scale(0.2); }
 }
 
+.ffac-impact-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 19;
+    background: radial-gradient(circle at 68% 52%, rgba(255, 250, 224, 0.34), var(--ffac-ink, #ffd874) 24%, transparent 62%);
+    animation: ffacImpactFlash 0.17s ease-out forwards;
+}
+
+@keyframes ffacImpactFlash {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
 html.user-reduced-motion .ffac-parry-burst,
 html.user-reduced-motion .ffac-ward-ring,
 html.user-reduced-motion .ffac-spark,
+html.user-reduced-motion .ffac-impact-flash,
 html.user-reduced-motion .ffac-ally-flash,
 html.user-reduced-motion .ffac-finisher-stamp,
 html.user-reduced-motion .ffac-chain-meter.ffac-chain-pop,

@@ -96,6 +96,23 @@
     box-shadow: 0 0 28px rgba(116, 240, 176, 0.22), inset 0 0 0 1.5px rgba(255, 220, 120, 0.42);
 }
 
+.ho-floor-beacon {
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 218, 120, 0.68) !important;
+    background: rgba(14, 20, 28, 0.94) !important;
+    color: #ffe8a4;
+    font: 700 9.5px/1.2 "Segoe UI", sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.ho-floor-beacon:hover {
+    border-color: #9fffe9 !important;
+    color: #fffdf5;
+    transform: translate(-50%, -50%) translateY(-2px);
+}
+
 .ho-chef-ico {
     font-size: 24px;
     line-height: 1;

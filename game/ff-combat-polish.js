@@ -70,6 +70,7 @@
                 shieldActive: !!document.querySelector('#s-fight .ffp-shield-dome.is-on'),
                 limitReady: !!document.querySelector('#s-fight .ffp-limit-ready'),
                 lowHp: !!document.getElementById('s-fight')?.classList.contains('ffp-low-hp'),
+                duoBond: !!document.getElementById('s-fight')?.classList.contains('ffp-duo-bond'),
                 epithet: document.getElementById('ffp-foe-epithet')?.textContent || '',
                 cutinActive: !!document.querySelector('#s-fight .ffp-cutin'),
                 threatLive: !!document.querySelector('#s-fight .ffp-threat-strip'),
@@ -272,6 +273,7 @@
                 const mhp = Math.max(1, Number(window.S?.hero?.maxHp ?? 15));
                 fightEl.classList.toggle('ffp-low-hp', hp > 0 && (hp / mhp) <= 0.35);
                 fightEl.classList.toggle('ffp-energy-full', Number(window.S?.energy ?? 0) >= 3);
+                fightEl.classList.toggle('ffp-duo-bond', (window.S?.companions || []).length >= 2);
             }
             const intentTxt = (document.getElementById('en-intent')?.textContent || '').trim();
             if (intentTxt && /1[4-9]|[2-9]\d|×\s*[234]|FURY|THRONEFALL|BURST|FAULTLINE/i.test(intentTxt)) {

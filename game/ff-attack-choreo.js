@@ -27,7 +27,7 @@
         _stampTimer: 0,
         _chainTimer: 0,
         _turnChain: 0,
-        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, sparks: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0, maxChain: 0 },
+        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, sparks: 0, heavyFlashes: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0, finishers: 0, maxChain: 0 },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -62,7 +62,21 @@
             clearTimeout(this._stampTimer);
             clearTimeout(this._chainTimer);
             this.setHoverPreview(null);
-            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-spark, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst, #s-fight .ffac-finisher-stamp, #s-fight .ffac-chain-meter').forEach(n => n.remove());
+            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-spark, #s-fight .ffac-impact-flash, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst, #s-fight .ffac-finisher-stamp, #s-fight .ffac-chain-meter').forEach(n => n.remove());
+        },
+
+        spawnHeavyFlash(color = '#ffd874') {
+            if (!this._enabled || this.reducedMotion()) return false;
+            const arena = document.querySelector('#s-fight .f-arena');
+            if (!arena) return false;
+            const fl = document.createElement('span');
+            fl.className = 'ffac-impact-flash';
+            fl.setAttribute('aria-hidden', 'true');
+            fl.style.setProperty('--ffac-ink', color);
+            arena.appendChild(fl);
+            this.stats.heavyFlashes++;
+            setTimeout(() => fl.remove(), 180);
+            return true;
         },
 
         spawnImpactSparks(wrap, color = '#ffd874', count = 6) {
@@ -309,6 +323,7 @@
                     arena.classList.add('ffac-shake');
                     setTimeout(() => arena.classList.remove('ffac-shake'), 220);
                 }
+                if ((card.val || 0) >= 12) this.spawnHeavyFlash(color);
             } else {
                 this.stats.guards++;
                 if (card.type === 'block') this.spawnImpactFx('block', color);
