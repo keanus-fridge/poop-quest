@@ -22,6 +22,9 @@
         ctx: null,
         rays: null,
         raf: 0,
+        _lastDraw: 0,
+        _observer: null,
+        _resizeBound: false,
         particles: [],
         stats: { frames: 0, activeParticles: 0 },
 
@@ -113,8 +116,19 @@
             }
 
             this._resize();
-            if (this.enabled && !this._reduced() && !this.raf) this._loop();
+            this._syncLoop();
             return true;
+        },
+
+        _syncLoop() {
+            const active = !!document.getElementById('s-fight')?.classList?.contains('active');
+            const turbo = !!window.PerfTurbo?.isTurboActive?.();
+            if (this.enabled && !this._reduced() && active && !turbo) {
+                if (!this.raf) this.raf = requestAnimationFrame((ts) => this._loop(ts));
+            } else if (this.raf) {
+                cancelAnimationFrame(this.raf);
+                this.raf = 0;
+            }
         },
 
         pulseBurst() {
@@ -136,22 +150,24 @@
             return true;
         },
 
-        _loop() {
-            if (!this.enabled || this._reduced() || !this.canvas || !this.ctx) {
-                this.raf = 0;
-                return;
-            }
-            const fightActive = document.getElementById('s-fight')?.classList?.contains('active');
-            if (fightActive) {
-                this._resize();
+        _loop(ts) {
+            this.raf = 0;
+            if (!this.enabled || this._reduced() || !this.canvas || !this.ctx) return;
+            if (!document.getElementById('s-fight')?.classList?.contains('active')) return;
+            if (window.PerfTurbo?.isTurboActive?.()) return;
+            const now = ts || performance.now();
+            if (now - this._lastDraw >= 33) {
+                const dt = Math.min(0.06, this._lastDraw ? (now - this._lastDraw) / 1000 : 0.033);
+                const step = dt * 60;
+                this._lastDraw = now;
                 const w = this.canvas.width;
                 const h = this.canvas.height;
                 const ctx = this.ctx;
                 ctx.clearRect(0, 0, w, h);
                 for (let i = 0; i < this.particles.length; i++) {
                     const p = this.particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
+                    p.x += p.vx * step;
+                    p.y += p.vy * step;
                     if (p.y < -0.05) { p.y = 1.04; p.x = Math.random(); }
                     if (p.x < -0.05) p.x = 1.04;
                     if (p.x > 1.05) p.x = -0.04;
@@ -164,15 +180,30 @@
                 ctx.globalAlpha = 1;
                 this.stats.frames++;
             }
-            this.raf = requestAnimationFrame(() => this._loop());
+            this.raf = requestAnimationFrame((next) => this._loop(next));
+        },
+
+        boot() {
+            this.ensureLayer();
+            const fight = document.getElementById('s-fight');
+            if (fight && !this._observer) {
+                this._observer = new MutationObserver(() => this.ensureLayer());
+                this._observer.observe(fight, { attributes: true, attributeFilter: ['class'] });
+            }
+            if (!this._resizeBound) {
+                this._resizeBound = true;
+                window.addEventListener('resize', () => {
+                    if (document.getElementById('s-fight')?.classList?.contains('active')) this._resize();
+                }, { passive: true });
+            }
         }
     };
 
     window.ArenaAtmosphere = ArenaAtmosphere;
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => ArenaAtmosphere.ensureLayer(), { once: true });
+        document.addEventListener('DOMContentLoaded', () => ArenaAtmosphere.boot(), { once: true });
     } else {
-        setTimeout(() => ArenaAtmosphere.ensureLayer(), 60);
+        setTimeout(() => ArenaAtmosphere.boot(), 60);
     }
 })();

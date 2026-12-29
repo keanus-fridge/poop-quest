@@ -26,6 +26,8 @@
     const TitleCorridorCinema = {
         _enabled: true,
         _raf: 0,
+        _lastDraw: 0,
+        _cache: {},
         _titleObs: null,
         _corrObs: null,
         _titleMotes: makeMotes(TITLE_MOTES, 5),
@@ -74,11 +76,16 @@
             }
             const ctx = cv.getContext('2d');
             if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            return ctx ? { ctx, w, h } : null;
+            if (!ctx) return null;
+            const pack = { ctx, w, h, cv };
+            this._cache[cv.id] = pack;
+            return pack;
         },
 
-        _draw(cv, host, motes, ts, palette) {
-            const pack = this._sizeCanvas(cv, host);
+        _draw(cv, host, motes, ts, palette, forceSize = false) {
+            const pack = (!forceSize && cv && this._cache[cv.id]?.cv === cv)
+                ? this._cache[cv.id]
+                : this._sizeCanvas(cv, host);
             if (!pack) return;
             const { ctx, w, h } = pack;
             ctx.clearRect(0, 0, w, h);
@@ -118,7 +125,8 @@
                 title,
                 this._titleMotes,
                 1000,
-                { warm: '255, 214, 128', cool: '132, 224, 255' }
+                { warm: '255, 214, 128', cool: '132, 224, 255' },
+                true
             );
             this._syncLoop();
             return layer;
@@ -145,7 +153,8 @@
                 vp,
                 this._corrMotes,
                 1000,
-                { warm: '248, 208, 126', cool: '98, 238, 208' }
+                { warm: '248, 208, 126', cool: '98, 238, 208' },
+                true
             );
             this._syncLoop();
             return layer;
@@ -175,10 +184,10 @@
             return true;
         },
 
-        _step(motes) {
+        _step(motes, step = 1) {
             for (const m of motes) {
-                m.x += m.vx * 0.16;
-                m.y += m.vy * 0.16;
+                m.x += m.vx * 0.16 * step;
+                m.y += m.vy * 0.16 * step;
                 if (m.y < -0.04) { m.y = 1.04; m.x = Math.random(); }
                 if (m.y > 1.04) { m.y = -0.04; m.x = Math.random(); }
                 if (m.x < -0.04) m.x = 1.04;
@@ -190,28 +199,33 @@
             this._raf = 0;
             if (!this._enabled || this.reducedMotion()) return;
             const onTitle = this._isActive('s-title');
-            const onCorr = this._isActive('s-corridor');
+            const onCorr = this._isActive('s-corridor') && !window.PerfTurbo?.isTurboActive?.();
             if (!onTitle && !onCorr) return;
-
-            if (onTitle) {
-                this._step(this._titleMotes);
-                this._draw(
-                    document.getElementById('tcc-title-canvas'),
-                    document.getElementById('s-title'),
-                    this._titleMotes,
-                    ts || 0,
-                    { warm: '255, 214, 128', cool: '132, 224, 255' }
-                );
-            }
-            if (onCorr) {
-                this._step(this._corrMotes);
-                this._draw(
-                    document.getElementById('tcc-corr-canvas'),
-                    document.getElementById('corr-viewport'),
-                    this._corrMotes,
-                    ts || 0,
-                    { warm: '248, 208, 126', cool: '98, 238, 208' }
-                );
+            const now = ts || performance.now();
+            if (now - this._lastDraw >= 33) {
+                const dt = Math.min(0.06, this._lastDraw ? (now - this._lastDraw) / 1000 : 0.033);
+                const step = dt * 60;
+                this._lastDraw = now;
+                if (onTitle) {
+                    this._step(this._titleMotes, step);
+                    this._draw(
+                        document.getElementById('tcc-title-canvas'),
+                        document.getElementById('s-title'),
+                        this._titleMotes,
+                        now,
+                        { warm: '255, 214, 128', cool: '132, 224, 255' }
+                    );
+                }
+                if (onCorr) {
+                    this._step(this._corrMotes, step);
+                    this._draw(
+                        document.getElementById('tcc-corr-canvas'),
+                        document.getElementById('corr-viewport'),
+                        this._corrMotes,
+                        now,
+                        { warm: '248, 208, 126', cool: '98, 238, 208' }
+                    );
+                }
             }
             this._raf = requestAnimationFrame((next) => this._tick(next));
         },

@@ -9,6 +9,7 @@
         _hookedSfx: false,
         _clickBound: false,
         _lastSpike: 0,
+        _lastDraw: 0,
         _raf: 0,
         _observer: null,
         _energy: 0.25,
@@ -87,16 +88,21 @@
             for (let i = 0; i < this._bars.length; i++) {
                 const centerBias = 1 - Math.abs((i / (BAR_COUNT - 1)) * 2 - 1) * 0.55;
                 const wave = 0.45 + 0.55 * Math.abs(Math.sin(t + i * 0.58) * Math.cos(t * 0.7 - i * 0.27));
-                const h = Math.max(2, Math.min(14, Math.round(2 + wave * amp * centerBias * 12)));
-                this._bars[i].style.height = `${h}px`;
+                const s = Math.max(0.14, Math.min(1, (2 + wave * amp * centerBias * 12) / 14));
+                this._bars[i].style.transform = `scaleY(${s.toFixed(3)})`;
             }
         },
 
         _tick(ts) {
             this._raf = 0;
             if (!this._enabled || this.reducedMotion() || !this._isFightVisible()) return;
-            this._energy = Math.max(0.24, this._energy * 0.94);
-            this._render(ts || 0);
+            const now = ts || performance.now();
+            if (now - this._lastDraw >= 33) {
+                const dt = Math.min(0.08, this._lastDraw ? (now - this._lastDraw) / 1000 : 0.033);
+                this._lastDraw = now;
+                this._energy = Math.max(0.24, this._energy * Math.pow(0.94, dt * 60));
+                this._render(now);
+            }
             this._raf = requestAnimationFrame((next) => this._tick(next));
         },
 

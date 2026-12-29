@@ -93,6 +93,10 @@
             if (typeof G === 'undefined' || typeof G.popShow !== 'function') return false;
             const r = await this.auditFrameBudget(220);
             const seal = r.pass ? '✅ SUB-FRAME BUDGET HEALTHY' : '⚠️ HIGH LOAD DETECTED';
+            const pt = window.PerfTurbo?.summary?.() || { mode: 'auto', hardwareAccelerated: true, renderer: 'Unknown', turboActive: false };
+            const gpuStatus = pt.hardwareAccelerated
+                ? `<div class="pg-gpu-status is-hw">✅ GPU Hardware Acceleration ON</div>`
+                : `<div class="pg-gpu-status is-sw">⚠️ Software Renderer Detected — Enable Graphics Acceleration in chrome://settings/system</div>`;
             G.popShow('⚡ Performance Audit & Quality Seal',
                 `<section class="pg-perf-modal">` +
                 `<div class="pg-perf-seal ${r.pass ? 'is-ok' : 'is-warn'}">${seal}</div>` +
@@ -102,8 +106,16 @@
                 `<span><b>${r.p95Ms} ms</b>P95 Frame Time</span>` +
                 `<span><b>${r.domNodes}</b>Active DOM Nodes</span>` +
                 `<span><b>${r.preloaded}/${r.totalCritical}</b>Warmed Sprites</span>` +
-                `<span><b>81 / 81</b>Card Cinema SVGs</span>` +
+                `<span><b>100 / 100</b>Card Cinema SVGs</span>` +
                 `</div>` +
+                `<div class="pg-gpu-strip">` +
+                gpuStatus +
+                `<div class="pg-gpu-renderer">${pt.renderer}${pt.turboActive ? ' · Turbo 60+ Active' : ''}</div>` +
+                `<div class="pg-gpu-btns">` +
+                `<button type="button" class="pg-gpu-btn${pt.mode === 'auto' ? ' is-on' : ''}" onclick="PerfTurbo.applyMode('auto');PerfGuard.openModal();">Auto</button>` +
+                `<button type="button" class="pg-gpu-btn${pt.mode === 'ultra' ? ' is-on' : ''}" onclick="PerfTurbo.applyMode('ultra');PerfGuard.openModal();">⚡ Turbo 60+</button>` +
+                `<button type="button" class="pg-gpu-btn${pt.mode === 'cinema' ? ' is-on' : ''}" onclick="PerfTurbo.applyMode('cinema');PerfGuard.openModal();">🎬 Max Cinema</button>` +
+                `</div></div>` +
                 `<p class="pg-perf-note">All canvas FX engines (ImpactPhysics, Ambiance, CardCinema) auto-pause at 0% CPU when idle and skip gracefully under Reduced Motion.</p>` +
                 `</section>`, null, 'Close Audit');
             SFX.play?.('click');

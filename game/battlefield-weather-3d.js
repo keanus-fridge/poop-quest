@@ -17,6 +17,7 @@
         _enabled: true,
         _preset: 'sakura_storm',
         _raf: 0,
+        _lastDraw: 0,
         _observer: null,
         _canvas: null,
         _ctx: null,
@@ -179,22 +180,28 @@
         _tick(ts) {
             this._raf = 0;
             if (!this._enabled || this.reducedMotion() || !this._isFightVisible()) return;
-            const cfg = PRESETS[this._preset] || PRESETS.sakura_storm;
-            this._resize();
-            for (const p of this._particles) {
-                p.x += (cfg.vx * 0.0018) * p.depth;
-                p.y += (cfg.vy * 0.0032) * p.depth;
-                if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
-                if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
-                if (p.x > 1.05) { p.x = -0.05; p.y = Math.random(); }
-                if (p.x < -0.05) { p.x = 1.05; p.y = Math.random(); }
+            if (window.PerfTurbo?.isTurboActive?.()) return;
+            const now = ts || performance.now();
+            if (now - this._lastDraw >= 33) {
+                const dt = Math.min(0.06, this._lastDraw ? (now - this._lastDraw) / 1000 : 0.033);
+                const step = dt * 60;
+                this._lastDraw = now;
+                const cfg = PRESETS[this._preset] || PRESETS.sakura_storm;
+                for (const p of this._particles) {
+                    p.x += (cfg.vx * 0.0018) * p.depth * step;
+                    p.y += (cfg.vy * 0.0032) * p.depth * step;
+                    if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+                    if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+                    if (p.x > 1.05) { p.x = -0.05; p.y = Math.random(); }
+                    if (p.x < -0.05) { p.x = 1.05; p.y = Math.random(); }
+                }
+                this._drawFrame(now);
             }
-            this._drawFrame(ts || 0);
             this._raf = requestAnimationFrame((next) => this._tick(next));
         },
 
         _syncLoop() {
-            if (this._enabled && !this.reducedMotion() && this._isFightVisible()) {
+            if (this._enabled && !this.reducedMotion() && this._isFightVisible() && !window.PerfTurbo?.isTurboActive?.()) {
                 if (!this._raf) this._raf = requestAnimationFrame((ts) => this._tick(ts));
             } else {
                 this._stopLoop();
@@ -224,6 +231,9 @@
             }
             window.addEventListener('mousemove', (e) => {
                 this._mx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+            }, { passive: true });
+            window.addEventListener('resize', () => {
+                if (this._isFightVisible()) this._resize();
             }, { passive: true });
         }
     };

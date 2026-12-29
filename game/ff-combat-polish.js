@@ -39,7 +39,13 @@
         _hooked: false,
         _enabled: true,
         _canvas: null,
+        _ctx: null,
+        _cw: 0,
+        _ch: 0,
+        _cdpr: 1,
         _raf: 0,
+        _lastDraw: 0,
+        _resizeBound: false,
         _cutinTimer: 0,
         _threatTimer: 0,
         _turnTimer: 0,
@@ -113,6 +119,11 @@
                 arena.prepend(cv);
             }
             this._canvas = cv;
+            this._sizeCanvas();
+            if (!this._resizeBound) {
+                this._resizeBound = true;
+                window.addEventListener('resize', () => this._sizeCanvas(), { passive: true });
+            }
             this.stats.biome = this.resolveBiome();
             this._drawFrame(performance.now());
             if (!this._raf && !this.reducedMotion()) {
@@ -121,7 +132,10 @@
                         this._raf = 0;
                         return;
                     }
-                    this._drawFrame(now);
+                    if (now - this._lastDraw >= 33) {
+                        this._lastDraw = now;
+                        this._drawFrame(now);
+                    }
                     this._raf = requestAnimationFrame(loop);
                 };
                 this._raf = requestAnimationFrame(loop);
@@ -129,7 +143,7 @@
             return cv;
         },
 
-        _drawFrame(now) {
+        _sizeCanvas() {
             const cv = this._canvas;
             if (!cv || !cv.parentElement) return;
             const arena = cv.parentElement;
@@ -137,7 +151,18 @@
             const w = Math.max(320, Math.round((arena.clientWidth || 1200) * dpr));
             const h = Math.max(180, Math.round((arena.clientHeight || 360) * dpr));
             if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-            const ctx = cv.getContext('2d');
+            this._cw = w;
+            this._ch = h;
+            this._cdpr = dpr;
+            this._ctx = cv.getContext('2d');
+        },
+
+        _drawFrame(now) {
+            const cv = this._canvas;
+            if (!cv || !cv.parentElement) return;
+            if (!this._ctx || !this._cw || !this._ch) this._sizeCanvas();
+            const ctx = this._ctx;
+            const w = this._cw, h = this._ch, dpr = this._cdpr;
             if (!ctx) return;
 
             this.stats.bgFrames++;

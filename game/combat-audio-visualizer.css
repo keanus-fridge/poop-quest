@@ -23,10 +23,13 @@
 .cav-bar {
     display: block;
     width: 4px;
-    height: 3px;
+    height: 14px;
     border-radius: 999px 999px 0 0;
     background: linear-gradient(0deg, rgba(112, 92, 180, 0.35), rgba(246, 206, 118, 0.9));
-    transition: height 0.09s ease-out;
+    transform-origin: bottom center;
+    transform: scaleY(0.2);
+    will-change: transform;
+    transition: none;
 }
 
 .cav-bar-strip[data-tint="crimson"] .cav-bar {

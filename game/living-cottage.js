@@ -7,6 +7,7 @@
     const LivingCottage = {
         _enabled: true,
         _raf: 0,
+        _lastDraw: 0,
         _observer: null,
         _motes: [],
         _canvas: null,
@@ -136,18 +137,23 @@
         _tick(ts) {
             this._raf = 0;
             if (!this._enabled || this.reducedMotion() || !this._isHouseVisible()) return;
-            this._resizeCanvas();
-            for (const m of this._motes) {
-                m.x += m.vx * 0.16;
-                m.y += m.vy * 0.16;
-                if (m.y < -0.04) {
-                    m.y = 1.04;
-                    m.x = Math.random();
+            const now = ts || performance.now();
+            if (now - this._lastDraw >= 33) {
+                const dt = Math.min(0.06, this._lastDraw ? (now - this._lastDraw) / 1000 : 0.033);
+                const step = dt * 60;
+                this._lastDraw = now;
+                for (const m of this._motes) {
+                    m.x += m.vx * 0.16 * step;
+                    m.y += m.vy * 0.16 * step;
+                    if (m.y < -0.04) {
+                        m.y = 1.04;
+                        m.x = Math.random();
+                    }
+                    if (m.x < -0.04) m.x = 1.04;
+                    if (m.x > 1.04) m.x = -0.04;
                 }
-                if (m.x < -0.04) m.x = 1.04;
-                if (m.x > 1.04) m.x = -0.04;
+                this._drawFrame(now);
             }
-            this._drawFrame(ts || 0);
             this._raf = requestAnimationFrame((next) => this._tick(next));
         },
 

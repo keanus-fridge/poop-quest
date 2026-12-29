@@ -29,6 +29,10 @@
         _hooked: false,
         _patrolRaf: 0,
         _atmoRaf: 0,
+        _lastAtmoTs: 0,
+        _lastPatrolTs: 0,
+        _worldW: 1440,
+        _resizeBound: false,
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
@@ -1083,7 +1087,7 @@
                     ph: i * 0.9
                 }));
             }
-            const drawFrame = (ts) => {
+            const drawFrame = (ts, stepScale = 1) => {
                 const ctx = cv.getContext('2d');
                 if (!ctx) return;
                 const branch = window.S?._coBranch || 'main';
@@ -1098,8 +1102,8 @@
                             : ['rgba(255,214,120,', 'rgba(255,168,84,'];
                 this._atmoParticles.forEach((p, idx) => {
                     if (!this.reducedMotion()) {
-                        p.x = (p.x + p.vx * 0.016 + 1) % 1;
-                        p.y = (p.y + p.vy * 0.016 + 1) % 1;
+                        p.x = (p.x + p.vx * 0.016 * stepScale + 1) % 1;
+                        p.y = (p.y + p.vy * 0.016 * stepScale + 1) % 1;
                     }
                     const px = p.x * cw;
                     const py = p.y * ch;
@@ -1116,18 +1120,31 @@
                     }
                 });
             };
-            drawFrame(performance.now());
-            if (this.reducedMotion()) {
+            drawFrame(performance.now(), 1);
+            if (!this._resizeBound) {
+                this._resizeBound = true;
+                window.addEventListener('resize', () => {
+                    const world = document.getElementById('corr-world');
+                    if (world) this._worldW = world.clientWidth || 1440;
+                    if (window.S?.screen === 'corridor') this.ensureAtmoCanvas();
+                }, { passive: true });
+            }
+            if (this.reducedMotion() || window.PerfTurbo?.isTurboActive?.()) {
                 this._atmoRaf = 0;
                 return cv;
             }
             if (!this._atmoRaf) {
+                this._lastAtmoTs = performance.now();
                 const loop = (ts) => {
-                    if (!window.S || window.S.screen !== 'corridor' || this.reducedMotion()) {
+                    if (!window.S || window.S.screen !== 'corridor' || this.reducedMotion() || window.PerfTurbo?.isTurboActive?.()) {
                         this._atmoRaf = 0;
                         return;
                     }
-                    drawFrame(ts);
+                    if (ts - this._lastAtmoTs >= 33) {
+                        const dt = Math.min(0.06, (ts - this._lastAtmoTs) / 1000);
+                        this._lastAtmoTs = ts;
+                        drawFrame(ts, dt * 60);
+                    }
                     this._atmoRaf = requestAnimationFrame(loop);
                 };
                 this._atmoRaf = requestAnimationFrame(loop);
@@ -1137,24 +1154,37 @@
 
         startPatrol() {
             if (this._patrolRaf) return;
+            const worldEl = document.getElementById('corr-world');
+            if (worldEl) this._worldW = worldEl.clientWidth || 1440;
             const tick = (now) => {
                 const s = window.S;
                 if (!s || s.screen !== 'corridor' || this.reducedMotion()) {
                     this._patrolRaf = 0;
                     return;
                 }
-                const px = typeof charX === 'number' ? charX : 40;
-                (s.corrEnts || []).forEach((ent, i) => {
-                    if (ent.type !== 'enemy' || !ent.active || s._corridorIsBoss) return;
-                    if (!Number.isFinite(ent.homeX)) ent.homeX = ent.x;
-                    const dist = Math.abs(px - ent.x);
-                    const el = document.getElementById('cent-' + ent.id);
-                    if (el) el.classList.toggle('co-aggro', dist <= 22);
-                    if (dist < 14) return;
-                    const offset = Math.sin(now * 0.0014 + i * 2.1) * 3.2;
-                    ent.x = ent.homeX + offset;
-                    if (el) el.style.left = ent.x + '%';
-                });
+                if (now - this._lastPatrolTs >= 33) {
+                    this._lastPatrolTs = now;
+                    const px = typeof charX === 'number' ? charX : 40;
+                    const ww = this._worldW || 1440;
+                    (s.corrEnts || []).forEach((ent, i) => {
+                        if (ent.type !== 'enemy' || !ent.active || s._corridorIsBoss) return;
+                        if (!Number.isFinite(ent.homeX)) ent.homeX = ent.x;
+                        const dist = Math.abs(px - ent.x);
+                        const el = document.getElementById('cent-' + ent.id);
+                        if (el) el.classList.toggle('co-aggro', dist <= 22);
+                        if (dist < 14) return;
+                        const offset = Math.sin(now * 0.0014 + i * 2.1) * 3.2;
+                        ent.x = ent.homeX + offset;
+                        if (el) {
+                            if (el.dataset.coHomeSet !== '1') {
+                                el.style.left = ent.homeX + '%';
+                                el.dataset.coHomeSet = '1';
+                            }
+                            const dxPx = (offset / 100) * ww;
+                            el.style.transform = `translate3d(${dxPx.toFixed(1)}px, 0, 0)`;
+                        }
+                    });
+                }
                 this._patrolRaf = requestAnimationFrame(tick);
             };
             this._patrolRaf = requestAnimationFrame(tick);
