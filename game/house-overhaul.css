@@ -527,6 +527,12 @@
     50% { opacity: 1; scale: 1.07; }
 }
 
+.ho-duel-btn.is-max-prep {
+    border-color: #ffd86b !important;
+    box-shadow: 0 0 12px rgba(255, 214, 92, 0.56);
+    color: #fff8dc !important;
+}
+
 html.user-reduced-motion .ho-step.is-ready,
 html.user-reduced-motion #s-house #hs-player,
 html.user-reduced-motion #s-house #hs-player.moving,

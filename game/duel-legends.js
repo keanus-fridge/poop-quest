@@ -40,6 +40,7 @@
     const HYDRADRAIN_NAME = 'Hydradrain, Triple-Headed Sewer Dragon';
     const MORVEX_NAME = 'Arch-Plumber Morvex, Dark Cistern Sorcerer';
     const OBELUSK_NAME = 'Obelusk, Iron Porcelain Titan';
+    const GAUNTLET_ORDER = [HYDRADRAIN_NAME, MORVEX_NAME, OBELUSK_NAME];
     const ARCANE_ALLY_IDS = new Set(['star_fox', 'paper_mouse', 'plague_crow', 'phantom_moth', 'storm_owl']);
 
     const DuelLegends = {
@@ -47,6 +48,7 @@
         _bannerTimer: 0,
         _oblitTimer: 0,
         _rebornLock: false,
+        _launchingGauntletBout: false,
         stats: {
             sealsPlayed: 0,
             obliterations: 0,
@@ -72,7 +74,10 @@
             chainLinksTriggered: 0,
             maxChainLink: 0,
             bossReactions: 0,
-            grimoireOpens: 0
+            grimoireOpens: 0,
+            gauntletsStarted: 0,
+            gauntletBoutsCleared: 0,
+            gauntletsCompleted: 0
         },
 
         SEAL_IDS,
@@ -115,6 +120,7 @@
             s._setTraps = [];
             s._duelChain = 0;
             s._duelChain3Paid = false;
+            if (!this._launchingGauntletBout) s._duelGauntlet = null;
             this.clearOverlays();
             this.syncBattleHUD();
         },
@@ -237,6 +243,7 @@
                 setTraps: [...(s?._setTraps || [])],
                 activeField: s?._activeField || null,
                 duelChain: s?._duelChain || 0,
+                gauntlet: s?._duelGauntlet ? { ...s._duelGauntlet } : null,
                 stats: { ...this.stats }
             };
         },
@@ -1011,13 +1018,15 @@
                 trapEl?.remove();
             }
 
-            // B3. Active Field Spell Pill
+            // B3. Active Field Spell Pill (clickable -> Grimoire)
             let fieldEl = document.getElementById('dl-field-badge');
             if (s._activeField) {
                 if (!fieldEl) {
                     fieldEl = document.createElement('div');
                     fieldEl.id = 'dl-field-badge';
                     fieldEl.className = 'dl-field-badge';
+                    fieldEl.title = 'Click to open Live Duel Field Grimoire';
+                    fieldEl.onclick = () => this.openDuelStatusModal();
                     arena.appendChild(fieldEl);
                 }
                 fieldEl.dataset.field = s._activeField;
@@ -1026,6 +1035,22 @@
                     : '🌑 FIELD: SHADOW DRAIN (+4 DMG / +2 PSN / Seals Draw +1)';
             } else {
                 fieldEl?.remove();
+            }
+
+            // B4. 3-Boss Duel Gauntlet Badge
+            let gauntEl = document.getElementById('dl-gauntlet-badge');
+            if (s._duelGauntlet?.active) {
+                if (!gauntEl) {
+                    gauntEl = document.createElement('div');
+                    gauntEl.id = 'dl-gauntlet-badge';
+                    gauntEl.className = 'dl-gauntlet-badge';
+                    gauntEl.title = 'Click to open Live Duel Field Grimoire';
+                    gauntEl.onclick = () => this.openDuelStatusModal();
+                    arena.appendChild(gauntEl);
+                }
+                gauntEl.textContent = `🏆 GAUNTLET BOUT ${s._duelGauntlet.bout}/${s._duelGauntlet.total}`;
+            } else {
+                gauntEl?.remove();
             }
 
             // C. Enemy Companion Minion Sprite (Drain Whelp!)
@@ -1037,7 +1062,7 @@
                     minEl.id = 'dl-enemy-minion';
                     minEl.className = 'dl-enemy-minion';
                     minEl.title = 'Enemy Minion — Your attacks cleave 50% onto it! Click for info.';
-                    minEl.onclick = () => this.showBanner(`🐉 ${s._enemyMinion?.name || 'MINION'}`, `${s._enemyMinion?.hp || 0}/${s._enemyMinion?.maxHp || 24} HP · Slay for +1⚡ & +10 ATP!`, 'crimson');
+                    minEl.onclick = () => this.showBanner(`🐉 ${s._enemyMinion?.name || 'MINION'}`, `${s._enemyMinion?.hp || 0}/${s._enemyMinion?.maxHp || 24} HP · Slay for +1⚡ & +10 ATP · Tip: Mind Drain Control = 2× HP pierce!`, 'crimson');
                     arena.appendChild(minEl);
                 }
                 const pct = Math.max(0, Math.min(100, Math.round((s._enemyMinion.hp / Math.max(1, s._enemyMinion.maxHp)) * 100)));
@@ -1212,6 +1237,61 @@
             return true;
         },
 
+        launchDuelGauntlet() {
+            const s = window.S;
+            if (!s) return false;
+            this.stats.gauntletsStarted++;
+            this._launchingGauntletBout = true;
+            s._duelGauntlet = { active: true, bout: 1, total: GAUNTLET_ORDER.length };
+            const ok = this.launchHydradrainDuel();
+            this._launchingGauntletBout = false;
+            if (!ok) return false;
+            s._duelGauntlet = { active: true, bout: 1, total: GAUNTLET_ORDER.length };
+            this.syncBattleHUD();
+            this.showBanner('🏆 3-BOSS DUEL GAUNTLET — BOUT 1/3!', 'Hydradrain → Morvex → Obelusk!', 'gold', null, 2200);
+            return true;
+        },
+
+        nextGauntletBout() {
+            const s = window.S;
+            const g = s?._duelGauntlet;
+            if (!s || !g || !g.active) return false;
+            this.stats.gauntletBoutsCleared++;
+            s.atp = (s.atp || 0) + 50;
+            if (g.bout >= g.total) {
+                g.active = false;
+                this.stats.gauntletsCompleted++;
+                s.atp = (s.atp || 0) + 150;
+                s._royalSealsEarned = (s._royalSealsEarned || 0) + 2;
+                this.showBanner('👑 SACRED DUELIST GRAND CHAMPION!!', '3/3 GAUNTLET CLEARED · +150 ATP · +2 SEALS!', 'gold', null, 2800);
+                window.G?.addLog?.('👑 SACRED DUELIST GRAND CHAMPION! Cleared the 3-Boss Duel Gauntlet (+150 ATP · +2 Seals)!', 'sys');
+                this.syncBattleHUD();
+                return { completed: true, bout: g.total };
+            }
+            const nextBout = g.bout + 1;
+            s.hero.hp = Math.min(s.hero.maxHp || 20, (s.hero.hp || 15) + 8);
+            s._shatteredBond = false;
+            if (typeof PartySurvival !== 'undefined' && Array.isArray(s.companions)) {
+                s.companions.forEach(c => {
+                    const v = PartySurvival.vital(c.id, s);
+                    if (v && v.ko) {
+                        v.ko = false;
+                        v.hp = Math.max(1, Math.ceil(v.maxHp * 0.5));
+                        c.ko = false;
+                        c.hp = v.hp;
+                    }
+                });
+            }
+            this._launchingGauntletBout = true;
+            const ok = nextBout === 2 ? this.launchMorvexDuel() : this.launchObeluskDuel();
+            this._launchingGauntletBout = false;
+            if (!ok) return false;
+            s._duelGauntlet = { active: true, bout: nextBout, total: GAUNTLET_ORDER.length };
+            this.syncBattleHUD();
+            this.showBanner(`🏆 GAUNTLET BOUT ${nextBout}/${GAUNTLET_ORDER.length}!`, `${GAUNTLET_ORDER[nextBout - 1]} awaits! (+8 HP · +50 ATP)`, 'gold', null, 2200);
+            return { completed: false, bout: nextBout };
+        },
+
         openDuelHub() {
             if (typeof window.G?.popShow !== 'function') return false;
             const sum = this.summary();
@@ -1227,6 +1307,7 @@
                 `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Hydradrain (3-Phase)</button>` +
                 `<button type="button" class="dl-hub-btn is-morvex" onclick="DuelLegends.launchMorvexDuel();">🔮 Morvex (3-Phase)</button>` +
                 `<button type="button" class="dl-hub-btn is-obelusk" onclick="DuelLegends.launchObeluskDuel();">🗿 Obelusk (3-Phase)</button>` +
+                `<button type="button" class="dl-hub-btn is-gauntlet" onclick="DuelLegends.launchDuelGauntlet();">🏆 3-Boss Gauntlet</button>` +
                 `</div></div>`,
                 null,
                 'Close'
@@ -1304,6 +1385,35 @@
                     window.G.endTurn = function (...args) {
                         try { DuelLegends.onEnemyTurnTick(); } catch (_) {}
                         return origEnd.apply(this, args);
+                    };
+                }
+
+                const origDefeated = window.G.enemyDefeated;
+                if (typeof origDefeated === 'function') {
+                    window.G.enemyDefeated = function (...args) {
+                        const res = origDefeated.apply(this, args);
+                        try {
+                            const g = window.S?._duelGauntlet;
+                            if (g?.active) {
+                                if (g.bout >= g.total) {
+                                    DuelLegends.nextGauntletBout();
+                                } else {
+                                    setTimeout(() => {
+                                        const vo = document.getElementById('victory-overlay');
+                                        if (!vo || document.getElementById('dl-next-bout-btn')) return;
+                                        const btn = document.createElement('button');
+                                        btn.type = 'button';
+                                        btn.id = 'dl-next-bout-btn';
+                                        btn.className = 'dl-hub-btn is-gauntlet';
+                                        btn.style.marginTop = '10px';
+                                        btn.textContent = `⚔️ Next Gauntlet Bout (${g.bout + 1}/${g.total})`;
+                                        btn.onclick = () => DuelLegends.nextGauntletBout();
+                                        vo.appendChild(btn);
+                                    }, 180);
+                                }
+                            }
+                        } catch (_) {}
+                        return res;
                     };
                 }
             }

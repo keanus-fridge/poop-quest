@@ -473,8 +473,30 @@
 }
 
 #s-fight.dl-phase3-stage .f-arena {
-    box-shadow: inset 0 0 110px rgba(210, 28, 60, 0.56), inset 0 0 26px rgba(255, 214, 96, 0.34);
+    box-shadow: inset 0 0 110px rgba(200, 32, 48, 0.30), inset 0 0 36px rgba(255, 200, 68, 0.18);
 }
+
+#dl-enemy-minion:hover img {
+    filter: drop-shadow(0 0 18px rgba(255, 86, 98, 0.92)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
+}
+
+.dl-gauntlet-badge {
+    position: absolute;
+    left: 14px;
+    top: 158px;
+    z-index: 21;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #ffd86b;
+    background: linear-gradient(125deg, rgba(108, 22, 38, 0.96), rgba(46, 28, 8, 0.96));
+    color: #fff6d2;
+    font: 900 9.5px/1.15 Georgia, serif;
+    letter-spacing: 0.08em;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 208, 82, 0.45);
+    pointer-events: auto;
+    cursor: pointer;
+}
+.dl-gauntlet-badge:hover { filter: brightness(1.14); }
 
 /* Duel Hub Modal & Compact House Trigger Button */
 .dl-hub-modal {
@@ -520,6 +542,12 @@
     background: linear-gradient(135deg, rgba(16, 48, 88, 0.96), rgba(10, 22, 46, 0.96));
 }
 
+.dl-hub-btn.is-gauntlet {
+    border-color: #ffd86b;
+    background: linear-gradient(135deg, rgba(124, 24, 42, 0.96), rgba(76, 48, 12, 0.96));
+    box-shadow: 0 0 14px rgba(255, 198, 82, 0.36);
+}
+
 /* Active Field Spell Environments */
 .dl-field-badge {
     position: absolute;
@@ -535,8 +563,10 @@
     font: 800 9px/1.2 "Segoe UI", sans-serif;
     letter-spacing: 0.08em;
     white-space: nowrap;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
 }
+.dl-field-badge:hover { filter: brightness(1.14); }
 
 .dl-field-badge[data-field="shadow"] {
     border-color: rgba(198, 142, 255, 0.72);

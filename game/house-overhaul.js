@@ -167,7 +167,7 @@
                     maxPrepHtml +
                     `<button type="button" class="ho-bonus-pill" onclick="HouseOverhaul.openBonusTracker()" title="Interactive house bonuses claimed">${bonusCnt}/10 ✨</button>` +
                     `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
-                    `<button type="button" class="ho-duel-btn" onclick="DuelLegends?.openDuelHub?.()" title="Load 5-Seal Thronexis Pack or Duel 3-Phase Hydradrain!">👑 Duel</button>` +
+                    `<button type="button" class="ho-duel-btn${isMaxPrep ? ' is-max-prep' : ''}" onclick="DuelLegends?.openDuelHub?.()" title="Load 19-Card Centennial Pack (100/100) or Enter the 3-Boss Duel Gauntlet!">👑 Duel</button>` +
                 `</div>`;
             return true;
         },

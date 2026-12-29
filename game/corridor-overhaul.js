@@ -673,7 +673,26 @@
                 const ico = e.type === 'enemy' ? (e.tier === 'captain' ? '☠' : '⚔') : e.type === 'door' ? '🚪' : e.em;
                 return `<button type="button" class="co-mm-dot is-${e.type}" style="left:${pct}%" title="Walk to ${e.name} (${Math.round(e.x)}m)" onclick="CorridorOverhaul.walkToId('${e.id}')">${ico}</button>`;
             }).join('');
-            mm.innerHTML = `<div class="co-mm-track"><span class="co-mm-fill" style="width:${px}%"></span>${markers}<span class="co-mm-hero" style="left:${px}%">🐱</span></div>`;
+            mm.innerHTML = `<div class="co-mm-track" title="Click anywhere on the map bar to dash there!" onclick="CorridorOverhaul.onMinimapClick(event)"><span class="co-mm-fill" style="width:${px}%"></span>${markers}<span class="co-mm-hero" style="left:${px}%">🐱</span></div>`;
+        },
+
+        onMinimapClick(ev) {
+            if (ev?.target?.closest?.('.co-mm-dot')) return false;
+            const track = ev?.currentTarget;
+            if (!track) return false;
+            const r = track.getBoundingClientRect();
+            const pct = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
+            return this.jumpToMinimapPct(pct);
+        },
+
+        jumpToMinimapPct(pct) {
+            const targetX = Math.max(4, Math.min(285, Math.round(Number(pct) * 300)));
+            this.spawnDashTrail();
+            window.G?.setCorrPos?.(targetX);
+            const status = document.getElementById('corr-status');
+            if (status) status.textContent = `Dashing to ${targetX}m…`;
+            this.renderHUD();
+            return true;
         },
 
         computeRank() {
