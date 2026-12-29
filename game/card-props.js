@@ -580,6 +580,24 @@ const CardProps = {
             ink: '#ffe878', tag: 'COUNTER-TRAP · JUDGMENT', sub: 'Negate foe buff, 10 DMG & heal Hero +4 HP!', word: 'NEGATE!',
             motion: 'chop', fx: 'blade', sfx: 'lightning', size: [156, 144],
             svg: `<svg viewBox="0 0 168 152"><path d="M84 18 L84 128" stroke="#ffe878" stroke-width="8" stroke-linecap="round"/><path d="M36 44 L132 44" stroke="#ffe878" stroke-width="7" stroke-linecap="round"/><path d="M36 44 L22 86 L50 86 Z" fill="#ff6888" stroke="#fff8d8" stroke-width="3"/><path d="M132 44 L118 86 L146 86 Z" fill="#7cf0ff" stroke="#fff8d8" stroke-width="3"/><rect x="58" y="122" width="52" height="14" rx="5" fill="#9e6d12" stroke="#ffe878" stroke-width="3"/></svg>`
+        },
+        // 98. Pot of Two-Ply (Draw Spell)
+        spell_pot_of_two_ply: {
+            ink: '#7cffb8', tag: 'SPELL · POT OF TWO-PLY', sub: 'Draw 2 cards, −1 Stress & +1⚡ w/ Fusion or Trap!', word: 'DRAW 2!',
+            motion: 'powerSelf', fx: 'chalice', sfx: 'bubbles', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><ellipse cx="84" cy="40" rx="34" ry="12" fill="#2e7a56" stroke="#ffe478" stroke-width="4"/><path d="M50 40 C38 74 34 114 58 134 L110 134 C134 114 130 74 118 40 Z" fill="#1d6e52" stroke="#7cffb8" stroke-width="4.5"/><path d="M48 64 C24 58 24 98 46 96" fill="none" stroke="#ffd86b" stroke-width="7" stroke-linecap="round"/><path d="M120 64 C144 58 144 98 122 96" fill="none" stroke="#ffd86b" stroke-width="7" stroke-linecap="round"/><circle cx="70" cy="84" r="7" fill="#ffe878"/><circle cx="98" cy="84" r="7" fill="#ffe878"/><path d="M66 108 Q84 122 102 108" fill="none" stroke="#e4fff2" stroke-width="5" stroke-linecap="round"/></svg>`
+        },
+        // 99. Mind Drain Control (Minion Hijack / Block Siphon)
+        spell_change_of_drain: {
+            ink: '#ff78e8', tag: 'SPELL · MIND DRAIN', sub: 'Hijack enemy Minion for 2× HP pierce — or steal 8 Blk!', word: 'HIJACK!',
+            motion: 'arc', fx: 'echoCut', sfx: 'cosmic', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><path d="M84 22 C44 26 16 56 26 92 C44 76 62 72 84 82 Z" fill="#ff78e8" stroke="#fff2ff" stroke-width="3.5"/><path d="M84 22 C124 26 152 56 142 92 C124 76 106 72 84 82 Z" fill="#5ee8ff" stroke="#fff2ff" stroke-width="3.5"/><path d="M84 44 C102 62 110 86 84 124 C58 86 66 62 84 44 Z" fill="#2c1244" stroke="#ffe478" stroke-width="4"/><circle cx="84" cy="78" r="12" fill="#ffe478" stroke="#ff78e8" stroke-width="3"/><circle cx="84" cy="78" r="5" fill="#180828"/></svg>`
+        },
+        // 100. Ultimate Centennial Flush (Card #100 Crown Finisher!)
+        spell_fusion_overdrive: {
+            ink: '#ffe46b', tag: 'CARD #100 · CENTENNIAL FLUSH', sub: 'Ultimate Duel finisher scaling with Seals, Fusion, Field & Equips!', word: '100/100!!',
+            motion: 'meteor', fx: 'dragonFlame', sfx: 'meteor', size: [164, 152],
+            svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="78" r="58" fill="#3a2008" stroke="#ffe46b" stroke-width="5"/><polygon points="84,8 98,42 136,30 116,64 154,78 116,94 136,126 98,114 84,148 70,114 32,126 52,94 14,78 52,64 32,30 70,42" fill="#ffbe38" fill-opacity="0.88" stroke="#fffce0" stroke-width="3"/><circle cx="84" cy="78" r="30" fill="#1e122c" stroke="#ffe46b" stroke-width="4"/><text x="84" y="88" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="27" fill="#fff6c8" stroke="#5a2e04" stroke-width="1">100</text></svg>`
         }
     }
 };

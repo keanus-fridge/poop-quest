@@ -14950,6 +14950,9 @@
             field_abyssal_sewer: { name: 'Shadow Drain Realm', cost: 1, type: 'power', val: 4, sp: 'field_abyssal_sewer', desc: 'FIELD SPELL: +4 DMG on Hero/Fusion strikes, +2 Poison/turn & Seal cards Draw +1!', em: 'FLD' },
             equip_golden_plunger: { name: 'Golden Plunger of Legend', cost: 1, type: 'power', val: 5, sp: 'equip_golden_plunger', desc: 'Equip Allies: +5 End-of-Turn Smash DMG, +1 Limit/turn & 2× Thorn with Metal Claws!', em: 'PLNG' },
             trap_royal_flush_negate: { name: 'Solemn Flush Judgment', cost: 1, type: 'skill', val: 10, sp: 'trap_royal_flush_negate', desc: 'COUNTER-TRAP: Negate enemy Phase/Equip/Fusion buff, deal 10 DMG & heal Hero +4 HP!', em: 'TRAP' },
+            spell_pot_of_two_ply: { name: 'Pot of Two-Ply', cost: 0, type: 'skill', val: 2, sp: 'spell_pot_of_two_ply', desc: 'Draw 2 cards & −1 Stress! If you control a Fused Beast or Face-Down Trap, also gain +1⚡!', em: 'POT' },
+            spell_change_of_drain: { name: 'Mind Drain Control', cost: 1, type: 'skill', val: 8, sp: 'spell_change_of_drain', desc: 'Hijack foe’s Sewer Minion to deal 2× its HP piercing DMG to the boss & wipe it — or steal 8 Block & inflict +2 Weak!', em: 'MIND' },
+            spell_fusion_overdrive: { name: 'Ultimate Centennial Flush', cost: 2, type: 'attack', val: 14, scalesWith: 'str', sp: 'spell_fusion_overdrive', desc: 'CARD #100 CROWN FINISHER! Deal 14 DMG (+6/lit Seal, +8 w/ Fused Beast, +6 w/ Field Spell, +5/Ally Equip)!', em: '100' },
 
         };
         // Explicit atlas coordinates keep art stable when new cards join the deck.
@@ -20165,6 +20168,26 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.playSpriteAnim('hero', 'block');
                         if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.setTrap('solemn_flush');
                         else S.block += cardBlock(4);
+                        break;
+                    }
+                    case 'spell_pot_of_two_ply': {
+                        G.playSpriteAnim('hero', 'heal');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.castPotOfTwoPly();
+                        else G.drawCards(2);
+                        break;
+                    }
+                    case 'spell_change_of_drain': {
+                        G.playSpriteAnim('hero', 'attack');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.castMindDrainControl();
+                        else { S.block += cardBlock(8); }
+                        break;
+                    }
+                    case 'spell_fusion_overdrive': {
+                        G.playSpriteAnim('hero', 'attack');
+                        const bonus = typeof DuelLegends !== 'undefined' ? DuelLegends.calcCentennialFlushBonus(S) : 0;
+                        dmg = def(card.val + (S.hero.str || 0) * 2 + bonus);
+                        G.dealDmg(dmg, card);
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.onCentennialFlushCast(dmg, bonus);
                         break;
                     }
                     case 'croc_chomper': {

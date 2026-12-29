@@ -31,7 +31,10 @@
         'trap_royal_flush_negate',
         'spell_seal_tutor',
         'field_royal_bathhouse',
-        'field_abyssal_sewer'
+        'field_abyssal_sewer',
+        'spell_pot_of_two_ply',
+        'spell_change_of_drain',
+        'spell_fusion_overdrive'
     ];
 
     const HYDRADRAIN_NAME = 'Hydradrain, Triple-Headed Sewer Dragon';
@@ -62,7 +65,10 @@
             trapsSet: 0,
             trapsTriggered: 0,
             sealSearches: 0,
-            fieldSpellsCast: 0
+            fieldSpellsCast: 0,
+            potsDrawn: 0,
+            mindControls: 0,
+            centennialCasts: 0
         },
 
         SEAL_IDS,
@@ -452,6 +458,85 @@
             this.showBanner('🔺 ALL SEALS FOUND!', 'Bonus: +1⚡ & Draw 2!', 'gold');
             this.syncBattleHUD();
             return false;
+        },
+
+        // ── 2d. CENTENNIAL 100/100 SPELLS (POT OF TWO-PLY, MIND DRAIN CONTROL & CARD #100 FINISHER!) ──
+        castPotOfTwoPly() {
+            const s = this.ensureState();
+            if (!s) return { drew: 0, bonusEnergy: 0 };
+            this.stats.potsDrawn++;
+            window.G?.drawCards?.(2);
+            s.stress = Math.max(0, (s.stress || 0) - 1);
+            const bonus = !!(s._fusedBeast || (s._setTraps && s._setTraps.length));
+            if (bonus) s.energy = (s.energy || 0) + 1;
+            this._playChord([329.63, 440, 523.25, 659.25], 0.42, 0.08);
+            this.showBanner(
+                '🏺 POT OF TWO-PLY!',
+                `Draw 2 · −1 Stress${bonus ? ' · +1⚡ BONUS!' : '!'}`,
+                'gold'
+            );
+            window.G?.addLog?.(`🏺 Pot of Two-Ply! Drew 2 cards, −1 Stress${bonus ? ' & +1⚡ bonus' : ''}!`, 'sys');
+            try { window.G?.refreshVitals?.(); } catch (_) {}
+            this.syncBattleHUD();
+            return { drew: 2, bonusEnergy: bonus ? 1 : 0 };
+        },
+
+        castMindDrainControl() {
+            const s = this.ensureState();
+            if (!s) return { hijacked: false, stolenBlock: 0 };
+            this.stats.mindControls++;
+            if (s._enemyMinion && s._enemyMinion.hp > 0) {
+                const name = s._enemyMinion.name || 'Sewer Minion';
+                const dmg = Math.max(2, Math.round(s._enemyMinion.hp * 2));
+                s._enemyMinion = null;
+                s._enemyMinionSlain = true;
+                if (s.enemy) {
+                    s.enemy.hp = Math.max(0, s.enemy.hp - dmg);
+                    window.G?.spawnFloatingText?.('enemy-box', `🧠 -${dmg} MIND DRAIN!`, 'ft-damage');
+                }
+                this._playChord([196, 261.63, 392, 523.25], 0.55, 0.09);
+                this.showBanner('🧠 MIND DRAIN CONTROL!!', `Hijacked ${name} → ${dmg} PIERCE DMG & WIPED!`, 'violet');
+                window.G?.addLog?.(`🧠 Mind Drain Control hijacked ${name} for ${dmg} piercing DMG & wiped it!`, 'dmg');
+                try { window.G?.refreshVitals?.(); } catch (_) {}
+                this.syncBattleHUD();
+                try { this.checkThreePhase(s.enemy); } catch (_) {}
+                return { hijacked: true, dmg, minionName: name };
+            }
+            const steal = Math.min(8, s.enemy?.block || 0);
+            if (s.enemy) {
+                s.enemy.block = Math.max(0, (s.enemy.block || 0) - steal);
+                s.enemy.buffs = s.enemy.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                s.enemy.buffs.weak = (s.enemy.buffs.weak || 0) + 2;
+            }
+            s.block = (s.block || 0) + 8;
+            this._playChord([196, 293.66, 392], 0.4, 0.08);
+            this.showBanner('🧠 MIND DRAIN SIPHON!', `Stole ${steal} Blk · +8 Hero Blk · +2 Weak!`, 'violet');
+            window.G?.addLog?.(`🧠 Mind Drain Control siphoned ${steal} Block, granted +8 Block & +2 Weak!`, 'blk');
+            try { window.G?.refreshVitals?.(); } catch (_) {}
+            this.syncBattleHUD();
+            return { hijacked: false, stolenBlock: steal };
+        },
+
+        calcCentennialFlushBonus(s = window.S) {
+            if (!s) return 0;
+            const seals = (s._duelSeals?.length || 0) * 6;
+            const fused = s._fusedBeast ? 8 : 0;
+            const field = s._activeField ? 6 : 0;
+            const eq = ((s._allyEquips?.metalClaws ? 5 : 0)
+                + (s._allyEquips?.porcelainPlate ? 5 : 0)
+                + (s._allyEquips?.goldenPlunger ? 5 : 0));
+            return seals + fused + field + eq;
+        },
+
+        onCentennialFlushCast(totalDmg, bonus) {
+            this.stats.centennialCasts++;
+            this._playChord([130.81, 196, 261.63, 329.63, 392, 523.25], 0.85, 0.1);
+            try { window.FFAttackChoreo?.triggerSpeedlines?.('#ffe46b'); } catch (_) {}
+            try { window.FFAttackChoreo?.triggerHeavyFlash?.('#ffe46b'); } catch (_) {}
+            this.showBanner('💯 CARD #100 · CENTENNIAL FLUSH!!', `TOTAL ${totalDmg} DMG (+${bonus} DUEL SYNERGY)!`, 'gold', null, 2400);
+            window.G?.addLog?.(`💯 ULTIMATE CENTENNIAL FLUSH (Card #100) deals ${totalDmg} DMG (+${bonus} Duel synergy)!`, 'dmg');
+            this.syncBattleHUD();
+            return true;
         },
 
         castPolymerization() {
@@ -894,7 +979,7 @@
                 }
             });
             try { window.G?.popShow && window.G?.updateHouseSidebar?.(); } catch (_) {}
-            this.showBanner('👑 LEGENDARY DUEL PACK ADDED!', `${added} cards loaded (5 Seals + Equips + Reborn + Fusion)!`, 'gold');
+            this.showBanner('👑 19-CARD CENTENNIAL DUEL PACK!', `${added} cards loaded (100/100 Collection Complete)!`, 'gold');
             return added;
         },
 
@@ -973,11 +1058,12 @@
             window.G.popShow(
                 '👑 Duel of the Sacred Sewer — Legendary Expansion',
                 `<div class="dl-hub-modal">` +
+                `<div style="margin-bottom:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span></div>` +
                 `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
-                `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
-                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast}</p>` +
+                `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, <b>Pot of Two-Ply</b>, <b>Mind Drain Control</b> &amp; <b>Card #100 Ultimate Centennial Flush</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, and set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
+                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · #100 Casts: ${sum.stats.centennialCasts}</p>` +
                 `<div class="dl-hub-actions">` +
-                `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 16-Card Duel Pack</button>` +
+                `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +
                 `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Hydradrain (3-Phase)</button>` +
                 `<button type="button" class="dl-hub-btn is-morvex" onclick="DuelLegends.launchMorvexDuel();">🔮 Morvex (3-Phase)</button>` +
                 `<button type="button" class="dl-hub-btn is-obelusk" onclick="DuelLegends.launchObeluskDuel();">🗿 Obelusk (3-Phase)</button>` +

@@ -544,6 +544,18 @@
 
 .dl-hub-btn:hover { filter: brightness(1.14); }
 
+.dl-centennial-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #ffe46b;
+    background: linear-gradient(120deg, rgba(96, 62, 10, 0.96), rgba(44, 24, 6, 0.96));
+    color: #fff6c8;
+    font: 900 10.5px/1.2 Georgia, serif;
+    letter-spacing: 0.1em;
+    box-shadow: 0 0 14px rgba(255, 228, 107, 0.35);
+}
+
 .ho-duel-btn {
     margin-left: 2px;
     padding: 3px 6px;

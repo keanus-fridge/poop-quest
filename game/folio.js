@@ -216,7 +216,10 @@ Object.assign(Folio,{
             field_royal_bathhouse:'♨️ Field: +2 HP/+3 Blk turn · Traps +4 DMG',
             field_abyssal_sewer:'🌑 Field: +4 DMG/+2 PSN turn · Seals Draw +1',
             equip_golden_plunger:'👑 Allies +5 Smash, +1 Limit & 2× Thorn',
-            trap_royal_flush_negate:'⚖️ Counter-Trap: Negate buff, 10 DMG & +4 HP'
+            trap_royal_flush_negate:'⚖️ Counter-Trap: Negate buff, 10 DMG & +4 HP',
+            spell_pot_of_two_ply:'🏺 Draw 2 · −1 Stress · +1⚡ w/ Fusion or Trap',
+            spell_change_of_drain:S._enemyMinion&&S._enemyMinion.hp>0?'🧠 Hijack Minion → '+(S._enemyMinion.hp*2)+' Pierce DMG!':'🧠 Steal 8 Block · +2 Weak',
+            spell_fusion_overdrive:'💯 Card #100 · +'+(typeof DuelLegends!=='undefined'?DuelLegends.calcCentennialFlushBonus(S):0)+' Bonus DMG'
         };
         let text=facts[cid]||Director.cardBrief(inst,c);
         if(pull&&!text.includes('Draw '+(1+pull)))text+=' · Draw '+pull;

@@ -456,7 +456,13 @@
                 s._coOpeningBlock = (s._coOpeningBlock || 0) + 2;
                 this.spawnDashTrail();
                 const px = typeof charX === 'number' ? charX : 40;
-                window.G?.setCorrPos?.(Math.min(276, px + 32));
+                let nx = Math.min(268, Math.max(px, Number(ent.x) || px) + 32);
+                const nearEnemy = () => (s.corrEnts || []).some(e => e.type === 'enemy' && e.active && Math.abs(e.x - nx) < 16);
+                if (nearEnemy()) {
+                    nx = Math.min(268, nx + 18);
+                    if (nearEnemy()) nx = 164;
+                }
+                window.G?.setCorrPos?.(nx);
                 this.toast('🚀 TURBO DRAIN LAUNCH! +32m · +5 ATP · +2 Block!', '#7cf0ff');
                 if (el) el.classList.add('co-looted');
                 try { window.SFX?.play?.('win', 0.6); } catch (_) {}
@@ -784,7 +790,7 @@
                 `<button type="button" class="co-fork-card is-vault" onclick="CorridorOverhaul.claimDuelShrine('trap')">` +
                 `<span class="co-fork-ico">🪞</span><span class="co-fork-copy"><small>TRAP &amp; EQUIP PACK</small><strong>Mirror Flush + Metal Claws</strong><em>Adds Mirror Flush Force &amp; Metal Claws of the Drain to your deck</em></span></button>` +
                 `<button type="button" class="co-fork-card is-alcove" onclick="CorridorOverhaul.claimDuelShrine('fusion')">` +
-                `<span class="co-fork-ico">🌀</span><span class="co-fork-copy"><small>FUSION ART</small><strong>Polymerization Flush + 15 ATP</strong><em>Adds Polymerization Flush &amp; +15 ATP coins immediately</em></span></button>` +
+                `<span class="co-fork-ico">🌀</span><span class="co-fork-copy"><small>FUSION ART</small><strong>Polymerization + Pot of Two-Ply + 15 ATP</strong><em>Adds Polymerization Flush, Pot of Two-Ply &amp; +15 ATP coins immediately</em></span></button>` +
                 `</div>`,
                 null,
                 'Pass'
@@ -808,9 +814,9 @@
                 s.deck.push(mkInst('trap_mirror_flush'), mkInst('equip_metal_claws'));
                 this.toast('🪞 Added Mirror Flush Force & Metal Claws!', '#ff9ee0');
             } else {
-                if (typeof mkInst === 'function') s.deck.push(mkInst('spell_poly_flush'));
+                if (typeof mkInst === 'function') s.deck.push(mkInst('spell_poly_flush'), mkInst('spell_pot_of_two_ply'));
                 s.atp = (s.atp || 0) + 15;
-                this.toast('🌀 Added Polymerization Flush & +15 ATP!', '#9fffe9');
+                this.toast('🌀 Added Polymerization Flush, Pot of Two-Ply & +15 ATP!', '#9fffe9');
             }
             const el = document.getElementById('cent-co_duel_shrine_1');
             if (el) el.classList.add('co-looted');
