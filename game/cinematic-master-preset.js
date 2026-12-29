@@ -145,6 +145,7 @@
             this._toggle(window.CombatGiga530MonumentCinema, true);
             this._toggle(window.CombatBinary128StageCinema, true);
             this._toggle(window.CombatMode300CrownCinema, true);
+            this._toggle(window.CombatGiga540SolarCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -297,6 +298,8 @@
             this._toggle(window.CorridorHeroOmenCinema, !isCrisp);
             this._toggle(window.MapMode300ConstellationCinema, !isCrisp);
             this._toggle(window.DefeatEmberCrownCinema, !isCrisp);
+            this._toggle(window.TitleGrokVolCinema, !isCrisp);
+            this._toggle(window.HouseScenePlayerCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

@@ -119,6 +119,7 @@
         { id: 'epoch26_wave560_hall', cat: 'progression', icon: '🏆', name: 'Wave 560 & 350/350 QA Monument · 512 (2⁹) Systems', desc: 'Act CXXVII (127 = 2⁷−1!) · 350/350 CONSECUTIVE QA MONUMENT!!, 530th Giga-Wave (531!), 512/520 Systems (8 left!), 296 Modes (4 to 300!) & Copper-Gold PNG', run: () => Epoch26Wave560Hall?.openModal?.() },
         { id: 'epoch26_countdown_516', cat: 'progression', icon: '🔥', name: '516/520 Systems (4 Left!) · 299/300 Modes (1 Left!)', desc: 'Act CXXVIII (128 = 2⁷!) · ONLY 4 TO 520 SYSTEMS & ONLY 1 TO 300 MODES!!, Wave 564, 535 Giga-Waves, 355/355 QA & Cobalt-Gold PNG', run: () => Epoch26Countdown516?.openModal?.() },
         { id: 'vanguard_520_hub', cat: 'progression', icon: '👑', name: '520/520 Crown (100%!) · 302 Modes · 360/360 QA', desc: 'Act CXXIX (129!) · 520 LIVE SYSTEMS CROWNED!!, 300+ MODES (302!), 360/360 FULL-CIRCLE QA, 539/540 Waves (1 left!) & Royal-Plum PNG', run: () => Vanguard520Hub?.openModal?.() },
+        { id: 'epoch26_finale_130', cat: 'progression', icon: '💎', name: '130-Act Jubilee · 26/26 Epochs · 365/365 Full-Year QA', desc: 'Act CXXX (130!) · ALL 26 EPOCHS SEALED (I–XXVI ✓) · 540th GIGA-WAVE (543!) · 365/365 FULL-YEAR QA!! · 524 Systems (305 Modes!) & Crimson-Gold PNG', run: () => Epoch26Finale130?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -533,7 +534,10 @@
         { id: 'combat_binary128_stage_cinema', cat: 'modes', icon: '⚡', name: '2⁷ Binary Stage Intro, Combo & Banner Cinema', desc: 'Zero-Shift Solar-Gold Flare on #fight-intro-title, #fight-intro-sub, #combo-text, #victory-loot & #sphincter-banner', run: () => { CombatBinary128StageCinema?.pulseBinary128Stage?.(); Epoch26Countdown516?.openModal?.(); } },
         { id: 'map_mode300_constellation_cinema', cat: 'modes', icon: '🗺️', name: '300th Mode Map Constellation & Status Cinema', desc: 'Orchid-Gold Sheen Across #map-status, #map-svg, #map-nodes & #map-route-brief', run: () => { MapMode300ConstellationCinema?.pulseMode300Map?.(); Vanguard520Hub?.openModal?.(); } },
         { id: 'defeat_ember_crown_cinema', cat: 'modes', icon: '🔥', name: 'Defeat Ember & House Diet Telemetry Cinema', desc: 'Plum-Gold Sheen Across #defeat-msg, #defeat-stats, #sb-progress-meta & #sb-food/life/comp counts', run: () => { DefeatEmberCrownCinema?.pulseDefeatCrown?.(); Vanguard520Hub?.openModal?.(); } },
-        { id: 'combat_mode300_crown_cinema', cat: 'modes', icon: '👑', name: '300+ Modes Crown Stage Combat Sprites Cinema', desc: 'Zero-Shift Champagne-Gold Flare on #hero-sprite-wrap, #enemy-sprite-wrap, #f-stage-portrait & #ultimate-result', run: () => { CombatMode300CrownCinema?.pulseMode300Combat?.(); Vanguard520Hub?.openModal?.(); } }
+        { id: 'combat_mode300_crown_cinema', cat: 'modes', icon: '👑', name: '300+ Modes Crown Stage Combat Sprites Cinema', desc: 'Zero-Shift Champagne-Gold Flare on #hero-sprite-wrap, #enemy-sprite-wrap, #f-stage-portrait & #ultimate-result', run: () => { CombatMode300CrownCinema?.pulseMode300Combat?.(); Vanguard520Hub?.openModal?.(); } },
+        { id: 'combat_giga540_solar_cinema', cat: 'modes', icon: '🏆', name: '540th-Wave Solar Warp, Ultimate & Homecoming Cinema', desc: 'Zero-Shift Solar-Gold Flare on #fight-warp, #ultimate-cinematic, #ultimate-live & #pq-homecoming-title', run: () => { CombatGiga540SolarCinema?.pulseGiga540Solar?.(); Epoch26Finale130?.openModal?.(); } },
+        { id: 'title_grok_vol_cinema', cat: 'modes', icon: '🎵', name: 'Title Tide Modes, Volume & Royal Seal Cinema', desc: 'Opal-Gold Sheen Across #tide-modes, #grok-vol, #royal-seal-count & #btn-start', run: () => { TitleGrokVolCinema?.pulseTitleVol?.(); Epoch26Finale130?.openModal?.(); } },
+        { id: 'house_scene_player_cinema', cat: 'modes', icon: '🏠', name: 'House Scene, Player Halo & Throne Progress Cinema', desc: 'Crimson-Gold Sheen Across #house-scene, #hs-player, #sb-progress-fill, #sb-progress-grade & #btn-toilet', run: () => { HouseScenePlayerCinema?.pulseHousePlayer?.(); Epoch26Finale130?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -608,7 +612,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 Season III · 520/520 SYSTEMS CROWNED! · 302 Modes [300+!] · 360/360 FULL-CIRCLE QA! · 539/540 Waves!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 Season III · 130-ACT JUBILEE · 26/26 EPOCHS SEALED (I–XXVI ✓) · 543 Waves · 524 Systems · 305 Modes · 365/365 FULL-YEAR QA!)`;
         },
 
         openModal(cat = 'all') {

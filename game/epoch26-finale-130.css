@@ -1,0 +1,231 @@
+/* Wave DLXXII (572!) — 💎 SEASON III ACT CXXX: 130-ACT JUBILEE, 26/26 EPOCHS & 365/365 FULL-YEAR QA */
+
+#game-popover:has(.e26f130-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.e26f130-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #fff9f5;
+}
+
+.e26f130-hero {
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 224, 114, 0.88);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(255, 207, 184, 0.22), transparent 58%),
+        linear-gradient(135deg, rgba(66, 17, 24, 0.97), rgba(12, 3, 5, 0.98));
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.62), 0 0 24px rgba(255, 224, 114, 0.16);
+}
+
+.e26f130-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffcfb8;
+    margin-bottom: 2px;
+}
+
+.e26f130-hero h3 {
+    margin: 0 0 3px;
+    font: 700 17px/1.15 Georgia, serif;
+    color: #fff9f5;
+}
+
+.e26f130-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #fce2d5;
+}
+
+.e26f130-epochs {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1px;
+}
+
+.e26f130-epochs .ep {
+    padding: 2px 1px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 207, 184, 0.54);
+    background: rgba(33, 8, 12, 0.94);
+    color: #ffe072;
+    font: 700 4.9px/1.3 "JetBrains Mono", monospace;
+    white-space: nowrap;
+}
+
+.e26f130-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.e26f130-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 207, 184, 0.44);
+    background: rgba(33, 8, 12, 0.94);
+    text-align: center;
+}
+
+.e26f130-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffe072;
+}
+
+.e26f130-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #ffcfb8;
+}
+
+.e26f130-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.e26f130-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 224, 114, 0.38);
+    background: rgba(20, 5, 8, 0.94);
+}
+
+.e26f130-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffe072;
+}
+
+.e26f130-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.e26f130-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 207, 184, 0.3);
+    background: rgba(66, 17, 24, 0.9);
+    font-size: 10.5px;
+    color: #fff9f5;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.e26f130-domains b {
+    color: #ffe072;
+}
+
+.e26f130-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+.e26f130-pill {
+    padding: 4px 7px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 207, 184, 0.54);
+    background: rgba(66, 17, 24, 0.92);
+    color: #fff9f5;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.e26f130-pill:hover {
+    border-color: #ffe072;
+}
+
+.e26f130-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.e26f130-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 249, 245, 0.95);
+    background: linear-gradient(135deg, #ffcfb8, #ffe072);
+    color: #0c0305;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.e26f130-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 207, 184, 0.52);
+    background: rgba(33, 8, 12, 0.94);
+    color: #ffe072;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.e26f130-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.e26f130-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 207, 184, 0.3);
+    background: rgba(20, 5, 8, 0.9);
+    color: #fff9f5;
+    text-align: left;
+    cursor: pointer;
+}
+
+.e26f130-link:hover {
+    border-color: rgba(255, 224, 114, 0.86);
+    background: rgba(66, 17, 24, 0.94);
+}
+
+.e26f130-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e26f130-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffe072;
+}
+
+.e26f130-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #c99ca0;
+}

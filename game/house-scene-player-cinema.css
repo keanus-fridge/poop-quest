@@ -1,0 +1,43 @@
+/* Wave DLXXI (571!) — House Scene, Player Halo, Progress Bar, Grade & Throne Button Crimson-Gold Cinema (zero-shift!) */
+
+html.h540-enhanced #s-house #house-scene {
+    box-shadow: 0 0 18px rgba(255, 224, 114, 0.2);
+}
+
+html.h540-enhanced #s-house #hs-player {
+    filter: drop-shadow(0 0 12px rgba(255, 207, 184, 0.34));
+}
+
+html.h540-enhanced #s-house #sb-progress-fill {
+    box-shadow: 0 0 12px rgba(255, 224, 114, 0.38);
+}
+
+html.h540-enhanced #s-house #sb-progress-grade {
+    text-shadow: 0 0 10px rgba(255, 207, 184, 0.42);
+}
+
+html.h540-enhanced #s-house #btn-toilet {
+    box-shadow: 0 0 16px rgba(255, 224, 114, 0.3);
+    border-color: rgba(255, 224, 114, 0.68);
+}
+
+html.h540-enhanced.h540-pulse #s-house #hs-player,
+html.h540-enhanced.h540-pulse #s-house #btn-toilet {
+    animation: h540HouseThroneFlare 0.46s ease-out both;
+}
+
+@keyframes h540HouseThroneFlare {
+    0% {
+        filter: drop-shadow(0 0 22px rgba(255, 207, 184, 0.78));
+        box-shadow: 0 0 28px rgba(255, 224, 114, 0.68);
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(255, 207, 184, 0.34));
+        box-shadow: 0 0 16px rgba(255, 224, 114, 0.3);
+    }
+}
+
+html.user-reduced-motion.h540-enhanced.h540-pulse #s-house #hs-player,
+html.user-reduced-motion.h540-enhanced.h540-pulse #s-house #btn-toilet {
+    animation: none !important;
+}

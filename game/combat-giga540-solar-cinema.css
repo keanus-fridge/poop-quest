@@ -1,0 +1,45 @@
+/* Wave DLXIX (569!) — 🏆 540th Giga-Wave! Combat Solar Warp, Ultimate & Homecoming Cinema (zero-shift!) */
+
+html.c540-enhanced #s-fight #fight-warp {
+    box-shadow: 0 0 18px rgba(255, 224, 114, 0.24);
+}
+
+html.c540-enhanced #s-fight #ultimate-cinematic {
+    filter: drop-shadow(0 0 12px rgba(255, 207, 184, 0.26));
+}
+
+html.c540-enhanced #s-fight #ultimate-live {
+    text-shadow: 0 0 12px rgba(255, 224, 114, 0.44);
+}
+
+html.c540-enhanced #s-fight #pq-homecoming-title {
+    text-shadow: 0 0 14px rgba(255, 224, 114, 0.46);
+}
+
+html.c540-enhanced #s-fight #pqh-next {
+    box-shadow: 0 0 14px rgba(255, 207, 184, 0.28);
+    border-color: rgba(255, 224, 114, 0.58);
+}
+
+html.c540-enhanced.c540-pulse #s-fight #ultimate-live,
+html.c540-enhanced.c540-pulse #s-fight #pq-homecoming-title,
+html.c540-enhanced.c540-pulse #s-fight #pqh-next {
+    animation: c540SolarJubileeFlare 0.46s ease-out both;
+}
+
+@keyframes c540SolarJubileeFlare {
+    0% {
+        text-shadow: 0 0 26px rgba(255, 224, 114, 0.88);
+        box-shadow: 0 0 28px rgba(255, 207, 184, 0.7);
+    }
+    100% {
+        text-shadow: 0 0 12px rgba(255, 224, 114, 0.44);
+        box-shadow: 0 0 14px rgba(255, 207, 184, 0.28);
+    }
+}
+
+html.user-reduced-motion.c540-enhanced.c540-pulse #s-fight #ultimate-live,
+html.user-reduced-motion.c540-enhanced.c540-pulse #s-fight #pq-homecoming-title,
+html.user-reduced-motion.c540-enhanced.c540-pulse #s-fight #pqh-next {
+    animation: none !important;
+}
