@@ -1,0 +1,55 @@
+/* Wave DLXXXVI (586!) — Fame Title, Museum Bounty & List Celestial Ice-Periwinkle Cinema (zero-shift!) */
+
+html.f540-enhanced #s-fame #fame-title {
+    color: #ffd859;
+    text-shadow: 0 0 10px rgba(255, 216, 89, 0.36);
+}
+
+html.f540-enhanced #s-fame #fame-museum {
+    border-color: rgba(184, 199, 255, 0.46);
+    box-shadow: 0 0 14px rgba(27, 34, 89, 0.48), 0 0 10px rgba(184, 199, 255, 0.22);
+}
+
+html.f540-enhanced #s-fame #museum-note {
+    color: #b8c7ff;
+    text-shadow: 0 0 8px rgba(184, 199, 255, 0.3);
+}
+
+html.f540-enhanced #s-fame #museum-bounty {
+    border-color: rgba(255, 216, 89, 0.54);
+    box-shadow: 0 0 12px rgba(255, 216, 89, 0.24);
+}
+
+html.f540-enhanced #s-fame #fame-list {
+    border-color: rgba(184, 199, 255, 0.38);
+    box-shadow: 0 0 12px rgba(27, 34, 89, 0.42);
+}
+
+html.f540-enhanced.f540-pulse #s-fame #fame-title,
+html.f540-enhanced.f540-pulse #s-fame #fame-museum,
+html.f540-enhanced.f540-pulse #s-fame #museum-note,
+html.f540-enhanced.f540-pulse #s-fame #museum-bounty,
+html.f540-enhanced.f540-pulse #s-fame #fame-list {
+    animation: f540PeriwinkleFlare 0.46s ease-out both;
+}
+
+@keyframes f540PeriwinkleFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(184, 199, 255, 0.72);
+        border-color: rgba(255, 216, 89, 0.92);
+        text-shadow: 0 0 14px rgba(184, 199, 255, 0.66);
+    }
+    100% {
+        box-shadow: 0 0 12px rgba(184, 199, 255, 0.22);
+        border-color: rgba(184, 199, 255, 0.46);
+        text-shadow: 0 0 8px rgba(184, 199, 255, 0.3);
+    }
+}
+
+html.user-reduced-motion.f540-enhanced.f540-pulse #s-fame #fame-title,
+html.user-reduced-motion.f540-enhanced.f540-pulse #s-fame #fame-museum,
+html.user-reduced-motion.f540-enhanced.f540-pulse #s-fame #museum-note,
+html.user-reduced-motion.f540-enhanced.f540-pulse #s-fame #museum-bounty,
+html.user-reduced-motion.f540-enhanced.f540-pulse #s-fame #fame-list {
+    animation: none !important;
+}
