@@ -668,7 +668,9 @@
                 vp.appendChild(pill);
             }
             pill.classList.toggle('is-s-rank', rank === 'S' || rank === 'S+');
-            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length} · RANK ${rank}` + (s._coLootStreak >= 3 ? ` · 🔥 ×${s._coLootStreak}` : '') + (s._coSweepClaimed ? ' · 🏆 SWEPT!' : '');
+            const finalFoe = foesLeft === 1 && !s._coSweepClaimed;
+            pill.classList.toggle('is-final-foe', finalFoe);
+            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length} · RANK ${rank}` + (s._coLootStreak >= 3 ? ` · 🔥 ×${s._coLootStreak}` : '') + (finalFoe ? ' · ⚡ 1 TO SWEEP!' : '') + (s._coSweepClaimed ? ' · 🏆 SWEPT!' : '');
 
             // 2. Live 0->300% Corridor Minimap Rail
             let mm = document.getElementById('co-minimap');

@@ -695,7 +695,7 @@
             const duelCta = `<button type="button" class="ho-duel-btn is-max-prep" style="margin-top:8px;margin-left:6px" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button>`;
             window.G.popShow(
                 `✨ Starting House Bonus Tracker (${bonusCnt}/10)`,
-                `${masterBanner}<div class="ho-bonus-grid">${rows}</div><div>${groundCta}${upCta}${duelCta}</div>`,
+                `${masterBanner}<div class="ho-bonus-bar" aria-label="House bonuses progress"><i style="width:${Math.min(100, bonusCnt * 10)}%"></i></div><div class="ho-bonus-grid">${rows}</div><div>${groundCta}${upCta}${duelCta}</div>`,
                 null,
                 'Back to House'
             );

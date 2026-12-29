@@ -497,6 +497,17 @@
     cursor: pointer;
 }
 .dl-gauntlet-badge:hover { filter: brightness(1.14); }
+.dl-gauntlet-badge.is-apex {
+    border-color: #ff6e42;
+    background: linear-gradient(125deg, rgba(148, 22, 16, 0.98), rgba(92, 34, 8, 0.98));
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 108, 56, 0.68);
+}
+.dl-preset-btn.is-apex-on {
+    border-color: #ff6e42 !important;
+    background: linear-gradient(135deg, rgba(124, 24, 18, 0.96), rgba(76, 36, 10, 0.96)) !important;
+    color: #fff2d6 !important;
+    box-shadow: 0 0 12px rgba(255, 110, 66, 0.55);
+}
 
 /* Dramatic Phase III Anime Widescreen Cut-In Band */
 .dl-boss-cutin {
@@ -505,7 +516,7 @@
     right: 0;
     top: 18%;
     height: 108px;
-    z-index: 99990;
+    z-index: 99994;
     display: flex;
     align-items: center;
     justify-content: space-between;

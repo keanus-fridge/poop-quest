@@ -365,6 +365,12 @@
     color: #fff6d2;
 }
 
+.co-progress-pill.is-final-foe {
+    border-color: #ff8e54;
+    box-shadow: 0 0 16px rgba(255, 120, 64, 0.48);
+    color: #ffe8d2;
+}
+
 .co-ent-boost .co-prop-ico {
     filter: drop-shadow(0 0 14px rgba(108, 240, 255, 0.85));
 }

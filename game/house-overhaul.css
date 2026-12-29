@@ -533,6 +533,21 @@
     color: #fff8dc !important;
 }
 
+.ho-bonus-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.ho-bonus-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #52f0b8, #ffd86b);
+}
+
 html.user-reduced-motion .ho-step.is-ready,
 html.user-reduced-motion #s-house #hs-player,
 html.user-reduced-motion #s-house #hs-player.moving,

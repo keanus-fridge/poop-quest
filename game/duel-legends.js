@@ -97,7 +97,8 @@
             gauntletBoutsCleared: 0,
             gauntletsCompleted: 0,
             presetsLoaded: 0,
-            bossCutinsPlayed: 0
+            bossCutinsPlayed: 0,
+            apexWins: 0
         },
 
         SEAL_IDS,
@@ -1114,7 +1115,8 @@
                     gauntEl.onclick = () => this.openDuelStatusModal();
                     arena.appendChild(gauntEl);
                 }
-                gauntEl.textContent = `🏆 GAUNTLET BOUT ${s._duelGauntlet.bout}/${s._duelGauntlet.total}`;
+                gauntEl.classList.toggle('is-apex', !!s._duelApexMode);
+                gauntEl.textContent = `${s._duelApexMode ? '🔥 APEX GAUNTLET' : '🏆 GAUNTLET'} BOUT ${s._duelGauntlet.bout}/${s._duelGauntlet.total}`;
             } else {
                 gauntEl?.remove();
             }
@@ -1249,6 +1251,7 @@
             s.hand = [];
             try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
             window.G?.startFight?.(false, 'n14');
+            this._applyApexBoostIfEnabled();
             setTimeout(() => {
                 if (window.S?.enemy?.name === HYDRADRAIN_NAME) {
                     this.summonEnemyMinion('Drain Whelp', 24);
@@ -1272,6 +1275,7 @@
             s.hand = [];
             try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
             window.G?.startFight?.(false, 'n14');
+            this._applyApexBoostIfEnabled();
             setTimeout(() => {
                 if (window.S?.enemy?.name === MORVEX_NAME) {
                     this.summonEnemyMinion('Arcane Pipe Gargoyle', 24);
@@ -1295,11 +1299,33 @@
             s.hand = [];
             try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
             window.G?.startFight?.(false, 'n14');
+            this._applyApexBoostIfEnabled();
             setTimeout(() => {
                 if (window.S?.enemy?.name === OBELUSK_NAME) {
                     this.summonEnemyMinion('Cast-Iron Drain Golem', 26);
                 }
             }, 350);
+            return true;
+        },
+
+        toggleApexMode() {
+            const s = window.S;
+            if (!s) return false;
+            s._duelApexMode = !s._duelApexMode;
+            return s._duelApexMode;
+        },
+
+        _applyApexBoostIfEnabled() {
+            const s = window.S;
+            const en = s?.enemy;
+            if (!s?._duelApexMode || !en) return false;
+            en.maxHp = Math.round((en.maxHp || 160) * 1.25);
+            en.hp = en.maxHp;
+            en.block = (en.block || 0) + 10;
+            en.buffs = en.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+            en.buffs.strength = (en.buffs.strength || 0) + 1;
+            window.G?.addLog?.(`🔥 APEX DUELIST MODE: ${en.name} empowered (+25% HP, +10 Blk, +1 STR)!`, 'dmg');
+            try { window.G?.refreshVitals?.(); } catch (_) {}
             return true;
         },
 
@@ -1346,12 +1372,21 @@
             if (g.bout >= g.total) {
                 g.active = false;
                 this.stats.gauntletsCompleted++;
-                s.atp = (s.atp || 0) + 150;
-                s._royalSealsEarned = (s._royalSealsEarned || 0) + 2;
-                this.showBanner('👑 SACRED DUELIST GRAND CHAMPION!!', '3/3 GAUNTLET CLEARED · +150 ATP · +2 SEALS!', 'gold', null, 2800);
-                window.G?.addLog?.('👑 SACRED DUELIST GRAND CHAMPION! Cleared the 3-Boss Duel Gauntlet (+150 ATP · +2 Seals)!', 'sys');
+                const isApex = !!s._duelApexMode;
+                if (isApex) {
+                    this.stats.apexWins++;
+                    s.atp = (s.atp || 0) + 300;
+                    s._royalSealsEarned = (s._royalSealsEarned || 0) + 4;
+                    this.showBanner('👑🔥 APEX DUELIST GRAND CHAMPION!!', '3/3 APEX GAUNTLET · +300 ATP · +4 SEALS!', 'gold', null, 2800);
+                    window.G?.addLog?.('👑🔥 APEX DUELIST GRAND CHAMPION! Cleared the 3-Boss Apex Gauntlet (+300 ATP · +4 Seals)!', 'sys');
+                } else {
+                    s.atp = (s.atp || 0) + 150;
+                    s._royalSealsEarned = (s._royalSealsEarned || 0) + 2;
+                    this.showBanner('👑 SACRED DUELIST GRAND CHAMPION!!', '3/3 GAUNTLET CLEARED · +150 ATP · +2 SEALS!', 'gold', null, 2800);
+                    window.G?.addLog?.('👑 SACRED DUELIST GRAND CHAMPION! Cleared the 3-Boss Duel Gauntlet (+150 ATP · +2 Seals)!', 'sys');
+                }
                 this.syncBattleHUD();
-                return { completed: true, bout: g.total };
+                return { completed: true, bout: g.total, apex: isApex };
             }
             const nextBout = g.bout + 1;
             s.hero.hp = Math.min(s.hero.maxHp || 20, (s.hero.hp || 15) + 8);
@@ -1400,6 +1435,7 @@
                 `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('fusion_beatdown');">🌀 Fusion Beatdown</button>` +
                 `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('trap_control');">🪞 Trap Control</button>` +
                 `<button type="button" class="dl-preset-btn is-combos" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button>` +
+                `<button type="button" class="dl-preset-btn is-apex-toggle${window.S?._duelApexMode ? ' is-apex-on' : ''}" onclick="DuelLegends.toggleApexMode();DuelLegends.openDuelHub();">${window.S?._duelApexMode ? '🔥 Apex: ON (+25% HP · 2× Loot)' : '🔥 Apex Mode: OFF'}</button>` +
                 `</div></div>`,
                 null,
                 'Close'
