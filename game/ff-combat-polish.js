@@ -23,7 +23,8 @@
         'Mireglass Oracle':      'Seer of the Sunken Drain',
         'Sump Leviathan':        'Tidal Beast of the Deep Cistern',
         'Goldie the Unflushable':'Immortal Monarch of the Bowl',
-        'Emperor Clog':          'Eternal Sovereign of the Abyss'
+        'Emperor Clog':          'Eternal Sovereign of the Abyss',
+        'Hydradrain, Triple-Headed Sewer Dragon': 'Three-Headed Sovereign of the Abyssal Pipe'
     };
 
     const FFCombatPolish = {

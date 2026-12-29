@@ -1,0 +1,459 @@
+/* Grand Overhaul Phase 14 — "DUEL OF THE SACRED SEWER" Styles
+ * Five-Seal Forbidden Sovereign (Thronexis), Polymerization Flush Chimera,
+ * Drain Whelp Minion, Ally Equips, Shattered Bond & 3-Phase Boss Awakening */
+
+.dl-seal-hud {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    z-index: 21;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 218, 112, 0.72);
+    background: linear-gradient(120deg, rgba(16, 12, 26, 0.94), rgba(44, 30, 14, 0.92));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 210, 88, 0.3);
+    pointer-events: none;
+}
+
+.dl-seal-lbl {
+    font: 800 9.5px/1 Georgia, serif;
+    letter-spacing: 0.08em;
+    color: #ffe28a;
+    margin-right: 3px;
+    white-space: nowrap;
+}
+
+.dl-seal-gem {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-style: normal;
+    font-size: 12px;
+    border: 1px solid rgba(255, 218, 120, 0.28);
+    background: rgba(20, 18, 28, 0.85);
+    opacity: 0.34;
+    transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dl-seal-gem.is-lit {
+    opacity: 1;
+    border-color: #ffd86b;
+    background: radial-gradient(circle, rgba(255, 224, 120, 0.38), rgba(68, 42, 12, 0.92));
+    box-shadow: 0 0 12px rgba(255, 214, 92, 0.85);
+    transform: scale(1.1);
+}
+
+/* Fused Companion Beast (Cyber-Plunger Chimera) */
+.dl-fusion-beast {
+    position: absolute;
+    left: 22%;
+    bottom: 52px;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    animation: dlUnitFloat 2.4s ease-in-out infinite;
+}
+
+.dl-fusion-beast img {
+    width: clamp(88px, 9.4vw, 128px);
+    height: auto;
+    filter: drop-shadow(0 0 18px rgba(124, 240, 255, 0.62)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.8));
+}
+
+/* Enemy Companion Minion (Drain Whelp) */
+.dl-enemy-minion {
+    position: absolute;
+    right: 30%;
+    bottom: 54px;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    animation: dlUnitFloat 2.1s ease-in-out infinite reverse;
+}
+
+#s-fight #enemy-fight-sprite.dl-hydradrain-sprite {
+    width: min(300px, 28vw) !important;
+    height: min(280px, 28vw) !important;
+    background-size: contain !important;
+    background-position: center bottom !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 22px rgba(124, 240, 255, 0.42)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.78));
+    animation: dlUnitFloat 3s ease-in-out infinite !important;
+}
+
+.dl-enemy-minion img {
+    width: clamp(72px, 7.6vw, 104px);
+    height: auto;
+    filter: drop-shadow(0 0 14px rgba(118, 255, 138, 0.56)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.82));
+}
+
+.dl-unit-plate {
+    margin-top: 2px;
+    padding: 2px 8px;
+    border-radius: 7px;
+    font: 700 9.5px/1.15 "Segoe UI", sans-serif;
+    text-align: center;
+    white-space: nowrap;
+    background: rgba(10, 12, 20, 0.92);
+}
+
+.dl-unit-plate.is-ally {
+    border: 1px solid rgba(124, 240, 255, 0.7);
+    color: #b4f8ff;
+}
+
+.dl-unit-plate.is-foe {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 96, 112, 0.7);
+    color: #ffe2e6;
+}
+
+.dl-unit-plate.is-foe i {
+    display: block;
+    height: 3px;
+    margin-top: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff445c, #ffb85c);
+}
+
+@keyframes dlUnitFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+}
+
+.dl-equip-tags {
+    position: absolute;
+    left: 50%;
+    top: -16px;
+    transform: translateX(-50%);
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 218, 120, 0.72);
+    background: rgba(20, 18, 28, 0.94);
+    color: #ffe694;
+    font: 800 8.5px/1.2 "Segoe UI", sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9;
+}
+
+.dl-enemy-equip-tag {
+    position: absolute;
+    left: 50%;
+    top: -22px;
+    transform: translateX(-50%);
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1.5px solid #ff6478;
+    background: rgba(44, 10, 20, 0.94);
+    color: #ffe4a6;
+    font: 800 9px/1.15 "Segoe UI", sans-serif;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9;
+}
+
+/* Dramatic Event Banners (Seal / Equip / Reborn / Polymerization / Shattered Bond / Phase III) */
+.dl-event-banner {
+    position: absolute;
+    left: 50%;
+    top: 14%;
+    transform: translate(-50%, 0) skewX(-5deg);
+    z-index: 36;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    border: 2px solid #ffd86b;
+    background: linear-gradient(125deg, rgba(16, 12, 26, 0.96), rgba(44, 28, 14, 0.94));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.78), 0 0 26px rgba(255, 214, 96, 0.45);
+    pointer-events: none;
+    white-space: nowrap;
+    animation: dlBannerPop 1.8s cubic-bezier(0.16, 0.88, 0.24, 1) forwards;
+}
+
+.dl-event-banner.is-crimson {
+    border-color: #ff546e;
+    background: linear-gradient(125deg, rgba(36, 8, 18, 0.96), rgba(18, 10, 20, 0.95));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 26px rgba(255, 68, 92, 0.56);
+}
+
+.dl-event-banner.is-violet {
+    border-color: #c28eff;
+    background: linear-gradient(125deg, rgba(28, 10, 44, 0.96), rgba(16, 12, 30, 0.95));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 28px rgba(178, 118, 255, 0.62);
+}
+
+.dl-event-banner.is-aqua {
+    border-color: #7cf0ff;
+    background: linear-gradient(125deg, rgba(8, 28, 36, 0.96), rgba(10, 18, 28, 0.95));
+}
+
+.dl-banner-art {
+    width: 48px;
+    height: 48px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transform: skewX(5deg);
+    flex-shrink: 0;
+}
+
+.dl-banner-copy {
+    transform: skewX(5deg);
+    text-align: left;
+}
+
+.dl-banner-copy strong {
+    display: block;
+    font: 900 15px/1.15 Georgia, serif;
+    letter-spacing: 0.08em;
+    color: #fffaf0;
+}
+
+.dl-banner-copy small {
+    display: block;
+    font: 700 10px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: 0.05em;
+    color: #ffd874;
+}
+
+@keyframes dlBannerPop {
+    0% { opacity: 0; translate: 0 -10px; scale: 0.9; }
+    12% { opacity: 1; translate: 0 0; scale: 1.03; }
+    84% { opacity: 1; scale: 1; }
+    100% { opacity: 0; translate: 0 -8px; }
+}
+
+/* Full-Screen Thronexis Five-Seal Obliteration Cut-In */
+.dl-obliterate-cutin {
+    position: fixed;
+    inset: 0;
+    z-index: 99996;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+    background: #08040d;
+    animation: dlOblitFade 3.4s ease-out forwards;
+}
+
+.dl-oblit-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.96;
+    filter: contrast(1.12) saturate(1.15);
+    animation: dlOblitZoom 3.4s ease-out forwards;
+}
+
+.dl-oblit-beam {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 48%, rgba(255, 250, 214, 0.72), rgba(255, 206, 76, 0.28) 28%, rgba(16, 6, 24, 0.55) 72%);
+    mix-blend-mode: screen;
+}
+
+.dl-oblit-seals {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.dl-oblit-seals span {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 2px solid #ffd86b;
+    background: radial-gradient(circle, rgba(255, 232, 138, 0.45), rgba(32, 18, 6, 0.92));
+    box-shadow: 0 0 28px #ffd86b;
+}
+
+.dl-oblit-copy {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+}
+
+.dl-oblit-copy small {
+    display: block;
+    font: 800 13px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: 0.26em;
+    color: #ffe28a;
+}
+
+.dl-oblit-copy strong {
+    display: block;
+    font: 900 clamp(36px, 5vw, 66px)/1.05 Georgia, serif;
+    letter-spacing: 0.08em;
+    color: #fffdf5;
+    margin: 6px 0;
+}
+
+.dl-oblit-copy em {
+    display: block;
+    font: 800 clamp(16px, 2vw, 24px)/1.2 "Segoe UI", sans-serif;
+    font-style: normal;
+    letter-spacing: 0.14em;
+    color: #ffd86b;
+}
+
+@keyframes dlOblitZoom {
+    from { scale: 1; }
+    to { scale: 1.09; }
+}
+
+@keyframes dlOblitFade {
+    0% { opacity: 0; }
+    4% { opacity: 1; }
+    84% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Polymerization Flush Cut-In Overlay */
+.dl-fusion-cutin {
+    position: absolute;
+    inset: 0;
+    z-index: 38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(122, 48, 224, 0.62), rgba(10, 6, 22, 0.92) 70%);
+    animation: dlOblitFade 2.2s ease-out forwards;
+}
+
+.dl-fusion-vortex {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(186, 130, 255, 0.24) 0deg 14deg, rgba(110, 240, 255, 0.16) 14deg 28deg);
+    animation: dlSpin 4s linear infinite;
+}
+
+.dl-fusion-art {
+    position: relative;
+    z-index: 2;
+    height: 82%;
+    max-height: 290px;
+    filter: drop-shadow(0 0 28px rgba(124, 240, 255, 0.85));
+}
+
+.dl-fusion-copy {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+    text-shadow: 0 3px 16px #000;
+}
+
+.dl-fusion-copy small { display: block; font: 800 12px/1.2 "Segoe UI", sans-serif; letter-spacing: 0.22em; color: #b8f6ff; }
+.dl-fusion-copy strong { display: block; font: 900 clamp(24px, 3vw, 38px)/1.06 Georgia, serif; color: #fffdf5; margin: 4px 0; }
+.dl-fusion-copy em { display: block; font: 700 12px/1.2 "Segoe UI", sans-serif; font-style: normal; color: #ffd874; }
+
+@keyframes dlSpin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+/* Arena States: Shattered Bond & Phase III Apex */
+#s-fight.dl-shattered-bond .f-arena {
+    box-shadow: inset 0 0 70px rgba(190, 18, 48, 0.42);
+}
+
+#s-fight.dl-phase3-stage .f-arena {
+    box-shadow: inset 0 0 110px rgba(210, 28, 60, 0.56), inset 0 0 26px rgba(255, 214, 96, 0.34);
+}
+
+/* Duel Hub Modal & Compact House Trigger Button */
+.dl-hub-modal {
+    color: #f5f0e6;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 490px;
+}
+
+.dl-hub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.dl-hub-btn {
+    flex: 1 1 200px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1.5px solid rgba(255, 218, 120, 0.65);
+    font: 800 12px/1.2 "Segoe UI", sans-serif;
+    cursor: pointer;
+    color: #fffaf0;
+}
+
+.dl-hub-btn.is-gold {
+    background: linear-gradient(135deg, rgba(84, 56, 16, 0.96), rgba(44, 28, 10, 0.96));
+}
+
+.dl-hub-btn.is-boss {
+    border-color: #ff6478;
+    background: linear-gradient(135deg, rgba(92, 18, 34, 0.96), rgba(40, 10, 24, 0.96));
+}
+
+.dl-hub-btn:hover { filter: brightness(1.14); }
+
+.ho-duel-btn {
+    margin-left: 2px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 198, 92, 0.68);
+    background: linear-gradient(135deg, rgba(72, 24, 48, 0.94), rgba(38, 18, 14, 0.94));
+    color: #ffe8a4;
+    font: 800 9.2px/1.1 "Segoe UI", sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ho-duel-btn:hover {
+    border-color: #ffd86b;
+    filter: brightness(1.15);
+}
+
+html.user-reduced-motion .dl-fusion-beast,
+html.user-reduced-motion .dl-enemy-minion,
+html.user-reduced-motion #s-fight #enemy-fight-sprite.dl-hydradrain-sprite,
+html.user-reduced-motion .dl-event-banner,
+html.user-reduced-motion .dl-obliterate-cutin,
+html.user-reduced-motion .dl-oblit-bg,
+html.user-reduced-motion .dl-fusion-cutin,
+html.user-reduced-motion .dl-fusion-vortex {
+    animation: none !important;
+}

@@ -488,6 +488,56 @@ const CardProps = {
             ink: '#d29cff', tag: 'BLEACH VEIL STRIKE', sub: 'Nyx’s phantom twin-daggers poison, weaken & draw!', word: 'VEIL!',
             motion: 'arrow', fx: 'miasmaWhip', sfx: 'slash', size: [152, 140],
             svg: `<svg viewBox="0 0 168 152"><path d="M84 74 C44 20 12 36 22 80 C30 112 62 112 84 86 Z" fill="#9c68e8" stroke="#f2dcff" stroke-width="4.5"/><path d="M84 74 C124 20 156 36 146 80 C138 112 106 112 84 86 Z" fill="#9c68e8" stroke="#f2dcff" stroke-width="4.5"/><ellipse cx="84" cy="78" rx="10" ry="34" fill="#241638" stroke="#ffe478" stroke-width="3"/><circle cx="48" cy="72" r="10" fill="#7dffb2"/><circle cx="120" cy="72" r="10" fill="#7dffb2"/></svg>`
+        },
+        // 82–86. Five-Seal Forbidden Sovereign (Thronexis) Set
+        seal_crown: {
+            ink: '#ffd86b', tag: 'SEAL I/V · CROWN', sub: 'The gilded crown of Thronexis breaks its first chain!', word: 'SEAL I!',
+            motion: 'powerSelf', fx: 'cometTrail', sfx: 'cosmic', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="76" r="58" fill="none" stroke="#ffd86b" stroke-width="4" stroke-dasharray="10 6"/><polygon points="36,102 48,46 72,74 84,34 96,74 120,46 132,102" fill="#e8b83a" stroke="#fff8d6" stroke-width="4"/><rect x="34" y="102" width="100" height="14" rx="5" fill="#9e6d12" stroke="#ffe694" stroke-width="3"/><circle cx="84" cy="64" r="8" fill="#7cf0ff"/></svg>`
+        },
+        seal_left_plunger: {
+            ink: '#ffbe55', tag: 'SEAL II/V · LEFT PLUNGER', sub: 'The left battle plunger hums with forbidden suction!', word: 'SEAL II!',
+            motion: 'punch', fx: 'armorCrack', sfx: 'metal', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="76" r="58" fill="none" stroke="#ffbe55" stroke-width="4" stroke-dasharray="8 6"/><rect x="32" y="68" width="84" height="16" rx="6" fill="#d69c36" stroke="#fff6d0" stroke-width="3"/><path d="M108 42 C142 44 150 108 108 110 L108 42 Z" fill="#b82c38" stroke="#ffd874" stroke-width="4"/></svg>`
+        },
+        seal_right_brush: {
+            ink: '#ff9668', tag: 'SEAL III/V · RIGHT BRUSH', sub: 'Bristles of judgment crack enemy defenses wide open!', word: 'SEAL III!',
+            motion: 'chop', fx: 'blade', sfx: 'blade', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="76" r="58" fill="none" stroke="#ff9668" stroke-width="4" stroke-dasharray="12 5"/><rect x="76" y="24" width="16" height="72" rx="6" fill="#d49e48" stroke="#fff0c8" stroke-width="3"/><ellipse cx="84" cy="108" rx="34" ry="20" fill="#e8eef8" stroke="#ffd86b" stroke-width="4"/><line x1="60" y1="100" x2="108" y2="116" stroke="#ff9668" stroke-width="3"/></svg>`
+        },
+        seal_left_bidet: {
+            ink: '#7cf0ff', tag: 'SEAL IV/V · LEFT BIDET', sub: 'Sacred hydro-ward rises in glowing porcelain arcs!', word: 'SEAL IV!',
+            motion: 'guard', fx: 'bubbles', sfx: 'bubbles', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="76" r="58" fill="none" stroke="#7cf0ff" stroke-width="4" stroke-dasharray="6 6"/><path d="M36 96 C36 60 132 60 132 96 C132 118 36 118 36 96 Z" fill="#2c92b0" stroke="#c8fcff" stroke-width="4"/><path d="M84 82 Q70 46 84 26 Q98 46 84 82 Z" fill="#9fffe9" stroke="#ffffff" stroke-width="2.5"/></svg>`
+        },
+        seal_right_pipe: {
+            ink: '#a8ff98', tag: 'SEAL V/V · RIGHT PIPE', sub: 'The final conduit ignites — Thronexis awaits!', word: 'SEAL V!',
+            motion: 'arc', fx: 'cometTrail', sfx: 'lightning', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="76" r="58" fill="none" stroke="#a8ff98" stroke-width="4" stroke-dasharray="14 6"/><path d="M40 44 L106 44 L106 108 L128 108" fill="none" stroke="#c98e3a" stroke-width="20" stroke-linecap="square"/><path d="M40 44 L106 44 L106 108 L128 108" fill="none" stroke="#fff2c8" stroke-width="5"/><polygon points="82,22 96,52 72,56 88,92" fill="#a8ff98"/></svg>`
+        },
+        // 87. Metal Claws of the Drain (Companion Equip)
+        equip_metal_claws: {
+            ink: '#d8e6f8', tag: 'METAL CLAWS EQUIP', sub: 'Razor sewer talons strapped onto every ally!', word: 'CLAWS!',
+            motion: 'punch', fx: 'clawPounce', sfx: 'metal', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><path d="M38 118 L66 26 L78 102 Z" fill="#b8cae0" stroke="#ffffff" stroke-width="3"/><path d="M72 122 L92 18 L108 106 Z" fill="#dce8f8" stroke="#ffffff" stroke-width="3"/><path d="M104 120 L124 34 L138 104 Z" fill="#a8bad2" stroke="#ffffff" stroke-width="3"/><rect x="32" y="106" width="110" height="22" rx="8" fill="#524024" stroke="#ffd86b" stroke-width="3"/></svg>`
+        },
+        // 88. Porcelain Plate Mail (Companion Equip)
+        equip_porcelain_plate: {
+            ink: '#8ceeff', tag: 'PORCELAIN PLATE', sub: 'Gleaming ceramic armor absorbs 35% of hits!', word: 'PLATE!',
+            motion: 'guard', fx: 'anchor', sfx: 'metal', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><path d="M42 28 L84 18 L126 28 L138 68 L112 130 L84 140 L56 130 L30 68 Z" fill="#eaf6ff" stroke="#ffd86b" stroke-width="5"/><path d="M84 26 L84 134" stroke="#6ec8e8" stroke-width="4"/><circle cx="84" cy="68" r="16" fill="#7cf0ff" stroke="#ffd86b" stroke-width="3"/></svg>`
+        },
+        // 89. Sewer Reborn (Resurrection Spell)
+        spell_sewer_reborn: {
+            ink: '#ffe078', tag: 'SEWER REBORN', sub: 'Rise from the drain at 75% HP with vengeance!', word: 'REBORN!',
+            motion: 'powerSelf', fx: 'echoCut', sfx: 'cosmic', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="48" r="24" fill="none" stroke="#ffe078" stroke-width="9"/><rect x="74" y="68" width="20" height="64" rx="8" fill="#ffd86b" stroke="#fff9d8" stroke-width="3"/><rect x="44" y="84" width="80" height="16" rx="7" fill="#ffd86b" stroke="#fff9d8" stroke-width="3"/><circle cx="84" cy="48" r="8" fill="#7cf0ff"/></svg>`
+        },
+        // 90. Polymerization Flush (Companion Fusion)
+        spell_poly_flush: {
+            ink: '#c68eff', tag: 'POLYMERIZATION FLUSH', sub: 'Swirl two allies into the Cyber-Plunger Chimera!', word: 'FUSION!',
+            motion: 'dragonHead', fx: 'dragonFlame', sfx: 'meteor', size: [156, 144],
+            svg: `<svg viewBox="0 0 168 152"><circle cx="84" cy="76" r="56" fill="#2c1248" stroke="#c68eff" stroke-width="4"/><path d="M84 26 C126 26 138 92 84 114 C48 128 32 76 62 56 C84 40 112 66 94 90" fill="none" stroke="#7cf0ff" stroke-width="8" stroke-linecap="round"/><path d="M84 126 C42 126 30 60 84 38 C120 24 136 76 106 96" fill="none" stroke="#ff9ee0" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="76" r="10" fill="#fffdf0"/></svg>`
         }
     }
 };

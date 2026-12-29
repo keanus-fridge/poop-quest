@@ -200,7 +200,16 @@ Object.assign(Folio,{
             shatter_guard:(S.enemy?.block||0)>0?'Shatters '+S.enemy.block+' Block · +2 Vuln':'Breaks all Block · +2 Vuln',
             tag_team_barrage:(S._tagUsedBy||S._interceptUsedThisTurn)?'★ Squad Sync: +6 dmg · Draw 1':'+6 dmg & Draw 1 after Tag-In/Intercept',
             porcelain_bastion:typeof PartySurvival!=='undefined'&&PartySurvival.currentTarget(S)?'★ Intercept: +5 Blk · Ally +3♥':'+5 Blk & Ally +3♥ if targeted',
-            throne_breaker:(S.enemy?.phaseTwo||(S.enemy?.block||0)>0)?'★ Breaker: Strip 6 Blk · +10 dmg':'Strip 6 Blk · +10 vs Phase II/Armor'
+            throne_breaker:(S.enemy?.phaseTwo||(S.enemy?.block||0)>0)?'★ Breaker: Strip 6 Blk · +10 dmg':'Strip 6 Blk · +10 vs Phase II/Armor',
+            seal_crown:`👑 Seal I/V (${S._duelSeals?.length||0}/5) · +3 Blk · Draw 1`,
+            seal_left_plunger:`👑 Seal II/V (${S._duelSeals?.length||0}/5) · 5 dmg`,
+            seal_right_brush:`👑 Seal III/V (${S._duelSeals?.length||0}/5) · 5 dmg · +1 Vuln`,
+            seal_left_bidet:`👑 Seal IV/V (${S._duelSeals?.length||0}/5) · +6 Blk`,
+            seal_right_pipe:`👑 Seal V/V (${S._duelSeals?.length||0}/5) · +1⚡ · Draw 1`,
+            equip_metal_claws:'🔩 Allies +4 Max HP · +4 End-Turn · +3 Thorn',
+            equip_porcelain_plate:'🛡 Allies −35% DMG · +6 Hero Blk',
+            spell_sewer_reborn:'✨ Revive KO Ally 75% (+2 STR) or +8 HP',
+            spell_poly_flush:'🌀 Fuse Allies → Chimera (+10 DMG / +4 Blk turn)'
         };
         let text=facts[cid]||Director.cardBrief(inst,c);
         if(pull&&!text.includes('Draw '+(1+pull)))text+=' · Draw '+pull;

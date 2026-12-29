@@ -14328,6 +14328,8 @@
     <script src="game/ff-combat-polish.js"></script>
     <link rel="stylesheet" href="game/ff-attack-choreo.css">
     <script src="game/ff-attack-choreo.js"></script>
+    <link rel="stylesheet" href="game/duel-legends.css">
+    <script src="game/duel-legends.js"></script>
 </head>
 
 <body>
@@ -14932,6 +14934,15 @@
             crown_execution: { name: 'Crown Execution', cost: 2, type: 'attack', val: 16, scalesWith: 'str', sp: 'crown_execution', desc: 'Deal 16 dmg (+12 if foe ≤50% HP or Staggered) · Refund +1⚡ on KO', em: 'EXEC' },
             croc_chomper: { name: 'Iron Jaw Clamp', cost: 1, type: 'attack', val: 9, scalesWith: 'str', sp: 'croc_chomper', desc: 'Strip 6 Block, deal 9 +2/STR dmg & gain +5 Block', em: 'CROC', partyOnly: true },
             moth_veil: { name: 'Bleach Veil Strike', cost: 1, type: 'attack', val: 8, scalesWith: 'int', sp: 'moth_veil', desc: 'Deal 8 +2/INT dmg, inflict +2 Poison & +1 Weak & Draw 1', em: 'MOTH', partyOnly: true },
+            seal_crown: { name: 'Crown of Thronexis', cost: 0, type: 'skill', val: 3, sp: 'seal_piece', sealIdx: 0, desc: '+3 Block · Draw 1 · Seal I/V of the Forbidden Sovereign (All 5 = OBLITERATE!)', em: 'SEAL' },
+            seal_left_plunger: { name: 'Left Plunger of Thronexis', cost: 0, type: 'attack', val: 5, scalesWith: 'str', sp: 'seal_piece', sealIdx: 1, desc: 'Deal 5 dmg · Seal II/V of the Forbidden Sovereign (All 5 = OBLITERATE!)', em: 'SEAL' },
+            seal_right_brush: { name: 'Right Brush of Thronexis', cost: 0, type: 'attack', val: 5, scalesWith: 'str', sp: 'seal_piece', sealIdx: 2, desc: 'Deal 5 dmg & +1 Vuln · Seal III/V of the Forbidden Sovereign (All 5 = OBLITERATE!)', em: 'SEAL' },
+            seal_left_bidet: { name: 'Left Bidet of Thronexis', cost: 0, type: 'block', val: 6, sp: 'seal_piece', sealIdx: 3, desc: '+6 Block · Seal IV/V of the Forbidden Sovereign (All 5 = OBLITERATE!)', em: 'SEAL' },
+            seal_right_pipe: { name: 'Right Pipe of Thronexis', cost: 0, type: 'skill', val: 1, sp: 'seal_piece', sealIdx: 4, desc: '+1⚡ & Draw 1 · Seal V/V of the Forbidden Sovereign (All 5 = OBLITERATE!)', em: 'SEAL' },
+            equip_metal_claws: { name: 'Metal Claws of the Drain', cost: 1, type: 'power', val: 4, sp: 'equip_metal_claws', desc: 'Equip Allies: +4 Max HP, +4 End-of-Turn Claw Strike & +3 Thorn Retaliation!', em: 'CLAW' },
+            equip_porcelain_plate: { name: 'Porcelain Plate Mail', cost: 1, type: 'power', val: 6, sp: 'equip_porcelain_plate', desc: 'Equip Allies: −35% Incoming DMG, +6 Hero Block & Shield Aura!', em: 'PLAT' },
+            spell_sewer_reborn: { name: 'Sewer Reborn', cost: 1, type: 'skill', val: 8, sp: 'spell_sewer_reborn', desc: 'Revive a KO’d Companion at 75% HP (+2 STR & +5 Block) — or heal Ally +8 HP & +6 Block!', em: 'REBN' },
+            spell_poly_flush: { name: 'Polymerization Flush', cost: 2, type: 'power', val: 10, sp: 'spell_poly_flush', desc: 'FUSE 2 living Companions into the Cyber-Plunger Chimera (+10 DMG & +4 Block/turn)!', em: 'FUSE' },
 
         };
         // Explicit atlas coordinates keep art stable when new cards join the deck.
@@ -15179,6 +15190,11 @@
             { type: 'weakHit', val: 8, weak: 1, projectile:'paper', lbl: 'Paper Cut — 8 + Weak', cls: 'int-atk' },
             { type: 'multi', val: 5, hits: 3, projectile:'regal-rocket', lbl: 'Burst Pipe — 5 × 3', cls: 'int-atk' },
         ];
+        const HYDRADRAIN_PHASES = [
+            { type: 'multi', val: 5, hits: 3, lbl: 'Hydra Flush Volley — 5 × 3', cls: 'int-atk' },
+            { type: 'def', val: 12, lbl: 'Porcelain Dragon Shell — +12 block', cls: 'int-def' },
+            { type: 'weakHit', val: 10, weak: 1, lbl: 'Toxic Bidet Fang — 10 + Weak', cls: 'int-atk' },
+        ];
         const ENEMIES = [
             { name: 'Cat Ninja', em: '🐱', hp: 40, atkBonus: 0, sprite: 'assets/sprites/enemy_cat_ninja_painted.png', sheet: 'assets/sprites/dc-enemy_cat_ninja_painted_sheet.webp', phases: CAT_PHASES, intro: 'Watch for its three-plunger fan and twin suction slash.' },
             { name: 'Gut Goblin', em: '👹', hp: 35, atkBonus: 2, ...Dojo.guestArt('goblin'), phases: GOBLIN_PHASES, intro: 'Its pastel toot cloud can make your next attack dizzy; watch for a paper pickpocket too.' },
@@ -15198,6 +15214,7 @@
             ...Legacy.foes,
             Duel.guardian,
             { name: 'The Mega Cat', em: '💀', hp: Regent.hp, atkBonus: 0, sprite: 'assets/sprites/dc-royal.webp' },
+            { name: 'Hydradrain, Triple-Headed Sewer Dragon', em: '🐉', hp: 155, atkBonus: 1, isElite: true, threePhase: true, sprite: 'assets/sprites/boss_hydradrain_3head.png', phases: HYDRADRAIN_PHASES, intro: 'Three porcelain dragon heads hiss from the abyssal main. Watch for Drain Whelp summons, Polymerization Phase II & Reborn Phase III!' },
         ];
         const FIGHT_BOX_ART = {
             hero: { art: 'assets/fight_portrait_hero_fight.png', pos: 'left -16px bottom -18px', size: '56% auto', opacity: '.24', accent: 'rgba(94, 205, 148, 0.18)' },
@@ -20027,6 +20044,63 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         if (S.enemy.hp <= 0) S.energy += 1;
                         G.spawnFloatingText('enemy-box', `-${dmg}${exec ? ' · 👑 EXECUTE!' : ''}`, 'ft-damage');
                         G.addLog(`${card.name} · ${dealt()} damage${exec ? ' (+12 Execute!)' : ''}!`, 'dmg');
+                        break;
+                    }
+                    case 'seal_piece': {
+                        const sIdx = Number(card.sealIdx ?? 0);
+                        if (sIdx === 0) {
+                            const blk = cardBlock(card.val || 3);
+                            S.block += blk;
+                            G.drawCards(1);
+                            G.addLog(`${card.name} · +${blk} Block & Draw 1!`, 'blk');
+                        } else if (sIdx === 1) {
+                            G.playSpriteAnim('hero', 'attack');
+                            dmg = def(card.val || 5);
+                            G.dealDmg(dmg, card);
+                            G.addLog(`${card.name} · ${dealt()} dmg!`, 'dmg');
+                        } else if (sIdx === 2) {
+                            G.playSpriteAnim('hero', 'attack');
+                            dmg = def(card.val || 5);
+                            G.dealDmg(dmg, card);
+                            S.enemy.buffs.vuln = (S.enemy.buffs.vuln || 0) + 1;
+                            G.addLog(`${card.name} · ${dealt()} dmg & +1 Vuln!`, 'dmg');
+                        } else if (sIdx === 3) {
+                            const blk = cardBlock(card.val || 6);
+                            S.block += blk;
+                            G.addLog(`${card.name} · +${blk} Block!`, 'blk');
+                        } else if (sIdx === 4) {
+                            S.energy += 1;
+                            G.drawCards(1);
+                            G.addLog(`${card.name} · +1⚡ & Draw 1!`, 'sys');
+                        }
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.onSealPlayed(sIdx, card);
+                        break;
+                    }
+                    case 'equip_metal_claws': {
+                        G.playSpriteAnim('hero', 'block');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.equipAllies('metal_claws');
+                        else S.block += cardBlock(4);
+                        if (!ctx.preview && (!S.companions || !S.companions.length)) S.block += cardBlock(4);
+                        break;
+                    }
+                    case 'equip_porcelain_plate': {
+                        G.playSpriteAnim('hero', 'block');
+                        const blk = cardBlock(card.val || 6);
+                        S.block += blk;
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.equipAllies('porcelain_plate');
+                        break;
+                    }
+                    case 'spell_sewer_reborn': {
+                        G.playSpriteAnim('hero', 'heal');
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.castSewerReborn();
+                        else S.block += cardBlock(5);
+                        break;
+                    }
+                    case 'spell_poly_flush': {
+                        G.playSpriteAnim('hero', 'block');
+                        const blk = cardBlock(6);
+                        S.block += blk;
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.castPolymerization();
                         break;
                     }
                     case 'croc_chomper': {

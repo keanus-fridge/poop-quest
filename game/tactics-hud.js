@@ -125,6 +125,14 @@ const TacticsHUD = {
             lowHp: ['Impossible! The Royal Throne does NOT yield!', 'You’ll have to pry this toilet from my cold paws!'],
             phase2: ['Enough warm-ups! BRING ME THE DOWNSTAIRS THRONE!!']
         },
+        'Hydradrain, Triple-Headed Sewer Dragon': {
+            ink: '#7cf0ff',
+            intro: ['THREE HEADS. THREE PLUMBING NIGHTMARES. ONE FLUSH!', 'Steam, Spice, and Venom answer the Abyssal Main!'],
+            parry: ['Impossible! You blocked ALL three necks at once?!', 'Even my porcelain scales are impressed!'],
+            bigHit: ['GRRAAAH!! That chipped my bidet manifold!', 'Careful, mortal—you’re waking Phase II!'],
+            lowHp: ['DARK POLYMERIZATION—RISE, MY DRAIN WHELP!!', 'NONE SHALL FLUSH THE HYDRA OF THE DEEP!!'],
+            phase2: ['TRIPLE-HEADED POLYMERIZATION!! BEHOLD THE ABYSS!!']
+        },
         'Cistern Warden': {
             ink: '#ffbe55',
             intro: ['Pressure climbing. Brace when the faultline hums.', 'Stone shell sealed. Show me your best break.'],

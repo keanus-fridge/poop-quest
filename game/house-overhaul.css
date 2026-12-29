@@ -2,32 +2,33 @@
 
 #ho-quest-bar {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
-    gap: 6px 10px;
+    gap: 4px 6px;
     margin: 5px auto 0;
-    padding: 5px 10px;
-    max-width: min(1480px, 98%);
+    padding: 4px 8px;
+    max-width: min(1480px, 99%);
     border-radius: 10px;
     border: 1px solid rgba(255, 218, 120, 0.36);
     background: linear-gradient(135deg, rgba(16, 22, 28, 0.94), rgba(10, 14, 18, 0.96));
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+    overflow-x: auto;
 }
 
 .ho-steps {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
 }
 
 .ho-step {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 9px;
+    gap: 5px;
+    padding: 3px 7px;
     border-radius: 8px;
     border: 1px solid rgba(212, 178, 110, 0.32);
     background: rgba(24, 30, 36, 0.92);
@@ -230,12 +231,12 @@
 .ho-preview {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 4px 10px;
+    gap: 5px;
+    padding: 3px 7px;
     border-radius: 8px;
     border: 1px solid rgba(130, 220, 255, 0.34);
     background: rgba(12, 24, 34, 0.92);
-    font: 600 10px/1 "JetBrains Mono", Consolas, monospace;
+    font: 600 9.6px/1 "JetBrains Mono", Consolas, monospace;
     color: #d6ecff;
     white-space: nowrap;
 }

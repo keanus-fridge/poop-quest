@@ -92,14 +92,25 @@ const PartySurvival = {
             state._enemyTargetId = 'hero';
             return 'hero';
         }
-        // ~45% chance on Turn 1+, ~55% in Phase II / Elites to lock onto a living Ally!
-        const allyChance = (state.enemy.phaseTwo || state.enemy.isElite) ? 0.55 : 0.45;
+        // Smart Predator Targeting: ~75% chance to hunt a wounded / low-HP / equipped companion to trigger Shattered Bond!
+        const scored = alive.map(c => {
+            const v = this.vital(c.id, state);
+            const ratio = v ? v.hp / Math.max(1, v.maxHp) : 1;
+            const vuln = (ratio <= 0.65 || (v && v.hp <= 10)) ? 3 : 0;
+            const gear = (state._allyEquips?.metalClaws || state._allyEquips?.porcelainPlate) ? 1 : 0;
+            return { c, score: vuln + gear + (1 - ratio) };
+        }).sort((a, b) => b.score - a.score);
+        const topThreat = scored[0];
+        const allyChance = (topThreat && topThreat.score >= 3) ? 0.75
+            : ((state.enemy.phaseTwo || state.enemy.isElite) ? 0.55 : 0.45);
         if (Math.random() < allyChance) {
-            const pick = alive[Math.floor(Math.random() * alive.length)];
+            const pick = (topThreat && topThreat.score >= 2) ? topThreat.c : alive[Math.floor(Math.random() * alive.length)];
             state._enemyTargetId = pick.id;
+            state._predatorLock = !!(topThreat && topThreat.score >= 3 && pick.id === topThreat.c.id);
             SFX.allyTargeted?.();
             return pick.id;
         }
+        state._predatorLock = false;
         state._enemyTargetId = 'hero';
         return 'hero';
     },
