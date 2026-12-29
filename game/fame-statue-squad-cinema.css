@@ -1,0 +1,44 @@
+/* Wave DLXXIV (574!) — Fame Statue, Squad, Count & Museum Toggle Glacier-Aqua Cinema (zero-shift!) */
+
+html.f27v-enhanced #s-fame #fame-statue {
+    filter: drop-shadow(0 0 12px rgba(124, 240, 255, 0.34));
+}
+
+html.f27v-enhanced #s-fame #fame-squad {
+    box-shadow: 0 0 14px rgba(124, 240, 255, 0.22);
+    border-color: rgba(124, 240, 255, 0.48);
+}
+
+html.f27v-enhanced #s-fame #fame-count {
+    text-shadow: 0 0 10px rgba(255, 218, 107, 0.4);
+}
+
+html.f27v-enhanced #s-fame #museum-toggle {
+    box-shadow: 0 0 12px rgba(255, 218, 107, 0.24);
+    border-color: rgba(255, 218, 107, 0.56);
+}
+
+html.f27v-enhanced #s-fame #fame-keys {
+    text-shadow: 0 0 10px rgba(239, 252, 255, 0.24);
+}
+
+html.f27v-enhanced.f27v-pulse #s-fame #fame-statue,
+html.f27v-enhanced.f27v-pulse #s-fame #fame-squad {
+    animation: f27vStatueAquaFlare 0.46s ease-out both;
+}
+
+@keyframes f27vStatueAquaFlare {
+    0% {
+        filter: drop-shadow(0 0 24px rgba(124, 240, 255, 0.78));
+        box-shadow: 0 0 26px rgba(255, 218, 107, 0.64);
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(124, 240, 255, 0.34));
+        box-shadow: 0 0 14px rgba(124, 240, 255, 0.22);
+    }
+}
+
+html.user-reduced-motion.f27v-enhanced.f27v-pulse #s-fame #fame-statue,
+html.user-reduced-motion.f27v-enhanced.f27v-pulse #s-fame #fame-squad {
+    animation: none !important;
+}

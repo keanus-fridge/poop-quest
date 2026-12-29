@@ -1,0 +1,43 @@
+/* Wave DLXXIII (573!) — Breach Dimension, Flavor & Archetype Panel Arctic-Gold Cinema (zero-shift!) */
+
+html.b27v-enhanced #s-breach #b-dim {
+    text-shadow: 0 0 12px rgba(124, 240, 255, 0.44);
+}
+
+html.b27v-enhanced #s-breach #breach-flav {
+    text-shadow: 0 0 10px rgba(239, 252, 255, 0.24);
+}
+
+html.b27v-enhanced #s-breach #b-archetype-panel {
+    box-shadow: 0 0 14px rgba(124, 240, 255, 0.24);
+    border-color: rgba(255, 218, 107, 0.5);
+}
+
+html.b27v-enhanced #s-breach #b-arch-name {
+    text-shadow: 0 0 10px rgba(255, 218, 107, 0.38);
+}
+
+html.b27v-enhanced #s-breach #b-arch-tag {
+    box-shadow: 0 0 10px rgba(124, 240, 255, 0.22);
+}
+
+html.b27v-enhanced.b27v-pulse #s-breach #b-archetype-panel,
+html.b27v-enhanced.b27v-pulse #s-breach #b-dim {
+    animation: b27vArcticArchFlare 0.46s ease-out both;
+}
+
+@keyframes b27vArcticArchFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(124, 240, 255, 0.72);
+        text-shadow: 0 0 20px rgba(255, 218, 107, 0.68);
+    }
+    100% {
+        box-shadow: 0 0 14px rgba(124, 240, 255, 0.24);
+        text-shadow: 0 0 12px rgba(124, 240, 255, 0.44);
+    }
+}
+
+html.user-reduced-motion.b27v-enhanced.b27v-pulse #s-breach #b-archetype-panel,
+html.user-reduced-motion.b27v-enhanced.b27v-pulse #s-breach #b-dim {
+    animation: none !important;
+}
