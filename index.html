@@ -18475,7 +18475,7 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                 const omenRail = document.getElementById('corr-omens');
                 if (omenRail) {
                     const ahead = S.corrEnts
-                        .filter(ent => ent.active && ent.x > charX)
+                        .filter(ent => ent.active && ent.type !== 'coin' && ent.x > charX)
                         .sort((a, b) => a.x - b.x)
                         .slice(0, 3);
                     hasOmen = ahead.length > 0;
@@ -18484,12 +18484,29 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                     omenRail.dataset.key = key;
                     omenRail.innerHTML = ahead.map(ent => {
                         const dist = Math.max(1, Math.floor(ent.x - charX));
-                        const label = ent.type === 'enemy' ? (S._corridorIsBoss ? 'BOSS' : 'Hostile') : ent.type === 'treasure' ? 'SUPPLY CACHE' : 'Exit Gate';
+                        const label = ent.type === 'enemy' ? (S._corridorIsBoss ? 'BOSS' : (ent.tier === 'captain' ? 'CAPTAIN' : 'Hostile'))
+                            : ent.type === 'treasure' ? 'SUPPLY CACHE'
+                            : ent.type === 'fork' ? 'BRANCH FORK'
+                            : ent.type === 'chest' ? (ent.tier === 'vault' ? 'SOVEREIGN VAULT' : 'GILDED CHEST')
+                            : ent.type === 'shrine' ? 'BIDET SHRINE'
+                            : ent.type === 'valve' ? 'STEAM VALVE'
+                            : ent.type === 'geyser' ? 'STEAM VENT'
+                            : 'Exit Gate';
                         const detail = ent.type === 'enemy'
-                            ? `${S._corridorIsBoss ? 'Throne approach' : 'Threat'} · ${dist}m`
+                            ? `${S._corridorIsBoss ? 'Throne approach' : (ent.tier === 'captain' ? 'Corridor guardian' : 'Threat')} · ${dist}m`
                             : ent.type === 'treasure'
-                                ? '−2 Stress · +1 opening Energy · ' + dist + 'm'
-                                : `Threshold in ${dist}m`;
+                                ? `−2 Stress · +1 opening Energy · ${dist}m`
+                                : ent.type === 'fork'
+                                    ? `Pick 1 of 3 sewer paths · ${dist}m`
+                                    : ent.type === 'chest'
+                                        ? `${ent.tier === 'vault' ? '+45 ATP · +1 STR · +1 Seal' : '+30 ATP · +1 Potion'} · ${dist}m`
+                                        : ent.type === 'shrine'
+                                            ? `+8 HP · −3 Stress · +5 Block · ${dist}m`
+                                            : ent.type === 'valve'
+                                                ? `Next foe −15% HP & 2 Vuln · ${dist}m`
+                                                : ent.type === 'geyser'
+                                                    ? `+2 Opening Block · ${dist}m`
+                                                    : `Threshold in ${dist}m`;
                         return `<button type="button" class="corr-omen ${ent.type} show" data-walk="${ent.id}" aria-label="Walk to ${ent.name}"><span class="corr-omen-icon">${Journey.omen(ent)}</span><span class="corr-omen-copy"><span class="corr-omen-title">${ent.name}</span><span class="corr-omen-meta">${label} • ${detail}</span></span></button>`;
                     }).join('');
                     }

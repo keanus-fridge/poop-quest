@@ -153,3 +153,7 @@ html.user-reduced-motion .ffp-shield-dome.is-on,
 html.user-reduced-motion .ffp-cutin {
     animation: none !important;
 }
+
+#victory-overlay {
+    background-image: radial-gradient(circle at 50% 42%, rgba(255, 224, 128, 0.22), rgba(14, 10, 22, 0.92) 66%);
+}

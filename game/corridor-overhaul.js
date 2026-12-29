@@ -14,6 +14,8 @@
     const CorridorOverhaul = {
         _hooked: false,
         _patrolRaf: 0,
+        _atmoRaf: 0,
+        _atmoParticles: null,
         _lastDust: 0,
         stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0 },
 
@@ -182,6 +184,7 @@
 
             try { window.G?.buildCorridorWorld?.(); } catch (_) {}
             this.renderHUD();
+            this.ensureAtmoCanvas();
             try {
                 if (typeof Director !== 'undefined') {
                     Director.tone(branchId === 'vault' ? 293 : branchId === 'alcove' ? 523 : 392, branchId === 'vault' ? 440 : 659, 0.22, 0.08);
@@ -228,6 +231,9 @@
             const el = document.getElementById('cent-' + ent.id);
 
             if (ent.type === 'fork') {
+                if (typeof window.G?.popShow === 'function') {
+                    return this.openBranchChoice();
+                }
                 const order = ['main', 'vault', 'alcove'];
                 const next = order[(order.indexOf(s._coBranch || 'main') + 1) % order.length];
                 return this.chooseBranch(next);
@@ -340,6 +346,11 @@
                     const hp = ent.enemy?.hp ? ` · ${ent.enemy.hp} HP` : '';
                     plate.textContent = (ent.tier === 'captain' ? '☠ CAPT · ' : '') + ent.name + hp;
                     el.appendChild(plate);
+                    const bang = document.createElement('span');
+                    bang.className = 'co-alert-bang';
+                    bang.setAttribute('aria-hidden', 'true');
+                    bang.textContent = '!';
+                    el.appendChild(bang);
                     el.classList.add('co-enemy-patrol');
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
@@ -436,6 +447,109 @@
             setTimeout(() => p.remove(), 460);
         },
 
+        openBranchChoice() {
+            if (typeof window.G?.popShow !== 'function') return false;
+            const cur = window.S?._coBranch || 'main';
+            const risks = {
+                main:   { tag: 'BALANCED ROUTE', cls: 'is-main',   loot: 'Gilded Porcelain Chest: +30 ATP & +1 Gut Potion' },
+                vault:  { tag: 'HIGH RISK · HIGH REWARD', cls: 'is-vault', loot: 'Sovereign Pipe Vault (+45 ATP · +1 STR · +1 Seal) + Brass Valve' },
+                alcove: { tag: 'RECOVERY ROUTE', cls: 'is-alcove', loot: 'Sacred Bidet Fountain (+8 HP · −3 Stress · +5 Block) + Relief Valve' }
+            };
+            const cards = Object.values(BRANCHES).map(b => {
+                const r = risks[b.id];
+                return `<button type="button" class="co-fork-card ${r.cls}${cur === b.id ? ' is-active' : ''}" onclick="CorridorOverhaul.chooseBranch('${b.id}');document.getElementById('game-popover')?.hidePopover?.();">` +
+                    `<span class="co-fork-ico">${b.icon}</span>` +
+                    `<span class="co-fork-copy"><small>${r.tag}${cur === b.id ? ' · ACTIVE' : ''}</small><strong>${b.label}</strong><em>${r.loot}</em></span>` +
+                    `</button>`;
+            }).join('');
+            window.G.popShow(
+                '🔀 Sewer Branch Fork — Choose Your Path',
+                `<div class="co-fork-grid">${cards}</div>`,
+                null,
+                'Stay Current'
+            );
+            return true;
+        },
+
+        ensureAtmoCanvas() {
+            const vp = document.getElementById('corr-viewport');
+            if (!vp) return null;
+            let cv = document.getElementById('co-atmo-canvas');
+            if (!cv) {
+                cv = document.createElement('canvas');
+                cv.id = 'co-atmo-canvas';
+                cv.className = 'co-atmo-canvas';
+                cv.setAttribute('aria-hidden', 'true');
+                vp.insertBefore(cv, vp.firstChild);
+            }
+            const rect = vp.getBoundingClientRect();
+            const w = Math.max(320, Math.round(rect.width || 1120));
+            const h = Math.max(180, Math.round(rect.height || 420));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+                cv.width = Math.round(w * dpr);
+                cv.height = Math.round(h * dpr);
+            }
+            if (!this._atmoParticles) {
+                this._atmoParticles = Array.from({ length: 26 }, (_, i) => ({
+                    x: (i * 0.039 + 0.017) % 1,
+                    y: (i * 0.137 + 0.09) % 1,
+                    r: 1.8 + (i % 4) * 1.1,
+                    vx: ((i % 2 === 0 ? 1 : -1) * (0.008 + (i % 5) * 0.003)),
+                    vy: -(0.018 + (i % 6) * 0.006),
+                    ph: i * 0.9
+                }));
+            }
+            const drawFrame = (ts) => {
+                const ctx = cv.getContext('2d');
+                if (!ctx) return;
+                const branch = window.S?._coBranch || 'main';
+                const cw = cv.width, ch = cv.height;
+                ctx.clearRect(0, 0, cw, ch);
+                const palette = branch === 'vault'
+                    ? ['rgba(120,255,152,', 'rgba(255,96,112,']
+                    : branch === 'alcove'
+                        ? ['rgba(130,248,255,', 'rgba(255,228,148,']
+                        : ['rgba(255,214,120,', 'rgba(255,168,84,'];
+                this._atmoParticles.forEach((p, idx) => {
+                    if (!this.reducedMotion()) {
+                        p.x = (p.x + p.vx * 0.016 + 1) % 1;
+                        p.y = (p.y + p.vy * 0.016 + 1) % 1;
+                    }
+                    const px = p.x * cw;
+                    const py = p.y * ch;
+                    const alpha = 0.24 + 0.34 * (0.5 + 0.5 * Math.sin(ts * 0.002 + p.ph));
+                    const rad = p.r * dpr * (branch === 'alcove' ? 1.35 : 1);
+                    ctx.beginPath();
+                    ctx.fillStyle = palette[idx % 2] + alpha.toFixed(3) + ')';
+                    ctx.arc(px, py, rad, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (branch === 'alcove') {
+                        ctx.strokeStyle = 'rgba(210,255,255,' + (alpha * 0.65).toFixed(3) + ')';
+                        ctx.lineWidth = Math.max(1, dpr * 0.8);
+                        ctx.stroke();
+                    }
+                });
+            };
+            drawFrame(performance.now());
+            if (this.reducedMotion()) {
+                this._atmoRaf = 0;
+                return cv;
+            }
+            if (!this._atmoRaf) {
+                const loop = (ts) => {
+                    if (!window.S || window.S.screen !== 'corridor' || this.reducedMotion()) {
+                        this._atmoRaf = 0;
+                        return;
+                    }
+                    drawFrame(ts);
+                    this._atmoRaf = requestAnimationFrame(loop);
+                };
+                this._atmoRaf = requestAnimationFrame(loop);
+            }
+            return cv;
+        },
+
         startPatrol() {
             if (this._patrolRaf) return;
             const tick = (now) => {
@@ -448,10 +562,12 @@
                 (s.corrEnts || []).forEach((ent, i) => {
                     if (ent.type !== 'enemy' || !ent.active || s._corridorIsBoss) return;
                     if (!Number.isFinite(ent.homeX)) ent.homeX = ent.x;
-                    if (Math.abs(px - ent.x) < 14) return;
+                    const dist = Math.abs(px - ent.x);
+                    const el = document.getElementById('cent-' + ent.id);
+                    if (el) el.classList.toggle('co-aggro', dist <= 22);
+                    if (dist < 14) return;
                     const offset = Math.sin(now * 0.0014 + i * 2.1) * 3.2;
                     ent.x = ent.homeX + offset;
-                    const el = document.getElementById('cent-' + ent.id);
                     if (el) el.style.left = ent.x + '%';
                 });
                 this._patrolRaf = requestAnimationFrame(tick);
@@ -478,6 +594,7 @@
                             }
                             G.buildCorridorWorld();
                             CorridorOverhaul.renderHUD();
+                            CorridorOverhaul.ensureAtmoCanvas();
                             CorridorOverhaul.startPatrol();
                         }
                     } catch (_) {}
@@ -527,6 +644,7 @@
                     const res = origReturn.apply(this, args);
                     try {
                         CorridorOverhaul.renderHUD();
+                        CorridorOverhaul.ensureAtmoCanvas();
                         CorridorOverhaul.startPatrol();
                     } catch (_) {}
                     return res;

@@ -342,6 +342,45 @@
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
 }
 
+.ho-hearth-glow {
+    position: absolute;
+    left: 6%;
+    bottom: 6%;
+    width: 68%;
+    height: 70%;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 166, 68, 0.24) 0%, rgba(255, 120, 36, 0.08) 46%, transparent 74%);
+    animation: hoHearthFlicker 3.2s ease-in-out infinite;
+}
+
+@keyframes hoHearthFlicker {
+    0%, 100% { opacity: 0.72; scale: 1; }
+    35% { opacity: 0.94; scale: 1.06; }
+    70% { opacity: 0.66; scale: 0.96; }
+}
+
+.ho-portal-mist {
+    position: absolute;
+    inset: 8%;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(102, 240, 228, 0.16) 0%, rgba(44, 180, 198, 0.06) 52%, transparent 78%);
+    animation: hoPortalDrift 2.8s ease-in-out infinite;
+}
+
+#s-house.ho-portal-ready .ho-portal-mist {
+    background: radial-gradient(circle, rgba(116, 255, 236, 0.34) 0%, rgba(62, 210, 220, 0.14) 50%, transparent 78%);
+    box-shadow: 0 0 28px rgba(100, 245, 225, 0.28);
+}
+
+@keyframes hoPortalDrift {
+    0%, 100% { opacity: 0.6; scale: 0.95; }
+    50% { opacity: 1; scale: 1.07; }
+}
+
 html.user-reduced-motion .ho-step.is-ready,
 html.user-reduced-motion #s-house #hs-player,
 html.user-reduced-motion #s-house #hs-player.moving,
@@ -350,6 +389,8 @@ html.user-reduced-motion .ho-stash-gem,
 html.user-reduced-motion .ho-prop.ho-hop,
 html.user-reduced-motion .ho-prop.ho-whacked .ho-dummy-art,
 html.user-reduced-motion .ho-dust,
-html.user-reduced-motion .ho-waypoint {
+html.user-reduced-motion .ho-waypoint,
+html.user-reduced-motion .ho-hearth-glow,
+html.user-reduced-motion .ho-portal-mist {
     animation: none !important;
 }

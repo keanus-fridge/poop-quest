@@ -90,8 +90,10 @@
             b.className = 'ho-banter';
             b.textContent = msg;
             if (pet) {
-                b.style.left = pet.style.left;
-                b.style.top = `calc(${pet.style.top} - 54px)`;
+                const rawLeft = pet.style.left || '20%';
+                const rawTop = pet.style.top || '34%';
+                b.style.left = `clamp(132px, ${rawLeft}, calc(100% - 132px))`;
+                b.style.top = `max(48px, calc(${rawTop} - 54px))`;
             }
             scene.appendChild(b);
             clearTimeout(this._banterTimer);
@@ -122,6 +124,7 @@
             const comps = (s.companions || []).length;
             const total = foods + life;
             const ready = total >= 2;
+            document.getElementById('s-house')?.classList.toggle('ho-portal-ready', ready);
             const pv = this.computePreview();
 
             const stepHtml = (cls, done, icon, title, sub, onclick) =>
@@ -151,8 +154,19 @@
             const scene = document.getElementById('house-scene');
             if (!scene) return;
             scene.querySelectorAll('.hs-room-zone').forEach(zone => {
-                zone.querySelectorAll('.ho-room-badge').forEach(n => n.remove());
+                zone.querySelectorAll('.ho-room-badge, .ho-hearth-glow, .ho-portal-mist').forEach(n => n.remove());
                 const id = (zone.id || '').replace('zone-', '');
+                if (id === 'living') {
+                    const hearth = document.createElement('span');
+                    hearth.className = 'ho-hearth-glow';
+                    hearth.setAttribute('aria-hidden', 'true');
+                    zone.appendChild(hearth);
+                } else if (id === 'bathroom') {
+                    const mist = document.createElement('span');
+                    mist.className = 'ho-portal-mist';
+                    mist.setAttribute('aria-hidden', 'true');
+                    zone.appendChild(mist);
+                }
                 const txt = ROOM_BADGES[id];
                 if (!txt) return;
                 const badge = document.createElement('span');

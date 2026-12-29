@@ -22,7 +22,8 @@
         _hooked: false,
         _enabled: true,
         _calloutTimer: 0,
-        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0 },
+        _allyTimer: 0,
+        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0 },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -39,6 +40,8 @@
             return {
                 enabled: this._enabled,
                 calloutLive: !!document.querySelector('#s-fight .ffac-callout'),
+                slashLive: !!document.querySelector('#enemy-sprite-wrap .ffac-slash-beam'),
+                allyFlashLive: !!document.querySelector('#s-fight .ffac-ally-flash'),
                 afterimageCount: document.querySelectorAll('#s-fight .ffac-afterimage').length,
                 stats: { ...this.stats }
             };
@@ -46,7 +49,61 @@
 
         clear() {
             clearTimeout(this._calloutTimer);
-            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage').forEach(n => n.remove());
+            clearTimeout(this._allyTimer);
+            document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-ally-flash').forEach(n => n.remove());
+        },
+
+        spawnImpactFx(kind, color = '#ffd874') {
+            if (kind === 'attack') {
+                const sprite = document.getElementById('enemy-fight-sprite');
+                if (sprite && !this.reducedMotion()) {
+                    sprite.classList.remove('ffac-enemy-hit');
+                    void sprite.offsetWidth;
+                    sprite.classList.add('ffac-enemy-hit');
+                    setTimeout(() => sprite.classList.remove('ffac-enemy-hit'), 210);
+                }
+                const wrap = document.getElementById('enemy-sprite-wrap');
+                if (!wrap) return false;
+                const beam = document.createElement('span');
+                beam.className = 'ffac-slash-beam';
+                beam.setAttribute('aria-hidden', 'true');
+                beam.style.setProperty('--ffac-ink', color);
+                wrap.appendChild(beam);
+                this.stats.slashes++;
+                setTimeout(() => beam.remove(), 420);
+                return true;
+            }
+            if (kind === 'block') {
+                const wrap = document.getElementById('hero-sprite-wrap');
+                if (!wrap) return false;
+                const ring = document.createElement('span');
+                ring.className = 'ffac-ward-ring';
+                ring.setAttribute('aria-hidden', 'true');
+                wrap.appendChild(ring);
+                this.stats.wards++;
+                setTimeout(() => ring.remove(), 420);
+                return true;
+            }
+            return false;
+        },
+
+        triggerAllyAssist(ally, shout) {
+            if (!this._enabled) return false;
+            const resolved = ally || (window.S?.companions || [])[0];
+            const arena = document.querySelector('#s-fight .f-arena');
+            if (!resolved || !arena) return false;
+            arena.querySelectorAll('.ffac-ally-flash').forEach(n => n.remove());
+            const box = document.createElement('div');
+            box.className = 'ffac-ally-flash';
+            box.setAttribute('role', 'status');
+            box.innerHTML =
+                `<span class="ffac-ally-portrait"><span class="ffac-ally-spr companion-frame-layer companion-frame-${resolved.id || 'cat_basic'}"></span></span>` +
+                `<span class="ffac-ally-copy"><strong>${String(resolved.name || 'ALLY').toUpperCase()} · ASSIST</strong><small>${shout || '“SYNCHRONIZED BATHROOM BACKUP!”'}</small></span>`;
+            arena.appendChild(box);
+            this.stats.assists++;
+            clearTimeout(this._allyTimer);
+            this._allyTimer = setTimeout(() => box.remove(), 1100);
+            return true;
         },
 
         captionFor(card) {
@@ -97,6 +154,7 @@
             if (isAtk) {
                 this.stats.attacks++;
                 this.spawnAfterimages(color);
+                this.spawnImpactFx('attack', color);
                 if ((card.val || 0) >= 8 && !this.reducedMotion()) {
                     arena.classList.remove('ffac-shake');
                     void arena.offsetWidth;
@@ -105,6 +163,7 @@
                 }
             } else {
                 this.stats.guards++;
+                if (card.type === 'block') this.spawnImpactFx('block', color);
             }
 
             // Floating FF × Bathroom Skill Callout Banner
@@ -138,7 +197,13 @@
                     const card = inst && typeof cardDataForInstance === 'function' ? cardDataForInstance(inst) : null;
                     const res = origPlay.apply(this, arguments);
                     try {
-                        if (card) FFAttackChoreo.triggerCardFx(card);
+                        if (card) {
+                            FFAttackChoreo.triggerCardFx(card);
+                            const comps = Array.isArray(window.S?.companions) ? window.S.companions : [];
+                            const sigMatch = comps.find(c => c && (c.sig === card.id || card.companion === c.id))
+                                || (/^(cat|croc|moth|fox|owl|frog|rabbit)_/.test(card.id || '') ? comps[0] : null);
+                            if (sigMatch) FFAttackChoreo.triggerAllyAssist(sigMatch, `“${card.name || 'ASSIST'}!”`);
+                        }
                         FFAttackChoreo.syncDangerReticle();
                     } catch (_) {}
                     return res;
@@ -153,6 +218,17 @@
                     return res;
                 };
             });
+            const origTag = window.G.tagInCompanion;
+            if (typeof origTag === 'function') {
+                window.G.tagInCompanion = function (...args) {
+                    const res = origTag.apply(this, args);
+                    try {
+                        const active = (window.S?.companions || []).find(c => c && c.id === args[0]) || (window.S?.companions || [])[0];
+                        if (active) FFAttackChoreo.triggerAllyAssist(active, '“TAG-IN! MY TURN WITH THE PLUNGER!”');
+                    } catch (_) {}
+                    return res;
+                };
+            }
         },
 
         openOverview() {
