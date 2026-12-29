@@ -1,0 +1,41 @@
+/* Wave CDLXXV (475!) — Combat Stage Sigil, Intro Sub, Quip & Ultimate Result Cinema (zero-shift!) */
+
+html.csgc-enhanced #s-fight .f-stage-sigil {
+    filter: drop-shadow(0 0 12px rgba(199, 224, 255, 0.28));
+}
+
+html.csgc-enhanced #s-fight .fight-intro-sub {
+    color: #c7e0ff;
+    text-shadow: 0 0 10px rgba(199, 224, 255, 0.34);
+}
+
+html.csgc-enhanced #s-fight .fn-quip {
+    color: #f5f9ff;
+    text-shadow: 0 0 8px rgba(255, 210, 87, 0.28);
+}
+
+html.csgc-enhanced #s-fight #ultimate-result {
+    color: #ffd257;
+    text-shadow: 0 0 12px rgba(255, 210, 87, 0.42);
+}
+
+html.csgc-enhanced.csgc-pulse #s-fight .f-stage-sigil,
+html.csgc-enhanced.csgc-pulse #s-fight #ultimate-result {
+    animation: csgcSigilFlare 0.46s ease-out both;
+}
+
+@keyframes csgcSigilFlare {
+    0% {
+        filter: drop-shadow(0 0 24px rgba(255, 210, 87, 0.66));
+        text-shadow: 0 0 22px rgba(255, 210, 87, 0.78);
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(199, 224, 255, 0.28));
+        text-shadow: 0 0 12px rgba(255, 210, 87, 0.42);
+    }
+}
+
+html.user-reduced-motion.csgc-enhanced.csgc-pulse #s-fight .f-stage-sigil,
+html.user-reduced-motion.csgc-enhanced.csgc-pulse #s-fight #ultimate-result {
+    animation: none !important;
+}

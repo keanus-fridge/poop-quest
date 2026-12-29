@@ -1,0 +1,44 @@
+/* Wave CDLXXIV (474!) — Fame Museum Note, Counter & Key Hints Cinema (zero-shift!) */
+
+html.fmnc-enhanced #s-fame #fame-museum {
+    border-color: rgba(199, 224, 255, 0.42);
+    box-shadow: 0 0 18px rgba(16, 32, 59, 0.44);
+}
+
+html.fmnc-enhanced #s-fame #museum-note {
+    color: #c7e0ff;
+    text-shadow: 0 0 8px rgba(199, 224, 255, 0.24);
+}
+
+html.fmnc-enhanced #s-fame #fame-count {
+    color: #ffd257;
+    text-shadow: 0 0 10px rgba(255, 210, 87, 0.34);
+}
+
+html.fmnc-enhanced #s-fame #fame-keys {
+    color: #f5f9ff;
+    opacity: 0.92;
+}
+
+html.fmnc-enhanced.fmnc-pulse #s-fame #fame-museum,
+html.fmnc-enhanced.fmnc-pulse #s-fame #fame-count {
+    animation: fmncGlacierGlow 0.46s ease-out both;
+}
+
+@keyframes fmncGlacierGlow {
+    0% {
+        border-color: rgba(255, 210, 87, 0.9);
+        box-shadow: 0 0 24px rgba(199, 224, 255, 0.5);
+        filter: drop-shadow(0 0 16px rgba(255, 210, 87, 0.4));
+    }
+    100% {
+        border-color: rgba(199, 224, 255, 0.42);
+        box-shadow: 0 0 18px rgba(16, 32, 59, 0.44);
+        filter: none;
+    }
+}
+
+html.user-reduced-motion.fmnc-enhanced.fmnc-pulse #s-fame #fame-museum,
+html.user-reduced-motion.fmnc-enhanced.fmnc-pulse #s-fame #fame-count {
+    animation: none !important;
+}

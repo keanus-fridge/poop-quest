@@ -1,0 +1,44 @@
+/* Wave CDLXXIII (473!) — Breach Title, Weapon Heading & Choice Kicker Cinema (zero-shift!) */
+
+html.btfc-enhanced #s-breach .b-title {
+    color: #f5f9ff;
+    text-shadow: 0 0 14px rgba(255, 210, 87, 0.36);
+}
+
+html.btfc-enhanced #s-breach #b-weapon-heading {
+    color: #ffd257;
+    text-shadow: 0 0 10px rgba(199, 224, 255, 0.28);
+}
+
+html.btfc-enhanced #s-breach .b-choice-kicker {
+    color: #c7e0ff;
+    text-shadow: 0 0 8px rgba(199, 224, 255, 0.28);
+}
+
+html.btfc-enhanced #s-breach .b-archetype-panel {
+    border-color: rgba(199, 224, 255, 0.44);
+    box-shadow: 0 0 16px rgba(29, 58, 107, 0.36);
+}
+
+html.btfc-enhanced.btfc-pulse #s-breach .b-title,
+html.btfc-enhanced.btfc-pulse #s-breach .b-archetype-panel {
+    animation: btfcCobaltGleam 0.46s ease-out both;
+}
+
+@keyframes btfcCobaltGleam {
+    0% {
+        border-color: rgba(255, 210, 87, 0.92);
+        box-shadow: 0 0 24px rgba(255, 210, 87, 0.48);
+        filter: drop-shadow(0 0 16px rgba(199, 224, 255, 0.46));
+    }
+    100% {
+        border-color: rgba(199, 224, 255, 0.44);
+        box-shadow: 0 0 16px rgba(29, 58, 107, 0.36);
+        filter: none;
+    }
+}
+
+html.user-reduced-motion.btfc-enhanced.btfc-pulse #s-breach .b-title,
+html.user-reduced-motion.btfc-enhanced.btfc-pulse #s-breach .b-archetype-panel {
+    animation: none !important;
+}
