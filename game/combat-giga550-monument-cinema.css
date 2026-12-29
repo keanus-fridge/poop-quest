@@ -1,0 +1,56 @@
+/* Wave DLXXIX (579 — 550th GIGA-WAVE!!) — Hand, Ultimate Dock, End-Turn, Flush & Limit Table Champagne-Gold Cinema (zero-shift!) */
+
+html.c550-enhanced #s-fight #hand-area {
+    box-shadow: 0 0 16px rgba(255, 184, 207, 0.22), inset 0 0 12px rgba(255, 224, 120, 0.14);
+}
+
+html.c550-enhanced #s-fight #party-ultimate-dock {
+    border-color: rgba(255, 224, 120, 0.56);
+    box-shadow: 0 0 14px rgba(255, 184, 207, 0.28);
+}
+
+html.c550-enhanced #s-fight #btn-end-turn {
+    border-color: rgba(255, 224, 120, 0.62);
+    text-shadow: 0 0 8px rgba(255, 224, 120, 0.36);
+}
+
+html.c550-enhanced #s-fight #btn-flush {
+    border-color: rgba(255, 184, 207, 0.6);
+    box-shadow: 0 0 12px rgba(255, 224, 120, 0.24);
+}
+
+html.c550-enhanced #s-fight #limit-table {
+    border-color: rgba(255, 184, 207, 0.44);
+    box-shadow: 0 0 14px rgba(79, 20, 40, 0.42);
+}
+
+html.c550-enhanced.c550-pulse #s-fight #hand-area,
+html.c550-enhanced.c550-pulse #s-fight #party-ultimate-dock,
+html.c550-enhanced.c550-pulse #s-fight #btn-end-turn,
+html.c550-enhanced.c550-pulse #s-fight #btn-flush,
+html.c550-enhanced.c550-pulse #s-fight #limit-table {
+    animation: c550MonumentFlare 0.46s ease-out both;
+}
+
+@keyframes c550MonumentFlare {
+    0% {
+        box-shadow: 0 0 28px rgba(255, 224, 120, 0.72);
+        border-color: rgba(255, 224, 120, 0.94);
+        filter: drop-shadow(0 0 12px rgba(255, 184, 207, 0.64));
+        text-shadow: 0 0 14px rgba(255, 224, 120, 0.66);
+    }
+    100% {
+        box-shadow: 0 0 14px rgba(255, 184, 207, 0.24);
+        border-color: rgba(255, 184, 207, 0.46);
+        filter: drop-shadow(0 0 0 rgba(255, 184, 207, 0));
+        text-shadow: 0 0 8px rgba(255, 224, 120, 0.3);
+    }
+}
+
+html.user-reduced-motion.c550-enhanced.c550-pulse #s-fight #hand-area,
+html.user-reduced-motion.c550-enhanced.c550-pulse #s-fight #party-ultimate-dock,
+html.user-reduced-motion.c550-enhanced.c550-pulse #s-fight #btn-end-turn,
+html.user-reduced-motion.c550-enhanced.c550-pulse #s-fight #btn-flush,
+html.user-reduced-motion.c550-enhanced.c550-pulse #s-fight #limit-table {
+    animation: none !important;
+}

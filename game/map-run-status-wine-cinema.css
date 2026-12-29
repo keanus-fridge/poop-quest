@@ -1,0 +1,48 @@
+/* Wave DLXXVII (577!) — Map Run Status, Kit & Save-Return Burgundy-Wine Cinema (zero-shift!) */
+
+html.m550-enhanced #s-map #map-status {
+    text-shadow: 0 0 10px rgba(255, 224, 120, 0.34);
+    border-color: rgba(255, 184, 207, 0.42);
+}
+
+html.m550-enhanced #s-map #save-return {
+    border-color: rgba(255, 224, 120, 0.56);
+    box-shadow: 0 0 12px rgba(255, 184, 207, 0.24);
+}
+
+html.m550-enhanced #s-map #map-run-kit {
+    border-color: rgba(255, 184, 207, 0.48);
+    box-shadow: 0 0 14px rgba(79, 20, 40, 0.46), 0 0 10px rgba(255, 224, 120, 0.2);
+}
+
+html.m550-enhanced #s-map #map-footer-hint {
+    color: #fff5f8;
+    text-shadow: 0 0 8px rgba(255, 184, 207, 0.36);
+}
+
+html.m550-enhanced.m550-pulse #s-map #map-status,
+html.m550-enhanced.m550-pulse #s-map #save-return,
+html.m550-enhanced.m550-pulse #s-map #map-run-kit,
+html.m550-enhanced.m550-pulse #s-map #map-footer-hint {
+    animation: m550WineFlare 0.46s ease-out both;
+}
+
+@keyframes m550WineFlare {
+    0% {
+        box-shadow: 0 0 24px rgba(255, 184, 207, 0.68);
+        border-color: rgba(255, 224, 120, 0.9);
+        text-shadow: 0 0 14px rgba(255, 224, 120, 0.64);
+    }
+    100% {
+        box-shadow: 0 0 12px rgba(255, 184, 207, 0.24);
+        border-color: rgba(255, 184, 207, 0.48);
+        text-shadow: 0 0 8px rgba(255, 184, 207, 0.32);
+    }
+}
+
+html.user-reduced-motion.m550-enhanced.m550-pulse #s-map #map-status,
+html.user-reduced-motion.m550-enhanced.m550-pulse #s-map #save-return,
+html.user-reduced-motion.m550-enhanced.m550-pulse #s-map #map-run-kit,
+html.user-reduced-motion.m550-enhanced.m550-pulse #s-map #map-footer-hint {
+    animation: none !important;
+}
