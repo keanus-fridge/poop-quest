@@ -1,0 +1,43 @@
+/* Wave CDXCIII (493!) — Title Continue, Eyebrow & Subline Glow Cinema (zero-shift!) */
+
+html.ttsc-enhanced #s-title #continue-run {
+    border-color: rgba(255, 184, 77, 0.62);
+    box-shadow: 0 0 18px rgba(77, 39, 22, 0.44);
+}
+
+html.ttsc-enhanced #s-title .t-eye {
+    color: #f0d6ff;
+    text-shadow: 0 0 10px rgba(240, 214, 255, 0.34);
+}
+
+html.ttsc-enhanced #s-title .t-main {
+    text-shadow: 0 0 16px rgba(255, 184, 77, 0.36);
+}
+
+html.ttsc-enhanced #s-title .t-sub {
+    color: #fff9f2;
+    opacity: 0.96;
+}
+
+html.ttsc-enhanced.ttsc-pulse #s-title #continue-run,
+html.ttsc-enhanced.ttsc-pulse #s-title .t-eye {
+    animation: ttscAmberGleam 0.46s ease-out both;
+}
+
+@keyframes ttscAmberGleam {
+    0% {
+        border-color: rgba(255, 249, 242, 0.94);
+        box-shadow: 0 0 24px rgba(255, 184, 77, 0.62);
+        text-shadow: 0 0 20px rgba(240, 214, 255, 0.72);
+    }
+    100% {
+        border-color: rgba(255, 184, 77, 0.62);
+        box-shadow: 0 0 18px rgba(77, 39, 22, 0.44);
+        text-shadow: 0 0 10px rgba(240, 214, 255, 0.34);
+    }
+}
+
+html.user-reduced-motion.ttsc-enhanced.ttsc-pulse #s-title #continue-run,
+html.user-reduced-motion.ttsc-enhanced.ttsc-pulse #s-title .t-eye {
+    animation: none !important;
+}

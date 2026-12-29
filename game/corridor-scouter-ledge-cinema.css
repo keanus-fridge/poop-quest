@@ -1,0 +1,39 @@
+/* Wave CDXCIV (494!) — Corridor Scouter Distance, Emblem & Ledge Cinema (zero-shift!) */
+
+html.cfbc-enhanced #s-corridor #scouter-dist {
+    color: #ffb84d;
+    text-shadow: 0 0 10px rgba(255, 184, 77, 0.36);
+}
+
+html.cfbc-enhanced #s-corridor #scouter-em {
+    color: #f0d6ff;
+    text-shadow: 0 0 10px rgba(240, 214, 255, 0.34);
+}
+
+html.cfbc-enhanced #s-corridor .corr-ceiling {
+    box-shadow: inset 0 -10px 22px rgba(77, 39, 22, 0.32);
+}
+
+html.cfbc-enhanced #s-corridor .corr-floor {
+    box-shadow: inset 0 10px 22px rgba(41, 21, 13, 0.36);
+}
+
+html.cfbc-enhanced.cfbc-pulse #s-corridor #scouter-dist,
+html.cfbc-enhanced.cfbc-pulse #s-corridor #scouter-em {
+    animation: cfbcQuartzSurge 0.46s ease-out both;
+}
+
+@keyframes cfbcQuartzSurge {
+    0% {
+        color: #fff9f2;
+        text-shadow: 0 0 22px rgba(255, 184, 77, 0.78);
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(255, 184, 77, 0.36);
+    }
+}
+
+html.user-reduced-motion.cfbc-enhanced.cfbc-pulse #s-corridor #scouter-dist,
+html.user-reduced-motion.cfbc-enhanced.cfbc-pulse #s-corridor #scouter-em {
+    animation: none !important;
+}

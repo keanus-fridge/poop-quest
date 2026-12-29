@@ -1,0 +1,43 @@
+/* Wave CDXCV (495!) — Combat Finisher Caption, Kicker & Combo Text Cinema (zero-shift!) */
+
+html.cewc-enhanced #s-fight .fn-caption {
+    border-color: rgba(255, 184, 77, 0.42);
+    box-shadow: 0 0 18px rgba(41, 21, 13, 0.42);
+}
+
+html.cewc-enhanced #s-fight .fn-kicker {
+    color: #f0d6ff;
+    text-shadow: 0 0 8px rgba(240, 214, 255, 0.34);
+}
+
+html.cewc-enhanced #s-fight .fn-title {
+    color: #fff9f2;
+    text-shadow: 0 0 14px rgba(255, 184, 77, 0.42);
+}
+
+html.cewc-enhanced #s-fight #combo-text {
+    color: #ffb84d;
+    text-shadow: 0 0 14px rgba(255, 184, 77, 0.48);
+}
+
+html.cewc-enhanced.cewc-pulse #s-fight .fn-title,
+html.cewc-enhanced.cewc-pulse #s-fight #combo-text {
+    animation: cewcSolarFlare 0.46s ease-out both;
+}
+
+@keyframes cewcSolarFlare {
+    0% {
+        color: #fff9f2;
+        text-shadow: 0 0 24px rgba(255, 184, 77, 0.84);
+        filter: drop-shadow(0 0 16px rgba(240, 214, 255, 0.56));
+    }
+    100% {
+        text-shadow: 0 0 14px rgba(255, 184, 77, 0.42);
+        filter: none;
+    }
+}
+
+html.user-reduced-motion.cewc-enhanced.cewc-pulse #s-fight .fn-title,
+html.user-reduced-motion.cewc-enhanced.cewc-pulse #s-fight #combo-text {
+    animation: none !important;
+}
