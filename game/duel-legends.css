@@ -134,8 +134,8 @@
 /* Fused Companion Beast (Cyber-Plunger Chimera) */
 .dl-fusion-beast {
     position: absolute;
-    left: 22%;
-    bottom: 52px;
+    left: 21%;
+    bottom: 76px;
     z-index: 12;
     display: flex;
     flex-direction: column;
@@ -153,8 +153,8 @@
 /* Enemy Companion Minion (Drain Whelp) */
 .dl-enemy-minion {
     position: absolute;
-    right: 30%;
-    bottom: 54px;
+    right: 31%;
+    bottom: 84px;
     z-index: 12;
     display: flex;
     flex-direction: column;
@@ -546,6 +546,37 @@
     border-color: #ffd86b;
     background: linear-gradient(135deg, rgba(124, 24, 42, 0.96), rgba(76, 48, 12, 0.96));
     box-shadow: 0 0 14px rgba(255, 198, 82, 0.36);
+}
+
+.dl-preset-lbl {
+    margin: 10px 0 4px;
+    font: 800 10.5px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffe28a;
+}
+
+.dl-preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dl-preset-btn {
+    flex: 1 1 130px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(124, 240, 255, 0.56);
+    background: rgba(14, 24, 38, 0.94);
+    color: #dff8ff;
+    font: 700 11px/1.2 "Segoe UI", sans-serif;
+    cursor: pointer;
+}
+
+.dl-preset-btn:hover {
+    border-color: #ffd86b;
+    color: #fff6d4;
+    filter: brightness(1.12);
 }
 
 /* Active Field Spell Environments */

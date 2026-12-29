@@ -641,12 +641,17 @@
             }).join('');
             const upLeft = items.filter(it => it.floor === 1 && !s[it.key]).length;
             const curFloor = typeof charFloor === 'number' ? charFloor : 0;
-            const cta = (curFloor === 0 && upLeft > 0)
+            const bonusCnt = this.countHouseBonuses();
+            const masterBanner = bonusCnt >= 10
+                ? `<div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;border:1px solid #ffd86b;background:rgba(76,52,12,0.92);color:#fff6d2;font-weight:800;text-align:center">👑 10/10 HOUSE MASTER! Every starting bonus unlocked!</div>`
+                : '';
+            const upCta = (curFloor === 0 && upLeft > 0)
                 ? `<button type="button" class="ho-deck-btn" style="margin-top:8px" onclick="document.getElementById('game-popover')?.hidePopover?.();G.switchFloor();">⬆ Go Upstairs (${upLeft} left)</button>`
                 : '';
+            const duelCta = `<button type="button" class="ho-duel-btn is-max-prep" style="margin-top:8px;margin-left:6px" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button>`;
             window.G.popShow(
-                `✨ Starting House Bonus Tracker (${this.countHouseBonuses()}/10)`,
-                `<div class="ho-bonus-grid">${rows}</div>${cta}`,
+                `✨ Starting House Bonus Tracker (${bonusCnt}/10)`,
+                `${masterBanner}<div class="ho-bonus-grid">${rows}</div><div>${upCta}${duelCta}</div>`,
                 null,
                 'Back to House'
             );

@@ -32,7 +32,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -58,6 +58,7 @@
                 activeGeysers: ents.filter(e => e.type === 'geyser' && e.active).length,
                 hasFork: ents.some(e => e.type === 'fork'),
                 ambushReady: !!(s._coAmbushBonus),
+                lootStreak: s._coLootStreak || 0,
                 stats: { ...this.stats }
             };
         },
@@ -288,10 +289,26 @@
             return true;
         },
 
+        bumpLootStreak() {
+            const s = window.S;
+            if (!s) return 0;
+            s._coLootStreak = (s._coLootStreak || 0) + 1;
+            this.stats.maxLootStreak = Math.max(this.stats.maxLootStreak, s._coLootStreak);
+            if (s._coLootStreak >= 3) {
+                s.atp = (s.atp || 0) + 2;
+                this.stats.streakBonusAtp += 2;
+                return 2;
+            }
+            return 0;
+        },
+
         handleCustomInteract(ent) {
             const s = window.S;
             if (!ent || !ent.active || !s) return false;
             const el = document.getElementById('cent-' + ent.id);
+            if (['chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel', 'lore', 'lantern', 'boost', 'mirror'].includes(ent.type)) {
+                this.bumpLootStreak();
+            }
 
             if (ent.type === 'fork') {
                 if (typeof window.G?.popShow === 'function') {
@@ -651,7 +668,7 @@
                 vp.appendChild(pill);
             }
             pill.classList.toggle('is-s-rank', rank === 'S' || rank === 'S+');
-            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length} · RANK ${rank}` + (s._coSweepClaimed ? ' · 🏆 SWEPT!' : '');
+            pill.textContent = `⚔ Foes ${foesLeft}/${foes.length} · 🪙 Coins ${coinsGot}/${coins.length} · 💎 Loot ${lootGot}/${loot.length} · RANK ${rank}` + (s._coLootStreak >= 3 ? ` · 🔥 ×${s._coLootStreak}` : '') + (s._coSweepClaimed ? ' · 🏆 SWEPT!' : '');
 
             // 2. Live 0->300% Corridor Minimap Rail
             let mm = document.getElementById('co-minimap');

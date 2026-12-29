@@ -37,6 +37,24 @@
         'spell_fusion_overdrive'
     ];
 
+    const DUEL_PRESETS = {
+        exodia_turbo: {
+            name: 'Thronexis Exodia Turbo',
+            icon: '👑',
+            cards: [...SEAL_IDS, 'spell_seal_tutor', 'spell_pot_of_two_ply', 'field_abyssal_sewer']
+        },
+        fusion_beatdown: {
+            name: 'Polymerization Beast Beatdown',
+            icon: '🌀',
+            cards: ['spell_poly_flush', 'equip_metal_claws', 'equip_golden_plunger', 'equip_porcelain_plate', 'spell_sewer_reborn', 'spell_fusion_overdrive', 'spell_pot_of_two_ply']
+        },
+        trap_control: {
+            name: 'Trap & Counter-Control',
+            icon: '🪞',
+            cards: ['trap_mirror_flush', 'trap_clog_hole', 'trap_royal_flush_negate', 'field_royal_bathhouse', 'spell_change_of_drain', 'spell_pot_of_two_ply']
+        }
+    };
+
     const HYDRADRAIN_NAME = 'Hydradrain, Triple-Headed Sewer Dragon';
     const MORVEX_NAME = 'Arch-Plumber Morvex, Dark Cistern Sorcerer';
     const OBELUSK_NAME = 'Obelusk, Iron Porcelain Titan';
@@ -77,7 +95,8 @@
             grimoireOpens: 0,
             gauntletsStarted: 0,
             gauntletBoutsCleared: 0,
-            gauntletsCompleted: 0
+            gauntletsCompleted: 0,
+            presetsLoaded: 0
         },
 
         SEAL_IDS,
@@ -1237,6 +1256,25 @@
             return true;
         },
 
+        loadDuelPreset(presetKey) {
+            const s = window.S;
+            const preset = DUEL_PRESETS[presetKey];
+            if (!s || !preset || typeof mkInst !== 'function') return null;
+            s.deck = Array.isArray(s.deck) ? s.deck : [];
+            let added = 0;
+            preset.cards.forEach(cid => {
+                if (typeof CARDS !== 'undefined' && CARDS[cid] && !s.deck.some(c => c.cid === cid)) {
+                    s.deck.push(mkInst(cid));
+                    added++;
+                }
+            });
+            this.stats.presetsLoaded++;
+            try { window.G?.updateHouseSidebar?.(); } catch (_) {}
+            try { document.getElementById('game-popover')?.hidePopover?.(); } catch (_) {}
+            this.showBanner(`${preset.icon} PRESET: ${preset.name.toUpperCase()}!`, `Loaded ${added} cards into your deck!`, 'gold');
+            return { key: presetKey, added, totalPresetCards: preset.cards.length };
+        },
+
         launchDuelGauntlet() {
             const s = window.S;
             if (!s) return false;
@@ -1308,6 +1346,12 @@
                 `<button type="button" class="dl-hub-btn is-morvex" onclick="DuelLegends.launchMorvexDuel();">🔮 Morvex (3-Phase)</button>` +
                 `<button type="button" class="dl-hub-btn is-obelusk" onclick="DuelLegends.launchObeluskDuel();">🗿 Obelusk (3-Phase)</button>` +
                 `<button type="button" class="dl-hub-btn is-gauntlet" onclick="DuelLegends.launchDuelGauntlet();">🏆 3-Boss Gauntlet</button>` +
+                `</div>` +
+                `<div class="dl-preset-lbl">⚡ Instant Duelist Presets</div>` +
+                `<div class="dl-preset-row">` +
+                `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('exodia_turbo');">👑 Exodia Turbo</button>` +
+                `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('fusion_beatdown');">🌀 Fusion Beatdown</button>` +
+                `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('trap_control');">🪞 Trap Control</button>` +
                 `</div></div>`,
                 null,
                 'Close'
