@@ -1,0 +1,41 @@
+/* Wave CDXCVII (497!) — Corridor Vault Depth, Ledge & Arch Frame Cinema (zero-shift!) */
+
+html.cvdc-enhanced #s-corridor .vault-depth {
+    filter: drop-shadow(0 0 12px rgba(255, 228, 138, 0.22));
+}
+
+html.cvdc-enhanced #s-corridor .ledge-art {
+    opacity: 0.96;
+}
+
+html.cvdc-enhanced #s-corridor .corr-foreground {
+    filter: drop-shadow(0 0 10px rgba(29, 22, 10, 0.36));
+}
+
+html.cvdc-enhanced #s-corridor .corr-arch-frame {
+    border-color: rgba(255, 228, 138, 0.52);
+    box-shadow: 0 0 18px rgba(59, 43, 16, 0.44);
+}
+
+html.cvdc-enhanced.cvdc-pulse #s-corridor .corr-arch-frame,
+html.cvdc-enhanced.cvdc-pulse #s-corridor .vault-depth {
+    animation: cvdcGoldDepth 0.46s ease-out both;
+}
+
+@keyframes cvdcGoldDepth {
+    0% {
+        border-color: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 0 26px rgba(255, 228, 138, 0.62);
+        filter: drop-shadow(0 0 22px rgba(230, 242, 255, 0.54));
+    }
+    100% {
+        border-color: rgba(255, 228, 138, 0.52);
+        box-shadow: 0 0 18px rgba(59, 43, 16, 0.44);
+        filter: drop-shadow(0 0 12px rgba(255, 228, 138, 0.22));
+    }
+}
+
+html.user-reduced-motion.cvdc-enhanced.cvdc-pulse #s-corridor .corr-arch-frame,
+html.user-reduced-motion.cvdc-enhanced.cvdc-pulse #s-corridor .vault-depth {
+    animation: none !important;
+}

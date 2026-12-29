@@ -1,0 +1,41 @@
+/* Wave CDXCIX (499! · 470th Giga-Wave!) — 470th-Wave Quincentennial Combat Layout, HUD & Biome Cinema (zero-shift!) */
+
+html.cq5c-enhanced #s-fight .f-layout {
+    box-shadow: inset 0 0 28px rgba(59, 43, 16, 0.24);
+}
+
+html.cq5c-enhanced #s-fight .f-hud {
+    border-color: rgba(255, 228, 138, 0.44);
+}
+
+html.cq5c-enhanced #s-fight #hud-turn {
+    color: #ffe48a;
+    text-shadow: 0 0 12px rgba(255, 228, 138, 0.44);
+}
+
+html.cq5c-enhanced #s-fight #battle-biome {
+    color: #e6f2ff;
+    text-shadow: 0 0 10px rgba(230, 242, 255, 0.34);
+}
+
+html.cq5c-enhanced.cq5c-pulse #s-fight #hud-turn,
+html.cq5c-enhanced.cq5c-pulse #s-fight #battle-biome {
+    animation: cq5cSovereignFlare 0.46s ease-out both;
+}
+
+@keyframes cq5cSovereignFlare {
+    0% {
+        color: #ffffff;
+        text-shadow: 0 0 24px rgba(255, 228, 138, 0.86);
+        filter: drop-shadow(0 0 18px rgba(230, 242, 255, 0.6));
+    }
+    100% {
+        text-shadow: 0 0 12px rgba(255, 228, 138, 0.44);
+        filter: none;
+    }
+}
+
+html.user-reduced-motion.cq5c-enhanced.cq5c-pulse #s-fight #hud-turn,
+html.user-reduced-motion.cq5c-enhanced.cq5c-pulse #s-fight #battle-biome {
+    animation: none !important;
+}

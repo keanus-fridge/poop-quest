@@ -1,0 +1,44 @@
+/* Wave CDXCVIII (498!) — Combat Victory Scroll, Headline & Gold Button Cinema (zero-shift!) */
+
+html.hrmc-enhanced #s-fight .victory-scroll {
+    border-color: rgba(255, 228, 138, 0.56);
+    box-shadow: 0 0 22px rgba(59, 43, 16, 0.48);
+}
+
+html.hrmc-enhanced #s-fight .victory-headline {
+    color: #ffe48a;
+    text-shadow: 0 0 14px rgba(255, 228, 138, 0.46);
+}
+
+html.hrmc-enhanced #s-fight .victory-title {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(230, 242, 255, 0.36);
+}
+
+html.hrmc-enhanced #s-fight .btn-gold {
+    border-color: rgba(255, 228, 138, 0.8);
+    box-shadow: 0 0 16px rgba(255, 228, 138, 0.3);
+}
+
+html.hrmc-enhanced.hrmc-pulse #s-fight .victory-headline,
+html.hrmc-enhanced.hrmc-pulse #s-fight .btn-gold {
+    animation: hrmcDiamondGleam 0.46s ease-out both;
+}
+
+@keyframes hrmcDiamondGleam {
+    0% {
+        border-color: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 0 26px rgba(255, 228, 138, 0.7);
+        text-shadow: 0 0 22px rgba(230, 242, 255, 0.82);
+    }
+    100% {
+        border-color: rgba(255, 228, 138, 0.8);
+        box-shadow: 0 0 16px rgba(255, 228, 138, 0.3);
+        text-shadow: 0 0 14px rgba(255, 228, 138, 0.46);
+    }
+}
+
+html.user-reduced-motion.hrmc-enhanced.hrmc-pulse #s-fight .victory-headline,
+html.user-reduced-motion.hrmc-enhanced.hrmc-pulse #s-fight .btn-gold {
+    animation: none !important;
+}
