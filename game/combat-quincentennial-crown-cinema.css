@@ -1,0 +1,43 @@
+/* Wave DXLVII (547!) — Combat 500 Quincentennial Crown Hero Box & Tags Cinema (zero-shift!) */
+
+html.c500q-enhanced #s-fight #hero-box {
+    filter: drop-shadow(0 0 12px rgba(255, 224, 102, 0.24));
+    border-color: rgba(255, 224, 102, 0.5);
+}
+
+html.c500q-enhanced #s-fight #hero-weapon-label {
+    text-shadow: 0 0 10px rgba(255, 224, 102, 0.36);
+}
+
+html.c500q-enhanced #s-fight #hero-level-tag {
+    text-shadow: 0 0 10px rgba(201, 184, 255, 0.34);
+    border-color: rgba(201, 184, 255, 0.52);
+}
+
+html.c500q-enhanced #s-fight #hero-status-tag {
+    box-shadow: 0 0 10px rgba(201, 184, 255, 0.22);
+    border-color: rgba(255, 224, 102, 0.42);
+}
+
+html.c500q-enhanced.c500q-pulse #s-fight #hero-box,
+html.c500q-enhanced.c500q-pulse #s-fight #hero-weapon-label,
+html.c500q-enhanced.c500q-pulse #s-fight #hero-level-tag {
+    animation: c500qCrownHudFlare 0.46s ease-out both;
+}
+
+@keyframes c500qCrownHudFlare {
+    0% {
+        filter: drop-shadow(0 0 24px rgba(255, 224, 102, 0.72));
+        text-shadow: 0 0 18px rgba(201, 184, 255, 0.66);
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(255, 224, 102, 0.24));
+        text-shadow: 0 0 10px rgba(255, 224, 102, 0.36);
+    }
+}
+
+html.user-reduced-motion.c500q-enhanced.c500q-pulse #s-fight #hero-box,
+html.user-reduced-motion.c500q-enhanced.c500q-pulse #s-fight #hero-weapon-label,
+html.user-reduced-motion.c500q-enhanced.c500q-pulse #s-fight #hero-level-tag {
+    animation: none !important;
+}

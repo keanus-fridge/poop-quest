@@ -1,0 +1,41 @@
+/* Wave DXLV (545!) — House Ritual Preview, Readyline & Sanctuary Action Sheen Cinema (zero-shift!) */
+
+html.h500-enhanced #s-house #house-pprev {
+    box-shadow: 0 0 14px rgba(201, 184, 255, 0.24);
+    border-color: rgba(255, 224, 102, 0.56);
+}
+
+html.h500-enhanced #s-house #house-readyline {
+    text-shadow: 0 0 10px rgba(255, 224, 102, 0.36);
+}
+
+html.h500-enhanced #s-house #ritual-btn-main {
+    box-shadow: 0 0 16px rgba(255, 224, 102, 0.28);
+    border-color: rgba(255, 224, 102, 0.72);
+}
+
+html.h500-enhanced #s-house #ritual-btn-sub {
+    box-shadow: 0 0 12px rgba(201, 184, 255, 0.24);
+    border-color: rgba(201, 184, 255, 0.58);
+}
+
+html.h500-enhanced.h500-pulse #s-house #house-pprev,
+html.h500-enhanced.h500-pulse #s-house #ritual-btn-main {
+    animation: h500GoldRitualFlare 0.46s ease-out both;
+}
+
+@keyframes h500GoldRitualFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(255, 224, 102, 0.72);
+        filter: drop-shadow(0 0 14px rgba(201, 184, 255, 0.55));
+    }
+    100% {
+        box-shadow: 0 0 14px rgba(201, 184, 255, 0.24);
+        filter: drop-shadow(0 0 0 rgba(201, 184, 255, 0));
+    }
+}
+
+html.user-reduced-motion.h500-enhanced.h500-pulse #s-house #house-pprev,
+html.user-reduced-motion.h500-enhanced.h500-pulse #s-house #ritual-btn-main {
+    animation: none !important;
+}
