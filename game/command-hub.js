@@ -93,6 +93,7 @@
         { id: 'epoch21_season3_vanguard', cat: 'progression', icon: '🚀', name: 'Season III · Epoch XXI · 408/420 Systems', desc: 'Act CI (101!) · Season III Launch, 105 Prog Crowned!, Wave 456 (CDLVI!), 427 Waves, 218 Modes & Aurora-Cyan PNG', run: () => Epoch21Season3Vanguard?.openModal?.() },
         { id: 'epoch21_wave460_hall', cat: 'progression', icon: '🌟', name: 'Wave 460 (CDLX!) · 412/420 · 431 Waves', desc: 'Act CII (102!) · 98.1% to 420 Systems (Only 8 Left!), 430+ Giga-Waves, 220+ Modes (221!) & Velvet-Amethyst PNG', run: () => Epoch21Wave460Hall?.openModal?.() },
         { id: 'epoch21_countdown_416', cat: 'progression', icon: '🔥', name: '416/420 Systems (99%!) · 435 Waves · Act 103', desc: 'Act CIII (103!) · Only 4 to 420 Systems, Wave 464 (CDLXIV!), 224 Modes, 230/230 QA & Copper-Amber PNG', run: () => Epoch21Countdown416?.openModal?.() },
+        { id: 'vanguard_420_hub', cat: 'progression', icon: '👑', name: '420/420 Systems Crown (100%!) · 439 Waves', desc: 'Act CIV (104!) · 420 LIVE SYSTEMS CROWNED!, Only 1 Wave to 440, 227 Modes, 235/235 QA & Jade-Sapphire PNG', run: () => Vanguard420Hub?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -429,7 +430,10 @@
         { id: 'combat_chip_blk_cinema', cat: 'modes', icon: '🛡️', name: '430th-Wave Block Chip & Dock Rim Cinema', desc: '430th Giga-Wave! Zero-Shift Lilac-Gold Rim on #chip-blk, #limit-table, #plan-turn & #bristol-desc', run: () => { CombatChipBlkCinema?.pulseChipBlk?.(); Epoch21Wave460Hall?.openModal?.(); } },
         { id: 'fame_squad_plate_cinema', cat: 'modes', icon: '🏛️', name: 'Fame Squad Plate, Toggle & Statue Glow Cinema', desc: 'Copper-Amber Glow Across #fame-squad, #fame-weapon, #museum-toggle & #fame-statue', run: () => { FameSquadPlateCinema?.pulseFameSquad?.(); Epoch21Countdown416?.openModal?.(); } },
         { id: 'result_stats_eye_cinema', cat: 'modes', icon: '📜', name: 'Result Stats, Eye & Chronicle Count Cinema', desc: 'Parchment-Gold Sheen Across .res-eye, #res-stats, #chronicle-count & #res-unlocks', run: () => { ResultStatsEyeCinema?.pulseResultStats?.(); Epoch21Countdown416?.openModal?.(); } },
-        { id: 'combat_asc_cue_cinema', cat: 'modes', icon: '♜', name: 'Combat Ascension Badge, Cue & Nameplate Rim Cinema', desc: 'Zero-Shift Amber-Gold Rim on #ascension-fight-badge, #dc-cue, #dc-life & .fbox-name', run: () => { CombatAscCueCinema?.pulseAscCue?.(); Epoch21Countdown416?.openModal?.(); } }
+        { id: 'combat_asc_cue_cinema', cat: 'modes', icon: '♜', name: 'Combat Ascension Badge, Cue & Nameplate Rim Cinema', desc: 'Zero-Shift Amber-Gold Rim on #ascension-fight-badge, #dc-cue, #dc-life & .fbox-name', run: () => { CombatAscCueCinema?.pulseAscCue?.(); Epoch21Countdown416?.openModal?.(); } },
+        { id: 'house_stat_labels_cinema', cat: 'modes', icon: '🏠', name: 'House Stat Labels, Deck Preview & Party Arrow Cinema', desc: 'Jade-Sapphire Sheen Across .sb-stat-lbl, #house-pprev, .house-party-entry-arrow & #sb-deck', run: () => { HouseStatLabelsCinema?.pulseHouseLabels?.(); Vanguard420Hub?.openModal?.(); } },
+        { id: 'map_footer_hint_cinema', cat: 'modes', icon: '🗺️', name: 'Map Footer Hint, Status & Body Glow Cinema', desc: 'Celadon-Pearl Glow Across #map-footer-hint, #map-status, .map-body & .map-hdr', run: () => { MapFooterHintCinema?.pulseMapHint?.(); Vanguard420Hub?.openModal?.(); } },
+        { id: 'combat_pr_val_cinema', cat: 'modes', icon: '⚡', name: 'Combat Stress, Status, Weapon & Level Tag Rim Cinema', desc: 'Zero-Shift Jade-Gold Rim on #pr-val, #pr-status, #hero-weapon-label & #hero-level-tag', run: () => { CombatPrValCinema?.pulsePrVal?.(); Vanguard420Hub?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -504,7 +508,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 Season III · 416/420 Systems [99.0% · Only 4 Left!] · 435 Waves · 103 Acts · 224 Modes · 230/230 QA!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 Season III · 420/420 Systems CROWNED [100%!] · 439 Waves [1 to 440!] · 104 Acts · 227 Modes · 235/235 QA!)`;
         },
 
         openModal(cat = 'all') {

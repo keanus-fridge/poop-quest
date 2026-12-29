@@ -1,0 +1,40 @@
+/* Wave CDLXV (465!) — House Stat Labels, Deck Preview & Party Arrow Cinema (zero-shift!) */
+
+html.hslc-enhanced #s-house .sb-stat-lbl {
+    color: #78f5d4;
+    text-shadow: 0 0 8px rgba(120, 245, 212, 0.28);
+}
+
+html.hslc-enhanced #s-house #house-pprev {
+    color: #ffe085;
+    text-shadow: 0 0 8px rgba(255, 224, 133, 0.26);
+}
+
+html.hslc-enhanced #s-house .house-party-entry-arrow {
+    color: #ffe085;
+    text-shadow: 0 0 10px rgba(255, 224, 133, 0.42);
+}
+
+html.hslc-enhanced #s-house #sb-deck {
+    border-color: rgba(120, 245, 212, 0.3);
+    box-shadow: inset 0 1px 0 rgba(255, 224, 133, 0.12);
+}
+
+html.hslc-enhanced.hslc-pulse #s-house .sb-stat-lbl,
+html.hslc-enhanced.hslc-pulse #s-house #house-pprev {
+    animation: hslcLabelsGleam 0.46s ease-out both;
+}
+
+@keyframes hslcLabelsGleam {
+    0% {
+        text-shadow: 0 0 18px rgba(255, 224, 133, 0.78), 0 0 10px rgba(120, 245, 212, 0.62);
+    }
+    100% {
+        text-shadow: 0 0 8px rgba(120, 245, 212, 0.28);
+    }
+}
+
+html.user-reduced-motion.hslc-enhanced.hslc-pulse #s-house .sb-stat-lbl,
+html.user-reduced-motion.hslc-enhanced.hslc-pulse #s-house #house-pprev {
+    animation: none !important;
+}

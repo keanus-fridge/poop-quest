@@ -1,0 +1,38 @@
+/* Wave CDLXVI (466!) — Map Footer Hint, Status & Body Glow Cinema (zero-shift!) */
+
+html.mfhc-enhanced #s-map #map-footer-hint {
+    color: #ffe085;
+    text-shadow: 0 0 8px rgba(120, 245, 212, 0.3);
+}
+
+html.mfhc-enhanced #s-map #map-status {
+    color: #78f5d4;
+    text-shadow: 0 0 8px rgba(120, 245, 212, 0.3);
+}
+
+html.mfhc-enhanced #s-map .map-body {
+    box-shadow: inset 0 0 28px rgba(120, 245, 212, 0.14);
+}
+
+html.mfhc-enhanced #s-map .map-hdr {
+    border-color: rgba(120, 245, 212, 0.34);
+}
+
+html.mfhc-enhanced.mfhc-pulse #s-map #map-footer-hint,
+html.mfhc-enhanced.mfhc-pulse #s-map #map-status {
+    animation: mfhcHintGleam 0.46s ease-out both;
+}
+
+@keyframes mfhcHintGleam {
+    0% {
+        text-shadow: 0 0 18px rgba(255, 224, 133, 0.8), 0 0 10px rgba(120, 245, 212, 0.65);
+    }
+    100% {
+        text-shadow: 0 0 8px rgba(120, 245, 212, 0.3);
+    }
+}
+
+html.user-reduced-motion.mfhc-enhanced.mfhc-pulse #s-map #map-footer-hint,
+html.user-reduced-motion.mfhc-enhanced.mfhc-pulse #s-map #map-status {
+    animation: none !important;
+}

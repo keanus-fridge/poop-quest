@@ -1,0 +1,44 @@
+/* Wave CDLXVII (467!) — Combat Stress, Status, Weapon & Level Tag Rim Cinema (zero-shift!) */
+
+html.cpvc-enhanced #s-fight #pr-val {
+    color: #ffe085;
+    text-shadow: 0 0 8px rgba(255, 224, 133, 0.34);
+}
+
+html.cpvc-enhanced #s-fight #pr-status {
+    color: #78f5d4;
+    text-shadow: 0 0 8px rgba(120, 245, 212, 0.34);
+}
+
+html.cpvc-enhanced #s-fight #hero-weapon-label {
+    color: #78f5d4;
+    text-shadow: 0 0 8px rgba(120, 245, 212, 0.3);
+}
+
+html.cpvc-enhanced #s-fight #hero-level-tag {
+    border-color: rgba(255, 224, 133, 0.56);
+    color: #ffe085;
+}
+
+html.cpvc-enhanced.cpvc-pulse #s-fight #pr-val,
+html.cpvc-enhanced.cpvc-pulse #s-fight #hero-level-tag {
+    animation: cpvcPrGleam 0.46s ease-out both;
+}
+
+@keyframes cpvcPrGleam {
+    0% {
+        border-color: rgba(240, 255, 251, 0.94);
+        box-shadow: 0 0 18px rgba(120, 245, 212, 0.58);
+        text-shadow: 0 0 16px rgba(255, 224, 133, 0.72);
+    }
+    100% {
+        border-color: rgba(255, 224, 133, 0.56);
+        box-shadow: none;
+        text-shadow: 0 0 8px rgba(255, 224, 133, 0.34);
+    }
+}
+
+html.user-reduced-motion.cpvc-enhanced.cpvc-pulse #s-fight #pr-val,
+html.user-reduced-motion.cpvc-enhanced.cpvc-pulse #s-fight #hero-level-tag {
+    animation: none !important;
+}
