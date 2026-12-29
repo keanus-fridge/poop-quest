@@ -11,7 +11,8 @@
         boss:           { top: '#2c0e22', bot: '#0d040c', ray: 'rgba(255, 92, 124, 0.1)',   orb: 'rgba(255, 206, 92, 0.46)',  style: 'vortex' },
         bathhouse:      { top: '#0c2c38', bot: '#06141b', ray: 'rgba(116, 248, 255, 0.13)', orb: 'rgba(148, 252, 255, 0.48)', style: 'bubbles' },
         shadow:         { top: '#1d0b30', bot: '#090312', ray: 'rgba(186, 110, 255, 0.13)', orb: 'rgba(206, 134, 255, 0.48)', style: 'vortex' },
-        duelBoss:       { top: '#25102c', bot: '#0b0512', ray: 'rgba(255, 204, 96, 0.12)',  orb: 'rgba(255, 118, 168, 0.46)', style: 'vortex' }
+        duelBoss:       { top: '#25102c', bot: '#0b0512', ray: 'rgba(255, 204, 96, 0.12)',  orb: 'rgba(255, 118, 168, 0.46)', style: 'vortex' },
+        catacombs:      { top: '#24081e', bot: '#09030d', ray: 'rgba(208, 102, 255, 0.13)', orb: 'rgba(255, 72, 104, 0.48)', style: 'vortex' }
     };
 
     const EPITHETS = {
@@ -27,6 +28,8 @@
         'Sump Leviathan':        'Tidal Beast of the Deep Cistern',
         'Goldie the Unflushable':'Immortal Monarch of the Bowl',
         'Emperor Clog':          'Eternal Sovereign of the Abyss',
+        'Cryptic Pipe Lich':     'Necromancer of the Shattered Cistern',
+        'Dread Sump Sovereign':  'Three-Headed Warden of the Sump Gate',
         'Hydradrain, Triple-Headed Sewer Dragon': 'Three-Headed Sovereign of the Abyssal Pipe',
         'Arch-Plumber Morvex, Dark Cistern Sorcerer': 'Grand Warlock of the Forbidden Drain',
         'Obelusk, Iron Porcelain Titan': 'Tormentor of the Cast-Iron Main'
@@ -90,6 +93,7 @@
             if (s._activeField === 'bathhouse') return 'bathhouse';
             if (s._activeField === 'shadow') return 'shadow';
             if (s.enemy?.threePhase) return 'duelBoss';
+            if (s.enemy?._catacombBoss || document.getElementById('s-fight')?.classList.contains('catacomb-fight')) return 'catacombs';
             if (s.enemy?.isBoss || s._corridorIsBoss) return 'boss';
             const r = s._corridorRegion;
             if (r && BIOME_THEMES[r]) return r;
@@ -338,7 +342,11 @@
                     : `🏆 DUEL GAUNTLET BOUT ${s._duelGauntlet.bout}/${s._duelGauntlet.total}`)
                 : s.enemy?.threePhase
                     ? '👑 DUEL DRAW PHASE'
-                    : 'HERO PHASE';
+                    : s.enemy?._catacombBoss
+                        ? `👑 EMPEROR CLOG · PHASE ${s.enemy._catacombPhase || 1}/3`
+                        : document.getElementById('s-fight')?.classList.contains('catacomb-fight')
+                            ? `☠️ CATACOMBS STAGE ${s._catacombStage || 1}/3`
+                            : 'HERO PHASE';
             const fieldTag = s._activeField === 'bathhouse' ? ' · ♨️ BATHHOUSE'
                 : s._activeField === 'shadow' ? ' · 🌑 SHADOW DRAIN' : '';
             el.textContent = `✦ TURN ${turnNum} · ${phaseLbl}${fieldTag} ✦`;

@@ -1465,6 +1465,7 @@
                 : s.enemy?.name === MORVEX_NAME ? 'assets/sprites/boss_dark_plumber_sorcerer.png'
                 : s.enemy?.name === OBELUSK_NAME ? 'assets/sprites/boss_porcelain_titan.png'
                 : s.enemy?.name === 'Emperor Clog' ? 'assets/sprites/boss_emperor_clog.png'
+                : s.enemy?.name === 'Cryptic Pipe Lich' ? 'assets/sprites/boss_cryptic_pipe_lich.png'
                 : null;
             if (eSpr && customBossArt) {
                 if (eSpr.innerHTML) eSpr.innerHTML = '';
@@ -1482,9 +1483,13 @@
                 let curPhase = 0;
                 if (customBossArt) {
                     const isDuelBoss = [HYDRADRAIN_NAME, MORVEX_NAME, OBELUSK_NAME].includes(s.enemy?.name);
-                    curPhase = isDuelBoss ? (s._enemyPhase3 ? 3 : (s.enemy?.phaseTwo ? 2 : 1)) : (s.enemy?._catacombPhase || 1);
-                    const pips = [1, 2, 3].map(n => n <= curPhase ? '●' : '○').join('');
-                    badges.push(`👑 P${curPhase}/3 ${pips}`);
+                    if (isDuelBoss || s.enemy?.name === 'Emperor Clog') {
+                        curPhase = isDuelBoss ? (s._enemyPhase3 ? 3 : (s.enemy?.phaseTwo ? 2 : 1)) : (s.enemy?._catacombPhase || 1);
+                        const pips = [1, 2, 3].map(n => n <= curPhase ? '●' : '○').join('');
+                        badges.push(`👑 P${curPhase}/3 ${pips}`);
+                    } else {
+                        badges.push('☠️ FLOOR IV ELITE');
+                    }
                 }
                 if (s._enemyHasClaws) badges.push('🔩 CLAWS');
                 if (s._enemyDarkFused) badges.push('🌀 FUSED');

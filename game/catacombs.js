@@ -11,6 +11,7 @@
             stage: 1,
             tag: 'FLOOR IV · STAGE 1/3 · ABYSSAL CRYPT',
             name: 'Cryptic Pipe Lich',
+            thumb: 'assets/sprites/boss_cryptic_pipe_lich.png',
             hpNormal: 185, hpHard: 225,
             sheet: 'assets/sprites/oracle-phase2.webp',
             sheetFrames: 6,
@@ -47,6 +48,7 @@
             stage: 3,
             tag: 'FLOOR IV · FINAL SUPERBOSS · 3 PHASES',
             name: 'Emperor Clog',
+            thumb: 'assets/sprites/boss_emperor_clog.png',
             hpNormal: 260, hpHard: 320,
             sheet: 'assets/sprites/regent.webp',
             sheetFrames: 4,
@@ -177,7 +179,7 @@
                 const cur = st.stage === stg.stage;
                 return `<article class="cat-stage-card${done ? ' is-done' : cur ? ' is-now' : ''}">` +
                     `<small>${st.tag}</small>` +
-                    `<strong>${st._catacombBoss ? '<img class="cat-boss-thumb" src="assets/sprites/boss_emperor_clog.png" alt="Emperor Clog"> ' : ''}${done ? '✓ ' : cur ? '▶ ' : '🔒 '}${st.name}</strong>` +
+                    `<strong>${st.thumb ? `<img class="cat-boss-thumb" src="${st.thumb}" alt="${st.name}"> ` : ''}${done ? '✓ ' : cur ? '▶ ' : '🔒 '}${st.name}</strong>` +
                     `<span>${S.difficulty === 'panic' ? st.hpHard : st.hpNormal} HP${st._catacombBoss ? ' · 3 PHASES' : ' · ELITE'}</span>` +
                     `</article>`;
             }).join('');
@@ -302,6 +304,7 @@
             }
             this._showPhaseCutIn(cfg);
             G.syncEnemyIntent?.();
+            try { window.DuelLegends?.syncBattleHUD?.(); } catch (_) {}
             return true;
         },
 
