@@ -177,7 +177,7 @@
                 const cur = st.stage === stg.stage;
                 return `<article class="cat-stage-card${done ? ' is-done' : cur ? ' is-now' : ''}">` +
                     `<small>${st.tag}</small>` +
-                    `<strong>${done ? '✓ ' : cur ? '▶ ' : '🔒 '}${st.name}</strong>` +
+                    `<strong>${st._catacombBoss ? '<img class="cat-boss-thumb" src="assets/sprites/boss_emperor_clog.png" alt="Emperor Clog"> ' : ''}${done ? '✓ ' : cur ? '▶ ' : '🔒 '}${st.name}</strong>` +
                     `<span>${S.difficulty === 'panic' ? st.hpHard : st.hpNormal} HP${st._catacombBoss ? ' · 3 PHASES' : ' · ELITE'}</span>` +
                     `</article>`;
             }).join('');

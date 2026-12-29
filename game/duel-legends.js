@@ -263,6 +263,10 @@
             window.G.popShow(
                 '🐉 3-Boss Duel Bestiary Codex',
                 `<div class="dl-bestiary-modal">${cards}` +
+                `<div class="dl-bestiary-secret">` +
+                `<img class="dl-bestiary-art" src="assets/sprites/boss_emperor_clog.png" alt="Emperor Clog">` +
+                `<div class="dl-bestiary-info"><strong>☠️ Secret Floor IV · Emperor Clog, Eternal Sovereign</strong><em>Unlock Floor IV via 3+ Throne Keys or S/S+ Rank vs The Mega Cat</em><small>3-Phase Post-Throne Superboss: Imperial Decree → Molten Iron Usurper → Eternal Abyssal Sovereign</small></div>` +
+                `</div>` +
                 `<div style="margin-top:8px;display:flex;gap:8px;justify-content:center">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button>` +
                 `<button type="button" class="dl-hub-btn" onclick="DuelLegends.openDuelCombosGuide();">📖 Combos</button>` +
@@ -403,7 +407,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -779,7 +783,7 @@
                 }
                 s.hero.hp = Math.min(s.hero.maxHp || 20, (s.hero.hp || 15) + 4);
                 this.playTrapCutIn(
-                    'assets/sprites/trap_mirror_flush_cutin.png',
+                    'assets/sprites/trap_solemn_flush_cutin.png',
                     '✦ COUNTER-TRAP ACTIVATED!! ✦',
                     'SOLEMN FLUSH JUDGMENT',
                     `BUFF NEGATED · −12 BLK · −2 STR · ${dmg} DMG · +4 HP!`,
@@ -1460,6 +1464,7 @@
             const customBossArt = s.enemy?.name === HYDRADRAIN_NAME ? 'assets/sprites/boss_hydradrain_3head.png'
                 : s.enemy?.name === MORVEX_NAME ? 'assets/sprites/boss_dark_plumber_sorcerer.png'
                 : s.enemy?.name === OBELUSK_NAME ? 'assets/sprites/boss_porcelain_titan.png'
+                : s.enemy?.name === 'Emperor Clog' ? 'assets/sprites/boss_emperor_clog.png'
                 : null;
             if (eSpr && customBossArt) {
                 if (eSpr.innerHTML) eSpr.innerHTML = '';
@@ -1476,7 +1481,8 @@
                 const badges = [];
                 let curPhase = 0;
                 if (customBossArt) {
-                    curPhase = s._enemyPhase3 ? 3 : (s.enemy?.phaseTwo ? 2 : 1);
+                    const isDuelBoss = [HYDRADRAIN_NAME, MORVEX_NAME, OBELUSK_NAME].includes(s.enemy?.name);
+                    curPhase = isDuelBoss ? (s._enemyPhase3 ? 3 : (s.enemy?.phaseTwo ? 2 : 1)) : (s.enemy?._catacombPhase || 1);
                     const pips = [1, 2, 3].map(n => n <= curPhase ? '●' : '○').join('');
                     badges.push(`👑 P${curPhase}/3 ${pips}`);
                 }

@@ -61,7 +61,8 @@
     background: rgba(16, 36, 28, .65);
 }
 .cat-stage-card small { font: 800 .6rem/1.15 'JetBrains Mono', monospace; color: #c8a2df; }
-.cat-stage-card strong { font: 800 .88rem/1.2 'Cinzel', serif; color: #fff4e0; }
+.cat-stage-card strong { font: 800 .88rem/1.2 'Cinzel', serif; color: #fff4e0; display: flex; align-items: center; gap: 6px; }
+.cat-boss-thumb { width: 44px; height: 44px; object-fit: contain; flex: 0 0 44px; filter: drop-shadow(0 0 8px rgba(208, 102, 255, .62)); }
 .cat-stage-card span { font: 700 .7rem/1.2 'JetBrains Mono', monospace; color: #ff9eb4; }
 
 .cat-next-box {

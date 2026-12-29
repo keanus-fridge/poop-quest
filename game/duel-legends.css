@@ -818,7 +818,6 @@
 .dl-trap-cutin.is-clog .dl-trap-copy em { color: #7effc4; }
 
 .dl-trap-cutin.is-solemn { background: #140f04; }
-.dl-trap-cutin.is-solemn .dl-trap-bg { filter: sepia(0.38) saturate(1.42) brightness(1.06) hue-rotate(-14deg); }
 .dl-trap-cutin.is-solemn .dl-trap-copy small { color: #ffe27a; }
 .dl-trap-cutin.is-solemn .dl-trap-copy em { color: #aef8ff; }
 
@@ -866,6 +865,13 @@
     padding: 8px 10px; border-radius: 10px;
     border: 1.5px solid rgba(255, 218, 120, 0.36);
     background: linear-gradient(120deg, rgba(16, 14, 28, 0.95), rgba(30, 18, 36, 0.95));
+}
+.dl-bestiary-secret {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 10px; border-radius: 10px;
+    border: 1.5px solid rgba(208, 102, 255, 0.52);
+    background: linear-gradient(120deg, rgba(38, 10, 42, 0.95), rgba(18, 10, 28, 0.95));
+    box-shadow: 0 0 14px rgba(208, 102, 255, 0.24);
 }
 .dl-bestiary-art {
     width: 64px; height: 64px; object-fit: contain; flex: 0 0 64px;

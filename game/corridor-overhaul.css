@@ -622,6 +622,12 @@
     animation: coAggroPulse 0.7s ease-in-out infinite alternate;
 }
 
+.co-ambush-target .co-plate {
+    border-color: #ffe46b !important;
+    box-shadow: 0 0 12px rgba(255, 224, 108, 0.72), 0 0 4px rgba(255, 92, 64, 0.6) !important;
+    color: #fff8dc !important;
+}
+
 @keyframes coAggroPulse {
     from { box-shadow: 0 0 6px rgba(255, 86, 86, 0.45); }
     to { box-shadow: 0 0 15px rgba(255, 110, 86, 0.92); }

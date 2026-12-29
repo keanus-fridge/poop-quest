@@ -659,12 +659,16 @@
             }
             const cur = s._coBranch || 'main';
             const rawX = typeof charX === 'number' ? charX : 40;
-            const ambushInRange = (s.corrEnts || []).some(e => e.type === 'enemy' && e.active && Math.abs(e.x - rawX) <= 26);
+            const ambushTarget = (s.corrEnts || [])
+                .filter(e => e.type === 'enemy' && e.active && Math.abs(e.x - rawX) <= 26)
+                .sort((a, b) => Math.abs(a.x - rawX) - Math.abs(b.x - rawX))[0] || null;
+            const ambushInRange = !!ambushTarget;
+            const ambushDist = ambushTarget ? Math.round(Math.abs(ambushTarget.x - rawX)) : 0;
             bbar.innerHTML = Object.values(BRANCHES).map(b =>
                 `<button type="button" class="co-branch-btn${cur === b.id ? ' is-active' : ''}" data-branch="${b.id}" title="${b.desc}" onclick="CorridorOverhaul.chooseBranch('${b.id}')">` +
                 `<span>${b.icon}</span><b>${b.label}</b></button>`
             ).join('') +
-            `<button type="button" class="co-ambush-btn${ambushInRange ? ' is-ready' : ''}" title="${ambushInRange ? 'AMBUSH READY! Click to strike for +5 Opening DMG & +4 Block!' : 'Strike the nearest foe ahead for +5 Opening DMG & +4 Block!'}" onclick="CorridorOverhaul.ambushNextEnemy()">${ambushInRange ? '⚡ Ambush!' : '⚡ Ambush'}</button>`;
+            `<button type="button" class="co-ambush-btn${ambushInRange ? ' is-ready' : ''}" title="${ambushInRange ? `AMBUSH READY (${ambushDist}m)! Strike ${ambushTarget.name} for +5 Opening DMG & +4 Block!` : 'Strike the nearest foe ahead for +5 Opening DMG & +4 Block!'}" onclick="CorridorOverhaul.ambushNextEnemy()">${ambushInRange ? '⚡ Ambush!' : '⚡ Ambush'}</button>`;
 
             // 1b. Live Corridor Completion Counter Pill
             const ents = Array.isArray(s.corrEnts) ? s.corrEnts : [];
@@ -702,7 +706,10 @@
             (s.corrEnts || []).forEach(e => {
                 if (e.type !== 'enemy') return;
                 const el = document.getElementById('cent-' + e.id);
-                if (el) el.classList.toggle('co-aggro-near', !!(e.active && Math.abs(e.x - rawX) <= 28));
+                if (el) {
+                    el.classList.toggle('co-aggro-near', !!(e.active && Math.abs(e.x - rawX) <= 28));
+                    el.classList.toggle('co-ambush-target', !!(ambushTarget && e.id === ambushTarget.id));
+                }
             });
             const markers = (s.corrEnts || []).filter(e => e.active && e.type !== 'coin').map(e => {
                 const pct = Math.max(2, Math.min(98, (e.x / 300) * 100));
