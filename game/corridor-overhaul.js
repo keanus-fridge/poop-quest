@@ -654,6 +654,12 @@
                 vp.appendChild(mm);
             }
             const px = Math.max(0, Math.min(100, ((typeof charX === 'number' ? charX : 40) / 300) * 100));
+            const rawX = typeof charX === 'number' ? charX : 40;
+            (s.corrEnts || []).forEach(e => {
+                if (e.type !== 'enemy') return;
+                const el = document.getElementById('cent-' + e.id);
+                if (el) el.classList.toggle('co-aggro-near', !!(e.active && Math.abs(e.x - rawX) <= 28));
+            });
             const markers = (s.corrEnts || []).filter(e => e.active && e.type !== 'coin').map(e => {
                 const pct = Math.max(2, Math.min(98, (e.x / 300) * 100));
                 const ico = e.type === 'enemy' ? (e.tier === 'captain' ? '☠' : '⚔') : e.type === 'door' ? '🚪' : e.em;

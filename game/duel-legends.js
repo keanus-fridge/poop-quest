@@ -68,7 +68,9 @@
             fieldSpellsCast: 0,
             potsDrawn: 0,
             mindControls: 0,
-            centennialCasts: 0
+            centennialCasts: 0,
+            chainLinksTriggered: 0,
+            maxChainLink: 0
         },
 
         SEAL_IDS,
@@ -86,6 +88,8 @@
             }
             if (!Array.isArray(s._setTraps)) s._setTraps = [];
             if (typeof s._activeField === 'undefined') s._activeField = null;
+            if (typeof s._duelChain !== 'number') s._duelChain = 0;
+            if (typeof s._duelChain3Paid !== 'boolean') s._duelChain3Paid = false;
             return s;
         },
 
@@ -107,6 +111,8 @@
             s._predatorLock = false;
             s._thronexisFired = false;
             s._setTraps = [];
+            s._duelChain = 0;
+            s._duelChain3Paid = false;
             this.clearOverlays();
             this.syncBattleHUD();
         },
@@ -114,7 +120,32 @@
         clearOverlays() {
             clearTimeout(this._bannerTimer);
             clearTimeout(this._oblitTimer);
-            document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-trap-cutin, #dl-event-banner').forEach(n => n.remove());
+            document.querySelectorAll('#dl-obliterate-cutin, #dl-fusion-cutin, #dl-trap-cutin, #dl-event-banner, #dl-chain-badge').forEach(n => n.remove());
+        },
+
+        advanceChain(label = 'DUEL ACTION') {
+            const s = this.ensureState();
+            if (!s) return 0;
+            s._duelChain = (s._duelChain || 0) + 1;
+            this.stats.maxChainLink = Math.max(this.stats.maxChainLink, s._duelChain);
+            if (s._duelChain === 2) {
+                this.stats.chainLinksTriggered++;
+                s.block = (s.block || 0) + 4;
+                s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                window.G?.addLog?.(`⛓️ CHAIN LINK 2 (${label})! +4 Block & +1 Limit!`, 'sys');
+            } else if (s._duelChain >= 3) {
+                this.stats.chainLinksTriggered++;
+                if (!s._duelChain3Paid) {
+                    s._duelChain3Paid = true;
+                    s.block = (s.block || 0) + 6;
+                    s.energy = (s.energy || 0) + 1;
+                    window.G?.drawCards?.(1);
+                    this._playChord([329.63, 440, 587.33, 659.25], 0.45, 0.08);
+                    window.G?.addLog?.(`⛓️ CHAIN LINK ${s._duelChain} OVERCHAIN (${label})! +6 Block, +1⚡ & Draw 1!`, 'sys');
+                }
+            }
+            this.syncBattleHUD();
+            return s._duelChain;
         },
 
         summary() {
@@ -133,6 +164,7 @@
                 shatteredBond: !!s?._shatteredBond,
                 setTraps: [...(s?._setTraps || [])],
                 activeField: s?._activeField || null,
+                duelChain: s?._duelChain || 0,
                 stats: { ...this.stats }
             };
         },
@@ -189,6 +221,7 @@
             this._playChord([261.63 + count * 48, 392 + count * 60], 0.34, 0.08);
             window.G?.addLog?.(`👑 Thronexis Seal ${count}/5 Awakened (${SEAL_NAMES[idx]})!`, 'sys');
             this.showBanner(`👑 SEAL ${count}/5 · ${SEAL_NAMES[idx].toUpperCase()}`, count < 5 ? `${5 - count} more seal${5 - count === 1 ? '' : 's'} to OBLITERATE!` : 'THRONEXIS UNCHAINED!!', 'gold');
+            this.advanceChain(`Seal ${SEAL_NAMES[idx]}`);
             this.syncBattleHUD();
             if (s._activeField === 'shadow' && typeof window.G?.drawCards === 'function') {
                 window.G.drawCards(1);
@@ -273,6 +306,7 @@
                 window.G?.addLog?.('👑 Golden Plunger of Legend equipped! +5 end-turn smash, +1 Limit/turn & 2× Thorn!', 'sys');
             }
             try { PartySurvival?.syncUI?.(); } catch (_) {}
+            this.advanceChain(`Equip ${kind}`);
             this.syncBattleHUD();
             this._playChord([329.63, 493.88, 659.25], 0.4, 0.08);
             return true;
@@ -315,6 +349,7 @@
             }
             this._playChord([293.66, 440, 587.33], 0.55, 0.08);
             try { PartySurvival?.syncUI?.(); window.G?.refreshVitals?.(); } catch (_) {}
+            this.advanceChain('Sewer Reborn');
             this.syncBattleHUD();
             return true;
         },
@@ -338,6 +373,7 @@
                 window.G?.addLog?.('🌑 Field Spell active: Shadow Drain Realm!', 'dmg');
             }
             this._playChord(kind === 'bathhouse' ? [261.63, 392, 523.25] : [146.83, 220, 311.13], 0.55, 0.08);
+            this.advanceChain(`Field ${kind}`);
             this.syncBattleHUD();
             return true;
         },
@@ -354,6 +390,7 @@
             this.showBanner('🃏 FACE-DOWN TRAP SET!', `${lbl} awaits enemy triggers!`, 'violet');
             window.G?.addLog?.(`🃏 Set face-down Trap Card: ${lbl}!`, 'sys');
             this._playChord([220, 293.66, 392], 0.28, 0.07);
+            this.advanceChain(`Set ${lbl}`);
             this.syncBattleHUD();
             return true;
         },
@@ -421,6 +458,7 @@
                 window.G?.addLog?.(`⚖️ COUNTER-TRAP: SOLEMN FLUSH JUDGMENT! Negated buff, −12 Blk, −2 STR, ${dmg} DMG & +4 HP!`, 'sys');
             }
             try { window.G?.refreshVitals?.(); } catch (_) {}
+            this.advanceChain(`Trap ${kind}`);
             this.syncBattleHUD();
             return true;
         },
@@ -449,6 +487,7 @@
                 window.G?.addLog?.(`🔺 Millennium Plunger Search pulled ${label} directly into your hand!`, 'sys');
                 this._playChord([329.63, 440, 587.33], 0.42, 0.08);
                 try { window.G?.updateFightUI?.(); } catch (_) {}
+                this.advanceChain('Millennium Search');
                 this.syncBattleHUD();
                 this.checkHandExodia();
                 return true;
@@ -477,6 +516,7 @@
             );
             window.G?.addLog?.(`🏺 Pot of Two-Ply! Drew 2 cards, −1 Stress${bonus ? ' & +1⚡ bonus' : ''}!`, 'sys');
             try { window.G?.refreshVitals?.(); } catch (_) {}
+            this.advanceChain('Pot of Two-Ply');
             this.syncBattleHUD();
             return { drew: 2, bonusEnergy: bonus ? 1 : 0 };
         },
@@ -498,6 +538,7 @@
                 this.showBanner('🧠 MIND DRAIN CONTROL!!', `Hijacked ${name} → ${dmg} PIERCE DMG & WIPED!`, 'violet');
                 window.G?.addLog?.(`🧠 Mind Drain Control hijacked ${name} for ${dmg} piercing DMG & wiped it!`, 'dmg');
                 try { window.G?.refreshVitals?.(); } catch (_) {}
+                this.advanceChain('Mind Drain Control');
                 this.syncBattleHUD();
                 try { this.checkThreePhase(s.enemy); } catch (_) {}
                 return { hijacked: true, dmg, minionName: name };
@@ -513,6 +554,7 @@
             this.showBanner('🧠 MIND DRAIN SIPHON!', `Stole ${steal} Blk · +8 Hero Blk · +2 Weak!`, 'violet');
             window.G?.addLog?.(`🧠 Mind Drain Control siphoned ${steal} Block, granted +8 Block & +2 Weak!`, 'blk');
             try { window.G?.refreshVitals?.(); } catch (_) {}
+            this.advanceChain('Mind Drain Siphon');
             this.syncBattleHUD();
             return { hijacked: false, stolenBlock: steal };
         },
@@ -535,6 +577,7 @@
             try { window.FFAttackChoreo?.triggerHeavyFlash?.('#ffe46b'); } catch (_) {}
             this.showBanner('💯 CARD #100 · CENTENNIAL FLUSH!!', `TOTAL ${totalDmg} DMG (+${bonus} DUEL SYNERGY)!`, 'gold', null, 2400);
             window.G?.addLog?.(`💯 ULTIMATE CENTENNIAL FLUSH (Card #100) deals ${totalDmg} DMG (+${bonus} Duel synergy)!`, 'dmg');
+            this.advanceChain('Card #100 Centennial Flush');
             this.syncBattleHUD();
             return true;
         },
@@ -588,6 +631,7 @@
                 setTimeout(() => cut.remove(), 2200);
             }
             window.G?.addLog?.(`🌀 POLYMERIZATION FLUSH! ${names} fused into ${s._fusedBeast.name.toUpperCase()} (+${s._fusedBeast.atk} DMG & +${s._fusedBeast.blk} Block/turn)!`, 'sys');
+            this.advanceChain('Polymerization Flush');
             this.syncBattleHUD();
             return true;
         },
@@ -767,6 +811,8 @@
             if (s._setTraps.includes('mirror_flush') && en.hp > 0) {
                 this.triggerTrap('mirror_flush');
             }
+            s._duelChain = 0;
+            s._duelChain3Paid = false;
             if (en.hp <= 0) {
                 window.G?.enemyDefeated?.();
                 return;
@@ -829,13 +875,30 @@
                     arena.appendChild(sealHud);
                 }
                 const handIds = new Set((s.hand || []).map(c => c?.cid));
-                sealHud.innerHTML = `<span class="dl-seal-lbl">👑 SEALS ${s._duelSeals.length}/5</span>` +
+                const inHandCount = SEAL_IDS.filter((id, i) => !s._duelSeals.includes(i) && handIds.has(id)).length;
+                sealHud.innerHTML = `<span class="dl-seal-lbl">👑 SEALS ${s._duelSeals.length}/5${inHandCount ? ` (+${inHandCount} HAND)` : ''}</span>` +
                     SEAL_ICONS.map((ic, i) => {
-                        const lit = s._duelSeals.includes(i) || handIds.has(SEAL_IDS[i]);
-                        return `<i class="dl-seal-gem${lit ? ' is-lit' : ''}" title="${SEAL_NAMES[i]}">${ic}</i>`;
+                        const played = s._duelSeals.includes(i);
+                        const inHand = !played && handIds.has(SEAL_IDS[i]);
+                        return `<i class="dl-seal-gem${played ? ' is-lit' : ''}${inHand ? ' is-in-hand' : ''}" title="${SEAL_NAMES[i]}${played ? ' (Played)' : inHand ? ' (In Hand)' : ''}">${ic}</i>`;
                     }).join('');
             } else {
                 sealHud?.remove();
+            }
+
+            // A2. Yu-Gi-Oh! Chain-Link Combo Badge (stacked cleanly above #dl-seal-hud!)
+            let chainEl = document.getElementById('dl-chain-badge');
+            if ((s._duelChain || 0) >= 2) {
+                if (!chainEl) {
+                    chainEl = document.createElement('div');
+                    chainEl.id = 'dl-chain-badge';
+                    chainEl.className = 'dl-chain-badge';
+                    arena.appendChild(chainEl);
+                }
+                chainEl.classList.toggle('is-overchain', s._duelChain >= 3);
+                chainEl.textContent = `⛓️ CHAIN LINK ${s._duelChain}${s._duelChain >= 3 ? ' · OVERCHAIN!' : ' · +4 BLK'}`;
+            } else {
+                chainEl?.remove();
             }
 
             // B. Fused Companion Beast Sprite (Cyber-Plunger Chimera!)
@@ -906,9 +969,20 @@
                 minEl?.remove();
             }
 
-            // D. Ally Equipment Badges & Shattered Bond indicator
+            // D. Ally Equipment Badges & Low-HP Protect Warning
             document.querySelectorAll('#battle-party .battle-ally').forEach(el => {
                 el.querySelector('.dl-equip-tags')?.remove();
+                el.querySelector('.dl-protect-chip')?.remove();
+                const allyId = el.dataset.companion || [...el.classList].find(c => c.startsWith('companion-art-'))?.replace('companion-art-', '');
+                const v = (typeof PartySurvival !== 'undefined' && allyId) ? PartySurvival.vital(allyId, s) : null;
+                const danger = !!(v && !v.ko && v.hp > 0 && (v.hp / Math.max(1, v.maxHp)) <= 0.4);
+                el.classList.toggle('dl-ally-danger', danger);
+                if (danger) {
+                    const warn = document.createElement('span');
+                    warn.className = 'dl-protect-chip';
+                    warn.textContent = '⚠️ PROTECT!';
+                    el.appendChild(warn);
+                }
                 const tags = [];
                 if (s._allyEquips?.metalClaws) tags.push('🔩 Claws');
                 if (s._allyEquips?.porcelainPlate) tags.push('🛡 Plate');

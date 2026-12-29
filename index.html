@@ -20186,8 +20186,10 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.playSpriteAnim('hero', 'attack');
                         const bonus = typeof DuelLegends !== 'undefined' ? DuelLegends.calcCentennialFlushBonus(S) : 0;
                         dmg = def(card.val + (S.hero.str || 0) * 2 + bonus);
+                        const hpBefore100 = S.enemy?.hp || 0;
                         G.dealDmg(dmg, card);
-                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.onCentennialFlushCast(dmg, bonus);
+                        const dealt100 = Math.max(dmg, hpBefore100 - (S.enemy?.hp || 0));
+                        if (!ctx.preview && typeof DuelLegends !== 'undefined') DuelLegends.onCentennialFlushCast(dealt100, bonus);
                         break;
                     }
                     case 'croc_chomper': {

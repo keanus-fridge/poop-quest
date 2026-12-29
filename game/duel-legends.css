@@ -49,6 +49,65 @@
     transform: scale(1.1);
 }
 
+.dl-seal-gem.is-in-hand {
+    opacity: 0.92;
+    border-color: #6ef2ff;
+    background: radial-gradient(circle, rgba(110, 242, 255, 0.34), rgba(14, 38, 52, 0.94));
+    box-shadow: 0 0 11px rgba(110, 242, 255, 0.72);
+    animation: dlInHandPulse 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes dlInHandPulse {
+    from { box-shadow: 0 0 7px rgba(110, 242, 255, 0.5); }
+    to { box-shadow: 0 0 14px rgba(110, 242, 255, 0.95); }
+}
+
+.dl-chain-badge {
+    position: absolute;
+    right: 14px;
+    bottom: 48px;
+    z-index: 21;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #6ef2ff;
+    background: linear-gradient(120deg, rgba(14, 32, 52, 0.95), rgba(44, 34, 12, 0.95));
+    color: #fff2b8;
+    font: 900 9.5px/1.15 Georgia, serif;
+    letter-spacing: 0.08em;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.65), 0 0 14px rgba(110, 242, 255, 0.45);
+    pointer-events: none;
+}
+
+.dl-chain-badge.is-overchain {
+    border-color: #ff6ec8;
+    background: linear-gradient(120deg, rgba(72, 16, 48, 0.96), rgba(84, 48, 8, 0.96));
+    color: #fffbe0;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 110, 200, 0.68);
+}
+
+.battle-ally.dl-ally-danger {
+    filter: drop-shadow(0 0 14px rgba(255, 76, 92, 0.85)) drop-shadow(0 5px 5px #000b) !important;
+}
+
+.dl-protect-chip {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 16;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid #ffd86b;
+    background: linear-gradient(135deg, #c81e36, #620a18);
+    color: #fff8dc;
+    font: 900 8.5px/1.1 "Segoe UI", sans-serif;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    animation: dlPredatorPulse 0.7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
 /* Fused Companion Beast (Cyber-Plunger Chimera) */
 .dl-fusion-beast {
     position: absolute;
@@ -583,6 +642,8 @@ html.user-reduced-motion .dl-trap-cutin,
 html.user-reduced-motion .dl-trap-bg,
 html.user-reduced-motion .ps-tgt-tag.is-predator,
 html.user-reduced-motion .dl-fusion-cutin,
-html.user-reduced-motion .dl-fusion-vortex {
+html.user-reduced-motion .dl-fusion-vortex,
+html.user-reduced-motion .dl-seal-gem.is-in-hand,
+html.user-reduced-motion .dl-protect-chip {
     animation: none !important;
 }

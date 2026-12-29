@@ -568,6 +568,18 @@
     color: #d6d0c0;
 }
 
+.co-aggro-near .co-plate {
+    border-color: #ff5656 !important;
+    color: #fff2e8 !important;
+    box-shadow: 0 0 12px rgba(255, 86, 86, 0.72);
+    animation: coAggroPulse 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes coAggroPulse {
+    from { box-shadow: 0 0 6px rgba(255, 86, 86, 0.45); }
+    to { box-shadow: 0 0 15px rgba(255, 110, 86, 0.92); }
+}
+
 html.user-reduced-motion #s-corridor #hero-sprite.moving,
 html.user-reduced-motion #s-corridor #corr-world.sprinting #hero-sprite.moving,
 html.user-reduced-motion .co-prop-ico,
@@ -577,6 +589,7 @@ html.user-reduced-motion .co-geyser-puff,
 html.user-reduced-motion .co-dust,
 html.user-reduced-motion .co-ripple,
 html.user-reduced-motion .co-dash-ghost,
-html.user-reduced-motion .co-alert-bang {
+html.user-reduced-motion .co-alert-bang,
+html.user-reduced-motion .co-aggro-near .co-plate {
     animation: none !important;
 }
