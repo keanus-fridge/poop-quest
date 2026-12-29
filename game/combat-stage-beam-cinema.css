@@ -1,0 +1,43 @@
+/* Wave CDLXIX (469! · 440th Giga-Wave!) — 440th-Wave Stage Beam, Intro & Victory CTA Cinema (zero-shift!) */
+
+html.csbc-enhanced #s-fight .f-stage-beam {
+    filter: drop-shadow(0 0 12px rgba(255, 217, 128, 0.24));
+}
+
+html.csbc-enhanced #s-fight .fight-intro-title {
+    color: #fff7fb;
+    text-shadow: 0 0 14px rgba(255, 217, 128, 0.42);
+}
+
+html.csbc-enhanced #s-fight .fight-intro-kicker {
+    color: #f7c4e0;
+    text-shadow: 0 0 8px rgba(247, 196, 224, 0.34);
+}
+
+html.csbc-enhanced #s-fight #victory-continue {
+    border-color: rgba(255, 217, 128, 0.68);
+    box-shadow: 0 0 16px rgba(247, 196, 224, 0.24);
+}
+
+html.csbc-enhanced.csbc-pulse #s-fight .f-stage-beam,
+html.csbc-enhanced.csbc-pulse #s-fight #victory-continue {
+    animation: csbcBeamGleam 0.46s ease-out both;
+}
+
+@keyframes csbcBeamGleam {
+    0% {
+        border-color: rgba(255, 247, 251, 0.94);
+        box-shadow: 0 0 24px rgba(255, 217, 128, 0.62);
+        filter: drop-shadow(0 0 22px rgba(247, 196, 224, 0.52));
+    }
+    100% {
+        border-color: rgba(255, 217, 128, 0.68);
+        box-shadow: 0 0 16px rgba(247, 196, 224, 0.24);
+        filter: drop-shadow(0 0 12px rgba(255, 217, 128, 0.24));
+    }
+}
+
+html.user-reduced-motion.csbc-enhanced.csbc-pulse #s-fight .f-stage-beam,
+html.user-reduced-motion.csbc-enhanced.csbc-pulse #s-fight #victory-continue {
+    animation: none !important;
+}

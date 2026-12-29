@@ -94,6 +94,7 @@
         { id: 'epoch21_wave460_hall', cat: 'progression', icon: '🌟', name: 'Wave 460 (CDLX!) · 412/420 · 431 Waves', desc: 'Act CII (102!) · 98.1% to 420 Systems (Only 8 Left!), 430+ Giga-Waves, 220+ Modes (221!) & Velvet-Amethyst PNG', run: () => Epoch21Wave460Hall?.openModal?.() },
         { id: 'epoch21_countdown_416', cat: 'progression', icon: '🔥', name: '416/420 Systems (99%!) · 435 Waves · Act 103', desc: 'Act CIII (103!) · Only 4 to 420 Systems, Wave 464 (CDLXIV!), 224 Modes, 230/230 QA & Copper-Amber PNG', run: () => Epoch21Countdown416?.openModal?.() },
         { id: 'vanguard_420_hub', cat: 'progression', icon: '👑', name: '420/420 Systems Crown (100%!) · 439 Waves', desc: 'Act CIV (104!) · 420 LIVE SYSTEMS CROWNED!, Only 1 Wave to 440, 227 Modes, 235/235 QA & Jade-Sapphire PNG', run: () => Vanguard420Hub?.openModal?.() },
+        { id: 'epoch21_finale_105', cat: 'progression', icon: '💎', name: '105-Act Jubilee · 21/21 Epochs · 230 Modes', desc: 'Act CV (105!) · 21/21 Epochs Sealed (I–XXI ✓), 443 Giga-Waves (440+!), 424 Systems, 240/240 QA & Burgundy-Gold PNG', run: () => Epoch21Finale105?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -433,7 +434,10 @@
         { id: 'combat_asc_cue_cinema', cat: 'modes', icon: '♜', name: 'Combat Ascension Badge, Cue & Nameplate Rim Cinema', desc: 'Zero-Shift Amber-Gold Rim on #ascension-fight-badge, #dc-cue, #dc-life & .fbox-name', run: () => { CombatAscCueCinema?.pulseAscCue?.(); Epoch21Countdown416?.openModal?.(); } },
         { id: 'house_stat_labels_cinema', cat: 'modes', icon: '🏠', name: 'House Stat Labels, Deck Preview & Party Arrow Cinema', desc: 'Jade-Sapphire Sheen Across .sb-stat-lbl, #house-pprev, .house-party-entry-arrow & #sb-deck', run: () => { HouseStatLabelsCinema?.pulseHouseLabels?.(); Vanguard420Hub?.openModal?.(); } },
         { id: 'map_footer_hint_cinema', cat: 'modes', icon: '🗺️', name: 'Map Footer Hint, Status & Body Glow Cinema', desc: 'Celadon-Pearl Glow Across #map-footer-hint, #map-status, .map-body & .map-hdr', run: () => { MapFooterHintCinema?.pulseMapHint?.(); Vanguard420Hub?.openModal?.(); } },
-        { id: 'combat_pr_val_cinema', cat: 'modes', icon: '⚡', name: 'Combat Stress, Status, Weapon & Level Tag Rim Cinema', desc: 'Zero-Shift Jade-Gold Rim on #pr-val, #pr-status, #hero-weapon-label & #hero-level-tag', run: () => { CombatPrValCinema?.pulsePrVal?.(); Vanguard420Hub?.openModal?.(); } }
+        { id: 'combat_pr_val_cinema', cat: 'modes', icon: '⚡', name: 'Combat Stress, Status, Weapon & Level Tag Rim Cinema', desc: 'Zero-Shift Jade-Gold Rim on #pr-val, #pr-status, #hero-weapon-label & #hero-level-tag', run: () => { CombatPrValCinema?.pulsePrVal?.(); Vanguard420Hub?.openModal?.(); } },
+        { id: 'combat_stage_beam_cinema', cat: 'modes', icon: '🏆', name: '440th-Wave Stage Beam, Intro & Victory CTA Cinema', desc: '440th Giga-Wave! Zero-Shift Gold-Rose Beam Across .f-stage-beam, .fight-intro-title & #victory-continue', run: () => { CombatStageBeamCinema?.pulseStageBeam?.(); Epoch21Finale105?.openModal?.(); } },
+        { id: 'corridor_throne_arch_cinema', cat: 'modes', icon: '🚪', name: 'Corridor Throne Arch, Beacon & Omens Cinema', desc: 'Starlight-Rose Glow Across .corr-throne, .corr-destination-beacon, .corr-omens & .corridor-touch-pad', run: () => { CorridorThroneArchCinema?.pulseCorridorArch?.(); Epoch21Finale105?.openModal?.(); } },
+        { id: 'house_floor_badge_cinema', cat: 'modes', icon: '🏠', name: 'House Floor Badge, Outer Frame & Choices Cinema', desc: 'Burgundy-Gold Sheen Across #hs-floor-badge, .hs-house-frame, #sb-choices & #house-party-entry-status', run: () => { HouseFloorBadgeCinema?.pulseFloorBadge?.(); Epoch21Finale105?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -508,7 +512,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 Season III · 420/420 Systems CROWNED [100%!] · 439 Waves [1 to 440!] · 104 Acts · 227 Modes · 235/235 QA!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (💎 Season III · 105-Act Jubilee · 21/21 Epochs [I–XXI ✓] · 443 Waves [440+!] · 424 Systems [230 Modes!] · 240/240 QA!)`;
         },
 
         openModal(cat = 'all') {

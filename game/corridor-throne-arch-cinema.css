@@ -1,0 +1,36 @@
+/* Wave CDLXX (470!) — Corridor Throne Arch, Beacon & Omens Cinema (zero-shift!) */
+
+html.ctac-enhanced #s-corridor .corr-throne {
+    filter: drop-shadow(0 0 14px rgba(255, 217, 128, 0.28));
+}
+
+html.ctac-enhanced #s-corridor .corr-destination-beacon {
+    filter: drop-shadow(0 0 12px rgba(247, 196, 224, 0.34));
+}
+
+html.ctac-enhanced #s-corridor .corr-omens {
+    filter: drop-shadow(0 0 8px rgba(247, 196, 224, 0.24));
+}
+
+html.ctac-enhanced #s-corridor .corridor-touch-pad {
+    border-color: rgba(247, 196, 224, 0.34);
+}
+
+html.ctac-enhanced.ctac-pulse #s-corridor .corr-throne,
+html.ctac-enhanced.ctac-pulse #s-corridor .corr-destination-beacon {
+    animation: ctacArchGleam 0.46s ease-out both;
+}
+
+@keyframes ctacArchGleam {
+    0% {
+        filter: drop-shadow(0 0 24px rgba(255, 217, 128, 0.72));
+    }
+    100% {
+        filter: drop-shadow(0 0 14px rgba(255, 217, 128, 0.28));
+    }
+}
+
+html.user-reduced-motion.ctac-enhanced.ctac-pulse #s-corridor .corr-throne,
+html.user-reduced-motion.ctac-enhanced.ctac-pulse #s-corridor .corr-destination-beacon {
+    animation: none !important;
+}

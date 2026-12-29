@@ -1,0 +1,42 @@
+/* Wave CDLXXI (471!) — House Floor Badge, Outer Frame & Choices Cinema (zero-shift!) */
+
+html.hfbc-enhanced #s-house #hs-floor-badge {
+    border-color: rgba(255, 217, 128, 0.56);
+    color: #ffd980;
+    text-shadow: 0 0 8px rgba(255, 217, 128, 0.32);
+}
+
+html.hfbc-enhanced #s-house .hs-house-frame {
+    box-shadow: inset 0 0 24px rgba(247, 196, 224, 0.14);
+}
+
+html.hfbc-enhanced #s-house #sb-choices {
+    border-color: rgba(247, 196, 224, 0.3);
+}
+
+html.hfbc-enhanced #s-house #house-party-entry-status {
+    color: #f7c4e0;
+}
+
+html.hfbc-enhanced.hfbc-pulse #s-house #hs-floor-badge,
+html.hfbc-enhanced.hfbc-pulse #s-house #sb-choices {
+    animation: hfbcBadgeGleam 0.46s ease-out both;
+}
+
+@keyframes hfbcBadgeGleam {
+    0% {
+        border-color: rgba(255, 247, 251, 0.94);
+        box-shadow: 0 0 20px rgba(247, 196, 224, 0.56);
+        text-shadow: 0 0 14px rgba(255, 217, 128, 0.72);
+    }
+    100% {
+        border-color: rgba(255, 217, 128, 0.56);
+        box-shadow: none;
+        text-shadow: 0 0 8px rgba(255, 217, 128, 0.32);
+    }
+}
+
+html.user-reduced-motion.hfbc-enhanced.hfbc-pulse #s-house #hs-floor-badge,
+html.user-reduced-motion.hfbc-enhanced.hfbc-pulse #s-house #sb-choices {
+    animation: none !important;
+}
