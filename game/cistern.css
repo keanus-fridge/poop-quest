@@ -56,7 +56,6 @@
 .cw-portrait{display:block;position:relative;aspect-ratio:1;background-size:400% 300%;background-repeat:no-repeat;
  filter:drop-shadow(0 6px 6px #010417d4) drop-shadow(0 0 5px #ffe2af69)}
 #duel-table .legend-choice:is(.kraken,.golem,.valkyrie,.seraph,.behemoth) .cw-portrait{background-size:contain!important;background-position:center!important;animation:none!important}
-#duel-table .legend-choice:is(.kraken,.valkyrie,.behemoth) .cw-portrait{border:1px solid color-mix(in srgb,var(--spell) 55%,transparent);border-radius:6px;box-shadow:0 4px 14px #000b,0 0 12px color-mix(in srgb,var(--spell) 28%,transparent)}
 #duel-table:has(.legend-choice:nth-child(4)) .cw-choices{gap:.55em}
 #duel-table:has(.legend-choice:nth-child(4)) .cw-stage{height:min(14.8vh,13.8vw)}
 #duel-table:has(.legend-choice:nth-child(4)) .legend-choice{padding:0 0 .38em;gap:.14em}
