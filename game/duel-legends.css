@@ -769,6 +769,11 @@
     color: #ffd0f2;
 }
 
+.dl-trap-slot.is-fortress {
+    border-color: #ffd86b;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72), 0 0 20px rgba(255, 214, 102, 0.65);
+}
+
 .dl-trap-slot small {
     display: block;
     font: 600 8.5px/1.15 "Segoe UI", sans-serif;

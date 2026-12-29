@@ -140,12 +140,15 @@
                 arena.appendChild(el);
             }
             const n = this._turnChain;
-            const rank = n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
+            const rank = n >= 5 ? 'DIVINE FLUSH OVERDRIVE!!' : n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
             el.classList.toggle('is-overdrive', n >= 3);
             el.innerHTML = `<strong>${n} HIT${n >= 4 ? '!!!' : n === 3 ? '!!' : '!'}</strong><small>${rank}</small>`;
             if (n >= 4) {
                 this.spawnHeavyFlash('#ffd874');
                 this.spawnSpeedlines('#ffd874');
+            }
+            if (n >= 5) {
+                this.spawnImpactSparks(document.getElementById('enemy-sprite-wrap'), '#7cf8ff', 8);
             }
             if (!this.reducedMotion()) {
                 el.classList.remove('ffac-chain-pop');
@@ -191,7 +194,7 @@
             const ew = document.getElementById('enemy-sprite-wrap');
             const hw = document.getElementById('hero-sprite-wrap');
             if (ew) ew.classList.toggle('ffac-targeted', type === 'attack');
-            if (hw) hw.classList.toggle('ffac-guard-preview', type === 'block' || type === 'skill');
+            if (hw) hw.classList.toggle('ffac-guard-preview', type === 'block' || type === 'skill' || type === 'power');
             if (type) this.stats.hoverPreviews++;
             return true;
         },
@@ -205,6 +208,7 @@
                 if (card.classList.contains('card-attack')) this.setHoverPreview('attack');
                 else if (card.classList.contains('card-block')) this.setHoverPreview('block');
                 else if (card.classList.contains('card-skill')) this.setHoverPreview('skill');
+                else if (card.classList.contains('card-power')) this.setHoverPreview('power');
             }, { passive: true });
             document.addEventListener('pointerout', (e) => {
                 const card = e.target?.closest?.('#s-fight #hand-area .card');
@@ -409,7 +413,11 @@
                             if (sigMatch) FFAttackChoreo.triggerAllyAssist(sigMatch, `“${card.name || 'ASSIST'}!”`);
                         }
                         if (window.S?.enemy && window.S.enemy.hp <= 0) {
-                            FFAttackChoreo.triggerFinisherStamp('FINISH!!', 'PORCELAIN JUSTICE SERVED!', '#ffd874');
+                            if (window.S.enemy.threePhase) {
+                                FFAttackChoreo.triggerFinisherStamp('DUEL VICTORY!!', 'SACRED SEWER CONQUERED!', '#ffe46b');
+                            } else {
+                                FFAttackChoreo.triggerFinisherStamp('FINISH!!', 'PORCELAIN JUSTICE SERVED!', '#ffd874');
+                            }
                         } else if (window.S?.enemy?._staggered && !window.S.enemy._ffacBreakStamped) {
                             window.S.enemy._ffacBreakStamped = true;
                             FFAttackChoreo.triggerFinisherStamp('BREAK!!', 'DEFENSES SHATTERED!', '#80f7ff');

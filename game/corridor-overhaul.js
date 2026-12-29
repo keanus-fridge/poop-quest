@@ -784,6 +784,10 @@
                 ).join('') +
                 `<button type="button" class="co-report-btn is-secret" style="margin-top:4px;border-color:#ffd86b" onclick="document.getElementById('game-popover')?.hidePopover?.();CorridorOverhaul.dashToNearestSecret();"><span>✨ Dash to Nearest Secret</span><small>Auto-Guide →</small></button></div>`
                 : '';
+            const doorEnt = ents.find(e => e.type === 'door' && e.active);
+            const exitDashHtml = doorEnt
+                ? `<div class="co-report-foes" style="margin-top:6px"><button type="button" class="co-report-btn is-exit-dash" style="border-color:#8cffdf" onclick="document.getElementById('game-popover')?.hidePopover?.();CorridorOverhaul.walkToId('${doorEnt.id}');"><span>🚪 Dash to Exit Gate</span><small>${Math.round(doorEnt.x)}m →</small></button></div>`
+                : '';
             window.G.popShow(
                 `🗺️ Corridor Field Report · RANK ${rank}`,
                 `<div class="co-report-modal">` +
@@ -791,7 +795,7 @@
                 `<p><strong>Progress:</strong> Foes ${foesTotal - foesAlive.length}/${foesTotal} · Coins ${coinsGot}/${coins.length} · Loot ${lootGot}/${loot.length}</p>` +
                 `<p><strong>Sweep Bounty:</strong> ${s._coSweepClaimed ? '🏆 CLAIMED (+50 ATP · +1 Potion)' : 'Clear all foes for +50 ATP & +1 Potion!'}</p>` +
                 `<p><strong>Stacked Corridor Buffs:</strong> Opening Block +${s._coOpeningBlock || 0} · Ambush +${s._coAmbushBonus?.dmg || 0} DMG · Valve Weaken: ${s._coValveWeaken ? 'ACTIVE (−15% HP · 2 Vuln)' : 'None'} · Loot Streak: ×${s._coLootStreak || 0}</p>` +
-                `<div class="co-report-foes">${foeHtml}</div>${secretHtml}` +
+                `<div class="co-report-foes">${foeHtml}</div>${secretHtml}${exitDashHtml}` +
                 `</div>`,
                 null,
                 'Back to Hall'

@@ -86,6 +86,7 @@
             thornProcs: 0,
             trapsSet: 0,
             trapsTriggered: 0,
+            trapFortressProcs: 0,
             trapCutinsPlayed: 0,
             sealSearches: 0,
             fieldSpellsCast: 0,
@@ -628,8 +629,16 @@
             const lbl = kind === 'mirror_flush' ? 'Mirror Flush Force'
                 : kind === 'solemn_flush' ? 'Solemn Flush Judgment'
                 : 'Bottomless Drain Hole';
-            this.showBanner('🃏 FACE-DOWN TRAP SET!', `${lbl} awaits enemy triggers!`, 'violet');
-            window.G?.addLog?.(`🃏 Set face-down Trap Card: ${lbl}!`, 'sys');
+            const fortress = s._setTraps.length >= 2;
+            if (fortress) {
+                this.stats.trapFortressProcs++;
+                s.block = (s.block || 0) + 4;
+                this.showBanner('🃏🏰 DOUBLE TRAP FORTRESS!', `${lbl} armed · +4 Bonus Block!`, 'gold');
+                window.G?.addLog?.(`🏰 DOUBLE TRAP FORTRESS (${s._setTraps.length} traps armed)! +4 Block!`, 'blk');
+            } else {
+                this.showBanner('🃏 FACE-DOWN TRAP SET!', `${lbl} awaits enemy triggers!`, 'violet');
+                window.G?.addLog?.(`🃏 Set face-down Trap Card: ${lbl}!`, 'sys');
+            }
             this._playChord([220, 293.66, 392], 0.28, 0.07);
             this.advanceChain(`Set ${lbl}`);
             this.syncBattleHUD();
@@ -1277,7 +1286,8 @@
                     trapEl.onclick = () => this.openDuelStatusModal();
                     arena.appendChild(trapEl);
                 }
-                trapEl.innerHTML = `<span>🃏 TRAP SET ×${s._setTraps.length}</span><small>${s._setTraps.map(k => k === 'mirror_flush' ? 'Mirror Flush' : k === 'solemn_flush' ? 'Solemn Flush' : 'Drain Hole').join(' · ')}</small>`;
+                trapEl.classList.toggle('is-fortress', s._setTraps.length >= 2);
+                trapEl.innerHTML = `<span>🃏 TRAP SET ×${s._setTraps.length}${s._setTraps.length >= 2 ? ' 🏰' : ''}</span><small>${s._setTraps.map(k => k === 'mirror_flush' ? 'Mirror Flush' : k === 'solemn_flush' ? 'Solemn Flush' : 'Drain Hole').join(' · ')}</small>`;
             } else {
                 trapEl?.remove();
             }
@@ -1313,7 +1323,8 @@
                     arena.appendChild(gauntEl);
                 }
                 gauntEl.classList.toggle('is-apex', !!s._duelApexMode);
-                gauntEl.textContent = `${s._duelApexMode ? '🔥 APEX GAUNTLET' : '🏆 GAUNTLET'} BOUT ${s._duelGauntlet.bout}/${s._duelGauntlet.total}`;
+                const gPips = [1, 2, 3].map(n => n <= s._duelGauntlet.bout ? '●' : '○').join('');
+                gauntEl.textContent = `${s._duelApexMode ? '🔥 APEX GAUNTLET' : '🏆 GAUNTLET'} BOUT ${s._duelGauntlet.bout}/${s._duelGauntlet.total} ${gPips}`;
             } else {
                 gauntEl?.remove();
             }

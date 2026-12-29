@@ -807,7 +807,10 @@
             const life = (s.lifestyles || []).length;
             const total = foods + life;
             let zoneId = 'zone-kitchen', txt = '⬇ START HERE · EAT DISH';
-            if (total >= 2) { zoneId = 'zone-bathroom'; txt = '⬇ READY! FLUSH NOW'; }
+            if (total >= 2) {
+                zoneId = 'zone-bathroom';
+                txt = this.countHouseBonuses() >= 10 ? '👑 10/10 MASTER · FLUSH NOW!' : '⬇ READY! FLUSH NOW';
+            }
             else if (foods >= 1 && life === 0) {
                 zoneId = (typeof charFloor === 'number' && charFloor === 1) ? 'zone-gym' : 'zone-study';
                 txt = '⬇ NEXT · PICK ROUTINE';
