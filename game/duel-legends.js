@@ -84,6 +84,7 @@
             thornProcs: 0,
             trapsSet: 0,
             trapsTriggered: 0,
+            trapCutinsPlayed: 0,
             sealSearches: 0,
             fieldSpellsCast: 0,
             potsDrawn: 0,
@@ -541,6 +542,25 @@
             return true;
         },
 
+        playTrapCutIn(artPath, kicker, title, sub, toneClass = '') {
+            const fight = document.getElementById('s-fight') || document.body;
+            document.querySelectorAll('#dl-trap-cutin').forEach(n => n.remove());
+            const cut = document.createElement('div');
+            cut.id = 'dl-trap-cutin';
+            cut.className = `dl-trap-cutin${toneClass ? ' ' + toneClass : ''}`;
+            cut.innerHTML =
+                `<div class="dl-trap-bg" style="background-image:url('${artPath}')"></div>` +
+                `<div class="dl-trap-copy">` +
+                `<small>${kicker}</small>` +
+                `<strong>${title}</strong>` +
+                `<em>${sub}</em>` +
+                `</div>`;
+            fight.appendChild(cut);
+            this.stats.trapCutinsPlayed++;
+            setTimeout(() => cut.remove(), 2200);
+            return true;
+        },
+
         triggerTrap(kind) {
             const s = this.ensureState();
             if (!s) return false;
@@ -563,20 +583,13 @@
                     s._enemyMinion = null;
                     s._enemyMinionSlain = true;
                 }
-                const fight = document.getElementById('s-fight') || document.body;
-                document.querySelectorAll('#dl-trap-cutin').forEach(n => n.remove());
-                const cut = document.createElement('div');
-                cut.id = 'dl-trap-cutin';
-                cut.className = 'dl-trap-cutin';
-                cut.innerHTML =
-                    `<div class="dl-trap-bg" style="background-image:url('assets/sprites/trap_mirror_flush_cutin.png')"></div>` +
-                    `<div class="dl-trap-copy">` +
-                    `<small>✦ YOU ACTIVATED MY TRAP CARD!! ✦</small>` +
-                    `<strong>MIRROR FLUSH FORCE</strong>` +
-                    `<em>+12 BLOCK · ${dmg} REFLECT DMG${wiped ? ` · ${wiped.toUpperCase()} WIPED!` : '!'}</em>` +
-                    `</div>`;
-                fight.appendChild(cut);
-                setTimeout(() => cut.remove(), 2200);
+                this.playTrapCutIn(
+                    'assets/sprites/trap_mirror_flush_cutin.png',
+                    '✦ YOU ACTIVATED MY TRAP CARD!! ✦',
+                    'MIRROR FLUSH FORCE',
+                    `+12 BLOCK · ${dmg} REFLECT DMG${wiped ? ` · ${wiped.toUpperCase()} WIPED!` : '!'}`,
+                    'is-mirror'
+                );
                 window.G?.addLog?.(`🪞 TRAP FLIPPED: MIRROR FLUSH FORCE! +12 Block, ${dmg} DMG reflected${wiped ? ` & wiped ${wiped}` : ''}!`, 'sys');
             } else if (kind === 'clog_hole') {
                 if (s.enemy) {
@@ -588,6 +601,13 @@
                 if (s._enemyMinion && s._enemyMinion.hp > 0) {
                     s._enemyMinion.hp = Math.max(1, Math.ceil(s._enemyMinion.hp * 0.5));
                 }
+                this.playTrapCutIn(
+                    'assets/sprites/trap_clog_hole_cutin.png',
+                    '✦ YOU TRIGGERED MY TRAP HOLE!! ✦',
+                    'BOTTOMLESS DRAIN HOLE',
+                    '−10 ENEMY BLK · +2 VULN · +3 POISON · MINION HALVED!',
+                    'is-clog'
+                );
                 this.showBanner('🕳️ BOTTOMLESS DRAIN HOLE!!', '−10 Enemy Blk · +2 Vuln · +3 Poison · Minion Halved!', 'violet');
                 window.G?.addLog?.('🕳️ TRAP FLIPPED: BOTTOMLESS DRAIN HOLE! Stripped 10 Blk, +2 Vuln, +3 Poison & halved Minion HP!', 'sys');
             } else if (kind === 'solemn_flush') {
@@ -600,6 +620,13 @@
                     window.G?.spawnFloatingText?.('enemy-box', `⚖️ -${dmg} JUDGMENT!`, 'ft-damage');
                 }
                 s.hero.hp = Math.min(s.hero.maxHp || 20, (s.hero.hp || 15) + 4);
+                this.playTrapCutIn(
+                    'assets/sprites/trap_mirror_flush_cutin.png',
+                    '✦ COUNTER-TRAP ACTIVATED!! ✦',
+                    'SOLEMN FLUSH JUDGMENT',
+                    `BUFF NEGATED · −12 BLK · −2 STR · ${dmg} DMG · +4 HP!`,
+                    'is-solemn'
+                );
                 this.showBanner('⚖️ SOLEMN FLUSH JUDGMENT!!', `BUFF NEGATED · −12 Blk · −2 STR · ${dmg} DMG · +4 HP!`, 'gold');
                 window.G?.addLog?.(`⚖️ COUNTER-TRAP: SOLEMN FLUSH JUDGMENT! Negated buff, −12 Blk, −2 STR, ${dmg} DMG & +4 HP!`, 'sys');
             }
@@ -1000,10 +1027,11 @@
             } else if (s._enemyMinionSlain && !s._enemyDarkRebornUsed && (en.isElite || en.isBoss || en.threePhase)) {
                 s._enemyDarkRebornUsed = true;
                 this.stats.enemyReborns++;
-                this.summonEnemyMinion('Reborn Drain Whelp', 18);
-                this.showBanner('☠️ DARK SEWER REBORN!', `${en.name} resurrected its Drain Whelp!`, 'violet');
+                const sig = this.signatureMinionName(en.name);
+                this.summonEnemyMinion('Reborn ' + sig, 18);
+                this.showBanner('☠️ DARK SEWER REBORN!', `${en.name} resurrected its ${sig}!`, 'violet');
             } else if ((s.turn || 1) >= 2 && !s._enemyMinion && !s._enemyMinionSlain && (en.threePhase || en.isElite || en.isBoss)) {
-                this.summonEnemyMinion(en.name === HYDRADRAIN_NAME ? 'Drain Whelp' : 'Pipe Gargoyle', 22);
+                this.summonEnemyMinion(this.signatureMinionName(en.name), 22);
             } else if (!s._enemyHasClaws && en.hp <= en.maxHp * 0.75 && (en.isElite || en.isBoss || en.threePhase)) {
                 s._enemyHasClaws = true;
                 en.buffs = en.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
@@ -1015,6 +1043,13 @@
 
             this.checkThreePhase(en, true);
             this.syncBattleHUD();
+        },
+
+        signatureMinionName(enemyName = '') {
+            if (enemyName === MORVEX_NAME) return 'Arcane Pipe Gargoyle';
+            if (enemyName === OBELUSK_NAME) return 'Cast-Iron Drain Golem';
+            if (enemyName === HYDRADRAIN_NAME) return 'Drain Whelp';
+            return 'Pipe Gargoyle';
         },
 
         minionSpriteFor(name = '') {

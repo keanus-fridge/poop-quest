@@ -767,6 +767,15 @@
 .dl-trap-copy strong { display: block; font: 900 clamp(30px, 4.6vw, 58px)/1.05 Georgia, serif; color: #fffdf8; margin: 5px 0; }
 .dl-trap-copy em { display: block; font: 800 clamp(14px, 1.8vw, 21px)/1.2 "Segoe UI", sans-serif; font-style: normal; letter-spacing: 0.12em; color: #9fffe9; }
 
+.dl-trap-cutin.is-clog { background: #040d0c; }
+.dl-trap-cutin.is-clog .dl-trap-copy small { color: #b88eff; }
+.dl-trap-cutin.is-clog .dl-trap-copy em { color: #7effc4; }
+
+.dl-trap-cutin.is-solemn { background: #140f04; }
+.dl-trap-cutin.is-solemn .dl-trap-bg { filter: sepia(0.38) saturate(1.42) brightness(1.06) hue-rotate(-14deg); }
+.dl-trap-cutin.is-solemn .dl-trap-copy small { color: #ffe27a; }
+.dl-trap-cutin.is-solemn .dl-trap-copy em { color: #aef8ff; }
+
 .ps-tgt-tag.is-predator {
     background: linear-gradient(135deg, #c81834, #5c0818) !important;
     border: 1px solid #ffd86b !important;

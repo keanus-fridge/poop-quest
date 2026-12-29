@@ -387,6 +387,14 @@
     animation: coPropFloat 2.1s ease-in-out infinite;
 }
 
+.co-peddler-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 14px rgba(176, 128, 255, 0.85));
+    animation: coPropFloat 2.1s ease-in-out infinite;
+}
+
 .co-report-modal {
     color: #f5f0e6;
     font-size: 13px;
@@ -591,6 +599,7 @@ html.user-reduced-motion #s-corridor #hero-sprite.moving,
 html.user-reduced-motion #s-corridor #corr-world.sprinting #hero-sprite.moving,
 html.user-reduced-motion .co-prop-ico,
 html.user-reduced-motion .co-shrine-img,
+html.user-reduced-motion .co-peddler-img,
 html.user-reduced-motion .co-coin-orb,
 html.user-reduced-motion .co-geyser-puff,
 html.user-reduced-motion .co-dust,

@@ -575,6 +575,8 @@
                         el.innerHTML = `<span class="co-geyser-puff" aria-hidden="true"></span><span class="co-prop-ico">${ent.em}</span><span class="co-prop-lbl">Steam +2 Blk</span>`;
                     } else if (ent.type === 'duel_shrine') {
                         el.innerHTML = `<img class="co-shrine-img" src="assets/sprites/corridor_duel_altar.png" alt="Forbidden Duel Shrine"><span class="co-prop-lbl">${ent.name}</span>`;
+                    } else if (ent.type === 'peddler') {
+                        el.innerHTML = `<img class="co-peddler-img" src="assets/sprites/corridor_phantom_peddler.png" alt="Phantom Sewer Peddler"><span class="co-prop-lbl">${ent.name}</span>`;
                     } else {
                         el.innerHTML = `<span class="co-prop-ico">${ent.em}</span><span class="co-prop-lbl">${ent.name}</span>`;
                     }
