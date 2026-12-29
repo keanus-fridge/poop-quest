@@ -284,6 +284,8 @@
             this.stats.ambushes++;
             s._coAmbushBonus = { dmg: 5, block: 4 };
             this.toast('⚡ PLUNGER AMBUSH! +5 Opening DMG & +4 Block!', '#ffe078');
+            this.spawnDashTrail();
+            this.sayAllyQuip('“⚡ PLUNGER AMBUSH! Strike first, flush questions later!”');
             try { window.SFX?.play?.('hit', 0.65); } catch (_) {}
             window.G?.queueEncounter?.(target, 160);
             return true;
@@ -795,6 +797,7 @@
                 `<p><strong>Progress:</strong> Foes ${foesTotal - foesAlive.length}/${foesTotal} · Coins ${coinsGot}/${coins.length} · Loot ${lootGot}/${loot.length}</p>` +
                 `<p><strong>Sweep Bounty:</strong> ${s._coSweepClaimed ? '🏆 CLAIMED (+50 ATP · +1 Potion)' : 'Clear all foes for +50 ATP & +1 Potion!'}</p>` +
                 `<p><strong>Stacked Corridor Buffs:</strong> Opening Block +${s._coOpeningBlock || 0} · Ambush +${s._coAmbushBonus?.dmg || 0} DMG · Valve Weaken: ${s._coValveWeaken ? 'ACTIVE (−15% HP · 2 Vuln)' : 'None'} · Loot Streak: ×${s._coLootStreak || 0}</p>` +
+                `<p style="opacity:.82"><em>Tip: Walk within 26m &amp; click ⚡ Ambush! for +5 DMG/+4 Blk, or click anywhere on the minimap rail to dash!</em></p>` +
                 `<div class="co-report-foes">${foeHtml}</div>${secretHtml}${exitDashHtml}` +
                 `</div>`,
                 null,

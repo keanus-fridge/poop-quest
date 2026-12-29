@@ -71,6 +71,7 @@
             sealsPlayed: 0,
             obliterations: 0,
             equipsCast: 0,
+            royalArsenalAwakenings: 0,
             rebornsCast: 0,
             fusionsCast: 0,
             fusionSynergyProcs: 0,
@@ -135,6 +136,7 @@
             if (!s) return;
             s._duelSeals = [];
             s._allyEquips = { metalClaws: false, porcelainPlate: false, goldenPlunger: false };
+            s._royalArsenalAwakened = false;
             s._fusedBeast = null;
             s._activeField = null;
             s._enemyMinion = null;
@@ -358,6 +360,8 @@
             if (s._allyEquips?.metalClaws) eq.push('🔩 Metal Claws');
             if (s._allyEquips?.porcelainPlate) eq.push('🛡 Porcelain Plate');
             if (s._allyEquips?.goldenPlunger) eq.push('👑 Golden Plunger');
+            const fullArsenal = !!(s._allyEquips?.metalClaws && s._allyEquips?.porcelainPlate && s._allyEquips?.goldenPlunger);
+            const rank = this.duelistRank();
             const fieldLbl = s._activeField === 'bathhouse' ? '♨️ Royal Steam Bathhouse'
                 : s._activeField === 'shadow' ? '🌑 Shadow Drain Realm' : 'None';
             const traps = (s._setTraps || []).length
@@ -371,14 +375,15 @@
                 '📜 Live Duel Field Grimoire',
                 `<div class="dl-grimoire-modal">` +
                 `<div class="dl-grim-seals">${sealRows}</div>` +
+                `<p><strong>Duelist Rank:</strong> ${rank.title} (${rank.score} pts)</p>` +
                 `<p><strong>Field Spell:</strong> ${fieldLbl}</p>` +
                 `<p><strong>Armed Traps:</strong> ${traps}</p>` +
                 `<p><strong>Enemy Minion:</strong> ${minionLine}</p>` +
                 `<p><strong>Fused Beast:</strong> ${s._fusedBeast ? `${s._fusedBeast.name} (+${s._fusedBeast.atk} DMG / +${s._fusedBeast.blk} Blk)` : 'None'}</p>` +
-                `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}</p>` +
+                `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -388,10 +393,23 @@
             return true;
         },
 
+        duelistRank() {
+            const st = this.stats;
+            const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
+                + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
+                + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
+            if (score >= 18) return { tier: 5, title: '👑 Apex Sovereign', score };
+            if (score >= 12) return { tier: 4, title: '⚔️ Sacred Duelist', score };
+            if (score >= 7) return { tier: 3, title: '🔮 Cistern Tactician', score };
+            if (score >= 3) return { tier: 2, title: '🛡️ Plumber Knight', score };
+            return { tier: 1, title: '🪠 Apprentice Duelist', score };
+        },
+
         summary() {
             const s = this.ensureState();
             return {
                 sealsCount: s?._duelSeals?.length || 0,
+                duelistRank: this.duelistRank(),
                 seals: [...(s?._duelSeals || [])],
                 equips: { ...(s?._allyEquips || {}) },
                 fusedActive: !!s?._fusedBeast,
@@ -547,6 +565,23 @@
                 window.G?.addLog?.('👑 Golden Plunger of Legend equipped! +5 end-turn smash, +1 Limit/turn & 2× Thorn!', 'sys');
             }
             try { PartySurvival?.syncUI?.(); } catch (_) {}
+            const fullArsenal = !!(s._allyEquips.metalClaws && s._allyEquips.porcelainPlate && s._allyEquips.goldenPlunger);
+            if (fullArsenal && !s._royalArsenalAwakened) {
+                s._royalArsenalAwakened = true;
+                this.stats.royalArsenalAwakenings++;
+                s.block = (s.block || 0) + 8;
+                s.energy = (s.energy || 0) + 1;
+                s.hero.buffs = s.hero.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                s.hero.buffs.strength = (s.hero.buffs.strength || 0) + 1;
+                try {
+                    window.FFAttackChoreo?.spawnSpeedlines?.('#ffe46b');
+                    window.FFAttackChoreo?.spawnHeavyFlash?.('#ffe46b');
+                } catch (_) {}
+                this.showBanner('👑⚔️ ROYAL ARSENAL RESONANCE (3/3)!!', '+8 Block · +1⚡ · +1 STR — Full Sacred Gear Set!', 'gold', null, 2300);
+                window.G?.addLog?.('👑⚔️ ROYAL ARSENAL RESONANCE (3/3)! Claws + Plate + Golden Plunger awakened (+8 Block · +1⚡ · +1 STR)!', 'sys');
+                try { window.G?.refreshVitals?.(); } catch (_) {}
+                this._playChord([261.63, 329.63, 392, 523.25, 659.25], 0.65, 0.09);
+            }
             this.advanceChain(`Equip ${kind}`);
             this.syncBattleHUD();
             this._playChord([329.63, 493.88, 659.25], 0.4, 0.08);
@@ -1357,6 +1392,7 @@
             }
 
             // D. Ally Equipment Badges (on sprites) & Low-HP Protect Warning (on Tag-In Chips — 100% unclipped!)
+            const fullArsenal = !!(s._allyEquips?.metalClaws && s._allyEquips?.porcelainPlate && s._allyEquips?.goldenPlunger);
             document.querySelectorAll('#battle-party .battle-ally').forEach(el => {
                 el.querySelector('.dl-equip-tags')?.remove();
                 el.querySelector('.dl-protect-chip')?.remove();
@@ -1364,14 +1400,15 @@
                 const v = (typeof PartySurvival !== 'undefined' && allyId) ? PartySurvival.vital(allyId, s) : null;
                 const danger = !!(v && !v.ko && v.hp > 0 && (v.hp / Math.max(1, v.maxHp)) <= 0.4);
                 el.classList.toggle('dl-ally-danger', danger);
+                el.classList.toggle('dl-royal-arsenal', fullArsenal);
                 const tags = [];
                 if (s._allyEquips?.metalClaws) tags.push('🔩 Claws');
                 if (s._allyEquips?.porcelainPlate) tags.push('🛡 Plate');
                 if (s._allyEquips?.goldenPlunger) tags.push('👑 Plunger');
                 if (tags.length) {
                     const b = document.createElement('span');
-                    b.className = 'dl-equip-tags';
-                    b.textContent = tags.join(' ');
+                    b.className = 'dl-equip-tags' + (fullArsenal ? ' is-royal' : '');
+                    b.textContent = fullArsenal ? '👑 3/3 ARSENAL' : tags.join(' ');
                     el.appendChild(b);
                 }
             });
@@ -1654,10 +1691,11 @@
         openDuelHub() {
             if (typeof window.G?.popShow !== 'function') return false;
             const sum = this.summary();
+            const rank = this.duelistRank();
             window.G.popShow(
                 '👑 Duel of the Sacred Sewer — Legendary Expansion',
                 `<div class="dl-hub-modal">` +
-                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge">👑 30/30 OVERHAUL CROWN</span></div>` +
+                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge">👑 30/30 OVERHAUL CROWN</span><span class="dl-rank-badge" title="Live Duelist Mastery Rank (${rank.score} pts)">${rank.title}</span></div>` +
                 `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
                 `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, <b>Pot of Two-Ply</b>, <b>Mind Drain Control</b> &amp; <b>Card #100 Ultimate Centennial Flush</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, and set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
                 `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Trap Cut-Ins: ${sum.stats.trapCutinsPlayed} · Max Chains: ${sum.stats.maxChainsFired} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Perfect Bonds: ${sum.stats.perfectBondWins} · Apex Wins: ${sum.stats.apexWins}</p>` +

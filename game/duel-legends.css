@@ -938,6 +938,29 @@
     filter: brightness(1.15);
 }
 
+#battle-party .battle-ally.dl-royal-arsenal {
+    filter: drop-shadow(0 0 14px rgba(255, 224, 108, 0.85)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.72));
+}
+
+.dl-equip-tags.is-royal {
+    border-color: #ffe46b !important;
+    background: linear-gradient(120deg, rgba(96, 62, 10, 0.96), rgba(46, 26, 8, 0.96)) !important;
+    color: #fff6cc !important;
+    box-shadow: 0 0 10px rgba(255, 224, 108, 0.52);
+}
+
+.dl-rank-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #9fffe9;
+    background: linear-gradient(120deg, rgba(14, 52, 62, 0.96), rgba(24, 20, 48, 0.96));
+    color: #d8fff8;
+    font: 900 10.5px/1.2 Georgia, serif;
+    letter-spacing: 0.08em;
+    box-shadow: 0 0 12px rgba(124, 240, 255, 0.34);
+}
+
 html.user-reduced-motion .dl-fusion-beast,
 html.user-reduced-motion .dl-enemy-minion,
 html.user-reduced-motion #s-fight #enemy-fight-sprite.dl-hydradrain-sprite,

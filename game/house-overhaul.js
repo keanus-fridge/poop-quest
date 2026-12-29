@@ -135,13 +135,15 @@
             document.getElementById('s-house')?.classList.toggle('ho-portal-ready', ready);
             const pv = this.computePreview();
 
-            const stepHtml = (cls, done, icon, title, sub, onclick) =>
-                `<button type="button" class="ho-step ${cls}${done ? ' is-done' : ''}" onclick="${onclick}">` +
+            const stepHtml = (cls, done, icon, title, sub, onclick, tip = '') =>
+                `<button type="button" class="ho-step ${cls}${done ? ' is-done' : ''}" onclick="${onclick}"${tip ? ` title="${tip}"` : ''}>` +
                 `<span class="ho-step-ico">${done ? '✓' : icon}</span>` +
                 `<span class="ho-step-copy"><strong>${title}</strong><small>${sub}</small></span></button>`;
 
             const nextStep = foods < 1 ? 1 : life < 1 ? 2 : comps < 1 ? 3 : 4;
             const bonusCnt = this.countHouseBonuses();
+            const isMaster = bonusCnt >= 10;
+            const flushTip = `Opening Block +${s._coOpeningBlock || 0} · Limit +${s._hoPracticeLimit || 0} · Pierce +${s._hoOpeningPierce || 0} · Bonuses ${bonusCnt}/10`;
             const isMaxPrep = ready && bonusCnt >= 3;
             document.getElementById('s-house')?.classList.toggle('ho-max-prep-glow', isMaxPrep);
             if (isMaxPrep && !s._hoMaxPrepClaimed) {
@@ -155,7 +157,7 @@
                     stepHtml(nextStep === 1 ? ' is-next' : '', foods >= 1, '🍳', `1. Eat Dishes (${foods}/3)`, 'Adds deck cards · 1st = Turn-1 draw', "G.teleportRoom('kitchen')") +
                     stepHtml(nextStep === 2 ? ' is-next' : '', life >= 1, '🏋', `2. Routine (${life}/3)`, '+STR/VIT/INT/AGI & Hero Class', "G.teleportRoom('gym')") +
                     stepHtml(nextStep === 3 ? ' is-next' : '', comps >= 1, '🐾', `3. Draft Allies (${comps}/2)`, '+Signature card · Tag-In · Duo', 'G.openPartyDraft()') +
-                    stepHtml(ready ? ' is-ready' : (nextStep === 4 ? ' is-next' : ''), false, '🚽', '4. Flush Breach', ready ? 'READY! Click to descend →' : `Need ${Math.max(0, 2 - total)} more rituals`, ready ? 'G.goToilet()' : "G.teleportRoom('kitchen')") +
+                    stepHtml(ready ? ' is-ready' : (nextStep === 4 ? ' is-next' : ''), false, '🚽', '4. Flush Breach', ready ? 'READY! Click to descend →' : `Need ${Math.max(0, 2 - total)} more rituals`, ready ? 'G.goToilet()' : "G.teleportRoom('kitchen')", flushTip) +
                 `</div>` +
                 `<div class="ho-preview" title="Live projected stats when you flush into the Gut Dimension">` +
                     `<span class="ho-pv-class">${pv.cName}</span>` +
@@ -165,7 +167,7 @@
                     `<span class="ho-pv-stat">INT <b>${pv.int >= 0 ? '+' + pv.int : pv.int}</b></span>` +
                     `<span class="ho-pv-stat">AGI <b>${pv.agi >= 0 ? '+' + pv.agi : pv.agi}</b></span>` +
                     maxPrepHtml +
-                    `<button type="button" class="ho-bonus-pill" onclick="HouseOverhaul.openBonusTracker()" title="Interactive house bonuses claimed">${bonusCnt}/10 ✨</button>` +
+                    `<button type="button" class="ho-bonus-pill${isMaster ? ' is-master' : ''}" onclick="HouseOverhaul.openBonusTracker()" title="${isMaster ? '10/10 HOUSE MASTER! Every starting bonus unlocked!' : 'Interactive house bonuses claimed'}">${isMaster ? '👑 10/10 ✨' : `${bonusCnt}/10 ✨`}</button>` +
                     `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
                     `<button type="button" class="ho-duel-btn${isMaxPrep ? ' is-max-prep' : ''}" onclick="DuelLegends?.openDuelHub?.()" title="Load 19-Card Centennial Pack (100/100) or Enter the 3-Boss Duel Gauntlet!">👑 Duel</button>` +
                 `</div>`;
