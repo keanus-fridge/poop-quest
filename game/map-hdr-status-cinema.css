@@ -1,0 +1,42 @@
+/* Wave DXIV (514!) — Map Header, Nodes, Route SVG & Status Glow Cinema (zero-shift!) */
+
+html.mbpc-enhanced #s-map .map-hdr {
+    border-color: rgba(143, 247, 255, 0.44);
+    box-shadow: 0 0 14px rgba(13, 21, 56, 0.46);
+}
+
+html.mbpc-enhanced #s-map #map-nodes {
+    filter: drop-shadow(0 0 12px rgba(143, 247, 255, 0.2));
+}
+
+html.mbpc-enhanced #s-map #map-svg {
+    filter: drop-shadow(0 0 10px rgba(255, 200, 87, 0.24));
+}
+
+html.mbpc-enhanced #s-map #map-status {
+    color: #8ff7ff;
+    text-shadow: 0 0 10px rgba(143, 247, 255, 0.42);
+}
+
+html.mbpc-enhanced.mbpc-pulse #s-map .map-hdr,
+html.mbpc-enhanced.mbpc-pulse #s-map #map-status {
+    animation: mbpcSapphireBeam 0.46s ease-out both;
+}
+
+@keyframes mbpcSapphireBeam {
+    0% {
+        border-color: rgba(255, 200, 87, 0.96);
+        box-shadow: 0 0 22px rgba(143, 247, 255, 0.56);
+        text-shadow: 0 0 20px rgba(143, 247, 255, 0.8);
+    }
+    100% {
+        border-color: rgba(143, 247, 255, 0.44);
+        box-shadow: 0 0 14px rgba(13, 21, 56, 0.46);
+        text-shadow: 0 0 10px rgba(143, 247, 255, 0.42);
+    }
+}
+
+html.user-reduced-motion.mbpc-enhanced.mbpc-pulse #s-map .map-hdr,
+html.user-reduced-motion.mbpc-enhanced.mbpc-pulse #s-map #map-status {
+    animation: none !important;
+}

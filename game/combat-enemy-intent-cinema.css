@@ -1,0 +1,42 @@
+/* Wave DXV (515!) — Combat Enemy Box, Name, Intent & Energy Chip Rim Cinema (zero-shift!) */
+
+html.cbpc-enhanced #s-fight #enemy-box {
+    border-color: rgba(143, 247, 255, 0.42);
+    box-shadow: 0 0 14px rgba(13, 21, 56, 0.46);
+}
+
+html.cbpc-enhanced #s-fight #en-name {
+    color: #ffc857;
+    text-shadow: 0 0 12px rgba(255, 200, 87, 0.42);
+}
+
+html.cbpc-enhanced #s-fight #en-intent {
+    border-color: rgba(255, 200, 87, 0.56);
+    box-shadow: 0 0 12px rgba(27, 41, 102, 0.44);
+}
+
+html.cbpc-enhanced #s-fight #chip-nrg {
+    border-color: rgba(143, 247, 255, 0.54);
+    box-shadow: 0 0 12px rgba(143, 247, 255, 0.28);
+}
+
+html.cbpc-enhanced.cbpc-pulse #s-fight #en-intent,
+html.cbpc-enhanced.cbpc-pulse #s-fight #chip-nrg {
+    animation: cbpcAmberIntentFlare 0.46s ease-out both;
+}
+
+@keyframes cbpcAmberIntentFlare {
+    0% {
+        border-color: rgba(255, 200, 87, 0.96);
+        box-shadow: 0 0 22px rgba(143, 247, 255, 0.62);
+    }
+    100% {
+        border-color: rgba(255, 200, 87, 0.56);
+        box-shadow: 0 0 12px rgba(27, 41, 102, 0.44);
+    }
+}
+
+html.user-reduced-motion.cbpc-enhanced.cbpc-pulse #s-fight #en-intent,
+html.user-reduced-motion.cbpc-enhanced.cbpc-pulse #s-fight #chip-nrg {
+    animation: none !important;
+}
