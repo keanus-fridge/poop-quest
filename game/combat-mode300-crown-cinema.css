@@ -1,0 +1,41 @@
+/* Wave DLXVII (567!) — 300+ Modes Crown Stage Combat Sprites, Portrait & Intro Cinema (zero-shift!) */
+
+html.c300m-enhanced #s-fight #hero-sprite-wrap {
+    filter: drop-shadow(0 0 12px rgba(255, 224, 122, 0.24));
+}
+
+html.c300m-enhanced #s-fight #enemy-sprite-wrap {
+    filter: drop-shadow(0 0 12px rgba(240, 184, 255, 0.24));
+}
+
+html.c300m-enhanced #s-fight #f-stage-portrait {
+    box-shadow: 0 0 14px rgba(240, 184, 255, 0.22);
+    border-color: rgba(255, 224, 122, 0.5);
+}
+
+html.c300m-enhanced #s-fight #ultimate-result {
+    text-shadow: 0 0 12px rgba(255, 224, 122, 0.4);
+}
+
+html.c300m-enhanced #s-fight #fight-intro-kicker {
+    text-shadow: 0 0 10px rgba(240, 184, 255, 0.38);
+}
+
+html.c300m-enhanced.c300m-pulse #s-fight #hero-sprite-wrap,
+html.c300m-enhanced.c300m-pulse #s-fight #enemy-sprite-wrap {
+    animation: c300mCrownStageFlare 0.46s ease-out both;
+}
+
+@keyframes c300mCrownStageFlare {
+    0% {
+        filter: drop-shadow(0 0 24px rgba(255, 224, 122, 0.72));
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(255, 224, 122, 0.24));
+    }
+}
+
+html.user-reduced-motion.c300m-enhanced.c300m-pulse #s-fight #hero-sprite-wrap,
+html.user-reduced-motion.c300m-enhanced.c300m-pulse #s-fight #enemy-sprite-wrap {
+    animation: none !important;
+}

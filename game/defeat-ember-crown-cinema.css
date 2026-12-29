@@ -1,0 +1,41 @@
+/* Wave DLXVI (566!) — Defeat Ember & House Diet Telemetry Plum-Gold Sheen Cinema (zero-shift!) */
+
+html.d300-enhanced #s-defeat #defeat-msg {
+    text-shadow: 0 0 12px rgba(240, 184, 255, 0.42);
+}
+
+html.d300-enhanced #s-defeat #defeat-stats {
+    box-shadow: 0 0 14px rgba(255, 224, 122, 0.24);
+    border-color: rgba(255, 224, 122, 0.5);
+}
+
+html.d300-enhanced #s-house #sb-progress-meta {
+    text-shadow: 0 0 10px rgba(240, 184, 255, 0.34);
+}
+
+html.d300-enhanced #s-house #sb-food-count,
+html.d300-enhanced #s-house #sb-life-count,
+html.d300-enhanced #s-house #sb-comp-count {
+    text-shadow: 0 0 10px rgba(255, 224, 122, 0.36);
+}
+
+html.d300-enhanced.d300-pulse #s-defeat #defeat-stats,
+html.d300-enhanced.d300-pulse #s-house #sb-progress-meta {
+    animation: d300DefeatCrownFlare 0.46s ease-out both;
+}
+
+@keyframes d300DefeatCrownFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(255, 224, 122, 0.68);
+        text-shadow: 0 0 20px rgba(240, 184, 255, 0.72);
+    }
+    100% {
+        box-shadow: 0 0 14px rgba(255, 224, 122, 0.24);
+        text-shadow: 0 0 10px rgba(240, 184, 255, 0.34);
+    }
+}
+
+html.user-reduced-motion.d300-enhanced.d300-pulse #s-defeat #defeat-stats,
+html.user-reduced-motion.d300-enhanced.d300-pulse #s-house #sb-progress-meta {
+    animation: none !important;
+}

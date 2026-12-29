@@ -1,0 +1,39 @@
+/* Wave DLXV (565!) — 🎯 300th Live Mode! Map Constellation, Status & Route Brief Orchid-Gold Cinema (zero-shift!) */
+
+html.m300-enhanced #s-map #map-status {
+    text-shadow: 0 0 12px rgba(240, 184, 255, 0.44);
+}
+
+html.m300-enhanced #s-map #map-svg {
+    filter: drop-shadow(0 0 10px rgba(240, 184, 255, 0.22));
+}
+
+html.m300-enhanced #s-map #map-nodes {
+    filter: drop-shadow(0 0 10px rgba(255, 224, 122, 0.2));
+}
+
+html.m300-enhanced #s-map #map-route-brief {
+    box-shadow: 0 0 14px rgba(240, 184, 255, 0.24);
+    border-color: rgba(255, 224, 122, 0.48);
+}
+
+html.m300-enhanced.m300-pulse #s-map #map-svg,
+html.m300-enhanced.m300-pulse #s-map #map-route-brief {
+    animation: m300OrchidMapFlare 0.46s ease-out both;
+}
+
+@keyframes m300OrchidMapFlare {
+    0% {
+        filter: drop-shadow(0 0 22px rgba(240, 184, 255, 0.72));
+        box-shadow: 0 0 26px rgba(255, 224, 122, 0.64);
+    }
+    100% {
+        filter: drop-shadow(0 0 10px rgba(240, 184, 255, 0.22));
+        box-shadow: 0 0 14px rgba(240, 184, 255, 0.24);
+    }
+}
+
+html.user-reduced-motion.m300-enhanced.m300-pulse #s-map #map-svg,
+html.user-reduced-motion.m300-enhanced.m300-pulse #s-map #map-route-brief {
+    animation: none !important;
+}
