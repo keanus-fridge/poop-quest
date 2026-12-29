@@ -1,0 +1,44 @@
+/* Wave DXLII (542!) — Result Chronicle Count, Stops, Hint & Stats Glow Cinema (zero-shift!) */
+
+html.rchc-enhanced #s-result #chronicle-count {
+    color: #ffd966;
+    text-shadow: 0 0 12px rgba(255, 217, 102, 0.46);
+}
+
+html.rchc-enhanced #s-result #chronicle-stops {
+    border-color: rgba(255, 194, 207, 0.42);
+    box-shadow: 0 0 14px rgba(46, 10, 17, 0.48);
+}
+
+html.rchc-enhanced #s-result #chronicle-hint {
+    color: #ffc2cf;
+    text-shadow: 0 0 10px rgba(255, 194, 207, 0.4);
+}
+
+html.rchc-enhanced #s-result #res-stats {
+    border-color: rgba(255, 217, 102, 0.42);
+    box-shadow: 0 0 12px rgba(87, 19, 32, 0.42);
+}
+
+html.rchc-enhanced.rchc-pulse #s-result #chronicle-count,
+html.rchc-enhanced.rchc-pulse #s-result #chronicle-stops {
+    animation: rchcRubyChronicle 0.46s ease-out both;
+}
+
+@keyframes rchcRubyChronicle {
+    0% {
+        border-color: rgba(255, 217, 102, 0.96);
+        box-shadow: 0 0 22px rgba(255, 194, 207, 0.58);
+        text-shadow: 0 0 22px rgba(255, 217, 102, 0.8);
+    }
+    100% {
+        border-color: rgba(255, 194, 207, 0.42);
+        box-shadow: 0 0 14px rgba(46, 10, 17, 0.48);
+        text-shadow: 0 0 12px rgba(255, 217, 102, 0.46);
+    }
+}
+
+html.user-reduced-motion.rchc-enhanced.rchc-pulse #s-result #chronicle-count,
+html.user-reduced-motion.rchc-enhanced.rchc-pulse #s-result #chronicle-stops {
+    animation: none !important;
+}
