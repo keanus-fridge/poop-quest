@@ -1251,20 +1251,20 @@
         }
 
         .hs-player.moving {
-            animation: rpgWalk .25s steps(2) infinite, sprite-loop 0.5s steps(4) infinite;
+            animation: rpgWalk .28s ease-in-out infinite, sprite-loop 0.5s steps(4) infinite;
         }
 
         @keyframes rpgWalk {
             0% {
-                transform: translate(-50%, -50%);
+                translate: 0 0;
             }
 
             50% {
-                transform: translate(-50%, -53%);
+                translate: 0 -4px;
             }
 
             100% {
-                transform: translate(-50%, -50%);
+                translate: 0 0;
             }
         }
 
@@ -6055,7 +6055,7 @@
             image-rendering: pixelated;
             filter: drop-shadow(0 0 12px rgba(0,0,0,0.55)) drop-shadow(0 0 12px rgba(201,168,76,0.22));
             z-index: 10;
-            transition: left 0.1s linear;
+            transition: none;
         }
 
           @keyframes hero-tilt-right {
@@ -14320,6 +14320,12 @@
     <script src="game/map-nodes-platinum-cinema.js"></script>
     <link rel="stylesheet" href="game/epoch27-finale-135.css">
     <script src="game/epoch27-finale-135.js"></script>
+    <link rel="stylesheet" href="game/house-overhaul.css">
+    <script src="game/house-overhaul.js"></script>
+    <link rel="stylesheet" href="game/corridor-overhaul.css">
+    <script src="game/corridor-overhaul.js"></script>
+    <link rel="stylesheet" href="game/ff-combat-polish.css">
+    <script src="game/ff-combat-polish.js"></script>
 </head>
 
 <body>
@@ -18712,10 +18718,13 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         G.playSpriteAnim('enemy', 'telegraph');
                     }
                 } else {
-                    const e = S._corridorEnemy || ENEMIES[0]; // fallback just in case
+                    const _matchedCorrEnt = (S.corrEnts || []).find(item => item.id === zoneId && item.enemy);
+                    const e = _matchedCorrEnt?.enemy || S._corridorEnemy || ENEMIES[0]; // fallback just in case
                     const eliteBonusHp = S._corridorIsElite ? 24 : 0;
-                    const enemyHp = Math.round((e.hp + eliteBonusHp) * ascensionHpScale);
-                    S.enemy = { name: e.name, hp: enemyHp, maxHp: enemyHp, block: enemyOpeningBlock, phaseIdx: 0, atkBonus: (e.atkBonus || 0) + (S.enemyAttackBonus || 0) + (S._corridorIsElite ? 2 : 0) + ascensionAttack, ascensionAttackBonus: ascensionAttack, berserked: false, isBoss: false, isElite: !!S._corridorIsElite, sheet: e.sheet || null, buffs: {poison:0, weak:0, vuln:0, strength:0}, phases: e.phases, chargeClass: e.chargeClass, chargeMessage: e.chargeMessage };
+                    const _coValveScale = S._coValveWeaken ? 0.85 : 1;
+                    const enemyHp = Math.round((e.hp + eliteBonusHp) * ascensionHpScale * _coValveScale);
+                    S.enemy = { name: e.name, hp: enemyHp, maxHp: enemyHp, block: enemyOpeningBlock, phaseIdx: 0, atkBonus: (e.atkBonus || 0) + (S.enemyAttackBonus || 0) + (S._corridorIsElite ? 2 : 0) + ascensionAttack, ascensionAttackBonus: ascensionAttack, berserked: false, isBoss: false, isElite: !!S._corridorIsElite, sheet: e.sheet || null, buffs: {poison:0, weak:0, vuln: S._coValveWeaken ? 2 : 0, strength:0}, phases: e.phases, chargeClass: e.chargeClass, chargeMessage: e.chargeMessage };
+                    if (S._coValveWeaken) S._coValveWeaken = false;
 
                     let displayName = e.name || 'Enemy';
                     let emoji = '';
@@ -18861,6 +18870,23 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                         if (!S.hero.buffs) S.hero.buffs = {poison:0, weak:0, vuln:0, strength:0, dizzy:0, stomachAche:0};
                         S.hero.buffs.strength = (S.hero.buffs.strength || 0) + S._throneStartStrength;
                         G.addLog(`👑 Gilded Training: +${S._throneStartStrength} Strength.`, 'sys');
+                    }
+                    if ((S._coOpeningBlock || 0) > 0) {
+                        S.block += S._coOpeningBlock;
+                        G.addLog(`⛲ Sanctuary Prep: +${S._coOpeningBlock} opening Block.`, 'blk');
+                        S._coOpeningBlock = 0;
+                    }
+                    if (S._coAmbushBonus) {
+                        const ab = S._coAmbushBonus;
+                        S._coAmbushBonus = null;
+                        S.block += (ab.block || 0);
+                        if (S.enemy && ab.dmg) S.enemy.hp = Math.max(1, S.enemy.hp - ab.dmg);
+                        G.addLog(`⚡ Plunger Ambush: -${ab.dmg} Enemy HP & +${ab.block} Block!`, 'sys');
+                    }
+                    if ((S._hoPracticeLimit || 0) > 0) {
+                        S.limit = (S.limit || 0) + S._hoPracticeLimit;
+                        G.addLog(`💥 Plunger Form: +${S._hoPracticeLimit} opening Limit charge!`, 'sys');
+                        S._hoPracticeLimit = 0;
                     }
                 }
                 if (!S.hero.buffs) S.hero.buffs = {poison:0, weak:0, vuln:0, strength:0, dizzy:0, stomachAche:0};

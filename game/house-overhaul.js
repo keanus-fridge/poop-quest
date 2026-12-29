@@ -1,0 +1,387 @@
+/* Grand Starting House Overhaul — Clear 4-Step Mission Guide, Live Cause-and-Effect Preview,
+ * Room Impact Badges, Interactive Mini-Activities (Companion Hangout, Plunger Practice, Hidden Stash),
+ * Floating Stat Popups & Smooth 6-Frame Painted Veteran Walking + Dust Puffs (zero flip glitch!). */
+(() => {
+    'use strict';
+
+    const ROOM_BADGES = {
+        kitchen:  '🍳 +Deck Cards (Pick 1–3)',
+        dining:   '🍷 Alchemy Synergy Meal',
+        study:    '💻 +3 INT · −1 VIT',
+        living:   '🐾 Pet Ally (+10 ATP)',
+        gym:      '🏋 +2 STR · +1 AGI · Practice',
+        bedroom:  '🛏 +2 VIT · Rest Ritual',
+        bathroom: '🚽 ENTER DUNGEON',
+        balcony:  '🌿 Focus Routine (+AGI)',
+        lounge:   '🛋 Chill Routine (+VIT)',
+        attic:    '📦 Secret Stash & Routine'
+    };
+
+    const PET_QUOTES = [
+        '“The plunger is sharpened. Also I found 10 ATP behind the sofa.”',
+        '“Stay sharp. That sewer cat owes us both rent.”',
+        '“Tail puffed, claws honed. Let’s go ruin a boss’s day.”'
+    ];
+
+    const HouseOverhaul = {
+        _hooked: false,
+        _dustTimer: 0,
+        _lastDust: 0,
+        _atkTimer: 0,
+        _banterTimer: 0,
+        stats: { pets: 0, practices: 0, stashes: 0, syncs: 0 },
+
+        reducedMotion() {
+            return document.documentElement.classList.contains('user-reduced-motion');
+        },
+
+        summary() {
+            const s = window.S || {};
+            return {
+                foods: (s.foods || []).length,
+                lifestyles: (s.lifestyles || []).length,
+                companions: (s.companions || []).length,
+                petted: !!s._hoPetted,
+                practiced: !!s._hoPracticed,
+                stashed: !!s._hoStashClaimed,
+                practiceLimit: s._hoPracticeLimit || 0,
+                stats: { ...this.stats }
+            };
+        },
+
+        computePreview() {
+            const s = window.S || {};
+            const life = Array.isArray(s.lifestyles) ? s.lifestyles : [];
+            const foods = Array.isArray(s.foods) ? s.foods : [];
+            let str = 0, vit = 0, intel = 0, agi = 0, cName = 'Peasant';
+            if (life.includes(2)) { str += 2; agi += 1; cName = 'Athlete'; }
+            if (life.includes(4)) { intel += 2; agi += 2; cName = 'Competitor'; }
+            if (life.includes(1)) { intel += 3; vit -= 1; cName = 'Corporate Drone'; }
+            if (life.includes(0)) { vit += 2; }
+            if (life.includes(5)) { intel -= 1; vit += 1; cName = 'Couch Potato'; }
+            if (life.includes(3)) { vit += 2; str += 1; cName = 'The Lover'; }
+            if (life.includes(0) && life.includes(3) && life.includes(5)) { cName = 'Legendary Hedonist'; vit += 5; str += 2; }
+            if (foods.includes('Taco') && life.includes(5) && foods.includes('Pizza')) { cName = 'Doom Binger'; str += 4; vit -= 2; }
+            const archBonus = s.dietaryArchetype?.tag === 'ROCK SOLID' ? 6 : 0;
+            const maxHp = Math.max(8, 15 + vit * 3 + archBonus);
+            return { str, vit, int: intel, agi, maxHp, cName, arch: s.dietaryArchetype?.name || '⚖️ Standard Digestion' };
+        },
+
+        floatText(msg, color = '#ffe078', targetEl = null) {
+            const scene = document.getElementById('house-scene');
+            const anchor = targetEl || document.getElementById('hs-player');
+            if (!scene || !anchor) return;
+            const el = document.createElement('div');
+            el.className = 'ho-float';
+            el.textContent = msg;
+            el.style.color = color;
+            el.style.left = anchor.style.left || '32%';
+            el.style.top = anchor.style.top || '44%';
+            scene.appendChild(el);
+            setTimeout(() => el.remove(), this.reducedMotion() ? 700 : 1250);
+        },
+
+        showBanter(msg) {
+            const scene = document.getElementById('house-scene');
+            const pet = document.getElementById('ho-house-pet');
+            if (!scene) return;
+            scene.querySelectorAll('.ho-banter').forEach(n => n.remove());
+            const b = document.createElement('div');
+            b.className = 'ho-banter';
+            b.textContent = msg;
+            if (pet) {
+                b.style.left = pet.style.left;
+                b.style.top = `calc(${pet.style.top} - 54px)`;
+            }
+            scene.appendChild(b);
+            clearTimeout(this._banterTimer);
+            this._banterTimer = setTimeout(() => b.remove(), 3400);
+        },
+
+        ensureQuestBar() {
+            const hdr = document.querySelector('#s-house .house-hdr');
+            if (!hdr) return null;
+            let bar = document.getElementById('ho-quest-bar');
+            if (!bar) {
+                bar = document.createElement('div');
+                bar.id = 'ho-quest-bar';
+                bar.className = 'ho-quest-bar';
+                bar.setAttribute('aria-label', 'Pre-run preparation checklist');
+                hdr.appendChild(bar);
+            }
+            return bar;
+        },
+
+        syncQuestBar() {
+            this.stats.syncs++;
+            const bar = this.ensureQuestBar();
+            if (!bar) return false;
+            const s = window.S || {};
+            const foods = (s.foods || []).length;
+            const life = (s.lifestyles || []).length;
+            const comps = (s.companions || []).length;
+            const total = foods + life;
+            const ready = total >= 2;
+            const pv = this.computePreview();
+
+            const stepHtml = (cls, done, icon, title, sub, onclick) =>
+                `<button type="button" class="ho-step ${cls}${done ? ' is-done' : ''}" onclick="${onclick}">` +
+                `<span class="ho-step-ico">${done ? '✓' : icon}</span>` +
+                `<span class="ho-step-copy"><strong>${title}</strong><small>${sub}</small></span></button>`;
+
+            bar.innerHTML =
+                `<div class="ho-steps">` +
+                    stepHtml('', foods >= 1, '🍳', `1. Eat Dishes (${foods}/3)`, 'Adds deck cards · 1st = Turn-1 draw', "G.teleportRoom('kitchen')") +
+                    stepHtml('', life >= 1, '🏋', `2. Routine (${life}/3)`, '+STR/VIT/INT/AGI & Hero Class', "G.teleportRoom('gym')") +
+                    stepHtml('', comps >= 1, '🐾', `3. Draft Allies (${comps}/2)`, '+Signature card · Tag-In · Duo', 'G.openPartyDraft()') +
+                    stepHtml(ready ? ' is-ready' : '', false, '🚽', '4. Flush Breach', ready ? 'READY! Click to descend →' : `Need ${Math.max(0, 2 - total)} more rituals`, ready ? 'G.goToilet()' : "G.teleportRoom('kitchen')") +
+                `</div>` +
+                `<div class="ho-preview" title="Live projected stats when you flush into the Gut Dimension">` +
+                    `<span class="ho-pv-class">${pv.cName}</span>` +
+                    `<span class="ho-pv-stat">HP <b>${pv.maxHp}</b></span>` +
+                    `<span class="ho-pv-stat">STR <b>${pv.str >= 0 ? '+' + pv.str : pv.str}</b></span>` +
+                    `<span class="ho-pv-stat">VIT <b>${pv.vit >= 0 ? '+' + pv.vit : pv.vit}</b></span>` +
+                    `<span class="ho-pv-stat">INT <b>${pv.int >= 0 ? '+' + pv.int : pv.int}</b></span>` +
+                    `<span class="ho-pv-stat">AGI <b>${pv.agi >= 0 ? '+' + pv.agi : pv.agi}</b></span>` +
+                `</div>`;
+            return true;
+        },
+
+        injectRoomBadges() {
+            const scene = document.getElementById('house-scene');
+            if (!scene) return;
+            scene.querySelectorAll('.hs-room-zone').forEach(zone => {
+                zone.querySelectorAll('.ho-room-badge').forEach(n => n.remove());
+                const id = (zone.id || '').replace('zone-', '');
+                const txt = ROOM_BADGES[id];
+                if (!txt) return;
+                const badge = document.createElement('span');
+                badge.className = 'ho-room-badge' + (id === 'bathroom' ? ' is-exit' : '');
+                badge.textContent = txt;
+                zone.appendChild(badge);
+            });
+        },
+
+        injectInteractiveProps() {
+            const scene = document.getElementById('house-scene');
+            if (!scene) return;
+            scene.querySelectorAll('.ho-prop').forEach(n => n.remove());
+            const s = window.S || {};
+            const anchor = document.getElementById('hs-player-shadow');
+            const floor = typeof charFloor === 'number' ? charFloor : 0;
+
+            // 1. Companion Hangout NPC (Ground Floor Living Room)
+            if (floor === 0) {
+                const ally = (s.companions && s.companions[0]) || (typeof COMPANIONS !== 'undefined' ? COMPANIONS.cat_basic : { id: 'cat_basic', name: 'Stray Cat' });
+                const pet = document.createElement('button');
+                pet.type = 'button';
+                pet.id = 'ho-house-pet';
+                pet.className = 'ho-prop ho-pet-npc' + (s._hoPetted ? ' is-used' : '');
+                pet.style.left = '9%';
+                pet.style.top = '36%';
+                pet.title = s._hoPetted ? `${ally.name} (already petted!)` : `Pet ${ally.name} for +10 ATP & +2 Opening Block!`;
+                pet.setAttribute('aria-label', pet.title);
+                pet.innerHTML = `<span class="ho-pet-sprite companion-frame-layer companion-frame-${ally.id || 'cat_basic'}"></span><span class="ho-prop-tag">${s._hoPetted ? '✓ Ally Ready' : '🐾 Pet +10 ATP'}</span>`;
+                pet.onclick = (e) => { e.stopPropagation(); this.petCompanion(); };
+                scene.insertBefore(pet, anchor);
+
+                // 2. Plunger Stance Practice Dummy (Ground Floor Living Room corner — clear of Dining banquet!)
+                const dummy = document.createElement('button');
+                dummy.type = 'button';
+                dummy.id = 'ho-practice-dummy';
+                dummy.className = 'ho-prop ho-dummy' + (s._hoPracticed ? ' is-used' : '');
+                dummy.style.left = '37%';
+                dummy.style.top = '32%';
+                dummy.title = s._hoPracticed ? 'Form honed! (+1 Limit active)' : 'Practice Plunger Smash for +1 Opening Limit Charge!';
+                dummy.setAttribute('aria-label', dummy.title);
+                dummy.innerHTML = `<span class="ho-dummy-art" aria-hidden="true"></span><span class="ho-prop-tag">${s._hoPracticed ? '✓ Form Sharp' : '💥 Spar +1 Limit'}</span>`;
+                dummy.onclick = (e) => { e.stopPropagation(); this.practiceSwing(); };
+                scene.insertBefore(dummy, anchor);
+            }
+
+            // 3. Hidden Golden Throne Coin Sparkle (once per run, on active floor)
+            if (!s._hoStashClaimed) {
+                const stash = document.createElement('button');
+                stash.type = 'button';
+                stash.id = 'ho-hidden-stash';
+                stash.className = 'ho-prop ho-stash';
+                stash.style.left = floor === 0 ? '38%' : '62%';
+                stash.style.top = floor === 0 ? '77%' : '34%';
+                stash.title = 'Grab Hidden Throne Coin (+15 ATP & +1 Potion)!';
+                stash.setAttribute('aria-label', stash.title);
+                stash.innerHTML = `<span class="ho-stash-gem" aria-hidden="true">✨</span><span class="ho-prop-tag">+15 ATP!</span>`;
+                stash.onclick = (e) => { e.stopPropagation(); this.claimStash(); };
+                scene.insertBefore(stash, anchor);
+            }
+        },
+
+        petCompanion() {
+            const s = window.S;
+            if (!s) return false;
+            const pet = document.getElementById('ho-house-pet');
+            const quote = PET_QUOTES[this.stats.pets % PET_QUOTES.length];
+            this.stats.pets++;
+            if (pet && !this.reducedMotion()) {
+                pet.classList.remove('ho-hop');
+                void pet.offsetWidth;
+                pet.classList.add('ho-hop');
+            }
+            if (!s._hoPetted) {
+                s._hoPetted = true;
+                s.atp = (s.atp || 0) + 10;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 2;
+                this.floatText('+10 ATP · +2 BLOCK 🐾', '#8cffc8', pet);
+                if (pet) {
+                    pet.classList.add('is-used');
+                    const tag = pet.querySelector('.ho-prop-tag');
+                    if (tag) tag.textContent = '✓ Ally Ready';
+                }
+            } else {
+                this.floatText('Purrs fiercely! 🐾', '#ffdf91', pet);
+            }
+            this.showBanter(quote);
+            try { window.SFX?.play?.('win', 0.45); } catch (_) {}
+            return true;
+        },
+
+        practiceSwing() {
+            const s = window.S;
+            if (!s) return false;
+            this.stats.practices++;
+            const player = document.getElementById('hs-player');
+            const dummy = document.getElementById('ho-practice-dummy');
+            if (player && !this.reducedMotion()) {
+                player.classList.remove('ho-attacking');
+                void player.offsetWidth;
+                player.classList.add('ho-attacking');
+                clearTimeout(this._atkTimer);
+                this._atkTimer = setTimeout(() => player.classList.remove('ho-attacking'), 560);
+            }
+            if (dummy && !this.reducedMotion()) {
+                dummy.classList.remove('ho-whacked');
+                void dummy.offsetWidth;
+                dummy.classList.add('ho-whacked');
+            }
+            if (!s._hoPracticed) {
+                s._hoPracticed = true;
+                s._hoPracticeLimit = 1;
+                this.floatText('💥 FORM SHARP! +1 LIMIT', '#ffd859', dummy || player);
+                if (dummy) {
+                    dummy.classList.add('is-used');
+                    const tag = dummy.querySelector('.ho-prop-tag');
+                    if (tag) tag.textContent = '✓ Form Sharp';
+                }
+            } else {
+                this.floatText('THWACK! Solid form.', '#ffb878', dummy || player);
+            }
+            try { window.SFX?.play?.('hit', 0.55); } catch (_) {}
+            return true;
+        },
+
+        claimStash() {
+            const s = window.S;
+            if (!s || s._hoStashClaimed) return false;
+            this.stats.stashes++;
+            s._hoStashClaimed = true;
+            s.atp = (s.atp || 0) + 15;
+            s.potions = (s.potions || 0) + 1;
+            const stash = document.getElementById('ho-hidden-stash');
+            this.floatText('✨ +15 ATP · +1 POTION!', '#ffe078', stash);
+            if (stash) stash.remove();
+            try { window.SFX?.play?.('win', 0.65); } catch (_) {}
+            return true;
+        },
+
+        spawnDust() {
+            if (this.reducedMotion()) return;
+            const now = performance.now();
+            if (now - this._lastDust < 140) return;
+            const player = document.getElementById('hs-player');
+            const scene = document.getElementById('house-scene');
+            if (!player || !scene || !player.classList.contains('moving')) return;
+            this._lastDust = now;
+            const puff = document.createElement('span');
+            puff.className = 'ho-dust';
+            puff.style.left = player.style.left || '25%';
+            puff.style.top = `calc(${player.style.top || '36%'} + 22px)`;
+            scene.insertBefore(puff, player);
+            setTimeout(() => puff.remove(), 460);
+        },
+
+        refresh() {
+            this.syncQuestBar();
+            this.injectRoomBadges();
+            this.injectInteractiveProps();
+        },
+
+        installHooks() {
+            if (this._hooked || typeof window.G !== 'object' || !window.G) return;
+            this._hooked = true;
+            const G = window.G;
+
+            const wrap = (name, afterFn) => {
+                const orig = G[name];
+                if (typeof orig !== 'function') return;
+                G[name] = function (...args) {
+                    const res = orig.apply(this, args);
+                    try { afterFn.apply(this, args); } catch (_) {}
+                    return res;
+                };
+            };
+
+            wrap('buildHouseScene', () => this.refresh());
+            wrap('updateHouseSidebar', () => this.syncQuestBar());
+            wrap('updateHousePlayerPos', () => this.spawnDust());
+            wrap('pickFood', (food) => {
+                this.floatText(`+${food} added to deck!`, '#8cffc8');
+                this.syncQuestBar();
+            });
+            wrap('doAct', (act) => {
+                if (act?.type === 'lifestyle') {
+                    this.floatText('Stats upgraded!', '#ffd859');
+                    this.syncQuestBar();
+                }
+            });
+            wrap('startHouse', () => {
+                setTimeout(() => this.refresh(), 300);
+            });
+        },
+
+        openOverview() {
+            if (typeof G === 'undefined' || typeof G.popShow !== 'function') return false;
+            const sum = this.summary();
+            const pv = this.computePreview();
+            G.popShow(
+                '🏠 Starting House Overhaul',
+                `<div style="color:#f5f0e6;line-height:1.45;font-size:13px">` +
+                `<p><strong>4-Step Clear Prep Loop:</strong> Follow the interactive top quest bar to see exact card/stat rewards before flushing into the dungeon.</p>` +
+                `<p><strong>Interactive Mini-Activities:</strong> Pet your Living Room companion (<b>+10 ATP &amp; +2 Block</b>), swing at the Gym Plunger Dummy (<b>+1 Limit Charge</b>), and spot the hidden Throne Coin (<b>+15 ATP &amp; +1 Potion</b>)!</p>` +
+                `<p><strong>Projected Build:</strong> <b>${pv.cName}</b> · HP ${pv.maxHp} · STR ${pv.str} · VIT ${pv.vit} · INT ${pv.int} · AGI ${pv.agi}</p>` +
+                `<p style="opacity:.8">Dishes: ${sum.foods}/3 · Routines: ${sum.lifestyles}/3 · Allies: ${sum.companions}/2 · Pet: ${sum.petted ? '✓' : '—'} · Practice: ${sum.practiced ? '✓' : '—'} · Stash: ${sum.stashed ? '✓' : '—'}</p>` +
+                `</div>`,
+                null,
+                'Got It'
+            );
+            return true;
+        },
+
+        boot() {
+            const tryHook = () => {
+                if (window.G && typeof G.buildHouseScene === 'function') {
+                    this.installHooks();
+                    if (document.getElementById('s-house')?.classList.contains('active')) this.refresh();
+                } else {
+                    setTimeout(tryHook, 120);
+                }
+            };
+            tryHook();
+        }
+    };
+
+    window.HouseOverhaul = HouseOverhaul;
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => HouseOverhaul.boot(), { once: true });
+    } else {
+        HouseOverhaul.boot();
+    }
+})();

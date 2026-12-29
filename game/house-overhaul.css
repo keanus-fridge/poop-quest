@@ -1,0 +1,313 @@
+/* Grand Starting House Overhaul — Quest Bar, Impact Badges, Mini-Activities & Smooth 6-Frame Walking */
+
+#ho-quest-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 10px;
+    margin: 5px auto 0;
+    padding: 5px 10px;
+    max-width: min(1480px, 98%);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 218, 120, 0.36);
+    background: linear-gradient(135deg, rgba(16, 22, 28, 0.94), rgba(10, 14, 18, 0.96));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+}
+
+.ho-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.ho-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(212, 178, 110, 0.32);
+    background: rgba(24, 30, 36, 0.92);
+    color: #f6eedb;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.16s, background 0.16s;
+}
+
+.ho-step:hover {
+    border-color: #ffd86b;
+    background: rgba(46, 36, 22, 0.96);
+}
+
+.ho-step.is-done {
+    border-color: rgba(116, 240, 176, 0.68);
+    background: rgba(16, 48, 36, 0.92);
+}
+
+.ho-step.is-ready {
+    border-color: #ffd86b;
+    background: linear-gradient(135deg, rgba(78, 52, 14, 0.96), rgba(44, 28, 10, 0.96));
+    box-shadow: 0 0 14px rgba(255, 216, 107, 0.36);
+    animation: hoReadyPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hoReadyPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 216, 107, 0.28); }
+    50% { box-shadow: 0 0 22px rgba(255, 216, 107, 0.68); }
+}
+
+.ho-step-ico {
+    font-size: 14px;
+    line-height: 1;
+    color: #ffd86b;
+    font-weight: 800;
+}
+
+.ho-step.is-done .ho-step-ico { color: #74f0b0; }
+
+.ho-step-copy strong {
+    display: block;
+    font: 700 10.5px/1.15 "Segoe UI", sans-serif;
+    color: #fff6e0;
+    white-space: nowrap;
+}
+
+.ho-step-copy small {
+    display: block;
+    font: 500 9.2px/1.15 "Segoe UI", sans-serif;
+    color: #bfbfa8;
+    white-space: nowrap;
+}
+
+.ho-preview {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(130, 220, 255, 0.34);
+    background: rgba(12, 24, 34, 0.92);
+    font: 600 10px/1 "JetBrains Mono", Consolas, monospace;
+    color: #d6ecff;
+    white-space: nowrap;
+}
+
+.ho-pv-class {
+    color: #ffd86b;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding-right: 6px;
+    border-right: 1px solid rgba(130, 220, 255, 0.24);
+}
+
+.ho-pv-stat b { color: #8cffc8; }
+
+.ho-room-badge {
+    position: absolute;
+    right: 7px;
+    bottom: 6px;
+    z-index: 6;
+    pointer-events: none;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 222, 140, 0.38);
+    background: rgba(12, 16, 20, 0.86);
+    color: #ffe8ad;
+    font: 700 9.5px/1.2 "Segoe UI", sans-serif;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.ho-room-badge.is-exit {
+    top: 40px;
+    left: 8px;
+    right: auto;
+    bottom: auto;
+    border-color: rgba(116, 240, 220, 0.72);
+    color: #9fffe9;
+    background: rgba(8, 34, 34, 0.92);
+}
+
+/* Smooth 6-frame Painted Veteran Hero inside Starting House */
+#s-house #hs-player {
+    background-image: url('../assets/sprites/hero_cat_veteran_frames.webp?v=vet2') !important;
+    background-size: 600% 400% !important;
+    background-position: 0% 0%;
+    image-rendering: auto !important;
+    animation: hoHeroIdle 1.05s steps(6, jump-none) infinite;
+}
+
+#s-house #hs-player.moving {
+    animation: hoHeroWalk 0.56s steps(6, jump-none) infinite, hoStrideBob 0.28s ease-in-out infinite !important;
+}
+
+#s-house #house-scene.sprinting #hs-player.moving {
+    animation: hoHeroWalk 0.36s steps(6, jump-none) infinite, hoStrideBob 0.18s ease-in-out infinite !important;
+}
+
+#s-house #hs-player.ho-attacking {
+    animation: hoHeroAttack 0.54s steps(6, jump-none) 1 !important;
+}
+
+@keyframes hoHeroIdle {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 0%; }
+}
+
+@keyframes hoHeroWalk {
+    from { background-position: 0% 33.333%; }
+    to { background-position: 100% 33.333%; }
+}
+
+@keyframes hoHeroAttack {
+    from { background-position: 0% 66.667%; }
+    to { background-position: 100% 66.667%; }
+}
+
+@keyframes hoStrideBob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
+}
+
+/* Interactive House Mini-Activity Props */
+.ho-prop {
+    position: absolute;
+    z-index: 18;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.56));
+}
+
+.ho-prop:hover .ho-prop-tag {
+    border-color: #ffd86b;
+    color: #fff6dc;
+}
+
+.ho-prop-tag {
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 218, 120, 0.58);
+    background: rgba(14, 18, 22, 0.92);
+    color: #ffe28a;
+    font: 700 9px/1.2 "Segoe UI", sans-serif;
+    white-space: nowrap;
+}
+
+.ho-prop.is-used .ho-prop-tag {
+    border-color: rgba(116, 240, 176, 0.5);
+    color: #8cffc8;
+}
+
+.ho-pet-sprite {
+    width: 62px;
+    height: 62px;
+    display: block;
+    background-size: 600% 400%;
+    filter: drop-shadow(0 0 8px rgba(140, 255, 200, 0.35));
+}
+
+.ho-prop.ho-hop { animation: hoPetHop 0.48s cubic-bezier(0.2, 0.85, 0.3, 1); }
+@keyframes hoPetHop {
+    0%, 100% { translate: 0 0; }
+    40% { translate: 0 -16px; }
+}
+
+.ho-dummy-art {
+    width: 44px;
+    height: 52px;
+    display: block;
+    background: url('../assets/sprites/prop_plunger.svg') center/contain no-repeat;
+    filter: drop-shadow(0 0 10px rgba(255, 130, 80, 0.42));
+}
+
+.ho-prop.ho-whacked .ho-dummy-art { animation: hoDummyShake 0.42s ease-out; }
+@keyframes hoDummyShake {
+    0% { rotate: 0deg; }
+    25% { rotate: 22deg; }
+    55% { rotate: -14deg; }
+    80% { rotate: 7deg; }
+    100% { rotate: 0deg; }
+}
+
+.ho-stash-gem {
+    font-size: 24px;
+    line-height: 1;
+    animation: hoStashPulse 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(255, 218, 92, 0.85));
+}
+
+@keyframes hoStashPulse {
+    0%, 100% { translate: 0 0; opacity: 0.92; }
+    50% { translate: 0 -5px; opacity: 1; }
+}
+
+.ho-dust {
+    position: absolute;
+    z-index: 9;
+    width: 10px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 224, 178, 0.65), rgba(245, 224, 178, 0));
+    transform: translate(-50%, 0);
+    pointer-events: none;
+    animation: hoDustFade 0.44s ease-out forwards;
+}
+
+@keyframes hoDustFade {
+    0% { opacity: 0.72; scale: 0.6; }
+    100% { opacity: 0; scale: 2.1; translate: 0 -8px; }
+}
+
+.ho-float {
+    position: absolute;
+    z-index: 25;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    font: 800 12px/1 "Segoe UI", sans-serif;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
+    white-space: nowrap;
+    animation: hoFloatUp 1.2s ease-out forwards;
+}
+
+@keyframes hoFloatUp {
+    0% { opacity: 0; translate: 0 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; translate: 0 -42px; }
+}
+
+.ho-banter {
+    position: absolute;
+    z-index: 28;
+    max-width: 240px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 218, 120, 0.66);
+    background: rgba(12, 16, 22, 0.94);
+    color: #fff6df;
+    font: 600 10.5px/1.3 Georgia, serif;
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+html.user-reduced-motion .ho-step.is-ready,
+html.user-reduced-motion #s-house #hs-player,
+html.user-reduced-motion #s-house #hs-player.moving,
+html.user-reduced-motion #s-house #hs-player.ho-attacking,
+html.user-reduced-motion .ho-stash-gem,
+html.user-reduced-motion .ho-prop.ho-hop,
+html.user-reduced-motion .ho-prop.ho-whacked .ho-dummy-art,
+html.user-reduced-motion .ho-dust {
+    animation: none !important;
+}

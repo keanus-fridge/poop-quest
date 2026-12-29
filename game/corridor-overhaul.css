@@ -1,0 +1,225 @@
+/* Grand Corridor Overhaul — Branch Themes, Multi-Enemy Plates, Minimap Rail & Smooth 60fps Walking */
+
+#s-corridor.co-branch-vault #corr-viewport {
+    box-shadow: inset 0 0 90px rgba(10, 68, 52, 0.52), inset 0 0 140px rgba(120, 20, 38, 0.34);
+}
+
+#s-corridor.co-branch-alcove #corr-viewport {
+    box-shadow: inset 0 0 90px rgba(48, 178, 198, 0.42), inset 0 0 130px rgba(255, 214, 120, 0.22);
+}
+
+/* Smooth 60fps walking without CSS transition lag */
+#s-corridor #hero-sprite {
+    transition: none !important;
+}
+
+#s-corridor #hero-sprite.moving {
+    animation: coHeroStrideBob 0.28s ease-in-out infinite;
+}
+
+#s-corridor #corr-world.sprinting #hero-sprite.moving {
+    animation: coHeroStrideBob 0.18s ease-in-out infinite;
+}
+
+@keyframes coHeroStrideBob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+}
+
+.co-dust {
+    position: absolute;
+    bottom: var(--floor, 12%);
+    z-index: 9;
+    width: 14px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 228, 168, 0.65), rgba(255, 228, 168, 0));
+    transform: translate(-50%, 0);
+    pointer-events: none;
+    animation: coDustFade 0.46s ease-out forwards;
+}
+
+@keyframes coDustFade {
+    0% { opacity: 0.78; scale: 0.7; }
+    100% { opacity: 0; scale: 2.4; translate: -16px -10px; }
+}
+
+/* Floating Dark-Fantasy Enemy Nameplates */
+.co-plate {
+    position: absolute;
+    left: 50%;
+    top: -22px;
+    transform: translateX(-50%);
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 160, 110, 0.54);
+    background: rgba(12, 10, 16, 0.9);
+    color: #ffe4c4;
+    font: 700 10px/1.2 "Segoe UI", sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 1px 4px #000;
+}
+
+.co-plate.is-captain {
+    border-color: #ffd859;
+    color: #ffe694;
+    background: rgba(46, 12, 22, 0.94);
+    box-shadow: 0 0 12px rgba(255, 92, 92, 0.36);
+}
+
+/* Branching Props: Fork, Chest, Shrine, Valve */
+.co-prop-ent {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer !important;
+    z-index: 14 !important;
+    min-width: 78px;
+}
+
+.co-prop-ico {
+    font-size: clamp(32px, 3.6vw, 52px);
+    line-height: 1;
+    filter: drop-shadow(0 0 14px rgba(255, 220, 120, 0.68));
+    animation: coPropFloat 2.1s ease-in-out infinite;
+}
+
+@keyframes coPropFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+}
+
+.co-prop-lbl {
+    margin-top: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 220, 120, 0.62);
+    background: rgba(10, 16, 22, 0.92);
+    color: #ffe8a6;
+    font: 700 9.5px/1.2 "Segoe UI", sans-serif;
+    white-space: nowrap;
+}
+
+.co-prop-ent.co-looted {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* Route Branch Selector Bar inside Corridor Viewport */
+.co-branch-bar {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 22;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 218, 120, 0.42);
+    background: rgba(8, 14, 20, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+.co-branch-btn,
+.co-ambush-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(212, 180, 118, 0.36);
+    background: rgba(18, 24, 32, 0.92);
+    color: #e8e0cf;
+    font: 700 10px/1 "Segoe UI", sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.co-branch-btn.is-active {
+    border-color: #ffd86b;
+    background: rgba(58, 42, 18, 0.96);
+    color: #ffe8a4;
+    box-shadow: 0 0 12px rgba(255, 216, 107, 0.28);
+}
+
+.co-ambush-btn {
+    border-color: rgba(255, 130, 88, 0.72);
+    background: rgba(68, 22, 18, 0.94);
+    color: #ffd2b4;
+}
+
+.co-ambush-btn:hover {
+    border-color: #ffd86b;
+    color: #fff6dc;
+}
+
+/* Live Corridor 0->300% Minimap Rail */
+.co-minimap {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: min(640px, 76%);
+    z-index: 22;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 218, 120, 0.4);
+    background: rgba(6, 12, 18, 0.86);
+    backdrop-filter: blur(6px);
+}
+
+.co-mm-track {
+    position: relative;
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(44, 62, 74, 0.72), rgba(74, 52, 34, 0.72), rgba(34, 72, 78, 0.78));
+}
+
+.co-mm-dot,
+.co-mm-hero {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.co-mm-hero {
+    font-size: 14px;
+    z-index: 3;
+    filter: drop-shadow(0 0 6px rgba(255, 220, 120, 0.9));
+}
+
+.co-toast {
+    position: absolute;
+    left: 50%;
+    top: 56px;
+    transform: translateX(-50%);
+    z-index: 30;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 218, 120, 0.7);
+    background: rgba(10, 16, 22, 0.94);
+    font: 700 12px/1.2 "Segoe UI", sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+    animation: coToastIn 2.1s ease-out forwards;
+}
+
+@keyframes coToastIn {
+    0% { opacity: 0; translate: 0 8px; }
+    12% { opacity: 1; translate: 0 0; }
+    82% { opacity: 1; }
+    100% { opacity: 0; translate: 0 -10px; }
+}
+
+html.user-reduced-motion #s-corridor #hero-sprite.moving,
+html.user-reduced-motion #s-corridor #corr-world.sprinting #hero-sprite.moving,
+html.user-reduced-motion .co-prop-ico,
+html.user-reduced-motion .co-dust {
+    animation: none !important;
+}
