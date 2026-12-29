@@ -87,6 +87,8 @@
             thornProcs: 0,
             plateSaves: 0,
             predatorTaunts: 0,
+            domainResonances: 0,
+            emergencyGuards: 0,
             trapsSet: 0,
             trapsTriggered: 0,
             trapFortressProcs: 0,
@@ -438,7 +440,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -611,8 +613,26 @@
                 window.G?.addLog?.('🔩 Metal Claws equipped! Living Allies gain +4 Max HP, +4 end-turn claw slash & +3 Thorn!', 'sys');
             } else if (kind === 'porcelain_plate') {
                 s._allyEquips.porcelainPlate = true;
-                this.showBanner('🛡️ PORCELAIN PLATE EQUIPPED!', 'Allies −35% Incoming DMG · +6 Hero Block!', 'aqua');
-                window.G?.addLog?.('🛡️ Porcelain Plate Mail equipped! Companions take −35% incoming damage!', 'blk');
+                let savedCount = 0;
+                if (typeof PartySurvival !== 'undefined') {
+                    PartySurvival.livingAllies(s).forEach(c => {
+                        const v = PartySurvival.vital(c.id, s);
+                        if (v && v.hp > 0 && (v.hp / Math.max(1, v.maxHp)) <= 0.4) {
+                            v.hp = Math.min(v.maxHp, v.hp + 3);
+                            c.hp = v.hp;
+                            savedCount++;
+                        }
+                    });
+                }
+                if (savedCount > 0) {
+                    this.stats.emergencyGuards++;
+                    s.block = (s.block || 0) + 4;
+                    this.showBanner('🛡️ EMERGENCY GUARD!!', `Porcelain Plate saved ${savedCount} endangered all${savedCount === 1 ? 'y' : 'ies'} (+3 HP · +4 Bonus Blk)!`, 'aqua');
+                    window.G?.addLog?.(`🛡️ EMERGENCY GUARD! Porcelain Plate braced ${savedCount} endangered ally (+3 HP · +4 Block)!`, 'blk');
+                } else {
+                    this.showBanner('🛡️ PORCELAIN PLATE EQUIPPED!', 'Allies −35% Incoming DMG · +6 Hero Block!', 'aqua');
+                    window.G?.addLog?.('🛡️ Porcelain Plate Mail equipped! Companions take −35% incoming damage!', 'blk');
+                }
             } else if (kind === 'golden_plunger') {
                 s._allyEquips.goldenPlunger = true;
                 s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
@@ -1193,6 +1213,25 @@
                 }
                 window.G?.spawnFloatingText?.('enemy-box', `🌀 -${fDmg}${gilded ? ' 👑FUSION' : ' FUSION'}`, 'ft-damage');
                 window.G?.addLog?.(`🌀 ${s._fusedBeast.name} struck for ${fDmg} DMG${gilded ? ' (👑 +4 Plunger Synergy!)' : ''} & granted +${s._fusedBeast.blk} Block${s._fusedBeast.poison ? ' +1 Poison' : ''}!`, 'sys');
+                if (s._activeField && en.hp > 0) {
+                    this.stats.domainResonances++;
+                    if (s._activeField === 'bathhouse') {
+                        s.block = (s.block || 0) + 3;
+                        if (typeof PartySurvival !== 'undefined') {
+                            PartySurvival.livingAllies(s).forEach(c => {
+                                const v = PartySurvival.vital(c.id, s);
+                                if (v && v.hp < v.maxHp) { v.hp = Math.min(v.maxHp, v.hp + 1); c.hp = v.hp; }
+                            });
+                        }
+                        window.G?.addLog?.('♨️🌀 DOMAIN RESONANCE (Bathhouse × Fusion)! +3 Bonus Block & Allies +1 HP!', 'blk');
+                    } else if (s._activeField === 'shadow') {
+                        en.hp = Math.max(0, en.hp - 4);
+                        en.buffs = en.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                        en.buffs.poison = Math.min(18, (en.buffs.poison || 0) + 1);
+                        window.G?.spawnFloatingText?.('enemy-box', '🌑 -4 RESONANCE!', 'ft-damage');
+                        window.G?.addLog?.('🌑🌀 DOMAIN RESONANCE (Shadow × Fusion)! +4 Dark Pierce DMG & +1 Poison!', 'dmg');
+                    }
+                }
             }
             if (s._setTraps.includes('mirror_flush') && en.hp > 0) {
                 this.triggerTrap('mirror_flush');
@@ -1394,9 +1433,9 @@
                     arena.appendChild(fieldEl);
                 }
                 fieldEl.dataset.field = s._activeField;
-                fieldEl.textContent = s._activeField === 'bathhouse'
+                fieldEl.textContent = (s._activeField === 'bathhouse'
                     ? '♨️ FIELD: ROYAL BATHHOUSE (+2 HP / +3 Blk / Traps +4)'
-                    : '🌑 FIELD: SHADOW DRAIN (+4 DMG / +2 PSN / Seals Draw +1)';
+                    : '🌑 FIELD: SHADOW DRAIN (+4 DMG / +2 PSN / Seals Draw +1)') + (s._fusedBeast ? ' · 🌀 RESONANCE' : '');
             } else {
                 fieldEl?.remove();
             }

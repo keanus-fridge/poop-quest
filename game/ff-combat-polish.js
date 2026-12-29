@@ -309,12 +309,15 @@
             if (!this._enabled) return false;
             const arena = document.querySelector('#s-fight .f-arena');
             if (!arena) return false;
+            const effQuip = (!quip || quip === 'BRACE YOUR TWO-PLY!') && window.S?.enemy?.threePhase
+                ? 'SET A TRAP OR GUARD YOUR ALLIES!'
+                : quip;
             this.clearThreat();
             this.stats.threats++;
             const el = document.createElement('div');
             el.className = 'ffp-threat-strip';
             el.setAttribute('role', 'status');
-            el.innerHTML = `<span class="ffp-threat-ico" aria-hidden="true">⚠</span><span class="ffp-threat-copy"><strong>${String(label || 'HEAVY ATTACK').slice(0, 34).toUpperCase()}</strong><small>${quip}</small></span>`;
+            el.innerHTML = `<span class="ffp-threat-ico" aria-hidden="true">⚠</span><span class="ffp-threat-copy"><strong>${String(label || 'HEAVY ATTACK').slice(0, 34).toUpperCase()}</strong><small>${effQuip}</small></span>`;
             arena.appendChild(el);
             clearTimeout(this._threatTimer);
             this._threatTimer = setTimeout(() => this.clearThreat(), 1650);

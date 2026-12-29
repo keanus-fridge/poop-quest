@@ -157,6 +157,7 @@
                 s._coOpeningBlock = (s._coOpeningBlock || 0) + 4;
                 s.potions = (s.potions || 0) + 1;
                 this.floatText('👑 10/10 HOUSE MASTER! +25 ATP · +4 BLK · +1 POTION!', '#ffe46b');
+                this.showBanter('“10/10 House Master! Every plunger is polished—let’s wreck the sewer!”');
             }
             const maxPrepHtml = isMaxPrep ? `<span class="ho-maxprep-badge" title="Completed rituals + 3+ house bonuses (+5 ATP earned!)">★ MAX PREP</span>` : '';
             bar.innerHTML =
@@ -701,7 +702,7 @@
             const bonusCnt = this.countHouseBonuses();
             const masterBanner = bonusCnt >= 10
                 ? `<div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;border:1px solid #ffd86b;background:rgba(76,52,12,0.92);color:#fff6d2;font-weight:800;text-align:center">👑 10/10 HOUSE MASTER! Every starting bonus unlocked!</div>`
-                : '';
+                : `<div style="margin-bottom:6px;padding:5px 9px;border-radius:8px;border:1px solid rgba(255,216,107,0.45);background:rgba(44,30,12,0.88);color:#ffe8a4;font-size:11.5px;text-align:center">👑 10/10 Master Reward: <b>+25 ATP · +4 Opening Block · +1 Gut Potion</b> (${10 - bonusCnt} left!)</div>`;
             const groundCta = groundLeft > 0
                 ? `<button type="button" class="ho-deck-btn" style="margin-top:8px;margin-right:6px" onclick="HouseOverhaul.collectGroundBonuses();HouseOverhaul.openBonusTracker();">⚡ Quick-Claim Ground (${groundLeft})</button>`
                 : '';

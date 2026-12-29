@@ -140,7 +140,8 @@
                 arena.appendChild(el);
             }
             const n = this._turnChain;
-            const rank = n >= 6 ? '👑 SACRED APOCALYPSE!!' : n >= 5 ? 'DIVINE FLUSH OVERDRIVE!!' : n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
+            this.stats.maxChain = Math.max(this.stats.maxChain || 0, n);
+            const rank = n >= 7 ? '♾️ INFINITE FLUSH NOVA!!' : n >= 6 ? '👑 SACRED APOCALYPSE!!' : n >= 5 ? 'DIVINE FLUSH OVERDRIVE!!' : n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
             el.classList.toggle('is-overdrive', n >= 3);
             el.innerHTML = `<strong>${n} HIT${n >= 4 ? '!!!' : n === 3 ? '!!' : '!'}</strong><small>${rank}</small>`;
             if (n >= 4) {
@@ -152,6 +153,10 @@
             }
             if (n >= 6) {
                 this.spawnImpactSparks(document.getElementById('enemy-sprite-wrap'), '#ffe46b', 10);
+            }
+            if (n >= 7) {
+                this.spawnSpeedlines('#7cf8ff');
+                this.spawnImpactSparks(document.getElementById('enemy-sprite-wrap'), '#ffe46b', 12);
             }
             if (!this.reducedMotion()) {
                 el.classList.remove('ffac-chain-pop');
@@ -482,7 +487,7 @@
                 `<p><strong>Dark-Anime Afterimage Trails:</strong> Attacks spawn glowing translucent hero dash silhouettes rushing toward the enemy!</p>` +
                 `<p><strong>Skill Callout Banners &amp; Quips:</strong> Every card triggers an epic FF skill banner with a silly bathroom caption.</p>` +
                 `<p><strong>Heavy Micro-Shake &amp; Danger Reticle:</strong> Big strikes shake the arena briefly, while lethal enemy intents glow crimson.</p>` +
-                `<p style="opacity:.8">Attacks: ${s.stats.attacks} · Guards: ${s.stats.guards} · Callouts: ${s.stats.callouts} · Afterimages: ${s.stats.afterimages} · Parries: ${s.stats.parryBursts} · Assists: ${s.stats.assists} · Finishers: ${s.stats.finishers}</p>` +
+                `<p style="opacity:.8">Attacks: ${s.stats.attacks} · Guards: ${s.stats.guards} · Callouts: ${s.stats.callouts} · Afterimages: ${s.stats.afterimages} · Parries: ${s.stats.parryBursts} · Assists: ${s.stats.assists} · Finishers: ${s.stats.finishers} · Max Chain: ${s.stats.maxChain}</p>` +
                 `</div>`,
                 null,
                 'Sweet'

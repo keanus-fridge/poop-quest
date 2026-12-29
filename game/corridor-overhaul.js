@@ -668,7 +668,7 @@
                 `<button type="button" class="co-branch-btn${cur === b.id ? ' is-active' : ''}" data-branch="${b.id}" title="${b.desc}" onclick="CorridorOverhaul.chooseBranch('${b.id}')">` +
                 `<span>${b.icon}</span><b>${b.label}</b></button>`
             ).join('') +
-            `<button type="button" class="co-ambush-btn${ambushInRange ? ' is-ready' : ''}" title="${ambushInRange ? `AMBUSH READY (${ambushDist}m)! Strike ${ambushTarget.name} for +5 Opening DMG & +4 Block!` : 'Strike the nearest foe ahead for +5 Opening DMG & +4 Block!'}" onclick="CorridorOverhaul.ambushNextEnemy()">${ambushInRange ? '⚡ Ambush!' : '⚡ Ambush'}</button>`;
+            `<button type="button" class="co-ambush-btn${ambushInRange ? ' is-ready' : ''}" title="${ambushInRange ? `AMBUSH READY (${ambushDist}m) [F]! Strike ${ambushTarget.name} for +5 Opening DMG & +4 Block!` : 'Strike the nearest foe ahead for +5 Opening DMG & +4 Block!'}" onclick="CorridorOverhaul.ambushNextEnemy()">${ambushInRange ? '⚡ Ambush!' : '⚡ Ambush'}</button>`;
 
             // 1b. Live Corridor Completion Counter Pill
             const ents = Array.isArray(s.corrEnts) ? s.corrEnts : [];
@@ -1162,6 +1162,18 @@
         installHooks() {
             if (this._hooked || typeof window.G !== 'object' || !window.G) return;
             this._hooked = true;
+            if (!this._keyBound) {
+                this._keyBound = true;
+                document.addEventListener('keydown', (e) => {
+                    if (e.key !== 'f' && e.key !== 'F') return;
+                    if (e.ctrlKey || e.metaKey || e.altKey) return;
+                    const tag = (e.target?.tagName || '').toLowerCase();
+                    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                    if (!document.getElementById('s-corridor')?.classList.contains('active')) return;
+                    if (document.getElementById('game-popover')?.matches?.(':popover-open')) return;
+                    this.ambushNextEnemy();
+                });
+            }
             const G = window.G;
 
             const origStart = G.startCorridor;
