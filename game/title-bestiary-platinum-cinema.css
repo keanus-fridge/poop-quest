@@ -1,0 +1,55 @@
+/* Wave DXC (590!) — Title Royal Seals, Bestiary & Start Diamond-Platinum Cinema (zero-shift!) */
+
+html.t560-enhanced #s-title #continue-run {
+    border-color: rgba(232, 216, 255, 0.56);
+    box-shadow: 0 0 14px rgba(54, 20, 71, 0.48), 0 0 10px rgba(232, 216, 255, 0.24);
+}
+
+html.t560-enhanced #s-title #btn-start {
+    border-color: rgba(255, 224, 122, 0.64);
+    box-shadow: 0 0 16px rgba(255, 224, 122, 0.28);
+}
+
+html.t560-enhanced #s-title #royal-seal-count {
+    color: #ffe07a;
+    text-shadow: 0 0 10px rgba(255, 224, 122, 0.4);
+}
+
+html.t560-enhanced #s-title #bestiary-count {
+    color: #e8d8ff;
+    text-shadow: 0 0 10px rgba(232, 216, 255, 0.38);
+}
+
+html.t560-enhanced #s-title #tide-modes {
+    border-color: rgba(232, 216, 255, 0.44);
+    box-shadow: 0 0 12px rgba(54, 20, 71, 0.42);
+}
+
+html.t560-enhanced.t560-pulse #s-title #continue-run,
+html.t560-enhanced.t560-pulse #s-title #btn-start,
+html.t560-enhanced.t560-pulse #s-title #royal-seal-count,
+html.t560-enhanced.t560-pulse #s-title #bestiary-count,
+html.t560-enhanced.t560-pulse #s-title #tide-modes {
+    animation: t560PlatinumFlare 0.46s ease-out both;
+}
+
+@keyframes t560PlatinumFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(232, 216, 255, 0.72);
+        border-color: rgba(255, 224, 122, 0.92);
+        text-shadow: 0 0 14px rgba(232, 216, 255, 0.68);
+    }
+    100% {
+        box-shadow: 0 0 12px rgba(232, 216, 255, 0.22);
+        border-color: rgba(232, 216, 255, 0.48);
+        text-shadow: 0 0 10px rgba(232, 216, 255, 0.32);
+    }
+}
+
+html.user-reduced-motion.t560-enhanced.t560-pulse #s-title #continue-run,
+html.user-reduced-motion.t560-enhanced.t560-pulse #s-title #btn-start,
+html.user-reduced-motion.t560-enhanced.t560-pulse #s-title #royal-seal-count,
+html.user-reduced-motion.t560-enhanced.t560-pulse #s-title #bestiary-count,
+html.user-reduced-motion.t560-enhanced.t560-pulse #s-title #tide-modes {
+    animation: none !important;
+}
