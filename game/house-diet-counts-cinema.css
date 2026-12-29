@@ -1,0 +1,44 @@
+/* Wave DXXV (525!) — House Diet Counts, Comp Tally & Readyline Sheen Cinema (zero-shift!) */
+
+html.hdkc-enhanced #s-house #sb-food-count {
+    color: #ffdf78;
+    text-shadow: 0 0 10px rgba(255, 223, 120, 0.42);
+}
+
+html.hdkc-enhanced #s-house #sb-life-count {
+    color: #a8eeff;
+    text-shadow: 0 0 10px rgba(168, 238, 255, 0.42);
+}
+
+html.hdkc-enhanced #s-house #sb-comp-count {
+    color: #f2fbff;
+    text-shadow: 0 0 10px rgba(168, 238, 255, 0.36);
+}
+
+html.hdkc-enhanced #s-house #house-readyline {
+    border-color: rgba(255, 223, 120, 0.46);
+    box-shadow: 0 0 14px rgba(10, 30, 61, 0.46);
+}
+
+html.hdkc-enhanced.hdkc-pulse #s-house #sb-food-count,
+html.hdkc-enhanced.hdkc-pulse #s-house #house-readyline {
+    animation: hdkcAzureSheen 0.46s ease-out both;
+}
+
+@keyframes hdkcAzureSheen {
+    0% {
+        border-color: rgba(255, 223, 120, 0.96);
+        box-shadow: 0 0 22px rgba(168, 238, 255, 0.58);
+        text-shadow: 0 0 20px rgba(255, 223, 120, 0.8);
+    }
+    100% {
+        border-color: rgba(255, 223, 120, 0.46);
+        box-shadow: 0 0 14px rgba(10, 30, 61, 0.46);
+        text-shadow: 0 0 10px rgba(255, 223, 120, 0.42);
+    }
+}
+
+html.user-reduced-motion.hdkc-enhanced.hdkc-pulse #s-house #sb-food-count,
+html.user-reduced-motion.hdkc-enhanced.hdkc-pulse #s-house #house-readyline {
+    animation: none !important;
+}

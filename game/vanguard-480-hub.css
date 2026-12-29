@@ -1,0 +1,228 @@
+/* Wave DXXVIII (528!) — 👑 SEASON III · 480/480 SYSTEMS CROWN & 499/500 WAVES */
+
+#game-popover:has(.v480-shell) {
+    width: min(920px, 95vw);
+    max-width: min(920px, 95vw);
+    max-height: 92vh;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    right: auto;
+    translate: -50% -50%;
+    overflow-y: auto;
+}
+
+.v480-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #f2fbff;
+}
+
+.v480-hero {
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 223, 120, 0.86);
+    background:
+        radial-gradient(ellipse at 24% 0%, rgba(168, 238, 255, 0.2), transparent 58%),
+        linear-gradient(135deg, rgba(20, 57, 112, 0.96), rgba(4, 13, 28, 0.97));
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.58), 0 0 24px rgba(168, 238, 255, 0.16);
+}
+
+.v480-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #a8eeff;
+    margin-bottom: 2px;
+}
+
+.v480-hero h3 {
+    margin: 0 0 3px;
+    font: 700 18px/1.15 Georgia, serif;
+    color: #f2fbff;
+}
+
+.v480-hero p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    color: #d7eeff;
+}
+
+.v480-bar-wrap {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(4, 13, 28, 0.9);
+    border: 1px solid rgba(168, 238, 255, 0.45);
+    overflow: hidden;
+}
+
+.v480-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #143970, #a8eeff, #ffdf78);
+}
+
+.v480-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.v480-kpi {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(168, 238, 255, 0.42);
+    background: rgba(10, 30, 61, 0.94);
+    text-align: center;
+}
+
+.v480-kpi strong {
+    display: block;
+    font: 700 20px/1.1 Georgia, serif;
+    color: #ffdf78;
+}
+
+.v480-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #a8eeff;
+}
+
+.v480-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.v480-panel {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 223, 120, 0.36);
+    background: rgba(6, 20, 42, 0.92);
+}
+
+.v480-panel h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffdf78;
+}
+
+.v480-domains {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.v480-domains span {
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid rgba(168, 238, 255, 0.28);
+    background: rgba(20, 57, 112, 0.88);
+    font-size: 10.5px;
+    color: #f2fbff;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.v480-domains b {
+    color: #ffdf78;
+}
+
+.v480-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+.v480-pill {
+    padding: 4px 7px;
+    border-radius: 7px;
+    border: 1px solid rgba(168, 238, 255, 0.5);
+    background: rgba(20, 57, 112, 0.92);
+    color: #f2fbff;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.v480-pill:hover {
+    border-color: #ffdf78;
+}
+
+.v480-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.v480-cta {
+    flex: 1.4;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(242, 251, 255, 0.94);
+    background: linear-gradient(135deg, #a8eeff, #ffdf78);
+    color: #040d1c;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.v480-sec {
+    flex: 0.8;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(168, 238, 255, 0.5);
+    background: rgba(10, 30, 61, 0.94);
+    color: #ffdf78;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.v480-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.v480-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(168, 238, 255, 0.28);
+    background: rgba(6, 20, 42, 0.88);
+    color: #f2fbff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.v480-link:hover {
+    border-color: rgba(255, 223, 120, 0.84);
+    background: rgba(20, 57, 112, 0.94);
+}
+
+.v480-link .ico {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.v480-link .txt strong {
+    display: block;
+    font-size: 11px;
+    color: #ffdf78;
+}
+
+.v480-link .txt small {
+    display: block;
+    font-size: 10px;
+    color: #94bed9;
+}

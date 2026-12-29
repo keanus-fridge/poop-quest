@@ -1,0 +1,41 @@
+/* Wave DXXVII (527!) — Combat Pressure Bar, Bristol Gauge & Banner Rim Cinema (zero-shift!) */
+
+html.cprc-enhanced #s-fight #pr-bar {
+    box-shadow: 0 0 12px rgba(168, 238, 255, 0.32);
+}
+
+html.cprc-enhanced #s-fight #bristol-gauge {
+    border-color: rgba(168, 238, 255, 0.44);
+    box-shadow: 0 0 14px rgba(10, 30, 61, 0.46);
+}
+
+html.cprc-enhanced #s-fight #bristol-desc {
+    color: #a8eeff;
+    text-shadow: 0 0 10px rgba(168, 238, 255, 0.36);
+}
+
+html.cprc-enhanced #s-fight #sphincter-banner {
+    border-color: rgba(255, 223, 120, 0.52);
+    text-shadow: 0 0 12px rgba(255, 223, 120, 0.44);
+}
+
+html.cprc-enhanced.cprc-pulse #s-fight #bristol-gauge,
+html.cprc-enhanced.cprc-pulse #s-fight #sphincter-banner {
+    animation: cprcCobaltGoldFlare 0.46s ease-out both;
+}
+
+@keyframes cprcCobaltGoldFlare {
+    0% {
+        border-color: rgba(255, 223, 120, 0.96);
+        box-shadow: 0 0 24px rgba(168, 238, 255, 0.62);
+    }
+    100% {
+        border-color: rgba(168, 238, 255, 0.44);
+        box-shadow: 0 0 14px rgba(10, 30, 61, 0.46);
+    }
+}
+
+html.user-reduced-motion.cprc-enhanced.cprc-pulse #s-fight #bristol-gauge,
+html.user-reduced-motion.cprc-enhanced.cprc-pulse #s-fight #sphincter-banner {
+    animation: none !important;
+}

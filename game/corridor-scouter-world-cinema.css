@@ -1,0 +1,42 @@
+/* Wave DXXVI (526!) — Corridor Scouter View, Omens & World Depth Cinema (zero-shift!) */
+
+html.cswc-enhanced #s-corridor #scouter-view {
+    border-color: rgba(168, 238, 255, 0.46);
+    box-shadow: 0 0 14px rgba(10, 30, 61, 0.48);
+}
+
+html.cswc-enhanced #s-corridor #corr-omens {
+    text-shadow: 0 0 12px rgba(255, 223, 120, 0.4);
+}
+
+html.cswc-enhanced #s-corridor #corr-world {
+    filter: drop-shadow(0 0 12px rgba(168, 238, 255, 0.18));
+}
+
+html.cswc-enhanced #s-corridor #corr-status {
+    color: #a8eeff;
+    text-shadow: 0 0 10px rgba(168, 238, 255, 0.44);
+}
+
+html.cswc-enhanced.cswc-pulse #s-corridor #scouter-view,
+html.cswc-enhanced.cswc-pulse #s-corridor #corr-status {
+    animation: cswcStarlightPulse 0.46s ease-out both;
+}
+
+@keyframes cswcStarlightPulse {
+    0% {
+        border-color: rgba(168, 238, 255, 0.96);
+        box-shadow: 0 0 22px rgba(168, 238, 255, 0.6);
+        text-shadow: 0 0 22px rgba(255, 223, 120, 0.8);
+    }
+    100% {
+        border-color: rgba(168, 238, 255, 0.46);
+        box-shadow: 0 0 14px rgba(10, 30, 61, 0.48);
+        text-shadow: 0 0 10px rgba(168, 238, 255, 0.44);
+    }
+}
+
+html.user-reduced-motion.cswc-enhanced.cswc-pulse #s-corridor #scouter-view,
+html.user-reduced-motion.cswc-enhanced.cswc-pulse #s-corridor #corr-status {
+    animation: none !important;
+}
