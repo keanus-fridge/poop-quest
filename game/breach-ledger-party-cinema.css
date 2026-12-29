@@ -1,0 +1,42 @@
+/* Wave DVI (506!) — Breach Heading, Ledger & Party Count Sheen Cinema (zero-shift!) */
+
+html.brlc-enhanced #s-breach .breach-heading {
+    text-shadow: 0 0 14px rgba(247, 194, 235, 0.3);
+}
+
+html.brlc-enhanced #s-breach .breach-ledger {
+    border-color: rgba(247, 194, 235, 0.4);
+    box-shadow: 0 0 18px rgba(42, 14, 41, 0.44);
+}
+
+html.brlc-enhanced #s-breach #b-loadout-count {
+    color: #ffe094;
+    text-shadow: 0 0 10px rgba(255, 224, 148, 0.36);
+}
+
+html.brlc-enhanced #s-breach #breach-party {
+    border-color: rgba(255, 224, 148, 0.36);
+}
+
+html.brlc-enhanced.brlc-pulse #s-breach .breach-ledger,
+html.brlc-enhanced.brlc-pulse #s-breach #b-loadout-count {
+    animation: brlcBlushSurge 0.46s ease-out both;
+}
+
+@keyframes brlcBlushSurge {
+    0% {
+        border-color: rgba(255, 224, 148, 0.94);
+        box-shadow: 0 0 24px rgba(247, 194, 235, 0.56);
+        text-shadow: 0 0 20px rgba(255, 224, 148, 0.72);
+    }
+    100% {
+        border-color: rgba(247, 194, 235, 0.4);
+        box-shadow: 0 0 18px rgba(42, 14, 41, 0.44);
+        text-shadow: 0 0 10px rgba(255, 224, 148, 0.36);
+    }
+}
+
+html.user-reduced-motion.brlc-enhanced.brlc-pulse #s-breach .breach-ledger,
+html.user-reduced-motion.brlc-enhanced.brlc-pulse #s-breach #b-loadout-count {
+    animation: none !important;
+}

@@ -103,6 +103,7 @@
         { id: 'epoch23_vanguard', cat: 'progression', icon: '🚀', name: 'Season III · Epoch XXIII · Wave 496/500', desc: 'Act CXI (111!) · Only 4 to Wave 500 (D!!), 115 Prog Crowned!, 448/460 Systems (248 Modes · 2 to 250!), 270/270 QA & Bronze-Amber PNG', run: () => Epoch23Vanguard?.openModal?.() },
         { id: 'quincentennial_500_hall', cat: 'progression', icon: '🏆', name: 'WAVE 500 (D!!) Quincentennial · 452 Systems · 251 Modes', desc: 'Act CXII (112!) · WAVE 500 MONUMENT!, 450+ Live Systems (452/460 · 8 Left!), 250+ Modes (251!), 471 Waves, 275/275 QA & Obsidian-Gold PNG', run: () => Quincentennial500Hall?.openModal?.() },
         { id: 'epoch23_countdown_456', cat: 'progression', icon: '🔥', name: '456/460 Systems (99.1%!) · 475 Waves · Act 113', desc: 'Act CXIII (113!) · Only 4 to 460 Systems, Wave 504 (DIV!), 254 Modes, 280/280 QA & Teal-Tangerine PNG', run: () => Epoch23Countdown456?.openModal?.() },
+        { id: 'vanguard_460_hub', cat: 'progression', icon: '👑', name: '460/460 Systems Crown (100%!) · 479 Waves', desc: 'Act CXIV (114!) · 460 LIVE SYSTEMS CROWNED!, Only 1 Wave to 480, Wave 508, 257 Modes, 285/285 QA & Rose-Amethyst PNG', run: () => Vanguard460Hub?.openModal?.() },
         { id: 'starting_house_planner', cat: 'progression', icon: '🏠', name: 'Starting House 3-Wing Hub', desc: 'Pre-Run Diet, Skin/Duo & Armory Readiness Cockpit', run: () => StartingHousePlanner?.openModal?.(S) },
         { id: 'constellation', cat: 'progression', icon: '✨', name: 'Hero Talent Constellation', desc: '18-Node Star-Chart (1 Star/100 XP · Free Respec)', run: () => Constellation?.openModal?.() },
         { id: 'constellation_builds', cat: 'progression', icon: '🌟', name: 'Constellation Build Guides', desc: '4 Optimal 18-Node Star Presets + Live XP Star Budget', run: () => ConstellationBuilds?.openModal?.() },
@@ -469,7 +470,10 @@
         { id: 'combat_quincentennial_hud_cinema', cat: 'modes', icon: '🏆', name: '470th-Wave Quincentennial Combat Layout, HUD & Biome Cinema', desc: '470th Giga-Wave! Zero-Shift Sovereign-Gold Flare on .f-layout, .f-hud, #hud-turn & #battle-biome', run: () => { CombatQuincentennialHudCinema?.pulseQuincentennialHud?.(); Quincentennial500Hall?.openModal?.(); } },
         { id: 'corridor_scouter_hud_cinema', cat: 'modes', icon: '🔭', name: 'Corridor Header, Scouter HUD & Interact Glow Cinema', desc: 'Glacier-Cyan Surge Across .corr-hdr-lbl, .scouter-hud, .scouter-lbl & .corr-interact-hud', run: () => { CorridorScouterHudCinema?.pulseScouterHud?.(); Epoch23Countdown456?.openModal?.(); } },
         { id: 'fame_wrap_statue_cinema', cat: 'modes', icon: '🏛️', name: 'Fame Wrap, Statue & Museum Count Glow Cinema', desc: 'Electric-Tangerine Glow Across #fame-wrap, #fame-statue, #fame-museum & #fame-count', run: () => { FameWrapStatueCinema?.pulseFameWrap?.(); Epoch23Countdown456?.openModal?.(); } },
-        { id: 'combat_hud_box_cinema', cat: 'modes', icon: '⚡', name: 'Combat HUD Labels, Settings & Hero Box Cinema', desc: 'Zero-Shift Teal-Amber Flare on .hud-lbl, .combat-settings-btn, #victory-loot & #hero-box', run: () => { CombatHudBoxCinema?.pulseHudBox?.(); Epoch23Countdown456?.openModal?.(); } }
+        { id: 'combat_hud_box_cinema', cat: 'modes', icon: '⚡', name: 'Combat HUD Labels, Settings & Hero Box Cinema', desc: 'Zero-Shift Teal-Amber Flare on .hud-lbl, .combat-settings-btn, #victory-loot & #hero-box', run: () => { CombatHudBoxCinema?.pulseHudBox?.(); Epoch23Countdown456?.openModal?.(); } },
+        { id: 'corridor_interact_btn_cinema', cat: 'modes', icon: '🚪', name: 'Corridor Interact Button & HUD Text Glow Cinema', desc: 'Rose-Amethyst Gleam Across .ci-btn, .ci-txt, #corr-hud & #corr-hud-txt', run: () => { CorridorInteractBtnCinema?.pulseInteractBtn?.(); Vanguard460Hub?.openModal?.(); } },
+        { id: 'breach_ledger_party_cinema', cat: 'modes', icon: '⚔️', name: 'Breach Heading, Ledger & Party Count Sheen Cinema', desc: 'Pearl-Blush Surge Across .breach-heading, .breach-ledger, #b-loadout-count & #breach-party', run: () => { BreachLedgerPartyCinema?.pulseBreachLedger?.(); Vanguard460Hub?.openModal?.(); } },
+        { id: 'combat_warp_intro_cinema', cat: 'modes', icon: '⚡', name: 'Combat Warp, Intro, Duel & Weapon Label Rim Cinema', desc: 'Zero-Shift Champagne-Gold Flare on #fight-warp, #fight-intro, #duel-btn & #hero-weapon-label', run: () => { CombatWarpIntroCinema?.pulseWarpIntro?.(); Vanguard460Hub?.openModal?.(); } }
     ];
 
     const CommandHub = {
@@ -544,7 +548,7 @@
                 bar.prepend(btn);
             }
             btn.textContent = '⚡ Hub [K]';
-            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (🔥 Season III · 456/460 Systems [99.1% · 4 Left!] · Wave 504 · 475 Waves · 254 Modes · 280/280 QA!)`;
+            btn.title = `Universal Command Hub [K] — Search & launch all ${ACTIONS.length} Veteran systems (👑 Season III · 460/460 Systems Crown [100%!!] · 479 Waves [1 to 480!] · 257 Modes · 285/285 QA!)`;
         },
 
         openModal(cat = 'all') {

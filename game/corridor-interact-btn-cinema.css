@@ -1,0 +1,42 @@
+/* Wave DV (505!) — Corridor Interact Button & HUD Text Glow Cinema (zero-shift!) */
+
+html.cihc-enhanced #s-corridor .ci-btn {
+    border-color: rgba(247, 194, 235, 0.56);
+    box-shadow: 0 0 14px rgba(79, 27, 77, 0.48);
+}
+
+html.cihc-enhanced #s-corridor .ci-txt {
+    color: #fff5fc;
+    text-shadow: 0 0 10px rgba(247, 194, 235, 0.36);
+}
+
+html.cihc-enhanced #s-corridor #corr-hud {
+    border-color: rgba(255, 224, 148, 0.44);
+    box-shadow: 0 0 16px rgba(42, 14, 41, 0.46);
+}
+
+html.cihc-enhanced #s-corridor #corr-hud-txt {
+    color: #ffe094;
+    text-shadow: 0 0 10px rgba(255, 224, 148, 0.34);
+}
+
+html.cihc-enhanced.cihc-pulse #s-corridor .ci-btn,
+html.cihc-enhanced.cihc-pulse #s-corridor #corr-hud {
+    animation: cihcRoseGleam 0.46s ease-out both;
+}
+
+@keyframes cihcRoseGleam {
+    0% {
+        border-color: rgba(255, 224, 148, 0.94);
+        box-shadow: 0 0 24px rgba(247, 194, 235, 0.58);
+    }
+    100% {
+        border-color: rgba(247, 194, 235, 0.56);
+        box-shadow: 0 0 14px rgba(79, 27, 77, 0.48);
+    }
+}
+
+html.user-reduced-motion.cihc-enhanced.cihc-pulse #s-corridor .ci-btn,
+html.user-reduced-motion.cihc-enhanced.cihc-pulse #s-corridor #corr-hud {
+    animation: none !important;
+}

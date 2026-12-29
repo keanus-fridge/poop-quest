@@ -1,0 +1,42 @@
+/* Wave DVII (507!) — Combat Warp, Intro, Duel & Weapon Label Rim Cinema (zero-shift!) */
+
+html.ccmc-enhanced #s-fight #fight-warp {
+    filter: drop-shadow(0 0 12px rgba(247, 194, 235, 0.22));
+}
+
+html.ccmc-enhanced #s-fight #fight-intro {
+    text-shadow: 0 0 14px rgba(255, 224, 148, 0.36);
+}
+
+html.ccmc-enhanced #s-fight #duel-btn {
+    border-color: rgba(247, 194, 235, 0.56);
+    box-shadow: 0 0 14px rgba(79, 27, 77, 0.42);
+}
+
+html.ccmc-enhanced #s-fight #hero-weapon-label {
+    color: #ffe094;
+    text-shadow: 0 0 10px rgba(255, 224, 148, 0.36);
+}
+
+html.ccmc-enhanced.ccmc-pulse #s-fight #duel-btn,
+html.ccmc-enhanced.ccmc-pulse #s-fight #hero-weapon-label {
+    animation: ccmcChampagneFlare 0.46s ease-out both;
+}
+
+@keyframes ccmcChampagneFlare {
+    0% {
+        border-color: rgba(255, 224, 148, 0.96);
+        box-shadow: 0 0 24px rgba(247, 194, 235, 0.6);
+        text-shadow: 0 0 22px rgba(255, 224, 148, 0.78);
+    }
+    100% {
+        border-color: rgba(247, 194, 235, 0.56);
+        box-shadow: 0 0 14px rgba(79, 27, 77, 0.42);
+        text-shadow: 0 0 10px rgba(255, 224, 148, 0.36);
+    }
+}
+
+html.user-reduced-motion.ccmc-enhanced.ccmc-pulse #s-fight #duel-btn,
+html.user-reduced-motion.ccmc-enhanced.ccmc-pulse #s-fight #hero-weapon-label {
+    animation: none !important;
+}
