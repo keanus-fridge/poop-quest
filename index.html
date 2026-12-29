@@ -18492,6 +18492,8 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                             : ent.type === 'valve' ? 'STEAM VALVE'
                             : ent.type === 'geyser' ? 'STEAM VENT'
                             : ent.type === 'grate' ? 'SECRET GRATE'
+                            : ent.type === 'hazard' ? 'PIPE HAZARD'
+                            : ent.type === 'towel' ? 'TOWEL WARMER'
                             : 'Exit Gate';
                         const detail = ent.type === 'enemy'
                             ? `${S._corridorIsBoss ? 'Throne approach' : (ent.tier === 'captain' ? 'Corridor guardian' : 'Threat')} · ${dist}m`
@@ -18509,7 +18511,11 @@ let moveVelX = 0, moveVelY = 0; // velocity for smooth controls
                                                     ? `+2 Opening Block · ${dist}m`
                                                     : ent.type === 'grate'
                                                         ? `Lucky sewer cache · ${dist}m`
-                                                        : `Threshold in ${dist}m`;
+                                                        : ent.type === 'hazard'
+                                                            ? `Disarm for +20 ATP · ${dist}m`
+                                                            : ent.type === 'towel'
+                                                                ? `+2 Max HP & +4 HP · ${dist}m`
+                                                                : `Threshold in ${dist}m`;
                         return `<button type="button" class="corr-omen ${ent.type} show" data-walk="${ent.id}" aria-label="Walk to ${ent.name}"><span class="corr-omen-icon">${Journey.omen(ent)}</span><span class="corr-omen-copy"><span class="corr-omen-title">${ent.name}</span><span class="corr-omen-meta">${label} • ${detail}</span></span></button>`;
                     }).join('');
                     }

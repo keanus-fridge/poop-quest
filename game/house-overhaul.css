@@ -44,6 +44,42 @@
     box-shadow: 0 0 12px rgba(255, 216, 107, 0.44);
 }
 
+.ho-step.is-next {
+    border-color: rgba(255, 216, 107, 0.85);
+    box-shadow: 0 0 10px rgba(255, 216, 107, 0.34);
+}
+
+.ho-deck-btn {
+    margin-left: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 218, 120, 0.56);
+    background: rgba(54, 38, 16, 0.92);
+    color: #ffe8a4;
+    font: 700 9.5px/1.1 "Segoe UI", sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ho-deck-btn:hover {
+    border-color: #ffd86b;
+    background: rgba(78, 54, 20, 0.98);
+}
+
+.ho-chef-ico {
+    font-size: 24px;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 110, 64, 0.78));
+    animation: hoStashPulse 1.8s ease-in-out infinite;
+}
+
+.ho-deck-modal {
+    color: #f5f0e6;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 460px;
+}
+
 .ho-weapon-ico {
     font-size: 24px;
     line-height: 1;
@@ -396,6 +432,7 @@ html.user-reduced-motion #s-house #hs-player,
 html.user-reduced-motion #s-house #hs-player.moving,
 html.user-reduced-motion #s-house #hs-player.ho-attacking,
 html.user-reduced-motion .ho-stash-gem,
+html.user-reduced-motion .ho-chef-ico,
 html.user-reduced-motion .ho-prop.ho-hop,
 html.user-reduced-motion .ho-prop.ho-whacked .ho-dummy-art,
 html.user-reduced-motion .ho-dust,

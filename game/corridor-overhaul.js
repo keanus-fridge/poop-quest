@@ -17,7 +17,7 @@
         _atmoRaf: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, dashGhosts: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, ripples: 0, dashGhosts: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -160,10 +160,18 @@
                     id: 'co_valve_vault', type: 'valve', _branchProp: true, x: 142,
                     em: '🔧', name: 'High-Pressure Valve', active: true
                 });
+                s.corrEnts.push({
+                    id: 'co_hazard_vault', type: 'hazard', _branchProp: true, x: 164,
+                    em: '💥', name: 'Pipe Pressure Hazard', active: true
+                });
             } else if (branchId === 'alcove') {
                 s.corrEnts.push({
                     id: 'co_shrine_alcove', type: 'shrine', _branchProp: true, x: 148,
                     em: '⛲', name: 'Sacred Bidet Fountain', active: true
+                });
+                s.corrEnts.push({
+                    id: 'co_towel_alcove', type: 'towel', _branchProp: true, x: 182,
+                    em: '♨️', name: 'Royal Towel Warmer', active: true
                 });
                 s.corrEnts.push({
                     id: 'co_valve_alcove', type: 'valve', _branchProp: true, x: 208,
@@ -328,6 +336,29 @@
                 return true;
             }
 
+            if (ent.type === 'hazard') {
+                ent.active = false;
+                this.stats.hazardsDisarmed++;
+                s.atp = (s.atp || 0) + 20;
+                this.toast('💥 Pipe Hazard Disarmed! +20 ATP!', '#ffba72');
+                if (el) el.classList.add('co-looted');
+                try { window.SFX?.play?.('metal', 0.6); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+
+            if (ent.type === 'towel') {
+                ent.active = false;
+                this.stats.towelsUsed++;
+                s.hero.maxHp = (s.hero.maxHp || 15) + 2;
+                s.hero.hp = Math.min(s.hero.maxHp, (s.hero.hp || 15) + 4);
+                this.toast('♨️ Royal Towel Warmer! +2 Max HP & +4 HP!', '#8cffdf');
+                if (el) el.classList.add('co-looted');
+                try { window.SFX?.play?.('win', 0.55); } catch (_) {}
+                this.renderHUD();
+                return true;
+            }
+
             return false;
         },
 
@@ -378,7 +409,7 @@
                     if (ent.tier === 'captain') el.classList.add('co-captain');
                 }
 
-                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate'].includes(ent.type)) {
+                if (['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel'].includes(ent.type)) {
                     el.classList.add('co-prop-ent', `co-ent-${ent.type}`);
                     el.style.backgroundImage = 'none';
                     if (ent.type === 'coin') {
@@ -464,7 +495,7 @@
             const foesLeft = foes.filter(e => e.active).length;
             const coins = ents.filter(e => e.type === 'coin');
             const coinsGot = coins.filter(e => !e.active).length;
-            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate'].includes(e.type));
+            const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             let pill = document.getElementById('co-progress-pill');
             if (!pill) {
@@ -512,6 +543,13 @@
             p.style.left = hero.style.left || '40%';
             world.appendChild(p);
             setTimeout(() => p.remove(), 460);
+
+            const rip = document.createElement('span');
+            rip.className = 'co-ripple';
+            rip.style.left = hero.style.left || '40%';
+            world.appendChild(rip);
+            this.stats.ripples++;
+            setTimeout(() => rip.remove(), 520);
         },
 
         openBranchChoice() {
@@ -698,7 +736,7 @@
             if (typeof origInteract === 'function') {
                 G.corridorInteract = function (...args) {
                     const ent = window.S?._nearCorrEnt;
-                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate'].includes(ent.type)) {
+                    if (ent && ['fork', 'chest', 'shrine', 'valve', 'geyser', 'coin', 'grate', 'hazard', 'towel'].includes(ent.type)) {
                         return CorridorOverhaul.handleCustomInteract(ent);
                     }
                     return origInteract.apply(this, args);

@@ -29,7 +29,7 @@
         _lastDust: 0,
         _atkTimer: 0,
         _banterTimer: 0,
-        stats: { pets: 0, practices: 0, stashes: 0, racks: 0, naps: 0, weaponTests: 0, syncs: 0 },
+        stats: { pets: 0, practices: 0, stashes: 0, racks: 0, naps: 0, weaponTests: 0, chefSamples: 0, syncs: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -45,6 +45,7 @@
                 practiced: !!s._hoPracticed,
                 stashed: !!s._hoStashClaimed,
                 rackTested: !!s._hoRackTested,
+                chefSampled: !!s._hoChefSampled,
                 practiceLimit: s._hoPracticeLimit || 0,
                 stats: { ...this.stats }
             };
@@ -133,12 +134,13 @@
                 `<span class="ho-step-ico">${done ? '✓' : icon}</span>` +
                 `<span class="ho-step-copy"><strong>${title}</strong><small>${sub}</small></span></button>`;
 
+            const nextStep = foods < 1 ? 1 : life < 1 ? 2 : comps < 1 ? 3 : 4;
             bar.innerHTML =
                 `<div class="ho-steps">` +
-                    stepHtml('', foods >= 1, '🍳', `1. Eat Dishes (${foods}/3)`, 'Adds deck cards · 1st = Turn-1 draw', "G.teleportRoom('kitchen')") +
-                    stepHtml('', life >= 1, '🏋', `2. Routine (${life}/3)`, '+STR/VIT/INT/AGI & Hero Class', "G.teleportRoom('gym')") +
-                    stepHtml('', comps >= 1, '🐾', `3. Draft Allies (${comps}/2)`, '+Signature card · Tag-In · Duo', 'G.openPartyDraft()') +
-                    stepHtml(ready ? ' is-ready' : '', false, '🚽', '4. Flush Breach', ready ? 'READY! Click to descend →' : `Need ${Math.max(0, 2 - total)} more rituals`, ready ? 'G.goToilet()' : "G.teleportRoom('kitchen')") +
+                    stepHtml(nextStep === 1 ? ' is-next' : '', foods >= 1, '🍳', `1. Eat Dishes (${foods}/3)`, 'Adds deck cards · 1st = Turn-1 draw', "G.teleportRoom('kitchen')") +
+                    stepHtml(nextStep === 2 ? ' is-next' : '', life >= 1, '🏋', `2. Routine (${life}/3)`, '+STR/VIT/INT/AGI & Hero Class', "G.teleportRoom('gym')") +
+                    stepHtml(nextStep === 3 ? ' is-next' : '', comps >= 1, '🐾', `3. Draft Allies (${comps}/2)`, '+Signature card · Tag-In · Duo', 'G.openPartyDraft()') +
+                    stepHtml(ready ? ' is-ready' : (nextStep === 4 ? ' is-next' : ''), false, '🚽', '4. Flush Breach', ready ? 'READY! Click to descend →' : `Need ${Math.max(0, 2 - total)} more rituals`, ready ? 'G.goToilet()' : "G.teleportRoom('kitchen')") +
                 `</div>` +
                 `<div class="ho-preview" title="Live projected stats when you flush into the Gut Dimension">` +
                     `<span class="ho-pv-class">${pv.cName}</span>` +
@@ -147,6 +149,7 @@
                     `<span class="ho-pv-stat">VIT <b>${pv.vit >= 0 ? '+' + pv.vit : pv.vit}</b></span>` +
                     `<span class="ho-pv-stat">INT <b>${pv.int >= 0 ? '+' + pv.int : pv.int}</b></span>` +
                     `<span class="ho-pv-stat">AGI <b>${pv.agi >= 0 ? '+' + pv.agi : pv.agi}</b></span>` +
+                    `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
                 `</div>`;
             return true;
         },
@@ -241,6 +244,19 @@
                 wrack.innerHTML = `<span class="ho-weapon-ico" aria-hidden="true">⚔️</span><span class="ho-prop-tag">${s._hoRackTested ? '✓ +1 Pierce' : '⚔ Test Swing'}</span>`;
                 wrack.onclick = (e) => { e.stopPropagation(); this.testWeaponRack(); };
                 scene.insertBefore(wrack, anchor);
+
+                // 2c. Kitchen Chef's Spicy Sample (Ground Floor Kitchen checkered floor center)
+                const chef = document.createElement('button');
+                chef.type = 'button';
+                chef.id = 'ho-kitchen-sample';
+                chef.className = 'ho-prop ho-chef' + (s._hoChefSampled ? ' is-used' : '');
+                chef.style.left = '61%';
+                chef.style.top = '34%';
+                chef.title = s._hoChefSampled ? 'Spiced up! (+10 ATP & +2 Block active)' : "Taste Chef's Spicy Sample for +10 ATP & +2 Opening Block!";
+                chef.setAttribute('aria-label', chef.title);
+                chef.innerHTML = `<span class="ho-chef-ico" aria-hidden="true">🌶️</span><span class="ho-prop-tag">${s._hoChefSampled ? '✓ Spiced Up' : '🌶️ Taste +10 ATP'}</span>`;
+                chef.onclick = (e) => { e.stopPropagation(); this.tasteChefSample(); };
+                scene.insertBefore(chef, anchor);
             } else if (floor === 1) {
                 // Upstairs Floor 1 Interactive Props: Gym Heavy Plunger Rack & Bedroom Power-Nap Cushion
                 const rack = document.createElement('button');
@@ -431,6 +447,57 @@
                 this.floatText(`⚔ CRIT PRACTICE: ${dmg} DMG!`, '#ffe89c', wrack || player);
             }
             try { window.SFX?.play?.('hit', 0.6); } catch (_) {}
+            return true;
+        },
+
+        tasteChefSample() {
+            const s = window.S;
+            if (!s) return false;
+            this.stats.chefSamples++;
+            const chef = document.getElementById('ho-kitchen-sample');
+            if (!s._hoChefSampled) {
+                s._hoChefSampled = true;
+                s.atp = (s.atp || 0) + 10;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 2;
+                this.floatText('🌶️ CHEF SPECIAL! +10 ATP · +2 BLOCK!', '#ffb378', chef);
+                this.showBanter('“Finally, some good freaking roughage.”');
+                if (chef) {
+                    chef.classList.add('is-used');
+                    const tag = chef.querySelector('.ho-prop-tag');
+                    if (tag) tag.textContent = '✓ Spiced Up';
+                }
+            } else {
+                this.showBanter('“Too spicy? Good. Builds character.”');
+            }
+            try { window.SFX?.play?.('win', 0.5); } catch (_) {}
+            return true;
+        },
+
+        openDeckPreview() {
+            if (typeof window.G?.popShow !== 'function') return false;
+            const s = window.S || {};
+            const pv = this.computePreview();
+            const foods = (s.foods || []).join(', ') || 'None yet — visit Kitchen!';
+            const allies = (s.companions || []).map(c => c.name || c.id).join(', ') || 'None yet — draft in Living Room!';
+            const bonuses = [];
+            if (s._hoPetted) bonuses.push('🐾 Pet Ally (+10 ATP · +2 Block)');
+            if (s._hoPracticed) bonuses.push('💥 Plunger Spar (+1 Limit)');
+            if (s._hoRackTested) bonuses.push('⚔ Weapon Rack (+1 Pierce · +2 Block)');
+            if (s._hoChefSampled) bonuses.push('🌶️ Chef Sample (+10 ATP · +2 Block)');
+            if (s._hoStashClaimed) bonuses.push('✨ Hidden Stash (+15 ATP · +1 Potion)');
+            if (s._hoRackUsed) bonuses.push('🏋 Gym Rack (+3 Block)');
+            if (s._hoNapUsed) bonuses.push('😴 Power-Nap (−2 Stress)');
+            window.G.popShow(
+                '🃏 Live Pre-Run Build & Deck Preview',
+                `<div class="ho-deck-modal">` +
+                `<p><strong>Class:</strong> ${pv.cName} · <strong>HP:</strong> ${pv.maxHp} · STR ${pv.str} · VIT ${pv.vit} · INT ${pv.int} · AGI ${pv.agi}</p>` +
+                `<p><strong>Dishes (Card Sources):</strong> ${foods}</p>` +
+                `<p><strong>Squad Allies (Signature Cards):</strong> ${allies}</p>` +
+                `<p><strong>Active House Bonuses:</strong> ${bonuses.length ? bonuses.join(' · ') : 'Explore rooms to stack free pre-run buffs!'}</p>` +
+                `</div>`,
+                null,
+                'Back to House'
+            );
             return true;
         },
 

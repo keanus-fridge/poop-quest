@@ -17,6 +17,8 @@
         _canvas: null,
         _raf: 0,
         _cutinTimer: 0,
+        _threatTimer: 0,
+        _lastThreatKey: '',
         _orbs: Array.from({ length: 22 }, (_, i) => ({
             x: ((i * 37) % 100) / 100,
             y: ((i * 53) % 100) / 100,
@@ -24,7 +26,7 @@
             s: 0.015 + (i % 5) * 0.008,
             p: i * 1.17
         })),
-        stats: { bgFrames: 0, cutins: 0, shieldSyncs: 0, biome: 'default' },
+        stats: { bgFrames: 0, cutins: 0, threats: 0, shieldSyncs: 0, biome: 'default' },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -52,6 +54,7 @@
                 shieldActive: !!document.querySelector('#s-fight .ffp-shield-dome.is-on'),
                 limitReady: !!document.querySelector('#s-fight .ffp-limit-ready'),
                 cutinActive: !!document.querySelector('#s-fight .ffp-cutin'),
+                threatLive: !!document.querySelector('#s-fight .ffp-threat-strip'),
                 stats: { ...this.stats }
             };
         },
@@ -231,6 +234,35 @@
                 ew.classList.toggle('ffp-enemy-poison', !!(en?.buffs?.poison > 0));
                 ew.classList.toggle('ffp-enemy-enraged', !!(en?.phaseTwo || en?.berserked));
             }
+            const intentTxt = (document.getElementById('en-intent')?.textContent || '').trim();
+            if (intentTxt && /1[4-9]|[2-9]\d|×\s*[234]|FURY|THRONEFALL|BURST|FAULTLINE/i.test(intentTxt)) {
+                const key = `${window.S?.turn || 0}:${intentTxt}`;
+                if (this._lastThreatKey !== key) {
+                    this._lastThreatKey = key;
+                    this.announceEnemyIntent(intentTxt, 'BRACE YOUR TWO-PLY!');
+                }
+            }
+        },
+
+        announceEnemyIntent(label, quip = 'BRACE YOUR TWO-PLY!') {
+            if (!this._enabled) return false;
+            const arena = document.querySelector('#s-fight .f-arena');
+            if (!arena) return false;
+            this.clearThreat();
+            this.stats.threats++;
+            const el = document.createElement('div');
+            el.className = 'ffp-threat-strip';
+            el.setAttribute('role', 'status');
+            el.innerHTML = `<span class="ffp-threat-ico" aria-hidden="true">⚠</span><span class="ffp-threat-copy"><strong>${String(label || 'HEAVY ATTACK').slice(0, 34).toUpperCase()}</strong><small>${quip}</small></span>`;
+            arena.appendChild(el);
+            clearTimeout(this._threatTimer);
+            this._threatTimer = setTimeout(() => this.clearThreat(), 1650);
+            return true;
+        },
+
+        clearThreat() {
+            clearTimeout(this._threatTimer);
+            document.querySelectorAll('#s-fight .ffp-threat-strip').forEach(n => n.remove());
         },
 
         playCutIn({ title = 'PAW-SLAM OVERDRIVE', sub = 'THE ROYAL PLUNGER DECREES YOUR END!', color = '#ffd874', portrait = null, relic = '🪠' } = {}) {
@@ -259,6 +291,8 @@
             el.style.setProperty('--ffp-ink', color);
             el.innerHTML =
                 `<div class="ffp-cutin-bg"></div>` +
+                `<span class="ffp-cutin-crest" aria-hidden="true">${badge}</span>` +
+                `<span class="ffp-cutin-flash" aria-hidden="true"></span>` +
                 `<div class="ffp-cutin-portrait" style="background-image:url('${art}')"></div>` +
                 `<div class="ffp-cutin-copy"><small>✦ SACRED OVERDRIVE · ${badge} RELIC ✦</small><strong>${title}</strong><em>${sub}</em></div>`;
             fight.appendChild(el);

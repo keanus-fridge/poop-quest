@@ -69,6 +69,20 @@
     filter: drop-shadow(0 0 18px rgba(255, 68, 86, 0.72));
 }
 
+#enemy-sprite-wrap.ffac-targeted {
+    filter: drop-shadow(0 0 22px rgba(255, 92, 68, 0.92)) drop-shadow(0 0 8px rgba(255, 224, 128, 0.72));
+    animation: ffacTargetPulse 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes ffacTargetPulse {
+    from { scale: 1; }
+    to { scale: 1.035; }
+}
+
+#hero-sprite-wrap.ffac-guard-preview {
+    filter: drop-shadow(0 0 22px rgba(116, 238, 255, 0.85));
+}
+
 #enemy-fight-sprite.ffac-enemy-hit {
     animation: ffacEnemyHit 0.19s ease-out;
 }
@@ -291,6 +305,7 @@ html.user-reduced-motion .ffac-enemy-slash::before,
 html.user-reduced-motion .ffac-enemy-slash::after,
 html.user-reduced-motion .ffac-parry-burst,
 html.user-reduced-motion .ffac-ward-ring,
-html.user-reduced-motion .ffac-ally-flash {
+html.user-reduced-motion .ffac-ally-flash,
+html.user-reduced-motion #enemy-sprite-wrap.ffac-targeted {
     animation: none !important;
 }

@@ -20,10 +20,11 @@
 
     const FFAttackChoreo = {
         _hooked: false,
+        _hoverBound: false,
         _enabled: true,
         _calloutTimer: 0,
         _allyTimer: 0,
-        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0, enemySlashes: 0, parryBursts: 0 },
+        stats: { attacks: 0, guards: 0, callouts: 0, afterimages: 0, slashes: 0, wards: 0, assists: 0, enemySlashes: 0, parryBursts: 0, hoverPreviews: 0 },
 
         isEnabled() { return !!this._enabled; },
         setEnabled(flag) {
@@ -52,7 +53,34 @@
         clear() {
             clearTimeout(this._calloutTimer);
             clearTimeout(this._allyTimer);
+            this.setHoverPreview(null);
             document.querySelectorAll('#s-fight .ffac-callout, #s-fight .ffac-afterimage, #s-fight .ffac-slash-beam, #s-fight .ffac-ward-ring, #s-fight .ffac-ally-flash, #s-fight .ffac-enemy-slash, #s-fight .ffac-parry-burst').forEach(n => n.remove());
+        },
+
+        setHoverPreview(type) {
+            const ew = document.getElementById('enemy-sprite-wrap');
+            const hw = document.getElementById('hero-sprite-wrap');
+            if (ew) ew.classList.toggle('ffac-targeted', type === 'attack');
+            if (hw) hw.classList.toggle('ffac-guard-preview', type === 'block' || type === 'skill');
+            if (type) this.stats.hoverPreviews++;
+            return true;
+        },
+
+        bindCardHover() {
+            if (this._hoverBound) return;
+            this._hoverBound = true;
+            document.addEventListener('pointerover', (e) => {
+                const card = e.target?.closest?.('#s-fight #hand-area .card');
+                if (!card) return;
+                if (card.classList.contains('card-attack')) this.setHoverPreview('attack');
+                else if (card.classList.contains('card-block')) this.setHoverPreview('block');
+                else if (card.classList.contains('card-skill')) this.setHoverPreview('skill');
+            }, { passive: true });
+            document.addEventListener('pointerout', (e) => {
+                const card = e.target?.closest?.('#s-fight #hand-area .card');
+                if (!card) return;
+                if (!card.contains(e.relatedTarget)) this.setHoverPreview(null);
+            }, { passive: true });
         },
 
         triggerEnemyStrikeFx(blocked = false) {
@@ -228,6 +256,7 @@
         installHooks() {
             if (this._hooked || typeof window.G !== 'object' || !window.G) return;
             this._hooked = true;
+            this.bindCardHover();
             const origPlay = window.G.playCard;
             if (typeof origPlay === 'function') {
                 window.G.playCard = function (instId) {

@@ -1,11 +1,49 @@
 /* Grand Corridor Overhaul — Branch Themes, Multi-Enemy Plates, Minimap Rail & Smooth 60fps Walking */
 
+#s-corridor.co-branch-main #corr-viewport::after,
+#s-corridor.co-branch-vault #corr-viewport::after,
+#s-corridor.co-branch-alcove #corr-viewport::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#s-corridor.co-branch-main #corr-viewport::after {
+    background: linear-gradient(180deg, rgba(255, 214, 120, 0.08), transparent 38%, rgba(255, 198, 92, 0.06));
+}
+
 #s-corridor.co-branch-vault #corr-viewport {
     box-shadow: inset 0 0 90px rgba(10, 68, 52, 0.52), inset 0 0 140px rgba(120, 20, 38, 0.34);
+}
+#s-corridor.co-branch-vault #corr-viewport::after {
+    background: radial-gradient(circle at 20% 80%, rgba(16, 120, 74, 0.14), transparent 46%), radial-gradient(circle at 82% 24%, rgba(190, 28, 54, 0.16), transparent 48%);
 }
 
 #s-corridor.co-branch-alcove #corr-viewport {
     box-shadow: inset 0 0 90px rgba(48, 178, 198, 0.42), inset 0 0 130px rgba(255, 214, 120, 0.22);
+}
+#s-corridor.co-branch-alcove #corr-viewport::after {
+    background: linear-gradient(180deg, rgba(110, 244, 255, 0.1), transparent 46%, rgba(255, 224, 148, 0.08));
+}
+
+.co-ripple {
+    position: absolute;
+    bottom: var(--floor, 12%);
+    z-index: 8;
+    width: 26px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(152, 246, 255, 0.72);
+    transform: translate(-50%, 50%);
+    pointer-events: none;
+    animation: coRippleOut 0.5s ease-out forwards;
+}
+
+@keyframes coRippleOut {
+    0% { opacity: 0.82; scale: 0.5; }
+    100% { opacity: 0; scale: 2.8; }
 }
 
 /* Smooth 60fps walking without CSS transition lag */
@@ -436,6 +474,7 @@ html.user-reduced-motion .co-prop-ico,
 html.user-reduced-motion .co-coin-orb,
 html.user-reduced-motion .co-geyser-puff,
 html.user-reduced-motion .co-dust,
+html.user-reduced-motion .co-ripple,
 html.user-reduced-motion .co-dash-ghost,
 html.user-reduced-motion .co-alert-bang {
     animation: none !important;
