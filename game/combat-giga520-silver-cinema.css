@@ -1,0 +1,48 @@
+/* Wave DXLIX (549!) — 🏆 520th Giga-Wave! Combat Silver Turn, Bristol & Block Rim Cinema (zero-shift!) */
+
+html.c520-enhanced #s-fight #hud-turn {
+    text-shadow: 0 0 12px rgba(232, 242, 252, 0.42);
+    border-color: rgba(184, 220, 255, 0.56);
+}
+
+html.c520-enhanced #s-fight #bristol-name {
+    text-shadow: 0 0 10px rgba(255, 223, 120, 0.36);
+}
+
+html.c520-enhanced #s-fight #bristol-badge {
+    box-shadow: 0 0 12px rgba(232, 242, 252, 0.28);
+    border-color: rgba(255, 223, 120, 0.54);
+}
+
+html.c520-enhanced #s-fight #chip-blk {
+    box-shadow: 0 0 12px rgba(184, 220, 255, 0.28);
+    border-color: rgba(232, 242, 252, 0.52);
+}
+
+html.c520-enhanced #s-fight #plan-turn {
+    box-shadow: 0 0 12px rgba(255, 223, 120, 0.22);
+    border-color: rgba(184, 220, 255, 0.48);
+}
+
+html.c520-enhanced.c520-pulse #s-fight #hud-turn,
+html.c520-enhanced.c520-pulse #s-fight #bristol-badge,
+html.c520-enhanced.c520-pulse #s-fight #chip-blk {
+    animation: c520SilverTurnFlare 0.46s ease-out both;
+}
+
+@keyframes c520SilverTurnFlare {
+    0% {
+        filter: drop-shadow(0 0 22px rgba(232, 242, 252, 0.72));
+        box-shadow: 0 0 24px rgba(255, 223, 120, 0.62);
+    }
+    100% {
+        filter: drop-shadow(0 0 0 rgba(232, 242, 252, 0));
+        box-shadow: 0 0 12px rgba(184, 220, 255, 0.28);
+    }
+}
+
+html.user-reduced-motion.c520-enhanced.c520-pulse #s-fight #hud-turn,
+html.user-reduced-motion.c520-enhanced.c520-pulse #s-fight #bristol-badge,
+html.user-reduced-motion.c520-enhanced.c520-pulse #s-fight #chip-blk {
+    animation: none !important;
+}

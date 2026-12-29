@@ -1,0 +1,44 @@
+/* Wave DLI (551!) — Corridor Scouter Telemetry, HUD & Dash Button Diamond Sheen Cinema (zero-shift!) */
+
+html.cs525-enhanced #s-corridor #scouter-dist {
+    text-shadow: 0 0 12px rgba(184, 220, 255, 0.42);
+}
+
+html.cs525-enhanced #s-corridor #scouter-view {
+    box-shadow: 0 0 14px rgba(184, 220, 255, 0.22);
+    border-color: rgba(232, 242, 252, 0.48);
+}
+
+html.cs525-enhanced #s-corridor #scouter-em {
+    text-shadow: 0 0 10px rgba(255, 223, 120, 0.36);
+}
+
+html.cs525-enhanced #s-corridor #corr-hud-txt {
+    text-shadow: 0 0 10px rgba(232, 242, 252, 0.3);
+}
+
+html.cs525-enhanced #s-corridor #btn-corr-dash {
+    box-shadow: 0 0 14px rgba(255, 223, 120, 0.24);
+    border-color: rgba(255, 223, 120, 0.62);
+}
+
+html.cs525-enhanced.cs525-pulse #s-corridor #scouter-view,
+html.cs525-enhanced.cs525-pulse #s-corridor #btn-corr-dash {
+    animation: cs525ScouterSilverFlare 0.46s ease-out both;
+}
+
+@keyframes cs525ScouterSilverFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(184, 220, 255, 0.72);
+        filter: drop-shadow(0 0 16px rgba(255, 223, 120, 0.56));
+    }
+    100% {
+        box-shadow: 0 0 14px rgba(184, 220, 255, 0.22);
+        filter: drop-shadow(0 0 0 rgba(255, 223, 120, 0));
+    }
+}
+
+html.user-reduced-motion.cs525-enhanced.cs525-pulse #s-corridor #scouter-view,
+html.user-reduced-motion.cs525-enhanced.cs525-pulse #s-corridor #btn-corr-dash {
+    animation: none !important;
+}

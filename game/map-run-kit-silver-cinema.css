@@ -1,0 +1,42 @@
+/* Wave DL (550!) — Map Save-Return, Route Brief, Run Kit & Footer Hint Platinum Sheen Cinema (zero-shift!) */
+
+html.m525-enhanced #s-map #save-return {
+    box-shadow: 0 0 12px rgba(232, 242, 252, 0.24);
+    border-color: rgba(184, 220, 255, 0.56);
+}
+
+html.m525-enhanced #s-map #map-route-brief {
+    text-shadow: 0 0 10px rgba(184, 220, 255, 0.3);
+    border-color: rgba(184, 220, 255, 0.42);
+}
+
+html.m525-enhanced #s-map #map-run-kit {
+    box-shadow: 0 0 14px rgba(184, 220, 255, 0.22);
+    border-color: rgba(232, 242, 252, 0.48);
+}
+
+html.m525-enhanced #s-map #map-footer-hint {
+    text-shadow: 0 0 10px rgba(232, 242, 252, 0.26);
+    opacity: 0.96;
+}
+
+html.m525-enhanced.m525-pulse #s-map #map-run-kit,
+html.m525-enhanced.m525-pulse #s-map #save-return {
+    animation: m525SilverMapFlare 0.46s ease-out both;
+}
+
+@keyframes m525SilverMapFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(184, 220, 255, 0.68);
+        filter: drop-shadow(0 0 14px rgba(232, 242, 252, 0.52));
+    }
+    100% {
+        box-shadow: 0 0 14px rgba(184, 220, 255, 0.22);
+        filter: drop-shadow(0 0 0 rgba(232, 242, 252, 0));
+    }
+}
+
+html.user-reduced-motion.m525-enhanced.m525-pulse #s-map #map-run-kit,
+html.user-reduced-motion.m525-enhanced.m525-pulse #s-map #save-return {
+    animation: none !important;
+}
