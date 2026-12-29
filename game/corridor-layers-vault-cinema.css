@@ -1,0 +1,36 @@
+/* Wave DXXXVII (537!) — Corridor Vault Flow & Parallax Layers Depth Cinema (zero-shift!) */
+
+html.cflw-enhanced #s-corridor #vault-flow {
+    filter: drop-shadow(0 0 12px rgba(158, 245, 235, 0.24));
+}
+
+html.cflw-enhanced #s-corridor #corr-bg-far {
+    filter: drop-shadow(0 0 10px rgba(16, 75, 82, 0.34));
+}
+
+html.cflw-enhanced #s-corridor #corr-bg-mid {
+    filter: drop-shadow(0 0 10px rgba(158, 245, 235, 0.2));
+}
+
+html.cflw-enhanced #s-corridor #corr-bg-fore {
+    filter: drop-shadow(0 0 10px rgba(255, 217, 120, 0.2));
+}
+
+html.cflw-enhanced.cflw-pulse #s-corridor #vault-flow,
+html.cflw-enhanced.cflw-pulse #s-corridor #corr-bg-mid {
+    animation: cflwMintVaultFlow 0.46s ease-out both;
+}
+
+@keyframes cflwMintVaultFlow {
+    0% {
+        filter: drop-shadow(0 0 24px rgba(158, 245, 235, 0.62));
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(158, 245, 235, 0.24));
+    }
+}
+
+html.user-reduced-motion.cflw-enhanced.cflw-pulse #s-corridor #vault-flow,
+html.user-reduced-motion.cflw-enhanced.cflw-pulse #s-corridor #corr-bg-mid {
+    animation: none !important;
+}

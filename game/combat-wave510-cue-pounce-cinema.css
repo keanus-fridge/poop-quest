@@ -1,0 +1,44 @@
+/* Wave DXXXIX (539!) — 510th Giga-Wave! Combat Cue, Life, Pounce & Log Rim Cinema (zero-shift!) */
+
+html.c510-enhanced #s-fight #dc-cue {
+    color: #ffd978;
+    text-shadow: 0 0 12px rgba(255, 217, 120, 0.44);
+}
+
+html.c510-enhanced #s-fight #dc-life {
+    color: #9ef5eb;
+    text-shadow: 0 0 10px rgba(158, 245, 235, 0.42);
+}
+
+html.c510-enhanced #s-fight #btn-pounce {
+    border-color: rgba(255, 217, 120, 0.58);
+    box-shadow: 0 0 14px rgba(16, 75, 82, 0.48);
+}
+
+html.c510-enhanced #s-fight #log-entries {
+    border-color: rgba(158, 245, 235, 0.36);
+    box-shadow: 0 0 10px rgba(8, 40, 44, 0.42);
+}
+
+html.c510-enhanced.c510-pulse #s-fight #dc-cue,
+html.c510-enhanced.c510-pulse #s-fight #btn-pounce {
+    animation: c510TealGoldFlare 0.46s ease-out both;
+}
+
+@keyframes c510TealGoldFlare {
+    0% {
+        border-color: rgba(255, 217, 120, 0.98);
+        box-shadow: 0 0 24px rgba(158, 245, 235, 0.64);
+        text-shadow: 0 0 22px rgba(255, 217, 120, 0.82);
+    }
+    100% {
+        border-color: rgba(255, 217, 120, 0.58);
+        box-shadow: 0 0 14px rgba(16, 75, 82, 0.48);
+        text-shadow: 0 0 12px rgba(255, 217, 120, 0.44);
+    }
+}
+
+html.user-reduced-motion.c510-enhanced.c510-pulse #s-fight #dc-cue,
+html.user-reduced-motion.c510-enhanced.c510-pulse #s-fight #btn-pounce {
+    animation: none !important;
+}
