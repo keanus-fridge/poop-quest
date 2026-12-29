@@ -1,0 +1,43 @@
+/* Wave CDLXXVIII (478!) — Corridor Arch Frame, Vault Flow & Scouter Cinema (zero-shift!) */
+
+html.ccwc-enhanced #s-corridor .corr-arch-frame-b {
+    border-color: rgba(158, 245, 223, 0.44);
+    box-shadow: 0 0 18px rgba(20, 74, 67, 0.42);
+}
+
+html.ccwc-enhanced #s-corridor #vault-flow {
+    filter: drop-shadow(0 0 12px rgba(158, 245, 223, 0.24));
+    opacity: 0.96;
+}
+
+html.ccwc-enhanced #s-corridor #scouter-view {
+    border-color: rgba(255, 216, 107, 0.42);
+    box-shadow: 0 0 16px rgba(10, 41, 38, 0.44);
+}
+
+html.ccwc-enhanced #s-corridor #corr-world {
+    filter: drop-shadow(0 0 10px rgba(20, 74, 67, 0.28));
+}
+
+html.ccwc-enhanced.ccwc-pulse #s-corridor .corr-arch-frame-b,
+html.ccwc-enhanced.ccwc-pulse #s-corridor #vault-flow {
+    animation: ccwcOpalSurge 0.46s ease-out both;
+}
+
+@keyframes ccwcOpalSurge {
+    0% {
+        border-color: rgba(255, 216, 107, 0.9);
+        box-shadow: 0 0 24px rgba(158, 245, 223, 0.56);
+        filter: drop-shadow(0 0 20px rgba(158, 245, 223, 0.58));
+    }
+    100% {
+        border-color: rgba(158, 245, 223, 0.44);
+        box-shadow: 0 0 18px rgba(20, 74, 67, 0.42);
+        filter: drop-shadow(0 0 12px rgba(158, 245, 223, 0.24));
+    }
+}
+
+html.user-reduced-motion.ccwc-enhanced.ccwc-pulse #s-corridor .corr-arch-frame-b,
+html.user-reduced-motion.ccwc-enhanced.ccwc-pulse #s-corridor #vault-flow {
+    animation: none !important;
+}

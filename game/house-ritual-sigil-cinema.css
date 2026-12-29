@@ -1,0 +1,45 @@
+/* Wave CDLXXVII (477!) — House Ritual Sigil, Scene & HUD Title Cinema (zero-shift!) */
+
+html.hrwc-enhanced #s-house .hs-ritual-sigil-b {
+    filter: drop-shadow(0 0 12px rgba(158, 245, 223, 0.3));
+    border-color: rgba(158, 245, 223, 0.42);
+}
+
+html.hrwc-enhanced #s-house #house-scene {
+    box-shadow: 0 0 22px rgba(10, 41, 38, 0.44);
+}
+
+html.hrwc-enhanced #s-house .house-touch-pad {
+    border-color: rgba(158, 245, 223, 0.32);
+    opacity: 0.96;
+}
+
+html.hrwc-enhanced #s-house .hs-hud-title {
+    color: #edfffb;
+    text-shadow: 0 0 12px rgba(255, 216, 107, 0.38);
+}
+
+html.hrwc-enhanced.hrwc-pulse #s-house .hs-ritual-sigil-b,
+html.hrwc-enhanced.hrwc-pulse #s-house .hs-hud-title {
+    animation: hrwcEmeraldGleam 0.46s ease-out both;
+}
+
+@keyframes hrwcEmeraldGleam {
+    0% {
+        border-color: rgba(255, 216, 107, 0.92);
+        box-shadow: 0 0 24px rgba(158, 245, 223, 0.54);
+        filter: drop-shadow(0 0 18px rgba(255, 216, 107, 0.48));
+        text-shadow: 0 0 20px rgba(255, 216, 107, 0.72);
+    }
+    100% {
+        border-color: rgba(158, 245, 223, 0.42);
+        box-shadow: none;
+        filter: drop-shadow(0 0 12px rgba(158, 245, 223, 0.3));
+        text-shadow: 0 0 12px rgba(255, 216, 107, 0.38);
+    }
+}
+
+html.user-reduced-motion.hrwc-enhanced.hrwc-pulse #s-house .hs-ritual-sigil-b,
+html.user-reduced-motion.hrwc-enhanced.hrwc-pulse #s-house .hs-hud-title {
+    animation: none !important;
+}

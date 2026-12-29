@@ -1,0 +1,41 @@
+/* Wave CDLXXIX (479! · 450th Giga-Wave!) — 450th-Wave Victory Lineup, World & Ply Cinema (zero-shift!) */
+
+html.cfvc-enhanced #s-fight .victory-overlay {
+    box-shadow: inset 0 0 42px rgba(20, 74, 67, 0.36);
+}
+
+html.cfvc-enhanced #s-fight .victory-lineup {
+    filter: drop-shadow(0 0 12px rgba(255, 216, 107, 0.28));
+}
+
+html.cfvc-enhanced #s-fight .fn-world {
+    color: #9ef5df;
+    text-shadow: 0 0 10px rgba(158, 245, 223, 0.34);
+}
+
+html.cfvc-enhanced #s-fight .dc-ply {
+    color: #ffd86b;
+    text-shadow: 0 0 10px rgba(255, 216, 107, 0.34);
+}
+
+html.cfvc-enhanced.cfvc-pulse #s-fight .fn-world,
+html.cfvc-enhanced.cfvc-pulse #s-fight .dc-ply {
+    animation: cfvcCrownFlare 0.46s ease-out both;
+}
+
+@keyframes cfvcCrownFlare {
+    0% {
+        color: #edfffb;
+        text-shadow: 0 0 22px rgba(255, 216, 107, 0.78);
+        filter: drop-shadow(0 0 18px rgba(158, 245, 223, 0.56));
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(158, 245, 223, 0.34);
+        filter: none;
+    }
+}
+
+html.user-reduced-motion.cfvc-enhanced.cfvc-pulse #s-fight .fn-world,
+html.user-reduced-motion.cfvc-enhanced.cfvc-pulse #s-fight .dc-ply {
+    animation: none !important;
+}
