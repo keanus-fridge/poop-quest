@@ -1,0 +1,43 @@
+/* Wave DLXII (562!) — Corridor Title, Zone, Omens, World & Status Sapphire-Cyan Sheen Cinema (zero-shift!) */
+
+html.k128-enhanced #s-corridor #corr-title {
+    text-shadow: 0 0 12px rgba(127, 227, 255, 0.42);
+}
+
+html.k128-enhanced #s-corridor #corr-zone-lbl {
+    text-shadow: 0 0 10px rgba(255, 224, 102, 0.36);
+}
+
+html.k128-enhanced #s-corridor #corr-omens {
+    box-shadow: 0 0 14px rgba(127, 227, 255, 0.22);
+    border-color: rgba(127, 227, 255, 0.48);
+}
+
+html.k128-enhanced #s-corridor #corr-world {
+    filter: drop-shadow(0 0 10px rgba(127, 227, 255, 0.16));
+}
+
+html.k128-enhanced #s-corridor #corr-status {
+    text-shadow: 0 0 10px rgba(255, 224, 102, 0.32);
+}
+
+html.k128-enhanced.k128-pulse #s-corridor #corr-omens,
+html.k128-enhanced.k128-pulse #s-corridor #corr-title {
+    animation: k128OmenSapphireFlare 0.46s ease-out both;
+}
+
+@keyframes k128OmenSapphireFlare {
+    0% {
+        box-shadow: 0 0 26px rgba(127, 227, 255, 0.7);
+        text-shadow: 0 0 20px rgba(255, 224, 102, 0.68);
+    }
+    100% {
+        box-shadow: 0 0 14px rgba(127, 227, 255, 0.22);
+        text-shadow: 0 0 12px rgba(127, 227, 255, 0.42);
+    }
+}
+
+html.user-reduced-motion.k128-enhanced.k128-pulse #s-corridor #corr-omens,
+html.user-reduced-motion.k128-enhanced.k128-pulse #s-corridor #corr-title {
+    animation: none !important;
+}

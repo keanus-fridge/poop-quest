@@ -1,0 +1,44 @@
+/* Wave DLXIII (563!) — 2⁷ Binary Stage! Combat Intro, Combo, Victory Loot & Sphincter Banner Cinema (zero-shift!) */
+
+html.c128-enhanced #s-fight #fight-intro-title {
+    text-shadow: 0 0 14px rgba(127, 227, 255, 0.44);
+}
+
+html.c128-enhanced #s-fight #fight-intro-sub {
+    text-shadow: 0 0 10px rgba(255, 224, 102, 0.34);
+}
+
+html.c128-enhanced #s-fight #combo-text {
+    text-shadow: 0 0 14px rgba(255, 224, 102, 0.48);
+}
+
+html.c128-enhanced #s-fight #victory-loot {
+    box-shadow: 0 0 14px rgba(127, 227, 255, 0.24);
+    border-color: rgba(127, 227, 255, 0.5);
+}
+
+html.c128-enhanced #s-fight #sphincter-banner {
+    box-shadow: 0 0 14px rgba(255, 224, 102, 0.24);
+    border-color: rgba(255, 224, 102, 0.52);
+}
+
+html.c128-enhanced.c128-pulse #s-fight #combo-text,
+html.c128-enhanced.c128-pulse #s-fight #sphincter-banner {
+    animation: c128BinaryStageFlare 0.46s ease-out both;
+}
+
+@keyframes c128BinaryStageFlare {
+    0% {
+        text-shadow: 0 0 26px rgba(127, 227, 255, 0.86);
+        box-shadow: 0 0 26px rgba(255, 224, 102, 0.68);
+    }
+    100% {
+        text-shadow: 0 0 14px rgba(255, 224, 102, 0.48);
+        box-shadow: 0 0 14px rgba(255, 224, 102, 0.24);
+    }
+}
+
+html.user-reduced-motion.c128-enhanced.c128-pulse #s-fight #combo-text,
+html.user-reduced-motion.c128-enhanced.c128-pulse #s-fight #sphincter-banner {
+    animation: none !important;
+}
