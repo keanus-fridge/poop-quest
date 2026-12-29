@@ -1,0 +1,43 @@
+/* Wave DXVIII (518!) — Fame Tricentennial Statue, Museum & Count Aura Cinema (zero-shift!) */
+
+html.fmsc-enhanced #s-fame #fame-wrap {
+    border-color: rgba(255, 217, 102, 0.46);
+    box-shadow: 0 0 16px rgba(41, 9, 21, 0.5);
+}
+
+html.fmsc-enhanced #s-fame #fame-statue {
+    filter: drop-shadow(0 0 14px rgba(255, 217, 102, 0.3));
+}
+
+html.fmsc-enhanced #s-fame #fame-museum {
+    border-color: rgba(255, 228, 237, 0.44);
+    box-shadow: 0 0 12px rgba(77, 18, 40, 0.42);
+}
+
+html.fmsc-enhanced #s-fame #fame-count {
+    color: #ffd966;
+    text-shadow: 0 0 12px rgba(255, 217, 102, 0.46);
+}
+
+html.fmsc-enhanced.fmsc-pulse #s-fame #fame-wrap,
+html.fmsc-enhanced.fmsc-pulse #s-fame #fame-count {
+    animation: fmscChampagneAura 0.46s ease-out both;
+}
+
+@keyframes fmscChampagneAura {
+    0% {
+        border-color: rgba(255, 228, 237, 0.96);
+        box-shadow: 0 0 24px rgba(255, 217, 102, 0.6);
+        text-shadow: 0 0 22px rgba(255, 217, 102, 0.8);
+    }
+    100% {
+        border-color: rgba(255, 217, 102, 0.46);
+        box-shadow: 0 0 16px rgba(41, 9, 21, 0.5);
+        text-shadow: 0 0 12px rgba(255, 217, 102, 0.46);
+    }
+}
+
+html.user-reduced-motion.fmsc-enhanced.fmsc-pulse #s-fame #fame-wrap,
+html.user-reduced-motion.fmsc-enhanced.fmsc-pulse #s-fame #fame-count {
+    animation: none !important;
+}

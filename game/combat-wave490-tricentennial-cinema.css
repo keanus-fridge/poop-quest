@@ -1,0 +1,41 @@
+/* Wave DXIX (519!) — 490th Giga-Wave! Combat Hand, End Turn, Flush & Plan Turn Cinema (zero-shift!) */
+
+html.c490-enhanced #s-fight #hand-area {
+    filter: drop-shadow(0 0 10px rgba(255, 217, 102, 0.16));
+}
+
+html.c490-enhanced #s-fight #btn-end-turn {
+    border-color: rgba(255, 217, 102, 0.58);
+    box-shadow: 0 0 14px rgba(77, 18, 40, 0.46);
+}
+
+html.c490-enhanced #s-fight #btn-flush {
+    border-color: rgba(255, 228, 237, 0.54);
+    box-shadow: 0 0 14px rgba(41, 9, 21, 0.48);
+}
+
+html.c490-enhanced #s-fight #plan-turn {
+    border-color: rgba(255, 217, 102, 0.48);
+    text-shadow: 0 0 10px rgba(255, 228, 237, 0.36);
+}
+
+html.c490-enhanced.c490-pulse #s-fight #btn-end-turn,
+html.c490-enhanced.c490-pulse #s-fight #btn-flush {
+    animation: c490MoltenGoldFlare 0.46s ease-out both;
+}
+
+@keyframes c490MoltenGoldFlare {
+    0% {
+        border-color: rgba(255, 217, 102, 0.98);
+        box-shadow: 0 0 24px rgba(255, 228, 237, 0.62);
+    }
+    100% {
+        border-color: rgba(255, 217, 102, 0.58);
+        box-shadow: 0 0 14px rgba(77, 18, 40, 0.46);
+    }
+}
+
+html.user-reduced-motion.c490-enhanced.c490-pulse #s-fight #btn-end-turn,
+html.user-reduced-motion.c490-enhanced.c490-pulse #s-fight #btn-flush {
+    animation: none !important;
+}

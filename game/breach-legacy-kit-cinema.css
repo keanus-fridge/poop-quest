@@ -1,0 +1,41 @@
+/* Wave DXVII (517!) — Breach Weapons, Shared Note & Legacy Kit Sheen Cinema (zero-shift!) */
+
+html.bwhc-enhanced #s-breach #b-weapons {
+    border-color: rgba(255, 228, 237, 0.42);
+    box-shadow: 0 0 14px rgba(41, 9, 21, 0.48);
+}
+
+html.bwhc-enhanced #s-breach #b-shared-note {
+    color: #ffe4ed;
+    text-shadow: 0 0 10px rgba(255, 217, 102, 0.36);
+}
+
+html.bwhc-enhanced #s-breach #legacy-kit {
+    border-color: rgba(255, 217, 102, 0.52);
+    box-shadow: 0 0 14px rgba(77, 18, 40, 0.46);
+}
+
+html.bwhc-enhanced #s-breach #b-companions {
+    filter: drop-shadow(0 0 12px rgba(255, 228, 237, 0.2));
+}
+
+html.bwhc-enhanced.bwhc-pulse #s-breach #b-weapons,
+html.bwhc-enhanced.bwhc-pulse #s-breach #legacy-kit {
+    animation: bwhcBurgundySheen 0.46s ease-out both;
+}
+
+@keyframes bwhcBurgundySheen {
+    0% {
+        border-color: rgba(255, 217, 102, 0.96);
+        box-shadow: 0 0 22px rgba(255, 228, 237, 0.58);
+    }
+    100% {
+        border-color: rgba(255, 217, 102, 0.52);
+        box-shadow: 0 0 14px rgba(77, 18, 40, 0.46);
+    }
+}
+
+html.user-reduced-motion.bwhc-enhanced.bwhc-pulse #s-breach #b-weapons,
+html.user-reduced-motion.bwhc-enhanced.bwhc-pulse #s-breach #legacy-kit {
+    animation: none !important;
+}
