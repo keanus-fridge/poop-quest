@@ -135,6 +135,7 @@
             this._toggle(window.CombatWave490TricentennialCinema, true);
             this._toggle(window.CombatLimitTableCinema, true);
             this._toggle(window.CombatBristolPressureCinema, true);
+            this._toggle(window.CombatGiga500VitalsCinema, true);
 
             // Ambient / cinema layers
             this._toggle(window.ArenaFloorDepth, true);
@@ -267,6 +268,8 @@
             this._toggle(window.DefeatStatsMsgCinema, !isCrisp);
             this._toggle(window.HouseDietCountsCinema, !isCrisp);
             this._toggle(window.CorridorScouterWorldCinema, !isCrisp);
+            this._toggle(window.BreachArchDescCinema, !isCrisp);
+            this._toggle(window.HouseProgressToiletCinema, !isCrisp);
             this._toggle(window.CardHandCinema, !isCrisp);
             this._toggle(window.WeaponSlashVfx, !isCrisp);
             this._toggle(window.ElementalImpactVfx, !isCrisp);

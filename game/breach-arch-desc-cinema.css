@@ -1,0 +1,43 @@
+/* Wave DXXX (530!) — Breach Archetype Panel, Name, Tag & Desc Opal Cinema (zero-shift!) */
+
+html.bpwc-enhanced #s-breach #b-archetype-panel {
+    border-color: rgba(255, 228, 122, 0.48);
+    box-shadow: 0 0 14px rgba(29, 22, 9, 0.5);
+}
+
+html.bpwc-enhanced #s-breach #b-arch-name {
+    color: #ffe47a;
+    text-shadow: 0 0 12px rgba(255, 228, 122, 0.46);
+}
+
+html.bpwc-enhanced #s-breach #b-arch-tag {
+    color: #fff4d4;
+    text-shadow: 0 0 10px rgba(255, 244, 212, 0.38);
+}
+
+html.bpwc-enhanced #s-breach #b-arch-desc {
+    text-shadow: 0 0 8px rgba(255, 228, 122, 0.24);
+}
+
+html.bpwc-enhanced.bpwc-pulse #s-breach #b-archetype-panel,
+html.bpwc-enhanced.bpwc-pulse #s-breach #b-arch-name {
+    animation: bpwcOpalArchGlow 0.46s ease-out both;
+}
+
+@keyframes bpwcOpalArchGlow {
+    0% {
+        border-color: rgba(255, 244, 212, 0.96);
+        box-shadow: 0 0 22px rgba(255, 228, 122, 0.62);
+        text-shadow: 0 0 22px rgba(255, 228, 122, 0.8);
+    }
+    100% {
+        border-color: rgba(255, 228, 122, 0.48);
+        box-shadow: 0 0 14px rgba(29, 22, 9, 0.5);
+        text-shadow: 0 0 12px rgba(255, 228, 122, 0.46);
+    }
+}
+
+html.user-reduced-motion.bpwc-enhanced.bpwc-pulse #s-breach #b-archetype-panel,
+html.user-reduced-motion.bpwc-enhanced.bpwc-pulse #s-breach #b-arch-name {
+    animation: none !important;
+}

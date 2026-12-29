@@ -1,0 +1,38 @@
+/* Wave DXXIX (529!) — 500th Giga-Wave!! Combat Sovereign HP Bars & Stats Cinema (zero-shift!) */
+
+html.c500g-enhanced #s-fight #hero-hp-bar {
+    box-shadow: 0 0 12px rgba(255, 228, 122, 0.36);
+}
+
+html.c500g-enhanced #s-fight #hp-bar {
+    box-shadow: 0 0 12px rgba(255, 244, 212, 0.32);
+}
+
+html.c500g-enhanced #s-fight #hero-stats {
+    color: #fff4d4;
+    text-shadow: 0 0 10px rgba(255, 228, 122, 0.44);
+}
+
+html.c500g-enhanced #s-fight #en-stats {
+    color: #ffe47a;
+    text-shadow: 0 0 10px rgba(255, 228, 122, 0.4);
+}
+
+html.c500g-enhanced.c500g-pulse #s-fight #hero-hp-bar,
+html.c500g-enhanced.c500g-pulse #s-fight #hp-bar {
+    animation: c500gSovereignVitalsFlare 0.46s ease-out both;
+}
+
+@keyframes c500gSovereignVitalsFlare {
+    0% {
+        box-shadow: 0 0 24px rgba(255, 228, 122, 0.72);
+    }
+    100% {
+        box-shadow: 0 0 12px rgba(255, 228, 122, 0.36);
+    }
+}
+
+html.user-reduced-motion.c500g-enhanced.c500g-pulse #s-fight #hero-hp-bar,
+html.user-reduced-motion.c500g-enhanced.c500g-pulse #s-fight #hp-bar {
+    animation: none !important;
+}
