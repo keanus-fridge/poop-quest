@@ -199,6 +199,38 @@
     color: #fff6dc;
 }
 
+.co-ambush-btn.is-ready {
+    border-color: #ffd86b;
+    background: linear-gradient(135deg, rgba(168, 30, 26, 0.96), rgba(112, 62, 12, 0.96));
+    color: #fff8d4;
+    box-shadow: 0 0 14px rgba(255, 110, 66, 0.72);
+    animation: coAggroPulse 0.7s ease-in-out infinite alternate;
+}
+
+.co-peddler-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(176, 128, 255, 0.48);
+    background: linear-gradient(120deg, rgba(20, 14, 34, 0.95), rgba(38, 20, 52, 0.95));
+    color: #f4ecff;
+}
+
+.co-peddler-portrait {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    flex: 0 0 54px;
+    filter: drop-shadow(0 0 10px rgba(176, 128, 255, 0.65));
+}
+
+.co-peddler-banner strong { display: block; font-size: 12px; color: #ffe48a; }
+.co-peddler-banner small { display: block; font-size: 11px; color: #d8cef0; }
+.co-fork-card.is-unaffordable { opacity: 0.62; }
+
 /* Live Corridor 0->300% Minimap Rail */
 .co-minimap {
     position: absolute;
@@ -606,6 +638,7 @@ html.user-reduced-motion .co-dust,
 html.user-reduced-motion .co-ripple,
 html.user-reduced-motion .co-dash-ghost,
 html.user-reduced-motion .co-alert-bang,
-html.user-reduced-motion .co-aggro-near .co-plate {
+html.user-reduced-motion .co-aggro-near .co-plate,
+html.user-reduced-motion .co-ambush-btn.is-ready {
     animation: none !important;
 }

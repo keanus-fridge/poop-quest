@@ -729,10 +729,23 @@
             if (s._hoNapUsed) bonuses.push('😴 Power-Nap (−2 Stress)');
             if (s._hoAtticOpened) bonuses.push('🧰 Attic Chest (+15 ATP · +2 Block)');
             if (s._hoChimeRung) bonuses.push('🎐 Balcony Chime (−2 Stress · +10 ATP)');
+            const deck = Array.isArray(s.deck) ? s.deck : [];
+            let nAtk = 0, nBlk = 0, nSkl = 0, nPow = 0, nDuel = 0;
+            const duelIds = new Set(window.DuelLegends?.DUEL_PACK_IDS || []);
+            deck.forEach(c => {
+                const def = (typeof CARDS !== 'undefined' && c?.cid) ? CARDS[c.cid] : null;
+                const t = def?.type || '';
+                if (t === 'attack') nAtk++;
+                else if (t === 'block') nBlk++;
+                else if (t === 'power') nPow++;
+                else nSkl++;
+                if (duelIds.has(c?.cid)) nDuel++;
+            });
             window.G.popShow(
                 '🃏 Live Pre-Run Build & Deck Preview',
                 `<div class="ho-deck-modal">` +
                 `<p><strong>Class:</strong> ${pv.cName} · <strong>HP:</strong> ${pv.maxHp} · STR ${pv.str} · VIT ${pv.vit} · INT ${pv.int} · AGI ${pv.agi}</p>` +
+                `<p><strong>Deck Mix:</strong> ${deck.length} cards (${nAtk} Attack · ${nBlk} Block · ${nSkl} Skill · ${nPow} Power · <b>${nDuel} Duel Legend</b>)</p>` +
                 `<p><strong>Dishes (Card Sources):</strong> ${foods}</p>` +
                 `<p><strong>Squad Allies (Signature Cards):</strong> ${allies}</p>` +
                 `<p><strong>Active House Bonuses:</strong> ${bonuses.length ? bonuses.join(' · ') : 'Explore rooms to stack free pre-run buffs!'}</p>` +

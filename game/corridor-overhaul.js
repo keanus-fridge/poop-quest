@@ -648,11 +648,13 @@
                 vp.appendChild(bbar);
             }
             const cur = s._coBranch || 'main';
+            const rawX = typeof charX === 'number' ? charX : 40;
+            const ambushInRange = (s.corrEnts || []).some(e => e.type === 'enemy' && e.active && Math.abs(e.x - rawX) <= 26);
             bbar.innerHTML = Object.values(BRANCHES).map(b =>
                 `<button type="button" class="co-branch-btn${cur === b.id ? ' is-active' : ''}" data-branch="${b.id}" title="${b.desc}" onclick="CorridorOverhaul.chooseBranch('${b.id}')">` +
                 `<span>${b.icon}</span><b>${b.label}</b></button>`
             ).join('') +
-            `<button type="button" class="co-ambush-btn" title="Strike the nearest foe ahead for +5 Opening DMG & +4 Block!" onclick="CorridorOverhaul.ambushNextEnemy()">⚡ Ambush</button>`;
+            `<button type="button" class="co-ambush-btn${ambushInRange ? ' is-ready' : ''}" title="${ambushInRange ? 'AMBUSH READY! Click to strike for +5 Opening DMG & +4 Block!' : 'Strike the nearest foe ahead for +5 Opening DMG & +4 Block!'}" onclick="CorridorOverhaul.ambushNextEnemy()">${ambushInRange ? '⚡ Ambush!' : '⚡ Ambush'}</button>`;
 
             // 1b. Live Corridor Completion Counter Pill
             const ents = Array.isArray(s.corrEnts) ? s.corrEnts : [];
@@ -687,7 +689,6 @@
                 vp.appendChild(mm);
             }
             const px = Math.max(0, Math.min(100, ((typeof charX === 'number' ? charX : 40) / 300) * 100));
-            const rawX = typeof charX === 'number' ? charX : 40;
             (s.corrEnts || []).forEach(e => {
                 if (e.type !== 'enemy') return;
                 const el = document.getElementById('cent-' + e.id);
@@ -909,14 +910,20 @@
         openPeddlerChoice(ent) {
             if (typeof window.G?.popShow !== 'function') return false;
             const atp = Number(window.S?.atp || 0);
+            const canTonic = atp >= 20;
+            const canOver = atp >= 25;
             window.G.popShow(
                 `🧙 Phantom Sewer Peddler (${atp} ATP)`,
+                `<div class="co-peddler-banner">` +
+                `<img class="co-peddler-portrait" src="assets/sprites/corridor_phantom_peddler.png" alt="Phantom Sewer Peddler">` +
+                `<div><strong>“Psst… fresh plumbing contraband, warm off the grate.”</strong><small>Current Purse: <b>${atp} ATP</b> · Pick one field deal before moving on.</small></div>` +
+                `</div>` +
                 `<div class="co-fork-grid">` +
-                `<button type="button" class="co-fork-card is-main" onclick="CorridorOverhaul.buyPeddlerDeal('tonic')">` +
-                `<span class="co-fork-ico">🧪</span><span class="co-fork-copy"><small>FIELD DEAL · 20 ATP</small><strong>Gut Tonic</strong><em>+1 Gut Potion &amp; heal +5 HP immediately</em></span></button>` +
-                `<button type="button" class="co-fork-card is-vault" onclick="CorridorOverhaul.buyPeddlerDeal('overclock')">` +
-                `<span class="co-fork-ico">⚡</span><span class="co-fork-copy"><small>FIELD DEAL · 25 ATP</small><strong>Overclock Plunger</strong><em>+1 Opening Limit Charge &amp; +6 Opening Block</em></span></button>` +
-                `<button type="button" class="co-fork-card is-alcove" onclick="CorridorOverhaul.buyPeddlerDeal('lint')">` +
+                `<button type="button" class="co-fork-card is-main${canTonic ? '' : ' is-unaffordable'}" onclick="CorridorOverhaul.buyPeddlerDeal('tonic')">` +
+                `<span class="co-fork-ico">🧪</span><span class="co-fork-copy"><small>FIELD DEAL · 20 ATP${canTonic ? '' : ` (Need ${20 - atp} more ATP)`}</small><strong>Gut Tonic</strong><em>+1 Gut Potion &amp; heal +5 HP immediately</em></span></button>` +
+                `<button type="button" class="co-fork-card is-vault${canOver ? '' : ' is-unaffordable'}" onclick="CorridorOverhaul.buyPeddlerDeal('overclock')">` +
+                `<span class="co-fork-ico">⚡</span><span class="co-fork-copy"><small>FIELD DEAL · 25 ATP${canOver ? '' : ` (Need ${25 - atp} more ATP)`}</small><strong>Overclock Plunger</strong><em>+1 Opening Limit Charge &amp; +6 Opening Block</em></span></button>` +
+                `<button type="button" class="co-fork-card is-alcove is-free-deal" onclick="CorridorOverhaul.buyPeddlerDeal('lint')">` +
                 `<span class="co-fork-ico">🎲</span><span class="co-fork-copy"><small>HOUSE SPECIAL · FREE</small><strong>Mystery Pocket Lint</strong><em>+12 ATP &amp; −1 Stress (zero risk!)</em></span></button>` +
                 `</div>`,
                 null,

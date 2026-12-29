@@ -836,13 +836,38 @@
     display: inline-block;
     padding: 3px 10px;
     border-radius: 999px;
-    border: 1.5px solid #dce8ff;
-    background: linear-gradient(120deg, rgba(38, 52, 74, 0.96), rgba(22, 28, 42, 0.96));
-    color: #f4f8ff;
+    border: 1.5px solid #ffe69c;
+    background: linear-gradient(120deg, rgba(64, 48, 18, 0.96), rgba(34, 24, 48, 0.96));
+    color: #fff8df;
     font: 900 10.5px/1.2 Georgia, serif;
     letter-spacing: 0.1em;
-    box-shadow: 0 0 14px rgba(190, 220, 255, 0.35);
+    box-shadow: 0 0 16px rgba(255, 224, 132, 0.42), 0 0 8px rgba(190, 220, 255, 0.25);
 }
+
+.dl-bestiary-modal { display: grid; gap: 8px; max-width: 520px; color: #f5f0e6; }
+.dl-bestiary-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 10px;
+    border: 1.5px solid rgba(255, 218, 120, 0.36);
+    background: linear-gradient(120deg, rgba(16, 14, 28, 0.95), rgba(30, 18, 36, 0.95));
+}
+.dl-bestiary-art {
+    width: 64px; height: 64px; object-fit: contain; flex: 0 0 64px;
+    filter: drop-shadow(0 0 10px rgba(255, 218, 120, 0.45));
+}
+.dl-bestiary-info { flex: 1 1 auto; min-width: 0; font-size: 11.5px; line-height: 1.3; }
+.dl-bestiary-info strong { display: block; color: #ffe484; font-family: Georgia, serif; font-size: 12.5px; }
+.dl-bestiary-info em { display: block; color: #c8d8ee; font-style: italic; font-size: 10.5px; margin-bottom: 2px; }
+.dl-bestiary-info small { display: block; color: #e8e0cf; font-size: 10.2px; }
+.dl-bestiary-minion {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 4px; padding: 2px 7px; border-radius: 999px;
+    border: 1px solid rgba(124, 240, 255, 0.42);
+    background: rgba(12, 22, 34, 0.92);
+    font-size: 10px; color: #d8f4ff;
+}
+.dl-bestiary-minion img { width: 22px; height: 22px; object-fit: contain; }
+.dl-bestiary-btn { flex: 0 0 auto; padding: 7px 10px; font-size: 11px; }
 
 #dl-enemy-equip-tag[data-phase="2"] {
     border-color: #c68eff !important;

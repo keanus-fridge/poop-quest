@@ -95,6 +95,7 @@
             maxChainsFired: 0,
             bossReactions: 0,
             grimoireOpens: 0,
+            bestiaryOpens: 0,
             gauntletsStarted: 0,
             gauntletBoutsCleared: 0,
             gauntletsCompleted: 0,
@@ -194,6 +195,69 @@
                 `<div class="dl-combo-row"><strong>⛓️ Overchain 3+ → Card #100</strong><small>Play 3 Duel actions in one turn (+6 Blk/+1⚡/Draw 1) → Drop Ultimate Centennial Flush for massive scaled finisher DMG!</small></div>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button></div>` +
                 `</div>`,
+                null,
+                'Close'
+            );
+            return true;
+        },
+
+        openDuelBestiary() {
+            if (typeof window.G?.popShow !== 'function') return false;
+            this.stats.bestiaryOpens++;
+            const entries = [
+                {
+                    name: HYDRADRAIN_NAME,
+                    sprite: 'assets/sprites/boss_hydradrain_3head.png',
+                    epithet: 'Three-Headed Sovereign of the Abyssal Pipe',
+                    phases: 'P2 ≤66%: Triple-Headed Flush Breath · P3 ≤33%: Apex Abyssal Reborn + Obsidian Claws',
+                    minion: 'Drain Whelp',
+                    mSprite: 'assets/sprites/enemy_sewer_whelp.png',
+                    mTrait: '🐉 +3 Blk',
+                    btnCls: 'is-boss',
+                    launch: 'DuelLegends.launchHydradrainDuel();'
+                },
+                {
+                    name: MORVEX_NAME,
+                    sprite: 'assets/sprites/boss_dark_plumber_sorcerer.png',
+                    epithet: 'Grand Warlock of the Forbidden Drain',
+                    phases: 'P2 ≤66%: Dark Cistern Polymerization · P3 ≤33%: Forbidden Drain Eclipse + Obsidian Claws',
+                    minion: 'Arcane Pipe Gargoyle',
+                    mSprite: 'assets/sprites/enemy_pipe_gargoyle.png',
+                    mTrait: '🔮 +1 Stress',
+                    btnCls: 'is-morvex',
+                    launch: 'DuelLegends.launchMorvexDuel();'
+                },
+                {
+                    name: OBELUSK_NAME,
+                    sprite: 'assets/sprites/boss_porcelain_titan.png',
+                    epithet: 'Tormentor of the Cast-Iron Main',
+                    phases: 'P2 ≤66%: Tormentor Steam Overdrive · P3 ≤33%: Fist of Sacred Plumbing + Obsidian Claws',
+                    minion: 'Cast-Iron Drain Golem',
+                    mSprite: 'assets/sprites/enemy_drain_golem.png',
+                    mTrait: '🗿 +6 Blk',
+                    btnCls: 'is-obelusk',
+                    launch: 'DuelLegends.launchObeluskDuel();'
+                }
+            ];
+            const cards = entries.map(e =>
+                `<div class="dl-bestiary-card">` +
+                `<img class="dl-bestiary-art" src="${e.sprite}" alt="${e.name}">` +
+                `<div class="dl-bestiary-info">` +
+                `<strong>${e.name}</strong>` +
+                `<em>${e.epithet}</em>` +
+                `<small>${e.phases}</small>` +
+                `<div class="dl-bestiary-minion"><img src="${e.mSprite}" alt="${e.minion}"><span>${e.minion} · <b>${e.mTrait}</b></span></div>` +
+                `</div>` +
+                `<button type="button" class="dl-hub-btn ${e.btnCls} dl-bestiary-btn" onclick="${e.launch}">⚔️ Duel</button>` +
+                `</div>`
+            ).join('');
+            window.G.popShow(
+                '🐉 3-Boss Duel Bestiary Codex',
+                `<div class="dl-bestiary-modal">${cards}` +
+                `<div style="margin-top:8px;display:flex;gap:8px;justify-content:center">` +
+                `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button>` +
+                `<button type="button" class="dl-hub-btn" onclick="DuelLegends.openDuelCombosGuide();">📖 Combos</button>` +
+                `</div></div>`,
                 null,
                 'Close'
             );
@@ -1557,10 +1621,10 @@
             window.G.popShow(
                 '👑 Duel of the Sacred Sewer — Legendary Expansion',
                 `<div class="dl-hub-modal">` +
-                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge">🥈 25/25 OVERHAUL</span></div>` +
+                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge">👑 30/30 OVERHAUL CROWN</span></div>` +
                 `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
                 `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, <b>Pot of Two-Ply</b>, <b>Mind Drain Control</b> &amp; <b>Card #100 Ultimate Centennial Flush</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, and set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
-                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Perfect Bonds: ${sum.stats.perfectBondWins} · Apex Wins: ${sum.stats.apexWins}</p>` +
+                `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Trap Cut-Ins: ${sum.stats.trapCutinsPlayed} · Max Chains: ${sum.stats.maxChainsFired} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Perfect Bonds: ${sum.stats.perfectBondWins} · Apex Wins: ${sum.stats.apexWins}</p>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +
                 `<button type="button" class="dl-hub-btn is-boss" onclick="DuelLegends.launchHydradrainDuel();">🐉 Hydradrain (3-Phase)</button>` +
@@ -1574,6 +1638,7 @@
                 `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('fusion_beatdown');">🌀 Fusion Beatdown</button>` +
                 `<button type="button" class="dl-preset-btn" onclick="DuelLegends.loadDuelPreset('trap_control');">🪞 Trap Control</button>` +
                 `<button type="button" class="dl-preset-btn is-combos" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button>` +
+                `<button type="button" class="dl-preset-btn is-combos is-bestiary" onclick="DuelLegends.openDuelBestiary();">🐉 3-Boss Bestiary</button>` +
                 `<button type="button" class="dl-preset-btn is-apex-toggle${window.S?._duelApexMode ? ' is-apex-on' : ''}" onclick="DuelLegends.toggleApexMode();DuelLegends.openDuelHub();">${window.S?._duelApexMode ? '🔥 Apex: ON (+25% HP · 2× Loot)' : '🔥 Apex Mode: OFF'}</button>` +
                 `</div></div>`,
                 null,
