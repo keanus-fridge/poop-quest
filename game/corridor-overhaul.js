@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -96,6 +96,7 @@
             s._coDashMomentumClaimed = false;
             s._coCaptainCalled = false;
             s._coFrenzyClaimed = false;
+            s._coJackpotClaimed = false;
 
             // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
@@ -316,6 +317,14 @@
                 }
             } else if (s._coLootStreak === 9) {
                 this.sayAllyQuip('“🔥 ×9 UNSTOPPABLE LOOT GREMLIN MODE!”');
+                if (!s._coJackpotClaimed) {
+                    s._coJackpotClaimed = true;
+                    this.stats.sewerJackpots++;
+                    s.atp = (s.atp || 0) + 15;
+                    s.potions = (s.potions || 0) + 1;
+                    s._hoPracticeLimit = (s._hoPracticeLimit || 0) + 1;
+                    this.toast('👑×9 SEWER KING JACKPOT! +15 ATP · +1 Potion · +1 Limit!', '#ffe46b');
+                }
             }
             if (s._coLootStreak >= 3) {
                 s.atp = (s.atp || 0) + 2;

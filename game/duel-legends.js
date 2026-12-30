@@ -75,10 +75,12 @@
             equipsCast: 0,
             royalArsenalAwakenings: 0,
             rebornsCast: 0,
+            phoenixReborns: 0,
             fusionsCast: 0,
             fusionSynergyProcs: 0,
             fusionSaves: 0,
             fusionClashes: 0,
+            fusionEvolutions: 0,
             counterChainProcs: 0,
             minionSummons: 0,
             minionKills: 0,
@@ -473,7 +475,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -498,7 +500,7 @@
             const st = this.stats;
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
-                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + st.domainResonances + st.unbrokenBonds
+                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + st.domainResonances + st.unbrokenBonds
                 + (st.fusionSaves * 2) + st.counterChainProcs
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
             if (score >= 18) return { tier: 5, title: '👑 Apex Sovereign', score };
@@ -753,8 +755,17 @@
                 s.block = (s.block || 0) + 5;
                 s.hero.buffs = s.hero.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
                 s.hero.buffs.strength = (s.hero.buffs.strength || 0) + 2;
-                this.showBanner(`✨ SEWER REBORN · ${koAlly.name.toUpperCase()}!`, 'Revived at 75% HP · +2 STR · +5 Block!', 'gold');
-                window.G?.addLog?.(`✨ Sewer Reborn resurrected ${koAlly.name} at 75% HP, cleared Shattered Bond, +2 STR & +5 Block!`, 'heal');
+                this.stats.phoenixReborns++;
+                if (s.enemy && s.enemy.hp > 0) {
+                    s.enemy.hp = Math.max(0, s.enemy.hp - 10);
+                    window.G?.spawnFloatingText?.('enemy-box', '✨ -10 PHOENIX REBORN!', 'ft-damage');
+                    try {
+                        window.FFAttackChoreo?.spawnSpeedlines?.('#ffe46b');
+                        window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('enemy-sprite-wrap'), '#ffe46b', 10);
+                    } catch (_) {}
+                }
+                this.showBanner(`✨ PHOENIX REBORN · ${koAlly.name.toUpperCase()}!`, 'Revived at 75% HP · +2 STR · +5 Block · 10 Radiant DMG!', 'gold');
+                window.G?.addLog?.(`✨ Phoenix Sewer Reborn resurrected ${koAlly.name} at 75% HP, cleared Shattered Bond, +2 STR, +5 Block & 10 Radiant DMG!`, 'heal');
             } else {
                 const hurt = comps
                     .map(c => ({ c, v: PartySurvival?.vital?.(c.id, s) }))
@@ -1053,6 +1064,41 @@
             const s = this.ensureState();
             if (!s) return false;
             this.stats.fusionsCast++;
+            if (s._fusedBeast && !s._fusedBeast.evolved) {
+                s._fusedBeast.evolved = true;
+                s._fusedBeast.name = '✦ APEX ' + s._fusedBeast.name;
+                s._fusedBeast.atk += 4;
+                s._fusedBeast.blk += 3;
+                s._fusedBeast.maxHp += 10;
+                s._fusedBeast.hp += 10;
+                s.block = (s.block || 0) + 8;
+                this.stats.fusionEvolutions++;
+                this._playChord([196, 293.66, 392, 523.25, 659.25], 0.85, 0.09);
+                try {
+                    window.FFAttackChoreo?.spawnHeavyFlash?.('#ffe46b');
+                    window.FFAttackChoreo?.spawnSpeedlines?.('#7cf8ff');
+                } catch (_) {}
+                const arena = document.querySelector('#s-fight .f-arena');
+                if (arena) {
+                    document.querySelectorAll('#dl-fusion-cutin').forEach(n => n.remove());
+                    const cut = document.createElement('div');
+                    cut.id = 'dl-fusion-cutin';
+                    cut.className = 'dl-fusion-cutin';
+                    const artSrc = s._fusedBeast.sprite || (s._fusedBeast.fusionKey === 'seraph'
+                        ? 'assets/sprites/fusion_seraph_hydra_ally.png'
+                        : 'assets/sprites/fusion_chimera_ally.png');
+                    cut.innerHTML =
+                        `<div class="dl-fusion-vortex" aria-hidden="true"></div>` +
+                        `<img class="dl-fusion-art" src="${artSrc}" alt="${s._fusedBeast.name}">` +
+                        `<div class="dl-fusion-copy"><small>✦ APEX EVOLUTION ✦</small><strong>${s._fusedBeast.name.toUpperCase()}</strong><em>ASCENDED! +${s._fusedBeast.atk} DMG &amp; +${s._fusedBeast.blk} BLK${s._fusedBeast.poison ? ' +1 PSN' : ''} / TURN (+8 BLK!)</em></div>`;
+                    arena.appendChild(cut);
+                    setTimeout(() => cut.remove(), 2200);
+                }
+                window.G?.addLog?.(`🌀⚡ APEX FUSION EVOLUTION! ${s._fusedBeast.name} ascended (+4 ATK · +3 BLK · +10 HP · +8 Block)!`, 'sys');
+                this.advanceChain('Apex Fusion Evolution');
+                this.syncBattleHUD();
+                return true;
+            }
             const alive = typeof PartySurvival !== 'undefined' ? PartySurvival.livingAllies(s) : [];
             const sumHp = alive.reduce((acc, c) => acc + (PartySurvival.vital(c.id, s)?.hp || 12), 0);
             const names = alive.length >= 2 ? `${alive[0].name} × ${alive[1].name}` : (alive[0] ? `${alive[0].name} × Phantom` : 'Veteran Echo');
@@ -1937,6 +1983,7 @@
                 `<span class="dl-trophy-chip${sum.stats.unbrokenBonds > 0 ? ' is-earned' : ''}">🤝 Unbroken Bond</span>` +
                 `<span class="dl-trophy-chip${sum.stats.fusionSaves > 0 ? ' is-earned' : ''}">🌀 Fusion Guardian</span>` +
                 `<span class="dl-trophy-chip${sum.stats.sealResonances > 0 ? ' is-earned' : ''}">👑 Seal Resonator</span>` +
+                `<span class="dl-trophy-chip${(sum.stats.phoenixReborns > 0 || sum.stats.fusionEvolutions > 0 || sum.stats.fusionClashes > 0) ? ' is-earned' : ''}">🔥 Phoenix Duelist</span>` +
                 `</div>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +

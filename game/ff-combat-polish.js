@@ -377,7 +377,9 @@
                             : 'HERO PHASE';
             const fieldTag = s._activeField === 'bathhouse' ? ' · ♨️ BATHHOUSE'
                 : s._activeField === 'shadow' ? ' · 🌑 SHADOW DRAIN' : '';
-            el.textContent = `✦ TURN ${turnNum} · ${phaseLbl}${fieldTag} ✦`;
+            const sealTag = (s._duelSeals?.length || 0) >= 3 ? ` · 👑 ${s._duelSeals.length}/5 SEALS` : '';
+            const execTag = (s.enemy && s.enemy.hp > 0 && s.enemy.maxHp > 0 && (s.enemy.hp / s.enemy.maxHp) <= 0.25) ? ' · ☠️ EXECUTE WINDOW!' : '';
+            el.textContent = `✦ TURN ${turnNum} · ${phaseLbl}${fieldTag}${sealTag}${execTag} ✦`;
             arena.appendChild(el);
             this._turnTimer = setTimeout(() => this.clearTurnBanner(), 950);
             return true;
