@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -95,6 +95,7 @@
             s._coBranch = s._coBranch || 'main';
             s._coDashMomentumClaimed = false;
             s._coCaptainCalled = false;
+            s._coFrenzyClaimed = false;
 
             // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
@@ -306,6 +307,13 @@
                 this.sayAllyQuip('“🔥 ×3 Loot Streak! Every pickup now pays +2 bonus ATP!”');
             } else if (s._coLootStreak === 6) {
                 this.sayAllyQuip('“🔥 ×6 Hot Hands! We’re cleaning this sewer out!”');
+                if (!s._coFrenzyClaimed) {
+                    s._coFrenzyClaimed = true;
+                    this.stats.treasureFrenzies++;
+                    s.atp = (s.atp || 0) + 10;
+                    s._coOpeningBlock = (s._coOpeningBlock || 0) + 2;
+                    this.toast('💎×6 TREASURE FRENZY! +10 ATP · +2 Opening Block!', '#ffe27a');
+                }
             } else if (s._coLootStreak === 9) {
                 this.sayAllyQuip('“🔥 ×9 UNSTOPPABLE LOOT GREMLIN MODE!”');
             }

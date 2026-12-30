@@ -628,8 +628,8 @@
 }
 
 @keyframes coAggroPulse {
-    from { box-shadow: 0 0 6px rgba(255, 86, 86, 0.45); }
-    to { box-shadow: 0 0 15px rgba(255, 110, 86, 0.92); }
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(1.045); opacity: 1; }
 }
 
 html.user-reduced-motion #s-corridor #hero-sprite.moving,

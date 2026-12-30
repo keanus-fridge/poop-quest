@@ -176,7 +176,7 @@
                     `<span class="ho-pv-stat">AGI <b>${pv.agi >= 0 ? '+' + pv.agi : pv.agi}</b></span>` +
                     maxPrepHtml +
                     `<button type="button" class="ho-bonus-pill${isMaster ? ' is-master' : ''}" onclick="HouseOverhaul.openBonusTracker()" title="${isMaster ? '[T] 10/10 HOUSE MASTER! Every starting bonus unlocked!' : '[T] Interactive house bonuses claimed'}">${isMaster ? '👑 10/10 ✨' : `${bonusCnt}/10 ✨`}</button>` +
-                    `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
+                    `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openDeckPreview()" title="[B] Inspect starting deck, rituals & bonus buffs">🃏 Deck</button>` +
                     `<button type="button" class="ho-duel-btn${isMaxPrep ? ' is-max-prep' : ''}" onclick="DuelLegends?.openDuelHub?.()" title="[V] Load 19-Card Centennial Pack (100/100) or Enter the 3-Boss Duel Gauntlet!">👑 Duel</button>` +
                 `</div>`;
             return true;
@@ -878,6 +878,8 @@
                     if (document.getElementById('game-popover')?.matches?.(':popover-open')) return;
                     if (e.key === 't' || e.key === 'T') {
                         this.openBonusTracker();
+                    } else if (e.key === 'b' || e.key === 'B') {
+                        this.openDeckPreview();
                     } else if (e.key === 'v' || e.key === 'V') {
                         window.DuelLegends?.openDuelHub?.();
                     } else if (e.key === '1') {

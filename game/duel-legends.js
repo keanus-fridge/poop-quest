@@ -70,6 +70,7 @@
         stats: {
             sealsPlayed: 0,
             sealResonances: 0,
+            seal4Surges: 0,
             obliterations: 0,
             equipsCast: 0,
             royalArsenalAwakenings: 0,
@@ -77,6 +78,7 @@
             fusionsCast: 0,
             fusionSynergyProcs: 0,
             fusionSaves: 0,
+            fusionClashes: 0,
             counterChainProcs: 0,
             minionSummons: 0,
             minionKills: 0,
@@ -140,6 +142,7 @@
             if (typeof s._duelChain4Paid !== 'boolean') s._duelChain4Paid = false;
             if (typeof s._duelChain5Paid !== 'boolean') s._duelChain5Paid = false;
             if (typeof s._seal3ResonancePaid !== 'boolean') s._seal3ResonancePaid = false;
+            if (typeof s._seal4SurgePaid !== 'boolean') s._seal4SurgePaid = false;
             return s;
         },
 
@@ -168,6 +171,7 @@
             s._duelChain4Paid = false;
             s._duelChain5Paid = false;
             s._seal3ResonancePaid = false;
+            s._seal4SurgePaid = false;
             if (!this._launchingGauntletBout) s._duelGauntlet = null;
             this.clearOverlays();
             this.syncBattleHUD();
@@ -469,7 +473,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -494,7 +498,7 @@
             const st = this.stats;
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
-                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + st.domainResonances + st.unbrokenBonds
+                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + st.domainResonances + st.unbrokenBonds
                 + (st.fusionSaves * 2) + st.counterChainProcs
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
             if (score >= 18) return { tier: 5, title: '👑 Apex Sovereign', score };
@@ -592,6 +596,16 @@
                 try { window.G?.refreshVitals?.(); } catch (_) {}
                 this.showBanner('👑✨ 3/5 SEAL RESONANCE!!', '+6 Block · +1⚡ · +1 STR — Thronexis stirs!', 'gold', null, 2200);
                 window.G?.addLog?.('👑✨ 3/5 SEAL RESONANCE! Thronexis grants +6 Block, +1⚡ & +1 STR!', 'sys');
+            }
+            if (count === 4 && !s._seal4SurgePaid) {
+                s._seal4SurgePaid = true;
+                this.stats.seal4Surges++;
+                s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                if (Array.isArray(s.deck) && s.deck.length > 0) window.G?.drawCards?.(1);
+                try { window.FFAttackChoreo?.spawnHeavyFlash?.('#ffe46b'); } catch (_) {}
+                try { window.G?.refreshVitals?.(); } catch (_) {}
+                this.showBanner('👑⚡ 4/5 ONE SEAL REMAINS!!', '+1 Draw · +1 Limit — Thronexis reaches for the throne!', 'gold', null, 2300);
+                window.G?.addLog?.('👑⚡ 4/5 FINAL SEAL SURGE! Drew 1 card & gained +1 Limit Charge!', 'sys');
             }
             this.advanceChain(`Seal ${SEAL_NAMES[idx]}`);
             this.syncBattleHUD();
@@ -1296,6 +1310,17 @@
                         window.G?.addLog?.('🌑🌀 DOMAIN RESONANCE (Shadow × Fusion)! +4 Dark Pierce DMG & +1 Poison!', 'dmg');
                     }
                 }
+                if (s._enemyMinion && s._enemyMinion.hp > 0) {
+                    const mName = s._enemyMinion.name || 'Sewer Minion';
+                    this.stats.fusionClashes++;
+                    this.damageMinion(6);
+                    try {
+                        const targetEl = document.getElementById('dl-enemy-minion') || document.getElementById('enemy-sprite-wrap');
+                        window.FFAttackChoreo?.spawnImpactSparks?.(targetEl, '#7cf8ff', 8);
+                    } catch (_) {}
+                    window.G?.spawnFloatingText?.('enemy-box', '⚔️ -6 FUSION CLASH!', 'ft-damage');
+                    window.G?.addLog?.(`⚔️ FUSION CLASH! ${s._fusedBeast.name} hammered ${mName} for 6 bonus clash DMG!`, 'dmg');
+                }
             }
             if (s._setTraps.includes('mirror_flush') && en.hp > 0) {
                 this.triggerTrap('mirror_flush');
@@ -1911,6 +1936,7 @@
                 `<span class="dl-trophy-chip${sum.stats.plateSaves > 0 ? ' is-earned' : ''}">🛡️ Plate Guardian</span>` +
                 `<span class="dl-trophy-chip${sum.stats.unbrokenBonds > 0 ? ' is-earned' : ''}">🤝 Unbroken Bond</span>` +
                 `<span class="dl-trophy-chip${sum.stats.fusionSaves > 0 ? ' is-earned' : ''}">🌀 Fusion Guardian</span>` +
+                `<span class="dl-trophy-chip${sum.stats.sealResonances > 0 ? ' is-earned' : ''}">👑 Seal Resonator</span>` +
                 `</div>` +
                 `<div class="dl-hub-actions">` +
                 `<button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.grantStarterDuelDeck();document.getElementById('game-popover')?.hidePopover?.();">👑 Load 19-Card Centennial Pack</button>` +
