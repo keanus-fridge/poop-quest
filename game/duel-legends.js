@@ -91,6 +91,7 @@
             phase3Awakenings: 0,
             pissedMorphs: 0,
             shatteredBonds: 0,
+            avengerResolves: 0,
             unbrokenBonds: 0,
             aegisReflections: 0,
             thornProcs: 0,
@@ -113,6 +114,7 @@
             mindControls: 0,
             rebornHijacks: 0,
             centennialCasts: 0,
+            centennialOverchains: 0,
             chainLinksTriggered: 0,
             maxChainLink: 0,
             maxChainsFired: 0,
@@ -152,6 +154,7 @@
             if (typeof s._seal3ResonancePaid !== 'boolean') s._seal3ResonancePaid = false;
             if (typeof s._seal4SurgePaid !== 'boolean') s._seal4SurgePaid = false;
             if (typeof s._dlComebackPaid !== 'boolean') s._dlComebackPaid = false;
+            if (typeof s._avengerPaid !== 'boolean') s._avengerPaid = false;
             return s;
         },
 
@@ -182,6 +185,7 @@
             s._seal3ResonancePaid = false;
             s._seal4SurgePaid = false;
             s._dlComebackPaid = false;
+            s._avengerPaid = false;
             if (!this._launchingGauntletBout) s._duelGauntlet = null;
             this.clearOverlays();
             this.syncBattleHUD();
@@ -486,7 +490,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Reborn Hijacks: ${this.stats.rebornHijacks} · Destiny Draws: ${this.stats.destinyDraws} · Comeback Surges: ${this.stats.comebackSurges} · Aegis Bonds: ${this.stats.aegisReflections} · Field Pots: ${this.stats.fieldPots} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Triple Synergies: ${this.stats.tripleSynergies} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Reborn Hijacks: ${this.stats.rebornHijacks} · Destiny Draws: ${this.stats.destinyDraws} · Comeback Surges: ${this.stats.comebackSurges} · Aegis Bonds: ${this.stats.aegisReflections} · Field Pots: ${this.stats.fieldPots} · Centennial Overchains: ${this.stats.centennialOverchains} · Avenger Resolves: ${this.stats.avengerResolves} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Triple Synergies: ${this.stats.tripleSynergies} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<p style="opacity:.82"><strong>⌨️ Combat Hotkeys:</strong> [V] Live Grimoire · [B] Biome Prop · [P] Perf Monitor · [SPACE] Overdrive QTE</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
@@ -512,7 +516,7 @@
             const st = this.stats;
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
-                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + (st.rebornHijacks * 2) + (st.destinyDraws * 2) + (st.comebackSurges * 2) + (st.aegisReflections * 2) + st.fieldPots + st.domainResonances + (st.tripleSynergies * 2) + st.unbrokenBonds
+                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + (st.rebornHijacks * 2) + (st.destinyDraws * 2) + (st.comebackSurges * 2) + (st.aegisReflections * 2) + st.fieldPots + (st.centennialOverchains * 3) + (st.avengerResolves * 2) + st.domainResonances + (st.tripleSynergies * 2) + st.unbrokenBonds
                 + (st.fusionSaves * 2) + st.counterChainProcs
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
             if (score >= 28) return { tier: 6, title: '💎 Golden Jubilee Sovereign', score };
@@ -765,6 +769,7 @@
                     koAlly.hp = revHp;
                 }
                 s._shatteredBond = false;
+                s._avengerPaid = false;
                 s.block = (s.block || 0) + 5;
                 s.hero.buffs = s.hero.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
                 s.hero.buffs.strength = (s.hero.buffs.strength || 0) + 2;
@@ -791,6 +796,7 @@
                 }
                 s.block = (s.block || 0) + 6;
                 s._shatteredBond = false;
+                s._avengerPaid = false;
             }
             this._playChord([293.66, 440, 587.33], 0.55, 0.08);
             try { PartySurvival?.syncUI?.(); window.G?.refreshVitals?.(); } catch (_) {}
@@ -1089,15 +1095,38 @@
 
         onCentennialFlushCast(totalDmg, bonus) {
             this.stats.centennialCasts++;
+            const s = this.ensureState();
+            let effDmg = totalDmg;
+            const overchain = !!(s && (s._duelChain || 0) >= 3);
+            if (overchain) {
+                this.stats.centennialOverchains++;
+                if (s.enemy && s.enemy.hp > 0) {
+                    const extra = Math.min(10, s.enemy.hp);
+                    s.enemy.hp = Math.max(0, s.enemy.hp - extra);
+                    effDmg += extra;
+                }
+                s.block = (s.block || 0) + 6;
+                s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                try { window.G?.refreshVitals?.(); } catch (_) {}
+            }
             this._playChord([130.81, 196, 261.63, 329.63, 392, 523.25], 0.85, 0.1);
             try {
-                window.FFAttackChoreo?.spawnSpeedlines?.('#ffe46b');
+                window.FFAttackChoreo?.spawnSpeedlines?.(overchain ? '#7cf8ff' : '#ffe46b');
                 window.FFAttackChoreo?.spawnHeavyFlash?.('#ffe46b');
-                window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('enemy-sprite-wrap'), '#ffe46b', 10);
+                window.FFAttackChoreo?.spawnImpactSparks?.(document.getElementById('enemy-sprite-wrap'), overchain ? '#7cf8ff' : '#ffe46b', overchain ? 14 : 10);
             } catch (_) {}
-            this.showBanner('💯 CARD #100 · CENTENNIAL FLUSH!!', `TOTAL ${totalDmg} DMG (+${bonus} DUEL SYNERGY)!`, 'gold', null, 2400);
-            window.G?.addLog?.(`💯 ULTIMATE CENTENNIAL FLUSH (Card #100) deals ${totalDmg} DMG (+${bonus} Duel synergy)!`, 'dmg');
-            this.advanceChain('Card #100 Centennial Flush');
+            this.showBanner(
+                overchain ? '💯⛓️ CENTENNIAL OVERCHAIN FINISHER!!' : '💯 CARD #100 · CENTENNIAL FLUSH!!',
+                `TOTAL ${effDmg} DMG (+${bonus} DUEL SYNERGY${overchain ? ' · +10 OVERCHAIN · +6 BLK · +1 LIM' : ''})!`,
+                'gold',
+                null,
+                2400
+            );
+            window.G?.addLog?.(
+                `💯 ULTIMATE CENTENNIAL FLUSH (Card #100) deals ${effDmg} DMG (+${bonus} Duel synergy${overchain ? ' · +10 Overchain Finisher · +6 Blk · +1 Limit' : ''})!`,
+                'dmg'
+            );
+            this.advanceChain(overchain ? 'Centennial Overchain Finisher' : 'Card #100 Centennial Flush');
             this.syncBattleHUD();
             return true;
         },
@@ -1444,6 +1473,16 @@
                 try { window.FFAttackChoreo?.spawnSpeedlines?.('#ffe46b'); } catch (_) {}
                 this.showBanner('🔥⚡ DUELIST COMEBACK SURGE!!', '≤35% HP! +6 Block · +1⚡ · +1 Limit — Heart of the Plunger!', 'gold', null, 2200);
                 window.G?.addLog?.('🔥⚡ DUELIST COMEBACK SURGE! Hero rallied at ≤35% HP (+6 Block · +1⚡ · +1 Limit)!', 'blk');
+            }
+            if (s._shatteredBond && !s._avengerPaid && s.hero && s.hero.hp > 0) {
+                s._avengerPaid = true;
+                this.stats.avengerResolves++;
+                s.energy = (s.energy || 0) + 1;
+                s.hero.buffs = s.hero.buffs || { poison: 0, weak: 0, vuln: 0, strength: 0 };
+                s.hero.buffs.strength = (s.hero.buffs.strength || 0) + 1;
+                try { window.FFAttackChoreo?.spawnSpeedlines?.('#ff5f7e'); } catch (_) {}
+                this.showBanner("💔⚡ AVENGER'S RESOLVE!!", 'Fallen ally fuels your fury! +1⚡ · +1 STR!', 'crimson', null, 2200);
+                window.G?.addLog?.("💔⚡ AVENGER'S RESOLVE! Shattered Bond fuels the Hero (+1⚡ · +1 STR)!", 'dmg');
             }
             s._duelChain = 0;
             s._duelChain3Paid = false;

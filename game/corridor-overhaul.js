@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, branchOaths: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, captainAmbushes: 0, coinsCollected: 0, coinSweeps: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, branchOaths: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, captainAmbushes: 0, coinsCollected: 0, coinSweeps: 0, perfectHalls: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -100,6 +100,7 @@
             s._coSRankPaid = false;
             s._coBranchOathClaimed = false;
             s._coAllCoinsPaid = false;
+            s._coPerfectHallPaid = false;
 
             // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
@@ -587,6 +588,24 @@
                 this.toast('🪙👑 ALL SEWER COINS COLLECTED! +20 ATP · +3 Block!', '#ffe46b');
                 this.sayAllyQuip('“🪙 Every last sewer coin pocketed! +20 ATP & +3 Opening Block!”');
                 try { window.SFX?.play?.('win', 0.65); } catch (_) {}
+                this.checkPerfectHall();
+                return true;
+            }
+            return false;
+        },
+
+        checkPerfectHall() {
+            const s = window.S;
+            if (!s || s._coPerfectHallPaid || this.isSpecialCorridor()) return false;
+            if (s._coSweepClaimed && s._coAllCoinsPaid) {
+                s._coPerfectHallPaid = true;
+                this.stats.perfectHalls++;
+                s.atp = (s.atp || 0) + 25;
+                if (s.hero) s.hero.str = (s.hero.str || 0) + 1;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 4;
+                this.toast('🏆👑 PERFECT HALL CLEAR! +25 ATP · +1 STR · +4 Block!', '#ffe46b');
+                this.sayAllyQuip('“🏆👑 Every fiend AND every coin?! PERFECT HALL CLEAR! (+25 ATP · +1 STR · +4 Blk)”');
+                try { window.SFX?.play?.('win', 0.78); } catch (_) {}
                 return true;
             }
             return false;
@@ -933,6 +952,7 @@
                 this.toast('🏆 CORRIDOR SWEEP! +50 ATP · +1 POTION!', '#ffe27a');
                 try { window.SFX?.play?.('win', 0.72); } catch (_) {}
                 this.sayAllyQuip('“Hall swept clean! That +50 ATP Sweep Bounty is ours!”');
+                this.checkPerfectHall();
                 this.renderHUD();
                 return true;
             } else if (foes.length >= 2 && alive.length === 1 && !s._coCaptainCalled) {

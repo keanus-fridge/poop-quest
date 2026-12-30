@@ -505,7 +505,7 @@
                 `<p><strong>Layered Cathedral Arena Canvas:</strong> Volumetric god-rays, biome-reactive brass gears / soap bubbles / boss vortex, rising motes &amp; wet-tile shimmer.</p>` +
                 `<p><strong>Character Auras &amp; Shield Dome:</strong> Dynamic Porcelain Aegis hex-barrier scales with your Block; poisoned/enraged enemies glow with toxic &amp; crimson rims.</p>` +
                 `<p><strong>Dark-Anime Diagonal Limit Cut-Ins:</strong> Every Limit Break, Companion Ultimate &amp; Summon slashes a gilded portrait banner across the screen.</p>` +
-                `<p style="opacity:.8">Biome: <b>${sum.stats.biome}</b> · Frames: ${sum.stats.bgFrames} · Cut-Ins: ${sum.stats.cutins}</p>` +
+                `<p style="opacity:.8">Biome: <b>${sum.stats.biome}</b> · Frames: ${sum.stats.bgFrames} · Cut-Ins: ${sum.stats.cutins} · Threats: ${sum.stats.threats} · Turn Ribbons: ${sum.stats.turnBanners} · Shield Syncs: ${sum.stats.shieldSyncs}</p>` +
                 `</div>`,
                 null,
                 'Awesome'
