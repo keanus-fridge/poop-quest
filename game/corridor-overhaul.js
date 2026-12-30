@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, captainAmbushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -291,10 +291,20 @@
                 return false;
             }
             this.stats.ambushes++;
-            s._coAmbushBonus = { dmg: 5, block: 4 };
-            this.toast('⚡ PLUNGER AMBUSH! +5 Opening DMG & +4 Block!', '#ffe078');
-            this.spawnDashTrail();
-            this.sayAllyQuip('“⚡ PLUNGER AMBUSH! Strike first, flush questions later!”');
+            const isCap = target.tier === 'captain';
+            if (isCap) {
+                this.stats.captainAmbushes++;
+                s._coAmbushBonus = { dmg: 8, block: 6 };
+                s._hoPracticeLimit = (s._hoPracticeLimit || 0) + 1;
+                this.toast('☠️⚡ CAPTAIN AMBUSH! +8 Opening DMG · +6 Block · +1 Limit!', '#ffe46b');
+                this.spawnDashTrail();
+                this.sayAllyQuip('“☠️ AMBUSHED THE CAPTAIN! +8 DMG, +6 Block & +1 Limit!”');
+            } else {
+                s._coAmbushBonus = { dmg: 5, block: 4 };
+                this.toast('⚡ PLUNGER AMBUSH! +5 Opening DMG & +4 Block!', '#ffe078');
+                this.spawnDashTrail();
+                this.sayAllyQuip('“⚡ PLUNGER AMBUSH! Strike first, flush questions later!”');
+            }
             try { window.SFX?.play?.('hit', 0.65); } catch (_) {}
             window.G?.queueEncounter?.(target, 160);
             return true;
@@ -848,6 +858,7 @@
                 `<p><strong>Sweep Bounty:</strong> ${s._coSweepClaimed ? '🏆 CLAIMED (+50 ATP · +1 Potion)' : 'Clear all foes for +50 ATP & +1 Potion!'}</p>` +
                 `<p><strong>Stacked Corridor Buffs:</strong> Opening Block +${s._coOpeningBlock || 0} · Ambush +${s._coAmbushBonus?.dmg || 0} DMG · Valve Weaken: ${s._coValveWeaken ? 'ACTIVE (−15% HP · 2 Vuln)' : 'None'} · Loot Streak: ×${s._coLootStreak || 0}${(s._coLootStreak || 0) >= 3 ? ' (🧲 Magnet 11m)' : ''}</p>` +
                 `<p style="opacity:.82"><em>Tip: Walk within 26m &amp; click ⚡ Ambush! for +5 DMG/+4 Blk, or click anywhere on the minimap rail to dash!</em></p>` +
+                `<p style="opacity:.82"><strong>⌨️ Hotkeys:</strong> [1/2/3] Branch · [F] Ambush · [R] Field Report · [P] Perf Monitor</p>` +
                 `<div class="co-report-foes">${foeHtml}</div>${secretHtml}${exitDashHtml}` +
                 `</div>`,
                 null,

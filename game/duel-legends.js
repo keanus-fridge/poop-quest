@@ -107,6 +107,7 @@
             fieldProcs: 0,
             potsDrawn: 0,
             mindControls: 0,
+            rebornHijacks: 0,
             centennialCasts: 0,
             chainLinksTriggered: 0,
             maxChainLink: 0,
@@ -429,6 +430,7 @@
             if (s._enemyMinion && s._enemyMinion.hp > 0) return `🧠 ${s._enemyMinion.name} IS LIVE! Hold Mind Drain Control for ${Math.round(s._enemyMinion.hp * 2)} piercing boss DMG & instant wipe!`;
             if (eqCount === 2) return '⚔️ 2/3 SACRED EQUIPS ACTIVE! Equip your 3rd gear card to awaken ROYAL ARSENAL RESONANCE (+8 Blk · +1⚡ · +1 STR)!';
             if (!s._fusedBeast) return '🌀 Cast Polymerization Flush to fuse companions into a relentless end-turn guardian!';
+            if (!s._fusedBeast.evolved) return '🌀 Recast Polymerization Flush to ASCEND your Beast (+4 ATK / +3 BLK) or stack Field + 2 Equips for 💎 TRIPLE SYNERGY!';
             return '⛓️ Chain 3–4 Duel actions for Overchain/Max Chain, then drop Card #100 Ultimate Centennial Flush!';
         },
 
@@ -477,7 +479,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Triple Synergies: ${this.stats.tripleSynergies} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Reborn Hijacks: ${this.stats.rebornHijacks} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Triple Synergies: ${this.stats.tripleSynergies} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -502,7 +504,7 @@
             const st = this.stats;
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
-                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + st.domainResonances + (st.tripleSynergies * 2) + st.unbrokenBonds
+                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + (st.rebornHijacks * 2) + st.domainResonances + (st.tripleSynergies * 2) + st.unbrokenBonds
                 + (st.fusionSaves * 2) + st.counterChainProcs
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
             if (score >= 28) return { tier: 6, title: '💎 Golden Jubilee Sovereign', score };
@@ -1005,21 +1007,34 @@
             this.stats.mindControls++;
             if (s._enemyMinion && s._enemyMinion.hp > 0) {
                 const name = s._enemyMinion.name || 'Sewer Minion';
+                const isReborn = /reborn/i.test(name);
                 const dmg = Math.max(2, Math.round(s._enemyMinion.hp * 2));
                 s._enemyMinion = null;
                 s._enemyMinionSlain = true;
                 if (s.enemy) {
                     s.enemy.hp = Math.max(0, s.enemy.hp - dmg);
-                    window.G?.spawnFloatingText?.('enemy-box', `🧠 -${dmg} MIND DRAIN!`, 'ft-damage');
+                    window.G?.spawnFloatingText?.('enemy-box', isReborn ? `🧠💀 -${dmg} OVERLOAD!` : `🧠 -${dmg} MIND DRAIN!`, 'ft-damage');
+                }
+                if (isReborn) {
+                    this.stats.rebornHijacks++;
+                    s.energy = (s.energy || 0) + 1;
+                    s.block = (s.block || 0) + 6;
+                    s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                    try { window.FFAttackChoreo?.spawnSpeedlines?.('#ffe46b'); } catch (_) {}
                 }
                 this._playChord([196, 261.63, 392, 523.25], 0.55, 0.09);
-                this.showBanner('🧠 MIND DRAIN CONTROL!!', `Hijacked ${name} → ${dmg} PIERCE DMG & WIPED!`, 'violet');
-                window.G?.addLog?.(`🧠 Mind Drain Control hijacked ${name} for ${dmg} piercing DMG & wiped it!`, 'dmg');
+                if (isReborn) {
+                    this.showBanner('🧠💀 REBORN HIJACK OVERLOAD!!', `Hijacked ${name} → ${dmg} PIERCE · +1⚡ · +6 Blk · +1 Lim!`, 'gold');
+                    window.G?.addLog?.(`🧠💀 REBORN HIJACK OVERLOAD! Hijacked ${name} for ${dmg} piercing DMG, +1⚡, +6 Block & +1 Limit!`, 'dmg');
+                } else {
+                    this.showBanner('🧠 MIND DRAIN CONTROL!!', `Hijacked ${name} → ${dmg} PIERCE DMG & WIPED!`, 'violet');
+                    window.G?.addLog?.(`🧠 Mind Drain Control hijacked ${name} for ${dmg} piercing DMG & wiped it!`, 'dmg');
+                }
                 try { window.G?.refreshVitals?.(); } catch (_) {}
-                this.advanceChain('Mind Drain Control');
+                this.advanceChain(isReborn ? 'Reborn Hijack Overload' : 'Mind Drain Control');
                 this.syncBattleHUD();
                 try { this.checkThreePhase(s.enemy); } catch (_) {}
-                return { hijacked: true, dmg, minionName: name };
+                return { hijacked: true, dmg, minionName: name, rebornOverload: isReborn };
             }
             const steal = Math.min(8, s.enemy?.block || 0);
             if (s.enemy) {

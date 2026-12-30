@@ -390,8 +390,8 @@ html.user-reduced-motion .ffp-turn-ribbon {
 }
 
 @keyframes ffpLowHpPulse {
-    from { box-shadow: inset 0 0 48px rgba(200, 24, 48, 0.28), inset 0 0 0 1.5px rgba(255, 76, 96, 0.35); }
-    to   { box-shadow: inset 0 0 88px rgba(240, 28, 58, 0.52), inset 0 0 0 2.5px rgba(255, 96, 112, 0.72); }
+    from { opacity: 0.94; transform: scale(1); }
+    to   { opacity: 1; transform: scale(1.003); }
 }
 
 html.user-reduced-motion #s-fight.ffp-low-hp .f-arena,

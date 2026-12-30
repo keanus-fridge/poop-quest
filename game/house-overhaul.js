@@ -940,6 +940,7 @@
                 `<p><strong>Projected Build:</strong> <b>${pv.cName}</b> · HP ${pv.maxHp} · STR ${pv.str} · VIT ${pv.vit} · INT ${pv.int} · AGI ${pv.agi}</p>` +
                 `<p><strong>👑 10/10 House Master Reward:</strong> Claim all 10 Ground + Upstairs bonuses for <b>+25 ATP · +4 Opening Block · +1 Gut Potion</b>!</p>` +
                 `<p style="opacity:.8">Dishes: ${sum.foods}/3 · Routines: ${sum.lifestyles}/3 · Allies: ${sum.companions}/2 · Bonuses: <b>${this.countHouseBonuses()}/10</b> · Max Prep: ${sum.maxPrep ? '★ UNLOCKED' : '—'}</p>` +
+                `<p style="opacity:.82"><strong>⌨️ Hotkeys:</strong> [1–4] Rooms · [T] Bonuses · [B] Deck · [G] Floors · [V] Duel Hub · [P] Perf</p>` +
                 `<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">` +
                 `<button type="button" class="ho-deck-btn" onclick="HouseOverhaul.openBonusTracker();">✨ Bonus Tracker (${this.countHouseBonuses()}/10)</button>` +
                 `<button type="button" class="ho-duel-btn is-max-prep" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button>` +
