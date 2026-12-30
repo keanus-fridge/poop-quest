@@ -157,7 +157,7 @@
             }
             const n = this._turnChain;
             this.stats.maxChain = Math.max(this.stats.maxChain || 0, n);
-            const rank = n >= 7 ? '♾️ INFINITE FLUSH NOVA!!' : n >= 6 ? '👑 SACRED APOCALYPSE!!' : n >= 5 ? 'DIVINE FLUSH OVERDRIVE!!' : n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
+            const rank = n >= 8 ? '👑 GOLDEN JUBILEE CATACLYSM!!' : n >= 7 ? '♾️ INFINITE FLUSH NOVA!!' : n >= 6 ? '👑 SACRED APOCALYPSE!!' : n >= 5 ? 'DIVINE FLUSH OVERDRIVE!!' : n >= 4 ? 'SACRED BARRAGE!' : n === 3 ? 'PLUNGER OVERDRIVE!' : 'WARMING UP';
             el.classList.toggle('is-overdrive', n >= 3);
             el.innerHTML = `<strong>${n} HIT${n >= 4 ? '!!!' : n === 3 ? '!!' : '!'}</strong><small>${rank}</small>`;
             if (n >= 4) {
@@ -173,6 +173,11 @@
             if (n >= 7) {
                 this.spawnSpeedlines('#7cf8ff');
                 this.spawnImpactSparks(document.getElementById('enemy-sprite-wrap'), '#ffe46b', 12);
+            }
+            if (n >= 8) {
+                this.spawnHeavyFlash('#ffe46b');
+                this.spawnSpeedlines('#ff7cf0');
+                this.spawnImpactSparks(document.getElementById('enemy-sprite-wrap'), '#ffe46b', 14);
             }
             if (!this.reducedMotion()) {
                 el.classList.remove('ffac-chain-pop');

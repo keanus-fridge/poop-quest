@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -97,6 +97,7 @@
             s._coCaptainCalled = false;
             s._coFrenzyClaimed = false;
             s._coJackpotClaimed = false;
+            s._coSRankPaid = false;
 
             // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
@@ -713,6 +714,13 @@
             const loot = ents.filter(e => ['treasure', 'chest', 'shrine', 'valve', 'grate', 'hazard', 'towel', 'lore', 'pedestal', 'lantern', 'peddler', 'boost', 'mirror', 'duel_shrine'].includes(e.type));
             const lootGot = loot.filter(e => !e.active).length;
             const rank = this.computeRank();
+            if ((rank === 'S' || rank === 'S+') && !s._coSRankPaid) {
+                s._coSRankPaid = true;
+                this.stats.sRankRewards++;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 5;
+                s._hoPracticeLimit = (s._hoPracticeLimit || 0) + 1;
+                this.toast('⭐ CORRIDOR S-RANK BONUS! +5 Opening Block · +1 Limit!', '#ffe46b');
+            }
             let pill = document.getElementById('co-progress-pill');
             if (!pill) {
                 pill = document.createElement('button');

@@ -96,6 +96,7 @@
             plateSaves: 0,
             predatorTaunts: 0,
             domainResonances: 0,
+            tripleSynergies: 0,
             emergencyGuards: 0,
             trapsSet: 0,
             trapsTriggered: 0,
@@ -222,6 +223,7 @@
                 `<div class="dl-combo-row"><strong>👑 Golden Fusion + Max Chain 4+</strong><small>Equip Golden Plunger alongside any Fused Beast for +4 DMG/turn, and push to Chain Link 4+ for 8 free piercing lightning DMG!</small></div>` +
                 `<div class="dl-combo-row"><strong>♾️ Domain Resonance + Sovereign Chain 5+</strong><small>Pair any Field Spell with a Fused Beast for end-turn Resonance, and push to Chain Link 5+ for 12 radiant pierce DMG, +1⚡ &amp; +3 HP!</small></div>` +
                 `<div class="dl-combo-row"><strong>🌀 3/5 Seal Resonance + Fusion Guard + Counter-Chain</strong><small>Play 3/5 Seals for mid-ritual Resonance (+6 Blk · +1⚡ · +1 STR), keep a Fused Beast guarding &lt;25% HP hits, and flip Traps at Chain 2+ for bonus Limit!</small></div>` +
+                `<div class="dl-combo-row"><strong>🔥 Phoenix Reborn + Apex Evolution + Triple Synergy</strong><small>Revive a KO’d ally for 10 Radiant DMG, recast Polymerization to ascend your Beast (+4 ATK / +3 BLK), and stack Field + Fusion + 2 Equips for +5 pierce DMG / +3 Blk / +1 Limit/turn!</small></div>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button></div>` +
                 `</div>`,
                 null,
@@ -475,7 +477,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Triple Synergies: ${this.stats.tripleSynergies} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
                 `</div>`,
@@ -500,9 +502,10 @@
             const st = this.stats;
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
-                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + st.domainResonances + st.unbrokenBonds
+                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + st.domainResonances + (st.tripleSynergies * 2) + st.unbrokenBonds
                 + (st.fusionSaves * 2) + st.counterChainProcs
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
+            if (score >= 28) return { tier: 6, title: '💎 Golden Jubilee Sovereign', score };
             if (score >= 18) return { tier: 5, title: '👑 Apex Sovereign', score };
             if (score >= 12) return { tier: 4, title: '⚔️ Sacred Duelist', score };
             if (score >= 7) return { tier: 3, title: '🔮 Cistern Tactician', score };
@@ -1367,6 +1370,15 @@
                     window.G?.spawnFloatingText?.('enemy-box', '⚔️ -6 FUSION CLASH!', 'ft-damage');
                     window.G?.addLog?.(`⚔️ FUSION CLASH! ${s._fusedBeast.name} hammered ${mName} for 6 bonus clash DMG!`, 'dmg');
                 }
+                const eqCnt = (s._allyEquips?.metalClaws ? 1 : 0) + (s._allyEquips?.porcelainPlate ? 1 : 0) + (s._allyEquips?.goldenPlunger ? 1 : 0);
+                if (s._activeField && eqCnt >= 2 && en.hp > 0) {
+                    this.stats.tripleSynergies++;
+                    en.hp = Math.max(0, en.hp - 5);
+                    s.block = (s.block || 0) + 3;
+                    s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+                    window.G?.spawnFloatingText?.('enemy-box', '💎 -5 TRIPLE SYNERGY!', 'ft-damage');
+                    window.G?.addLog?.('👑💎 TRIPLE SYNERGY OVERDRIVE (Field × Fusion × 2+ Equips)! +5 Pierce DMG · +3 Block · +1 Limit!', 'dmg');
+                }
             }
             if (s._setTraps.includes('mirror_flush') && en.hp > 0) {
                 this.triggerTrap('mirror_flush');
@@ -1529,6 +1541,7 @@
                 const fKey = s._fusedBeast.fusionKey === 'seraph' ? 'seraph' : 'chimera';
                 chimEl.classList.toggle('is-seraph', fKey === 'seraph');
                 chimEl.classList.toggle('is-chimera', fKey === 'chimera');
+                chimEl.classList.toggle('is-apex', !!s._fusedBeast.evolved);
                 chimEl.onclick = () => {
                     const fb = window.S?._fusedBeast;
                     if (!fb) return;
@@ -1969,7 +1982,7 @@
             window.G.popShow(
                 '👑 Duel of the Sacred Sewer — Legendary Expansion',
                 `<div class="dl-hub-modal">` +
-                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge is-ruby">♦️ 40/40 RUBY CROWN</span><span class="dl-rank-badge" title="Live Duelist Mastery Rank (${rank.score} pts)">${rank.title}</span></div>` +
+                `<div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px"><span class="dl-centennial-badge">💯 100/100 UNIQUE CARDS</span><span class="dl-jubilee-badge is-gold50">👑 50/50 GOLDEN JUBILEE</span><span class="dl-rank-badge" title="Live Duelist Mastery Rank (${rank.score} pts)">${rank.title}</span></div>` +
                 `<p><strong>Five-Seal Forbidden Sovereign (Thronexis):</strong> Assemble all 5 <b>seal_*</b> cards in hand OR play them across the duel to trigger <b>9999 UNBLOCKABLE OBLITERATION!</b></p>` +
                 `<p><strong>Field Spells, Traps, Equips &amp; Dual Fusions:</strong> Cast <b>Royal Steam Bathhouse</b> / <b>Shadow Drain Realm</b>, <b>Pot of Two-Ply</b>, <b>Mind Drain Control</b> &amp; <b>Card #100 Ultimate Centennial Flush</b>, arm <b>Golden Plunger</b>, <b>Metal Claws</b> &amp; <b>Porcelain Plate</b>, and set <b>Mirror Flush Force</b>, <b>Bottomless Drain Hole</b> &amp; <b>Solemn Flush Judgment</b>!</p>` +
                 `<p style="opacity:.82">Seals: <b>${sum.sealsCount}/5</b> · Field: <b>${sum.activeField || 'None'}</b> · Traps: ${sum.stats.trapsTriggered} · Trap Cut-Ins: ${sum.stats.trapCutinsPlayed} · Max Chains: ${sum.stats.maxChainsFired} · Obliterations: ${sum.stats.obliterations} · Fusions: ${sum.stats.fusionsCast} · Perfect Bonds: ${sum.stats.perfectBondWins} · Apex Wins: ${sum.stats.apexWins}</p>` +

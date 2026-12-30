@@ -384,7 +384,7 @@
             beacon.textContent = floor === 0
                 ? (upRem > 0 ? `⬆ Upstairs: ${upRem} ✨` : '⬆ Upstairs ✓')
                 : (gRem > 0 ? `⬇ Ground: ${gRem} ✨` : '⬇ Ground ✓');
-            beacon.title = floor === 0 ? 'Switch to Upstairs Floor 1' : 'Return to Ground Floor';
+            beacon.title = floor === 0 ? '[G] Switch to Upstairs Floor 1' : '[G] Return to Ground Floor';
             beacon.onclick = (e) => { e.stopPropagation(); window.G?.switchFloor?.(); };
             scene.insertBefore(beacon, anchor);
         },
@@ -880,6 +880,8 @@
                         this.openBonusTracker();
                     } else if (e.key === 'b' || e.key === 'B') {
                         this.openDeckPreview();
+                    } else if (e.key === 'g' || e.key === 'G') {
+                        window.G?.switchFloor?.();
                     } else if (e.key === 'v' || e.key === 'V') {
                         window.DuelLegends?.openDuelHub?.();
                     } else if (e.key === '1') {
