@@ -92,6 +92,7 @@
             pissedMorphs: 0,
             shatteredBonds: 0,
             unbrokenBonds: 0,
+            aegisReflections: 0,
             thornProcs: 0,
             plateSaves: 0,
             predatorTaunts: 0,
@@ -108,6 +109,7 @@
             fieldSpellsCast: 0,
             fieldProcs: 0,
             potsDrawn: 0,
+            fieldPots: 0,
             mindControls: 0,
             rebornHijacks: 0,
             centennialCasts: 0,
@@ -229,6 +231,7 @@
                 `<div class="dl-combo-row"><strong>♾️ Domain Resonance + Sovereign Chain 5+</strong><small>Pair any Field Spell with a Fused Beast for end-turn Resonance, and push to Chain Link 5+ for 12 radiant pierce DMG, +1⚡ &amp; +3 HP!</small></div>` +
                 `<div class="dl-combo-row"><strong>🌀 3/5 Seal Resonance + Fusion Guard + Counter-Chain</strong><small>Play 3/5 Seals for mid-ritual Resonance (+6 Blk · +1⚡ · +1 STR), keep a Fused Beast guarding &lt;25% HP hits, and flip Traps at Chain 2+ for bonus Limit!</small></div>` +
                 `<div class="dl-combo-row"><strong>🔥 Phoenix Reborn + Apex Evolution + Triple Synergy</strong><small>Revive a KO’d ally for 10 Radiant DMG, recast Polymerization to ascend your Beast (+4 ATK / +3 BLK), and stack Field + Fusion + 2 Equips for +5 pierce DMG / +3 Blk / +1 Limit/turn!</small></div>` +
+                `<div class="dl-combo-row"><strong>🛡️ Comeback Surge + Destiny Draw + Aegis Bond</strong><small>At ≤35% HP rally for +6 Blk/+1⚡/+1 Lim; cast Millennium Search at 3+ Seals for Destiny Draw (+4 Blk/+1 Lim); pair Porcelain Plate + Unbroken Bond for 5 counter DMG &amp; +3 Blk/turn!</small></div>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelHub();">👑 Back to Duel Hub</button></div>` +
                 `</div>`,
                 null,
@@ -483,7 +486,7 @@
                 `<p><strong>Ally Equips:</strong> ${eq.length ? eq.join(' · ') : 'None'}${fullArsenal ? ' · <b>✨ ROYAL ARSENAL RESONANCE (3/3)</b>' : ''}</p>` +
                 `<p><strong>Current Chain Link:</strong> ${s._duelChain || 0} <em>(Link 2: +4 Blk / +1 Limit · Link 3+: +6 Blk / +1⚡ / Draw 1 · Link 4+: 8 Pierce DMG! · Link 5+: 12 Radiant DMG + 1⚡ + 3 HP!)</em></p>` +
                 `<p><strong>Card #100 Synergy Bonus:</strong> +${this.calcCentennialFlushBonus(s)} Bonus DMG</p>` +
-                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Reborn Hijacks: ${this.stats.rebornHijacks} · Destiny Draws: ${this.stats.destinyDraws} · Comeback Surges: ${this.stats.comebackSurges} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Triple Synergies: ${this.stats.tripleSynergies} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
+                `<p><strong>Session Duel Engine:</strong> Field Procs: ${this.stats.fieldProcs} · Fusion Overdrives: ${this.stats.fusionSynergyProcs} · Reborn Slays: ${this.stats.rebornSlays} · Reborn Hijacks: ${this.stats.rebornHijacks} · Destiny Draws: ${this.stats.destinyDraws} · Comeback Surges: ${this.stats.comebackSurges} · Aegis Bonds: ${this.stats.aegisReflections} · Field Pots: ${this.stats.fieldPots} · Max Chains: ${this.stats.maxChainsFired} · Sovereign Chains: ${this.stats.sovereignChainsFired} · Seal Resonances: ${this.stats.sealResonances} · Seal 4/5 Surges: ${this.stats.seal4Surges} · Fusion Clashes: ${this.stats.fusionClashes} · Phoenix Reborns: ${this.stats.phoenixReborns} · Apex Evolutions: ${this.stats.fusionEvolutions} · Triple Synergies: ${this.stats.tripleSynergies} · Royal Arsenals: ${this.stats.royalArsenalAwakenings} · Plate Saves: ${this.stats.plateSaves} · Trap Fortresses: ${this.stats.trapFortressProcs} · Domain Resonances: ${this.stats.domainResonances} · Emergency Guards: ${this.stats.emergencyGuards} · Unbroken Bonds: ${this.stats.unbrokenBonds} · Fusion Saves: ${this.stats.fusionSaves} · Counter-Chains: ${this.stats.counterChainProcs}</p>` +
                 `<p><strong>3-Boss Gauntlet Record:</strong> ${this.stats.gauntletBoutsCleared} Bouts Cleared · ${this.stats.gauntletsCompleted} Championships · Perfect Bonds: ${this.stats.perfectBondWins} · Apex Wins: ${this.stats.apexWins}</p>` +
                 `<p style="opacity:.82"><strong>⌨️ Combat Hotkeys:</strong> [V] Live Grimoire · [B] Biome Prop · [P] Perf Monitor · [SPACE] Overdrive QTE</p>` +
                 `<div style="margin-top:6px;text-align:center"><button type="button" class="dl-hub-btn is-gold" onclick="DuelLegends.openDuelCombosGuide();">📖 Duelist Combos</button></div>` +
@@ -509,7 +512,7 @@
             const st = this.stats;
             const score = (st.obliterations * 4) + (st.gauntletsCompleted * 4) + (st.apexWins * 5)
                 + (st.fusionsCast * 2) + st.trapsTriggered + (st.maxChainsFired * 2)
-                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + (st.rebornHijacks * 2) + (st.destinyDraws * 2) + (st.comebackSurges * 2) + st.domainResonances + (st.tripleSynergies * 2) + st.unbrokenBonds
+                + (st.sovereignChainsFired * 3) + (st.sealResonances * 2) + (st.seal4Surges * 2) + st.fusionClashes + (st.phoenixReborns * 2) + (st.fusionEvolutions * 2) + (st.rebornHijacks * 2) + (st.destinyDraws * 2) + (st.comebackSurges * 2) + (st.aegisReflections * 2) + st.fieldPots + st.domainResonances + (st.tripleSynergies * 2) + st.unbrokenBonds
                 + (st.fusionSaves * 2) + st.counterChainProcs
                 + (st.royalArsenalAwakenings * 2) + (st.perfectBondWins * 3);
             if (score >= 28) return { tier: 6, title: '💎 Golden Jubilee Sovereign', score };
@@ -1003,17 +1006,23 @@
             s.stress = Math.max(0, (s.stress || 0) - 1);
             const bonus = !!(s._fusedBeast || (s._setTraps && s._setTraps.length));
             if (bonus) s.energy = (s.energy || 0) + 1;
+            const fieldRes = !!s._activeField;
+            if (fieldRes) {
+                this.stats.fieldPots++;
+                s.block = (s.block || 0) + 4;
+                s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
+            }
             this._playChord([329.63, 440, 523.25, 659.25], 0.42, 0.08);
             this.showBanner(
-                '🏺 POT OF TWO-PLY!',
-                `Draw 2 · −1 Stress${bonus ? ' · +1⚡ BONUS!' : '!'}`,
+                fieldRes ? '🏺✨ FIELD POT RESONANCE!' : '🏺 POT OF TWO-PLY!',
+                `Draw 2 · −1 Stress${bonus ? ' · +1⚡ BONUS!' : '!'}${fieldRes ? ' · +4 Blk/+1 Lim!' : ''}`,
                 'gold'
             );
-            window.G?.addLog?.(`🏺 Pot of Two-Ply! Drew 2 cards, −1 Stress${bonus ? ' & +1⚡ bonus' : ''}!`, 'sys');
+            window.G?.addLog?.(`🏺 Pot of Two-Ply! Drew 2 cards, −1 Stress${bonus ? ' & +1⚡ bonus' : ''}${fieldRes ? ' + Field Resonance (+4 Blk/+1 Lim)' : ''}!`, 'sys');
             try { window.G?.refreshVitals?.(); } catch (_) {}
-            this.advanceChain('Pot of Two-Ply');
+            this.advanceChain(fieldRes ? 'Field Pot Resonance' : 'Pot of Two-Ply');
             this.syncBattleHUD();
-            return { drew: 2, bonusEnergy: bonus ? 1 : 0 };
+            return { drew: 2, bonusEnergy: bonus ? 1 : 0, fieldResonance: fieldRes };
         },
 
         castMindDrainControl() {
@@ -1418,6 +1427,13 @@
                 s.block = (s.block || 0) + 2;
                 s.pounceCharge = Math.min(4, (s.pounceCharge || 0) + 1);
                 window.G?.addLog?.('🤝 UNBROKEN BOND AURA! All allies healthy (≥50% HP) → +2 Block & +1 Limit!', 'blk');
+                if (s._allyEquips?.porcelainPlate && en.hp > 0) {
+                    this.stats.aegisReflections++;
+                    en.hp = Math.max(0, en.hp - 5);
+                    s.block = (s.block || 0) + 3;
+                    window.G?.spawnFloatingText?.('enemy-box', '🛡️ -5 AEGIS BOND!', 'ft-damage');
+                    window.G?.addLog?.('🛡️✨ AEGIS BOND REFLECT (Porcelain Plate × Unbroken Bond)! 5 radiant counter DMG & +3 Block!', 'dmg');
+                }
             }
             if (s.hero && s.hero.hp > 0 && (s.hero.hp / Math.max(1, s.hero.maxHp || 20)) <= 0.35 && !s._dlComebackPaid) {
                 s._dlComebackPaid = true;

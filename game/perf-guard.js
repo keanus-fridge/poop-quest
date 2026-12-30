@@ -19,11 +19,42 @@
         'assets/sprites/summon-seraph-sheet.webp'
     ]);
 
+    const DUEL_ASSETS = Object.freeze([
+        'assets/sprites/boss_hydradrain_3head.png',
+        'assets/sprites/thronexis_sealed_sovereign.png',
+        'assets/sprites/fusion_chimera_ally.png',
+        'assets/sprites/trap_mirror_flush_cutin.png'
+    ]);
+
     const PerfGuard = {
         CRITICAL_ASSETS,
+        DUEL_ASSETS,
         _warmed: new Set(),
+        _duelWarmed: new Set(),
         _lastAudit: null,
-        stats: { warmed: 0, audits: 0 },
+        stats: { warmed: 0, duelWarmed: 0, audits: 0 },
+
+        warmDuelAssets() {
+            const list = DUEL_ASSETS.filter(src => !this._duelWarmed.has(src));
+            if (!list.length) return this._duelWarmed.size;
+            list.forEach(src => this._duelWarmed.add(src));
+            let idx = 0;
+            const loadNext = () => {
+                if (idx >= list.length) return;
+                const src = list[idx++];
+                const img = new Image();
+                img.decoding = 'async';
+                img.onload = () => { this.stats.duelWarmed++; };
+                img.src = src;
+                if (idx < list.length) {
+                    if (typeof requestIdleCallback === 'function') requestIdleCallback(loadNext, { timeout: 1500 });
+                    else setTimeout(loadNext, 60);
+                }
+            };
+            if (typeof requestIdleCallback === 'function') requestIdleCallback(loadNext, { timeout: 1400 });
+            else setTimeout(loadNext, 140);
+            return this._duelWarmed.size;
+        },
 
         // Non-blocking background asset preloader using requestIdleCallback
         warmCriticalAssets() {
@@ -116,7 +147,7 @@
                 `<button type="button" class="pg-gpu-btn${pt.mode === 'ultra' ? ' is-on' : ''}" onclick="PerfTurbo.applyMode('ultra');PerfGuard.openModal();">⚡ Turbo 60+</button>` +
                 `<button type="button" class="pg-gpu-btn${pt.mode === 'cinema' ? ' is-on' : ''}" onclick="PerfTurbo.applyMode('cinema');PerfGuard.openModal();">🎬 Max Cinema</button>` +
                 `</div></div>` +
-                `<p class="pg-perf-note">Press <b>[P]</b> anytime to open this live FPS &amp; GPU panel. All canvas FX engines auto-pause at 0% CPU when idle and skip gracefully under Reduced Motion.</p>` +
+                `<p class="pg-perf-note">Press <b>[P]</b> anytime to open this live FPS &amp; GPU panel · Duel Art Warmed: <b>${this._duelWarmed.size}/${DUEL_ASSETS.length}</b>. All canvas FX engines auto-pause at 0% CPU when idle and skip gracefully under Reduced Motion.</p>` +
                 `</section>`, null, 'Close Audit');
             SFX.play?.('click');
             return true;
@@ -125,8 +156,9 @@
 
     window.PerfGuard = PerfGuard;
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => PerfGuard.warmCriticalAssets(), { once: true });
+        document.addEventListener('DOMContentLoaded', () => { PerfGuard.warmCriticalAssets(); PerfGuard.warmDuelAssets(); }, { once: true });
     } else {
         PerfGuard.warmCriticalAssets();
+        PerfGuard.warmDuelAssets();
     }
 })();

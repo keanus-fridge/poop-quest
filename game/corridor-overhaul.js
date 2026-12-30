@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, branchOaths: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, captainAmbushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, branchOaths: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, captainAmbushes: 0, coinsCollected: 0, coinSweeps: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -99,6 +99,7 @@
             s._coJackpotClaimed = false;
             s._coSRankPaid = false;
             s._coBranchOathClaimed = false;
+            s._coAllCoinsPaid = false;
 
             // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
@@ -442,6 +443,7 @@
                 this.toast(isVault ? '🪙 +4 ATP Vault Coin (+20% Vault Bonus)!' : '🪙 +3 ATP Sewer Coin!', '#ffe27a');
                 if (el) el.remove();
                 try { window.SFX?.play?.('click', 0.55); } catch (_) {}
+                this.checkCoinSweep();
                 this.renderHUD();
                 return true;
             }
@@ -573,6 +575,23 @@
             return false;
         },
 
+        checkCoinSweep() {
+            const s = window.S;
+            if (!s || s._coAllCoinsPaid || this.isSpecialCorridor()) return false;
+            const coins = (s.corrEnts || []).filter(e => e.type === 'coin');
+            if (coins.length >= 4 && coins.every(c => !c.active)) {
+                s._coAllCoinsPaid = true;
+                this.stats.coinSweeps++;
+                s.atp = (s.atp || 0) + 20;
+                s._coOpeningBlock = (s._coOpeningBlock || 0) + 3;
+                this.toast('🪙👑 ALL SEWER COINS COLLECTED! +20 ATP · +3 Block!', '#ffe46b');
+                this.sayAllyQuip('“🪙 Every last sewer coin pocketed! +20 ATP & +3 Opening Block!”');
+                try { window.SFX?.play?.('win', 0.65); } catch (_) {}
+                return true;
+            }
+            return false;
+        },
+
         collectNearbyCoins() {
             const s = window.S;
             if (!s || s.screen !== 'corridor' || !Array.isArray(s.corrEnts)) return 0;
@@ -596,6 +615,7 @@
             if (gained > 0) {
                 this.toast(`🪙 +${gained} ATP${isVault ? ' (Vault!)' : ''}${magnetRadius > 6.5 ? ' 🧲' : ''}!`, '#ffe27a');
                 try { window.SFX?.play?.('click', 0.5); } catch (_) {}
+                this.checkCoinSweep();
                 this.renderHUD();
             }
             return gained;
