@@ -784,6 +784,7 @@
                 : nAtk < 3
                 ? '⚠️ Light Offense (&lt;3) — eat a spicy Kitchen dish before descending!'
                 : '✓ Balanced Attack/Block ratio — ready for Floor I!';
+            const tot = this.calcBonusTotals(s);
             window.G.popShow(
                 '🃏 Live Pre-Run Build & Deck Preview',
                 `<div class="ho-deck-modal">` +
@@ -795,7 +796,8 @@
                 `<p><strong>Duo Limit Break:</strong> ${duoLine}</p>` +
                 `<p><strong>Active House Bonuses:</strong> ${bonuses.length ? bonuses.join(' · ') : 'Explore rooms to stack free pre-run buffs!'}</p>` +
                 `<p><strong>Opening Buffs Summary:</strong> Block +${s._coOpeningBlock || 0} · Limit +${s._hoPracticeLimit || 0} · Pierce +${s._hoOpeningPierce || 0} · House Mastery: ${this.countHouseBonuses()}/10</p>` +
-                `<div style="margin-top:8px"><button type="button" class="ho-deck-btn" style="margin-right:6px" onclick="HouseOverhaul.openBonusTracker();">✨ Bonus Tracker (${this.countHouseBonuses()}/10)</button><button type="button" class="ho-duel-btn is-max-prep" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button></div>` +
+                `<p><strong>Total House Yield:</strong> +${tot.atp} ATP · +${tot.block} Blk · +${tot.limit} Lim · +${tot.pierce} Prc · −${tot.stress} Stress · +${tot.potions} Pot</p>` +
+                `<div style="margin-top:8px"><button type="button" class="ho-deck-btn" style="margin-right:6px" onclick="HouseOverhaul.openBonusTracker();">✨ Bonus Tracker [T] (${this.countHouseBonuses()}/10)</button><button type="button" class="ho-duel-btn is-max-prep" onclick="document.getElementById('game-popover')?.hidePopover?.();DuelLegends?.openDuelHub?.();">👑 Open Duel Hub</button></div>` +
                 `</div>`,
                 null,
                 'Back to House'

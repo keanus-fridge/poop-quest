@@ -36,7 +36,7 @@
         _quipTimer: 0,
         _atmoParticles: null,
         _lastDust: 0,
-        stats: { branchesChosen: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, captainAmbushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
+        stats: { branchesChosen: 0, branchOaths: 0, chestsOpened: 0, shrinesUsed: 0, valvesPulled: 0, ambushes: 0, captainAmbushes: 0, coinsCollected: 0, geysersTriggered: 0, gratesOpened: 0, hazardsDisarmed: 0, towelsUsed: 0, loreRead: 0, pedestalsUsed: 0, lanternsLit: 0, peddlerDeals: 0, boostsUsed: 0, mirrorsUsed: 0, duelShrinesUsed: 0, sweeps: 0, captainCallouts: 0, treasureFrenzies: 0, sewerJackpots: 0, sRankRewards: 0, allyQuips: 0, ripples: 0, dashGhosts: 0, dashMomentums: 0, maxLootStreak: 0, streakBonusAtp: 0 },
 
         reducedMotion() {
             return document.documentElement.classList.contains('user-reduced-motion');
@@ -98,6 +98,7 @@
             s._coFrenzyClaimed = false;
             s._coJackpotClaimed = false;
             s._coSRankPaid = false;
+            s._coBranchOathClaimed = false;
 
             // Ensure lead enemy sits cleanly in opening sightlines and carries its explicit enemy reference
             const lead = s.corrEnts.find(e => e.id === 'e1');
@@ -246,6 +247,17 @@
             s._coBranch = branchId;
             this.stats.branchesChosen++;
             this._applyBranchEntities(branchId);
+            if ((branchId === 'vault' || branchId === 'alcove') && !s._coBranchOathClaimed) {
+                s._coBranchOathClaimed = true;
+                this.stats.branchOaths++;
+                if (branchId === 'vault') {
+                    s.atp = (s.atp || 0) + 10;
+                    s._coAmbushBonus = { dmg: (s._coAmbushBonus?.dmg || 0) + 2, block: s._coAmbushBonus?.block || 0 };
+                } else {
+                    s._coOpeningBlock = (s._coOpeningBlock || 0) + 4;
+                    s.stress = Math.max(0, (s.stress || 0) - 1);
+                }
+            }
 
             const screen = document.getElementById('s-corridor');
             if (screen) {
